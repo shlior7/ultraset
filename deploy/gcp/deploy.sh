@@ -60,6 +60,9 @@ SECRETS=(
 	LINEAR_CLIENT_ID=linear-client-id
 	LINEAR_CLIENT_SECRET=linear-client-secret
 	LINEAR_WEBHOOK_SECRET=linear-webhook-secret
+	SLACK_CLIENT_ID=slack-client-id
+	SLACK_CLIENT_SECRET=slack-client-secret
+	SLACK_SIGNING_SECRET=slack-signing-secret
 )
 
 # Production values that replace the template's local ones.
