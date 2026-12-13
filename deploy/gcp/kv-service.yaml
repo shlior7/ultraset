@@ -1,0 +1,51 @@
+# Upstash-compatible Redis REST API (serverless-redis-http) with a Redis
+# sidecar, for KV_REST_API_URL / KV_REST_API_TOKEN.
+#   gcloud run services replace deploy/gcp/kv-service.yaml --project epox-ultraset --region europe-west1
+# shortcut: Redis lives in the sidecar's memory and the service scales to zero, so it empties when idle. It
+# holds only caches, rate-limit counters and locks; move to Memorystore if it
+# ever has to keep data.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ultraset-kv
+  annotations:
+    run.googleapis.com/invoker-iam-disabled: "true"
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/container-dependencies: '{"srh":["redis"]}'
+    spec:
+      serviceAccountName: ultraset-run@epox-ultraset.iam.gserviceaccount.com
+      containerConcurrency: 200
+      containers:
+        - name: srh
+          image: hiett/serverless-redis-http:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: SRH_MODE
+              value: env
+            - name: SRH_CONNECTION_STRING
+              value: redis://localhost:6379
+            - name: SRH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: kv-token
+                  key: latest
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+        - name: redis
+          image: redis:7-alpine
+          args: ["--save", "", "--appendonly", "no", "--maxmemory", "200mb", "--maxmemory-policy", "allkeys-lru"]
+          startupProbe:
+            tcpSocket:
+              port: 6379
+          resources:
+            limits:
+              cpu: "1"
+              memory: 256Mi

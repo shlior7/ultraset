@@ -39,9 +39,7 @@ SECRETS=(
 	R2_SECRET_ACCESS_KEY=r2-secret-access-key
 	GOOGLE_CLIENT_ID=google-client-id
 	GOOGLE_CLIENT_SECRET=google-client-secret
-	KV_URL=upstash-redis-url
-	KV_REST_API_URL=upstash-redis-rest-url
-	KV_REST_API_TOKEN=upstash-redis-rest-token
+	KV_REST_API_TOKEN=kv-token
 	QSTASH_URL=qstash-url
 	QSTASH_TOKEN=qstash-token
 	QSTASH_CURRENT_SIGNING_KEY=qstash-current-signing-key
@@ -57,6 +55,9 @@ OVERRIDES=(
 	VERCEL_ENV=production
 	DATABASE_DRIVER=pg
 	STRIPE_DISABLED=1
+	CLOUD_TASKS_QUEUE=projects/$PROJECT/locations/$REGION/queues/ultraset-jobs
+	KV_REST_API_URL=https://ultraset-kv-595596680614.europe-west1.run.app
+	KV_URL=redis://unused.invalid:6379
 	DATABASE_POOL_MAX=5
 	NEXT_PUBLIC_API_URL=$API_URL
 	NEXT_PUBLIC_WEB_URL=$WEB_URL
@@ -121,6 +122,10 @@ with open(out, "w") as f:
         f.write(f"{k}: {json.dumps(v)}\n")
 EOF
 
+# The API finishes waitUntil work after responding, so it keeps its CPU between
+# requests; web only needs CPU while it serves.
+CPU_BILLING=--cpu-throttling
+[[ "$APP" == "api" ]] && CPU_BILLING=--no-cpu-throttling
 SECRET_FLAGS="$(printf '%s:latest,' "${SECRETS[@]}")"
 gcloud run deploy "ultraset-$APP" \
 	--project "$PROJECT" --region "$REGION" \
@@ -132,5 +137,5 @@ gcloud run deploy "ultraset-$APP" \
 	--port 8080 --cpu 1 --memory 1Gi \
 	--min-instances 0 --max-instances 3 \
 	--timeout 300 \
-	--no-cpu-throttling \
+	"$CPU_BILLING" \
 	--no-invoker-iam-check

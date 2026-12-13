@@ -6,7 +6,7 @@ import { SubscriptionCancelledEmail } from "@superset/email/emails/billing/subsc
 import { SubscriptionStartedEmail } from "@superset/email/emails/billing/subscription-started";
 import { NOREPLY_FROM } from "@superset/email/sender";
 import type { PlanFamily } from "@superset/shared/billing";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "../../lib/queue";
 import { eq } from "drizzle-orm";
 import type Stripe from "stripe";
 import { env } from "../../env";
@@ -21,7 +21,7 @@ import { resend } from "../resend";
 import { cloudHoursPerSeat, type EmailPlan } from "./autumn/plan-family";
 import { seatItem } from "./autumn/subscription-row";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 export const NOTIFY_SLACK_URL = `${env.NEXT_PUBLIC_API_URL}/api/integrations/stripe/jobs/notify-slack`;
 

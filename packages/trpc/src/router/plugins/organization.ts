@@ -13,7 +13,7 @@ import {
 	organizationPluginAccess,
 } from "@superset/shared/plugins";
 import type { TRPCRouterRecord } from "@trpc/server";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../env";
@@ -37,7 +37,7 @@ import { verifyOrgAdmin } from "../integration/utils";
 import { requireActiveOrgId } from "../utils/active-org";
 import { type PluginManifest, pluginConnector } from "./manifest";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 function unknown(name: string) {
 	return userError({

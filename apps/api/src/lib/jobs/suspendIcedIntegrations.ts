@@ -1,3 +1,4 @@
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import { connections, githubInstallations } from "@superset/db/schema";
 import { revokeLinearConnection } from "@superset/trpc/integrations/linear";
@@ -5,7 +6,6 @@ import {
 	organizationSyncs,
 	organizationSyncsNow,
 } from "@superset/trpc/sync-policy";
-import { Client } from "@upstash/qstash";
 import { and, eq, isNull, not } from "drizzle-orm";
 import { env } from "@/env";
 import {
@@ -13,7 +13,7 @@ import {
 	suspendInstallation,
 } from "@/lib/github/suspension";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 // Ends the run inside the 300 s `maxDuration` of `api/jobs/scheduled`, so it
 // still closes its Sentry check-in; the next run takes the rest.

@@ -1,8 +1,8 @@
 import * as Sentry from "@sentry/core";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { env } from "../../env";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 /**
  * QStash only calls public URLs, so a local API would queue a job nothing ever

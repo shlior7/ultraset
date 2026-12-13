@@ -1,3 +1,4 @@
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import {
 	automationEvents,
@@ -17,12 +18,11 @@ import {
 	requiredPlanForTriggerKind,
 } from "@superset/shared/billing";
 import { organizationPlan } from "@superset/trpc/billing";
-import { Client } from "@upstash/qstash";
 import { and, eq, isNull, or } from "drizzle-orm";
 import { env } from "@/env";
 import { hasEarlierCopy } from "./hasEarlierCopy";
 
-const qstash = new Client({
+const qstash = createQueueClient({
 	token: env.QSTASH_TOKEN,
 	baseUrl: env.QSTASH_URL,
 });

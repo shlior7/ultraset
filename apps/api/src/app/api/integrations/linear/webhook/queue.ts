@@ -1,4 +1,4 @@
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { z } from "zod";
 
 import { env } from "@/env";
@@ -16,7 +16,7 @@ import { env } from "@/env";
  * and hands the fan-out to QStash; `jobs/process-delivery` does the rest with
  * retries and no clock over its head.
  */
-const qstash = new Client({
+const qstash = createQueueClient({
 	token: env.QSTASH_TOKEN,
 	baseUrl: env.QSTASH_URL,
 	// The publish is the one part of accepting a delivery that leaves the

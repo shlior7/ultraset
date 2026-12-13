@@ -28,3 +28,12 @@ describe("authorizeJobRequest", () => {
 		fakeEnv.JOBS_SECRET = SECRET;
 	});
 });
+
+describe("hasJobsSecret", () => {
+	test("matches only the exact bearer token", async () => {
+		const { hasJobsSecret } = await import("./authorizeJobRequest");
+		expect(hasJobsSecret(request(`Bearer ${SECRET}`), SECRET)).toBe(true);
+		expect(hasJobsSecret(request(`Bearer ${SECRET}x`), SECRET)).toBe(false);
+		expect(hasJobsSecret(request(), SECRET)).toBe(false);
+	});
+});

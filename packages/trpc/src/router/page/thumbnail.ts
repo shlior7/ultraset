@@ -6,7 +6,7 @@ import {
 	pageThumbnailKey,
 	pageViewUrl,
 } from "@superset/shared/usercontent";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../env";
@@ -51,7 +51,7 @@ export async function enqueuePageThumbnail(
 	}
 
 	try {
-		const qstash = new Client({ token: env.QSTASH_TOKEN });
+		const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 		await qstash.publishJSON({
 			url,
 			body: job,

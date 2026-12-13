@@ -5,7 +5,7 @@ import { PaymentFailedEmail } from "@superset/email/emails/billing/payment-faile
 import { RenewalUpcomingEmail } from "@superset/email/emails/billing/renewal-upcoming";
 import { NOREPLY_FROM } from "@superset/email/sender";
 import { planCatalogFromAutumn } from "@superset/shared/billing";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "../../lib/queue";
 import { eq } from "drizzle-orm";
 import type Stripe from "stripe";
 import { billingUsesAutumn } from "../../autumn";
@@ -24,7 +24,7 @@ import { organizationBilling } from "./autumn/plan-state";
 import { seatItem } from "./autumn/subscription-row";
 import { NOTIFY_SLACK_URL } from "./subscription-events";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 /**
  * Stripe is the authority here, not our `subscriptions` row: the row is keyed

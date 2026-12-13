@@ -6,7 +6,7 @@ import {
 	accountConnection,
 	connectionBotToken,
 } from "@superset/trpc/connectors";
-import { Client as QStash } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { and, eq } from "drizzle-orm";
 import { env } from "@/env";
 import { posthog } from "@/lib/analytics";
@@ -624,7 +624,7 @@ async function handBackQueued({
 	if (!newest) return;
 	const isDm = event.channel_type === "im";
 	const files = pending.flatMap((e) => e.files ?? []);
-	const qstash = new QStash({ token: env.QSTASH_TOKEN });
+	const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 	try {
 		await publishHandBack({
 			qstash,

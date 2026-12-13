@@ -1,5 +1,6 @@
 import { billingUsesAutumn } from "@superset/auth/autumn";
 import { organizationPlanFromAutumn } from "@superset/auth/billing";
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import {
 	automations,
@@ -14,13 +15,12 @@ import {
 	planTierFromSubscription,
 } from "@superset/shared/billing";
 import { nextOccurrenceAfter } from "@superset/shared/rrule";
-import { Client } from "@upstash/qstash";
 import { and, desc, eq, inArray, lte } from "drizzle-orm";
 import { env } from "@/env";
 import { redispatchUndispatched } from "@/lib/automations/redispatchUndispatched";
 import { singleFlight } from "@/lib/singleFlight";
 
-const qstash = new Client({
+const qstash = createQueueClient({
 	token: env.QSTASH_TOKEN,
 	baseUrl: env.QSTASH_URL,
 });

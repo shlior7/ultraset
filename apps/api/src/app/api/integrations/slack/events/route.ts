@@ -1,5 +1,5 @@
 import type { LinkSharedEvent, SlackEvent } from "@slack/types";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { after } from "next/server";
 
 import { env } from "@/env";
@@ -14,7 +14,7 @@ import { processEntityDetails } from "./process-entity-details";
 import { processLinkShared } from "./process-link-shared";
 import { threadFollowUpTarget } from "./utils/thread-sessions";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 type SlackEventEnvelope = {
 	type?: string;

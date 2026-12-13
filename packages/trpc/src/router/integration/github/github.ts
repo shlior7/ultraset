@@ -5,7 +5,7 @@ import {
 	githubRepositories,
 } from "@superset/db/schema";
 import type { TRPCRouterRecord } from "@trpc/server";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../../env";
@@ -26,7 +26,7 @@ import {
 } from "./pull-request-shape";
 import { listGithubRepositories } from "./trigger-options";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 export const githubRouter = {
 	...pullRequestProcedures,

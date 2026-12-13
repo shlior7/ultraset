@@ -1,5 +1,6 @@
 import { Receiver } from "@upstash/qstash";
 import { env } from "@/env";
+import { hasJobsSecret } from "./authorizeJobRequest";
 
 const receiver = new Receiver({
 	currentSigningKey: env.QSTASH_CURRENT_SIGNING_KEY,
@@ -17,6 +18,8 @@ export async function verifyQstashRequest(
 	path: string,
 ): Promise<Response | null> {
 	if (env.NODE_ENV === "development") return null;
+	// Cloud Tasks deliveries (see @superset/auth/queue) carry the jobs secret.
+	if (env.JOBS_SECRET && hasJobsSecret(request, env.JOBS_SECRET)) return null;
 	const signature = request.headers.get("upstash-signature");
 	if (!signature) {
 		return Response.json({ error: "Missing signature" }, { status: 401 });

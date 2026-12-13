@@ -16,13 +16,18 @@ export function authorizeJobRequest(request: Request): Response | null {
 	if (!secret) {
 		return Response.json({ error: "Jobs not configured" }, { status: 404 });
 	}
+	if (!hasJobsSecret(request, secret)) {
+		return Response.json({ error: "Invalid bearer token" }, { status: 401 });
+	}
+	return null;
+}
+
+/** Whether the request carries `Authorization: Bearer <secret>`. */
+export function hasJobsSecret(request: Request, secret: string): boolean {
 	const token = bearerToken(request.headers.get("authorization")) ?? "";
 	// Digest both sides so the comparison is fixed-size and leaks nothing
 	// about the configured secret's length.
 	const tokenDigest = createHash("sha256").update(token).digest();
 	const secretDigest = createHash("sha256").update(secret).digest();
-	if (!timingSafeEqual(tokenDigest, secretDigest)) {
-		return Response.json({ error: "Invalid bearer token" }, { status: 401 });
-	}
-	return null;
+	return timingSafeEqual(tokenDigest, secretDigest);
 }

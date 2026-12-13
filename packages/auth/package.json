@@ -4,6 +4,10 @@
 	"private": true,
 	"type": "module",
 	"exports": {
+		"./queue": {
+			"types": "./src/lib/queue/index.ts",
+			"default": "./src/lib/queue/index.ts"
+		},
 		"./server": {
 			"types": "./src/server.ts",
 			"default": "./src/server.ts"

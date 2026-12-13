@@ -2,7 +2,7 @@ import { db } from "@superset/db/client";
 import { githubInstallations } from "@superset/db/schema";
 import { getBrowserApiUrl } from "@superset/shared/browser-api-url";
 import { organizationSyncsNow } from "@superset/trpc/sync-policy";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { and, eq, ne } from "drizzle-orm";
 import { env } from "@/env";
 import { exitOAuthFlow, STATE_COOKIES } from "@/lib/integrations/oauthFlow";
@@ -11,7 +11,7 @@ import { githubApp } from "../octokit";
 import { redirectCallback } from "../utils/redirectCallback";
 import { saveInstallation } from "./utils/saveInstallation";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 const settingsUrl = `${env.NEXT_PUBLIC_WEB_URL}/integrations/github`;
 

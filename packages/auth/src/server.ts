@@ -22,7 +22,7 @@ import { parseOriginList } from "@superset/shared/origin-list";
 import { withOwnDomainTwins } from "@superset/shared/own-domains";
 import { getTrustedVercelPreviewOrigins } from "@superset/shared/vercel-preview-origins";
 import { acceptedAudiences, tokenIssuer } from "@superset/shared/verify-jwt";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "./lib/queue";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
@@ -85,7 +85,7 @@ import {
 } from "./utils";
 import { previewNextInvoice } from "./utils/invoice-preview";
 
-const qstash = new Client({ token: env.QSTASH_TOKEN });
+const qstash = createQueueClient({ token: env.QSTASH_TOKEN });
 
 const userOptions = {
 	additionalFields: {

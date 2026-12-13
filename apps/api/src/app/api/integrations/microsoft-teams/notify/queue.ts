@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Client } from "@upstash/qstash";
+import { createQueueClient } from "@superset/auth/queue";
 import { z } from "zod";
 
 import { env } from "@/env";
@@ -17,7 +17,7 @@ import {
  * and answer 202; `process/route.ts` does the rest with retries.
  */
 
-const qstash = new Client({
+const qstash = createQueueClient({
 	token: env.QSTASH_TOKEN,
 	baseUrl: env.QSTASH_URL,
 });
