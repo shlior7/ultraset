@@ -7,16 +7,26 @@
  */
 
 import type { Configuration } from "electron-builder";
-import baseConfig from "./electron-builder";
+import baseConfig, { displayName } from "./electron-builder";
 
 const workspace = process.env.SUPERSET_WORKSPACE_NAME || "ultraset";
 
 const config: Configuration = {
 	...baseConfig,
 	appId: `com.superset.desktop.${workspace}`,
+	// Bundle, helpers and CFBundleName carry the fork's name; Electron needs
+	// CFBundleName to match the helper names.
+	productName: displayName,
+	mac: {
+		...baseConfig.mac,
+		extendInfo: {
+			...(baseConfig.mac?.extendInfo as Record<string, unknown>),
+			CFBundleName: displayName,
+		},
+	},
 	// Only its own scheme, so sign-in links meant for the stable app stay there.
 	protocols: {
-		name: process.env.DESKTOP_DISPLAY_NAME || "Ultraset",
+		name: displayName,
 		schemes: [`superset-${workspace}`],
 	},
 	// No release feed for the fork.
