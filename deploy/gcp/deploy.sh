@@ -122,10 +122,9 @@ with open(out, "w") as f:
         f.write(f"{k}: {json.dumps(v)}\n")
 EOF
 
-# The API finishes waitUntil work after responding, so it keeps its CPU between
-# requests; web only needs CPU while it serves.
+# Request-based billing: an instance costs nothing between requests. Queued
+# work runs as its own Cloud Tasks request, not after a response.
 CPU_BILLING=--cpu-throttling
-[[ "$APP" == "api" ]] && CPU_BILLING=--no-cpu-throttling
 SECRET_FLAGS="$(printf '%s:latest,' "${SECRETS[@]}")"
 gcloud run deploy "ultraset-$APP" \
 	--project "$PROJECT" --region "$REGION" \
