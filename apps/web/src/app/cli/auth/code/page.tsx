@@ -24,9 +24,9 @@ export default async function CliAuthCodePage({
 				<a href={env.NEXT_PUBLIC_MARKETING_URL}>
 					<Image
 						src="/title.svg"
-						alt="Paradev"
+						alt="Ultraset"
 						width={140}
-						height={24}
+						height={23}
 						priority
 					/>
 				</a>

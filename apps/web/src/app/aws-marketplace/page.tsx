@@ -16,11 +16,11 @@ interface PageProps {
 
 const INVALID = msg({
 	message:
-		"This link is not valid. Open Paradev again from your AWS Marketplace subscription.",
+		"This link is not valid. Open Ultraset again from your AWS Marketplace subscription.",
 });
 const EXPIRED = msg({
 	message:
-		"This link has expired. Open Paradev again from your AWS Marketplace subscription.",
+		"This link has expired. Open Ultraset again from your AWS Marketplace subscription.",
 });
 const UNAVAILABLE = msg({
 	message: "AWS Marketplace did not respond. Try again in a few minutes.",

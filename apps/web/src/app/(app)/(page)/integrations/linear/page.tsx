@@ -63,7 +63,7 @@ export default async function LinearIntegrationPage({
 			withoutParam: i18n._(
 				msg({
 					message:
-						"This Linear workspace is already connected by another Paradev organization.",
+						"This Linear workspace is already connected by another Ultraset organization.",
 				}),
 			),
 		},
@@ -178,7 +178,7 @@ export default async function LinearIntegrationPage({
 						{i18n._(
 							msg({
 								message:
-									"Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues.",
+									"Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues.",
 							}),
 						)}
 					</p>
@@ -227,7 +227,7 @@ export default async function LinearIntegrationPage({
 							{i18n._(
 								msg({
 									message:
-										"Configure how tasks sync between Paradev and Linear.",
+										"Configure how tasks sync between Ultraset and Linear.",
 								}),
 							)}
 						</CardDescription>
@@ -246,7 +246,7 @@ export default async function LinearIntegrationPage({
 								{i18n._(
 									msg({
 										message:
-											"Tasks created in Paradev will be synced to this Linear team.",
+											"Tasks created in Ultraset will be synced to this Linear team.",
 									}),
 								)}
 							</p>

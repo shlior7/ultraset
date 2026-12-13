@@ -1722,8 +1722,8 @@ msgstr "+{hiddenCount} dřívějších"
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> není připojen k Paradev relay, takže jeho běhy budou přeskočeny. Zkontrolujte jeho <1>nastavení hosta</1> a ujistěte se, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup."
 
-msgid "<0>{displayName}</0> is requesting access to your Paradev account"
-msgstr "<0>{displayName}</0> žádá o přístup k vašemu účtu Paradev"
+msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
+msgstr "<0>{displayName}</0> žádá o přístup k vašemu účtu Ultraset"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> není v tomto systému nainstalovaný. Použije se další dostupný font."
@@ -3557,11 +3557,11 @@ msgstr "Autorizovat"
 msgid "Authorize {displayName}"
 msgstr "Autorizovat {displayName}"
 
-msgid "Authorize Paradev so your plugins, automations and triggers can act on your behalf."
-msgstr "Autorizujte Paradev, aby vaše pluginy, automatizace a spouštěče mohly jednat vaším jménem."
-
 msgid "Authorize Paradev to act on your behalf."
 msgstr "Autorizujte Paradev, aby jednal vaším jménem."
+
+msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
+msgstr "Autorizujte Ultraset, aby vaše pluginy, automatizace a spouštěče mohly jednat vaším jménem."
 
 msgid "Authorizing..."
 msgstr "Autorizuji..."
@@ -5536,8 +5536,8 @@ msgstr "Nastavte obecné předvolby aplikace"
 msgid "Configure GitHub App…"
 msgstr "Nastavit GitHub App…"
 
-msgid "Configure how tasks sync between Paradev and Linear."
-msgstr "Nastavte, jak se úkoly synchronizují mezi Paradev a Linearem."
+msgid "Configure how tasks sync between Ultraset and Linear."
+msgstr "Nastavte, jak se úkoly synchronizují mezi Ultraset a Linearem."
 
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Nastavte chování terminálu a znovupoužitelné terminálové skripty"
@@ -8224,6 +8224,9 @@ msgstr "Stáhněte soubor motivu výše."
 msgid "Download theme file"
 msgstr "Stáhnout soubor motivu"
 
+msgid "Download Ultraset"
+msgstr "Stáhnout Ultraset"
+
 msgid "downloaded"
 msgstr "staženo"
 
@@ -8724,8 +8727,8 @@ msgstr "Všechny cíle táhnou k dalšímu stupni. Měřeno za posledních 30 dn
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "Všechny otevřené pull requesty až po #{prNumber} se v pořadí zařadí do fronty slučování pro {base}. GitHub je sloučí, až přijdou na řadu a projdou kontrolami."
 
-msgid "Every paid plan includes Paradev Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
-msgstr "Každý placený plán zahrnuje Paradev Mobile a automatizace. Plány s cloudovými pracovními prostory dávají týmu jeden sdílený fond GB-hodin."
+msgid "Every paid plan includes Ultraset Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
+msgstr "Každý placený plán zahrnuje Ultraset Mobile a automatizace. Plány s cloudovými pracovními prostory dávají týmu jeden sdílený fond GB-hodin."
 
 msgid "Every publish is a version"
 msgstr "Každé zveřejnění je verze"
@@ -10271,9 +10274,6 @@ msgstr "Přejít na úvod"
 msgid "Go to next page"
 msgstr "Přejít na další stránku"
 
-msgid "Go to Paradev"
-msgstr "Přejít do Paradev"
-
 msgid "Go to previous page"
 msgstr "Přejít na předchozí stránku"
 
@@ -10283,11 +10283,14 @@ msgstr "Přejděte do Nastavení a pak do Vzdálený přístup"
 msgid "Go to Slack integration settings"
 msgstr "Přejít do nastavení integrace Slacku"
 
+msgid "Go to Ultraset"
+msgstr "Přejít do Ultraset"
+
 msgid "Go to workspace"
 msgstr "Přejít do pracovního prostoru"
 
-msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
-msgstr "Google neudělil trvalý přístup. Odeberte Paradev z přístupu třetích stran ve svém účtu Google a zkuste to znovu."
+msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+msgstr "Google neudělil trvalý přístup. Odeberte Ultraset z přístupu třetích stran ve svém účtu Google a zkuste to znovu."
 
 msgid "Google or another search engine"
 msgstr "Google nebo jiný vyhledávač"
@@ -11162,8 +11165,8 @@ msgstr "Instalační skript"
 msgid "Install the desktop app"
 msgstr "Nainstalujte desktopovou aplikaci"
 
-msgid "Install the Paradev GitHub App on each GitHub organization or account whose repositories you want to connect."
-msgstr "Nainstalujte aplikaci Paradev GitHub App do každé organizace nebo účtu GitHub, jejichž repozitáře chcete připojit."
+msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
+msgstr "Nainstalujte aplikaci Ultraset GitHub App do každé organizace nebo účtu GitHub, jejichž repozitáře chcete připojit."
 
 msgid "Install the update. Sessions keep running"
 msgstr "Nainstalujte aktualizaci. Relace poběží dál"
@@ -15096,9 +15099,6 @@ msgstr "Otevřít na nové kartě"
 msgid "Open in New Tab"
 msgstr "Otevřít na nové kartě"
 
-msgid "Open in Paradev"
-msgstr "Otevřít v Paradev"
-
 msgid "Open in Pull Requests"
 msgstr "Otevřít v Pull requestech"
 
@@ -15116,6 +15116,9 @@ msgstr "Otevřít v T3 Chat"
 
 msgid "Open in tab"
 msgstr "Otevřít na kartě"
+
+msgid "Open in Ultraset"
+msgstr "Otevřít v Ultraset"
 
 msgid "Open in…"
 msgstr "Otevřít v…"
@@ -15965,8 +15968,8 @@ msgstr "Místo toho vložit klíč API"
 msgid "Paste attachment"
 msgstr "Vložit přílohu"
 
-msgid "Paste this into Paradev CLI:"
-msgstr "Vložte to do Paradev CLI:"
+msgid "Paste this into Ultraset CLI:"
+msgstr "Vložte to do Ultraset CLI:"
 
 msgid "Path"
 msgstr "Cesta"
@@ -20074,8 +20077,8 @@ msgstr "Přihlaste se a připojte {connectorName}"
 msgid "Sign in to continue"
 msgstr "Pro pokračování se přihlaste"
 
-msgid "Sign in to continue to Paradev"
-msgstr "Přihlaste se a pokračujte do Paradev"
+msgid "Sign in to continue to Ultraset"
+msgstr "Přihlaste se a pokračujte do Ultraset"
 
 msgid "Sign in to get started"
 msgstr "Přihlaste se a můžete začít"
@@ -20139,8 +20142,8 @@ msgstr "Přihlaste systémově výchozí přihlášení {0} k jinému účtu. Na
 msgid "Sign up in one step"
 msgstr "Registrace v jednom kroku"
 
-msgid "Sign up to get started with Paradev"
-msgstr "Zaregistrujte se a začněte se Paradev"
+msgid "Sign up to get started with Ultraset"
+msgstr "Zaregistrujte se a začněte se Ultraset"
 
 msgid "Sign up with GitHub"
 msgstr "Zaregistrovat se přes GitHub"
@@ -20434,8 +20437,8 @@ msgstr "Někdo jiný uložil konfiguraci tohoto prostředí, zatímco jste ji up
 msgid "Someone is moving this workspace…"
 msgstr "Někdo přesouvá tento pracovní prostor…"
 
-msgid "Someone on the Paradev team will review this page. We only follow up if we need more from you."
-msgstr "Někdo z týmu Paradev tuto stránku posoudí. Ozveme se jen tehdy, když budeme potřebovat víc informací."
+msgid "Someone on the Ultraset team will review this page. We only follow up if we need more from you."
+msgstr "Někdo z týmu Ultraset tuto stránku posoudí. Ozveme se jen tehdy, když budeme potřebovat víc informací."
 
 msgid "Someone saved this config while you were editing. Saving replaces their version."
 msgstr "Někdo tuto konfiguraci uložil, zatímco jste ji upravovali. Uložením jeho verzi nahradíte."
@@ -21240,8 +21243,8 @@ msgstr "Synchronizace selhala"
 msgid "Sync issues bidirectionally with Linear."
 msgstr "Synchronizujte issues s Linearem oběma směry."
 
-msgid "Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues."
-msgstr "Synchronizujte issues obousměrně s Linearem. Vytvářejte úkoly v Paradev a nechte je objevit se v Linearu, nebo importujte stávající issues z Linearu."
+msgid "Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues."
+msgstr "Synchronizujte issues obousměrně s Linearem. Vytvářejte úkoly v Ultraset a nechte je objevit se v Linearu, nebo importujte stávající issues z Linearu."
 
 msgid "Sync now"
 msgstr "Synchronizovat nyní"
@@ -21399,8 +21402,8 @@ msgstr "Sledování úkolů aktualizováno"
 msgid "Tasks"
 msgstr "Úkoly"
 
-msgid "Tasks created in Paradev will be synced to this Linear team."
-msgstr "Úkoly vytvořené v Paradev se budou synchronizovat do tohoto týmu v Linearu."
+msgid "Tasks created in Ultraset will be synced to this Linear team."
+msgstr "Úkoly vytvořené v Ultraset se budou synchronizovat do tohoto týmu v Linearu."
 
 msgid "Tasks, the CLI and agents follow this. Each member uses their own Linear account."
 msgstr "Řídí se tím úkoly, CLI i agenti. Každý člen používá svůj vlastní účet Linear."
@@ -22207,8 +22210,14 @@ msgstr "Třicet"
 msgid "This {plugin} account is already connected by another Paradev organization."
 msgstr "Tento účet {plugin} už je připojený k jiné organizaci Paradevu."
 
+msgid "This {plugin} account is already connected by another Ultraset organization."
+msgstr "Tento účet {plugin} už je připojený k jiné organizaci Ultrasetu."
+
 msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
 msgstr "Účet {plugin} už připojil(a) {owner} k jiné organizaci Paradevu. Požádejte ho/ji, aby ho tam nejprve odpojil(a)."
+
+msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
+msgstr "Účet {plugin} už připojil(a) {owner} k jiné organizaci Ultrasetu. Požádejte ho/ji, aby ho tam nejprve odpojil(a)."
 
 msgid "This action is irreversible."
 msgstr "Tuto akci nelze vrátit zpět."
@@ -22256,8 +22265,8 @@ msgstr "Tato automatizace je archivovaná. Nejprve ji obnovte."
 msgid "This automation is in another organization"
 msgstr "Tato automatizace je v jiné organizaci"
 
-msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
-msgstr "Tento prohlížeč není přihlášen do Paradevu. Přihlaste se a pokračujte do {connectorName}."
+msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
+msgstr "Tento prohlížeč není přihlášen do Ultrasetu. Přihlaste se a pokračujte do {connectorName}."
 
 msgid "This build has no snapshot to restore"
 msgstr "Toto sestavení nemá snímek k obnovení"
@@ -22369,8 +22378,8 @@ msgstr "tento soubor"
 msgid "This file is empty or was deleted."
 msgstr "Tento soubor je prázdný nebo byl smazán."
 
-msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
-msgstr "Tato instalace GitHubu je už připojená k jiné organizaci Paradev. Odpojte ji tam, nebo odinstalujte Paradev GitHub App, a zkuste to znovu."
+msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
+msgstr "Tato instalace GitHubu je už připojená k jiné organizaci Ultraset. Odpojte ji tam, nebo odinstalujte Ultraset GitHub App, a zkuste to znovu."
 
 msgid "This host"
 msgstr "Tento host"
@@ -22408,14 +22417,14 @@ msgstr "Tento odkaz na issue je neplatný."
 msgid "This Linear workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Tento Linear workspace už připojil {owner}. Požádejte je, ať ho nejdřív odpojí."
 
-msgid "This Linear workspace is already connected by another Paradev organization."
-msgstr "Tento Linear workspace už připojila jiná organizace Paradev."
+msgid "This Linear workspace is already connected by another Ultraset organization."
+msgstr "Tento Linear workspace už připojila jiná organizace Ultraset."
 
-msgid "This link has expired. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Platnost tohoto odkazu vypršela. Otevřete Paradev znovu z předplatného AWS Marketplace."
+msgid "This link has expired. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Platnost tohoto odkazu vypršela. Otevřete Ultraset znovu z předplatného AWS Marketplace."
 
-msgid "This link is not valid. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Tento odkaz není platný. Otevřete Paradev znovu z předplatného AWS Marketplace."
+msgid "This link is not valid. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Tento odkaz není platný. Otevřete Ultraset znovu z předplatného AWS Marketplace."
 
 msgid "This looks like a binary file. Opening it as text may show garbled output or freeze the editor for large files."
 msgstr "Vypadá to na binární soubor. Otevření jako text může zobrazit nesmyslný výstup nebo u velkých souborů zamrznout editor."
@@ -22435,8 +22444,8 @@ msgstr "Tato zpráva je příliš dlouhá"
 msgid "This Microsoft tenant is already connected by {detail}. Ask them to disconnect first."
 msgstr "Tento tenant Microsoftu už má připojený {detail}. Požádejte je, ať se nejdřív odpojí."
 
-msgid "This Microsoft tenant is already connected by another Paradev organization."
-msgstr "Tento tenant Microsoftu už má připojený jiná organizace Paradev."
+msgid "This Microsoft tenant is already connected by another Ultraset organization."
+msgstr "Tento tenant Microsoftu už má připojený jiná organizace Ultraset."
 
 msgid "This model isn't available"
 msgstr "Tento model není dostupný"
@@ -22480,8 +22489,8 @@ msgstr "Tahle stránka tu není"
 msgid "This page no longer exists"
 msgstr "Tato stránka už neexistuje"
 
-msgid "This page was published by a Paradev user. Its contents are unverified."
-msgstr "Tuto stránku zveřejnil uživatel Paradev. Její obsah není ověřen."
+msgid "This page was published by a Ultraset user. Its contents are unverified."
+msgstr "Tuto stránku zveřejnil uživatel Ultraset. Její obsah není ověřen."
 
 msgid "This page was taken down and can no longer be changed"
 msgstr "Tato stránka byla stažena a už ji nelze měnit"
@@ -22567,8 +22576,8 @@ msgstr "Tato obrazovka neexistuje"
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Tento Slack workspace už má připojený {owner}. Požádejte je, ať se nejdřív odpojí."
 
-msgid "This Slack workspace is already connected by another Paradev organization."
-msgstr "Tento Slack workspace už má připojený jiná organizace Paradev."
+msgid "This Slack workspace is already connected by another Ultraset organization."
+msgstr "Tento Slack workspace už má připojený jiná organizace Ultraset."
 
 msgid "This slug is already taken"
 msgstr "Tento slug je již obsazený"
@@ -22850,6 +22859,9 @@ msgstr "Tokeny"
 
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Tokeny uchovává Paradev a připojuje je k požadavkům na své straně. Nikdy se nezapisují do vaší místní konfigurace agenta."
+
+msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
+msgstr "Tokeny uchovává Ultraset a připojuje je k požadavkům na své straně. Nikdy se nezapisují do vaší místní konfigurace agenta."
 
 msgid "Tokens per session"
 msgstr "Tokenů na relaci"
@@ -23170,6 +23182,9 @@ msgstr "Typografie použitá v editorech V2 a v zobrazení rozdílů."
 
 msgid "Ultraset"
 msgstr "Ultraset"
+
+msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
+msgstr "Ultraset získá pouze oprávnění, o která tento konektor žádá. Kdykoli je můžete odvolat odpojením."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Aktualizace nelze zkontrolovat. Zkontrolujte prosím připojení k internetu."
@@ -25076,12 +25091,6 @@ msgstr "vaše vlastní instalace"
 msgid "Your Paradev access"
 msgstr "Váš přístup k Paradev"
 
-msgid "Your Paradev session in this browser has expired. Sign in again to continue to {connectorName}."
-msgstr "Vaše relace Paradev v tomto prohlížeči vypršela. Přihlaste se znovu a pokračujte do {connectorName}."
-
-msgid "Your Paradev session in this browser has expired. Sign in again to continue."
-msgstr "Vaše relace Paradev v tomto prohlížeči vypršela. Pro pokračování se přihlaste znovu."
-
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "Maximální počet členů ve vašem tarifu: {limit}. Pro přidání dalších přejděte na Team."
 
@@ -25116,8 +25125,8 @@ msgstr "Přihlášení se nepodařilo obnovit. Zkontrolujte připojení a zkuste
 msgid "Your signed-in session"
 msgstr "Vaše přihlášená relace"
 
-msgid "Your Slack account has been linked to Paradev. You can close this tab and return to Slack."
-msgstr "Váš účet Slack byl propojen se Paradev. Tuto kartu můžete zavřít a vrátit se do Slacku."
+msgid "Your Slack account has been linked to Ultraset. You can close this tab and return to Slack."
+msgstr "Váš účet Slack byl propojen se Ultraset. Tuto kartu můžete zavřít a vrátit se do Slacku."
 
 msgid "Your stats, settled in mortal combat"
 msgstr "Tvé statistiky rozhodnou v boji na život a na smrt"
@@ -25143,6 +25152,12 @@ msgstr "Tvoje úroveň je vážené skóre z os, kterých bylo změřeno {0}, ta
 
 msgid "Your tokens"
 msgstr "Vaše tokeny"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
+msgstr "Vaše relace Ultraset v tomto prohlížeči vypršela. Přihlaste se znovu a pokračujte do {connectorName}."
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue."
+msgstr "Vaše relace Ultraset v tomto prohlížeči vypršela. Pro pokračování se přihlaste znovu."
 
 msgid "Your usage by day"
 msgstr "Vaše využití podle dnů"

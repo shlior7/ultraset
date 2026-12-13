@@ -1,5 +1,5 @@
-const NAME: string = "Paradev";
-const FORMER_NAME: string = "Superset";
+const NAME: string = "Ultraset";
+const FORMER_NAME: string = "Ultraset";
 
 function introName(name: string, formerName: string): string {
 	return name === formerName ? name : `${name} (formerly ${formerName})`;

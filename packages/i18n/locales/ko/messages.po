@@ -1722,8 +1722,8 @@ msgstr "이전 +{hiddenCount}개"
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0>이(가) Paradev 릴레이에 연결되어 있지 않아 실행이 건너뛰어집니다. <1>호스트 설정</1>을 확인하고, 해당 기기의 설정 > 원격 액세스에서 릴레이 접근이 켜져 있는지 확인하세요."
 
-msgid "<0>{displayName}</0> is requesting access to your Paradev account"
-msgstr "<0>{displayName}</0>이(가) Paradev 계정에 대한 접근을 요청합니다"
+msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
+msgstr "<0>{displayName}</0>이(가) Ultraset 계정에 대한 접근을 요청합니다"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "이 시스템에 <0>{primaryFont}</0>이(가) 설치되어 있지 않습니다. 사용할 수 있는 다음 글꼴로 대체합니다."
@@ -3557,11 +3557,11 @@ msgstr "승인"
 msgid "Authorize {displayName}"
 msgstr "{displayName} 승인"
 
-msgid "Authorize Paradev so your plugins, automations and triggers can act on your behalf."
-msgstr "플러그인, 자동화, 트리거가 사용자를 대신해 작동할 수 있도록 Paradev를 승인합니다."
-
 msgid "Authorize Paradev to act on your behalf."
 msgstr "Paradev가 사용자를 대신해 작업하도록 승인하세요."
+
+msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
+msgstr "플러그인, 자동화, 트리거가 사용자를 대신해 작동할 수 있도록 Ultraset를 승인합니다."
 
 msgid "Authorizing..."
 msgstr "승인하는 중..."
@@ -5536,8 +5536,8 @@ msgstr "일반 앱 환경설정을 구성합니다"
 msgid "Configure GitHub App…"
 msgstr "GitHub App 구성…"
 
-msgid "Configure how tasks sync between Paradev and Linear."
-msgstr "Paradev와 Linear 사이에서 작업을 동기화하는 방식을 설정합니다."
+msgid "Configure how tasks sync between Ultraset and Linear."
+msgstr "Ultraset와 Linear 사이에서 작업을 동기화하는 방식을 설정합니다."
 
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "터미널 동작과 재사용 가능한 터미널 스크립트를 설정합니다"
@@ -8224,6 +8224,9 @@ msgstr "위의 테마 파일을 다운로드하세요."
 msgid "Download theme file"
 msgstr "테마 파일 다운로드"
 
+msgid "Download Ultraset"
+msgstr "Ultraset 다운로드"
+
 msgid "downloaded"
 msgstr "다운로드됨"
 
@@ -8724,8 +8727,8 @@ msgstr "모든 목표가 다음 단계를 향해 제 몫을 하고 있습니다.
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "#{prNumber}까지 열린 모든 풀 리퀘스트가 순서대로 {base}의 머지 대기열에 들어갑니다. 차례가 되고 검사를 통과하면 GitHub가 머지합니다."
 
-msgid "Every paid plan includes Paradev Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
-msgstr "모든 유료 플랜에는 Paradev Mobile과 자동화가 포함됩니다. 클라우드 워크스페이스가 있는 플랜은 팀이 함께 쓰는 GB 시간 풀을 제공합니다."
+msgid "Every paid plan includes Ultraset Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
+msgstr "모든 유료 플랜에는 Ultraset Mobile과 자동화가 포함됩니다. 클라우드 워크스페이스가 있는 플랜은 팀이 함께 쓰는 GB 시간 풀을 제공합니다."
 
 msgid "Every publish is a version"
 msgstr "게시할 때마다 버전이 됩니다"
@@ -10271,9 +10274,6 @@ msgstr "홈으로 이동"
 msgid "Go to next page"
 msgstr "다음 페이지로 이동"
 
-msgid "Go to Paradev"
-msgstr "Paradev로 가기"
-
 msgid "Go to previous page"
 msgstr "이전 페이지로 이동"
 
@@ -10283,11 +10283,14 @@ msgstr "설정에서 원격 액세스로 이동"
 msgid "Go to Slack integration settings"
 msgstr "Slack 연동 설정으로 이동"
 
+msgid "Go to Ultraset"
+msgstr "Ultraset로 가기"
+
 msgid "Go to workspace"
 msgstr "워크스페이스로 이동"
 
-msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
-msgstr "Google이 지속적인 접근 권한을 부여하지 않았습니다. Google 계정의 서드파티 접근에서 Paradev를 제거한 뒤 다시 시도해 주세요."
+msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+msgstr "Google이 지속적인 접근 권한을 부여하지 않았습니다. Google 계정의 서드파티 접근에서 Ultraset를 제거한 뒤 다시 시도해 주세요."
 
 msgid "Google or another search engine"
 msgstr "Google 또는 다른 검색 엔진"
@@ -11162,8 +11165,8 @@ msgstr "설치 스크립트"
 msgid "Install the desktop app"
 msgstr "데스크톱 앱 설치"
 
-msgid "Install the Paradev GitHub App on each GitHub organization or account whose repositories you want to connect."
-msgstr "연결할 저장소가 있는 GitHub 조직이나 계정마다 Paradev GitHub App을 설치하세요."
+msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
+msgstr "연결할 저장소가 있는 GitHub 조직이나 계정마다 Ultraset GitHub App을 설치하세요."
 
 msgid "Install the update. Sessions keep running"
 msgstr "업데이트를 설치합니다. 세션은 계속 실행됩니다"
@@ -15096,9 +15099,6 @@ msgstr "새 탭에서 열기"
 msgid "Open in New Tab"
 msgstr "새 탭에서 열기"
 
-msgid "Open in Paradev"
-msgstr "Paradev에서 열기"
-
 msgid "Open in Pull Requests"
 msgstr "풀 리퀘스트에서 열기"
 
@@ -15116,6 +15116,9 @@ msgstr "T3 Chat에서 열기"
 
 msgid "Open in tab"
 msgstr "탭에서 열기"
+
+msgid "Open in Ultraset"
+msgstr "Ultraset에서 열기"
 
 msgid "Open in…"
 msgstr "다음으로 열기…"
@@ -15965,8 +15968,8 @@ msgstr "대신 API 키 붙여 넣기"
 msgid "Paste attachment"
 msgstr "첨부 파일 붙여넣기"
 
-msgid "Paste this into Paradev CLI:"
-msgstr "Paradev CLI에 붙여 넣으세요:"
+msgid "Paste this into Ultraset CLI:"
+msgstr "Ultraset CLI에 붙여 넣으세요:"
 
 msgid "Path"
 msgstr "경로"
@@ -20074,8 +20077,8 @@ msgstr "{connectorName}을(를) 연결하려면 로그인하세요"
 msgid "Sign in to continue"
 msgstr "계속하려면 로그인하세요"
 
-msgid "Sign in to continue to Paradev"
-msgstr "Paradev를 계속 사용하려면 로그인하세요"
+msgid "Sign in to continue to Ultraset"
+msgstr "Ultraset를 계속 사용하려면 로그인하세요"
 
 msgid "Sign in to get started"
 msgstr "로그인하고 시작하세요"
@@ -20139,8 +20142,8 @@ msgstr "시스템 기본 {0} 로그인을 다른 계정으로 바꿉니다. 이 
 msgid "Sign up in one step"
 msgstr "한 단계로 가입"
 
-msgid "Sign up to get started with Paradev"
-msgstr "가입하고 Paradev를 시작하세요"
+msgid "Sign up to get started with Ultraset"
+msgstr "가입하고 Ultraset를 시작하세요"
 
 msgid "Sign up with GitHub"
 msgstr "GitHub로 가입"
@@ -20434,8 +20437,8 @@ msgstr "편집하는 동안 다른 사람이 이 환경의 설정을 저장했�
 msgid "Someone is moving this workspace…"
 msgstr "누군가 이 워크스페이스를 이동하는 중입니다…"
 
-msgid "Someone on the Paradev team will review this page. We only follow up if we need more from you."
-msgstr "Paradev 팀이 이 페이지를 검토합니다. 추가 정보가 필요할 때만 연락드립니다."
+msgid "Someone on the Ultraset team will review this page. We only follow up if we need more from you."
+msgstr "Ultraset 팀이 이 페이지를 검토합니다. 추가 정보가 필요할 때만 연락드립니다."
 
 msgid "Someone saved this config while you were editing. Saving replaces their version."
 msgstr "편집하는 동안 다른 사람이 이 설정을 저장했습니다. 저장하면 그 버전이 대체됩니다."
@@ -21240,8 +21243,8 @@ msgstr "동기화 실패"
 msgid "Sync issues bidirectionally with Linear."
 msgstr "Linear와 이슈를 양방향으로 동기화합니다."
 
-msgid "Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues."
-msgstr "Linear와 이슈를 양방향으로 동기화하세요. Paradev에서 만든 작업을 Linear에 나타나게 하거나 기존 Linear 이슈를 가져올 수 있습니다."
+msgid "Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues."
+msgstr "Linear와 이슈를 양방향으로 동기화하세요. Ultraset에서 만든 작업을 Linear에 나타나게 하거나 기존 Linear 이슈를 가져올 수 있습니다."
 
 msgid "Sync now"
 msgstr "지금 동기화"
@@ -21399,8 +21402,8 @@ msgstr "작업 관리 위치가 업데이트되었습니다"
 msgid "Tasks"
 msgstr "작업"
 
-msgid "Tasks created in Paradev will be synced to this Linear team."
-msgstr "Paradev에서 만든 작업이 이 Linear 팀으로 동기화됩니다."
+msgid "Tasks created in Ultraset will be synced to this Linear team."
+msgstr "Ultraset에서 만든 작업이 이 Linear 팀으로 동기화됩니다."
 
 msgid "Tasks, the CLI and agents follow this. Each member uses their own Linear account."
 msgstr "작업, CLI, 에이전트가 이 설정을 따릅니다. 각 멤버는 자신의 Linear 계정을 사용합니다."
@@ -22207,8 +22210,14 @@ msgstr "서른 날"
 msgid "This {plugin} account is already connected by another Paradev organization."
 msgstr "이 {plugin} 계정은 이미 다른 Paradev 조직에 연결되어 있습니다."
 
+msgid "This {plugin} account is already connected by another Ultraset organization."
+msgstr "이 {plugin} 계정은 이미 다른 Ultraset 조직에 연결되어 있습니다."
+
 msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
 msgstr "이 {plugin} 계정은 이미 {owner}님이 다른 Paradev 조직에 연결했습니다. 먼저 그곳에서 연결을 해제해 달라고 요청하세요."
+
+msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
+msgstr "이 {plugin} 계정은 이미 {owner}님이 다른 Ultraset 조직에 연결했습니다. 먼저 그곳에서 연결을 해제해 달라고 요청하세요."
 
 msgid "This action is irreversible."
 msgstr "이 동작은 되돌릴 수 없습니다."
@@ -22256,8 +22265,8 @@ msgstr "이 자동화는 보관되었습니다. 먼저 복원하세요."
 msgid "This automation is in another organization"
 msgstr "이 자동화는 다른 조직에 있습니다"
 
-msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
-msgstr "이 브라우저는 Paradev에 로그인되어 있지 않습니다. 로그인하여 {connectorName}(으)로 계속하세요."
+msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
+msgstr "이 브라우저는 Ultraset에 로그인되어 있지 않습니다. 로그인하여 {connectorName}(으)로 계속하세요."
 
 msgid "This build has no snapshot to restore"
 msgstr "이 빌드에는 복원할 스냅샷이 없습니다"
@@ -22369,8 +22378,8 @@ msgstr "이 파일"
 msgid "This file is empty or was deleted."
 msgstr "이 파일은 비어 있거나 삭제되었습니다."
 
-msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
-msgstr "이 GitHub 설치는 이미 다른 Paradev 조직에 연결되어 있습니다. 해당 조직에서 연결을 해제하거나 Paradev GitHub App을 제거한 뒤 다시 시도해 주세요."
+msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
+msgstr "이 GitHub 설치는 이미 다른 Ultraset 조직에 연결되어 있습니다. 해당 조직에서 연결을 해제하거나 Ultraset GitHub App을 제거한 뒤 다시 시도해 주세요."
 
 msgid "This host"
 msgstr "이 호스트"
@@ -22408,14 +22417,14 @@ msgstr "이 이슈 링크가 올바르지 않습니다."
 msgid "This Linear workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "이 Linear 워크스페이스는 이미 {owner}이(가) 연결했습니다. 먼저 연결을 해제해 달라고 요청하세요."
 
-msgid "This Linear workspace is already connected by another Paradev organization."
-msgstr "이 Linear 워크스페이스는 이미 다른 Paradev 조직이 연결했습니다."
+msgid "This Linear workspace is already connected by another Ultraset organization."
+msgstr "이 Linear 워크스페이스는 이미 다른 Ultraset 조직이 연결했습니다."
 
-msgid "This link has expired. Open Paradev again from your AWS Marketplace subscription."
-msgstr "이 링크는 만료되었습니다. AWS Marketplace 구독에서 Paradev를 다시 여세요."
+msgid "This link has expired. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "이 링크는 만료되었습니다. AWS Marketplace 구독에서 Ultraset를 다시 여세요."
 
-msgid "This link is not valid. Open Paradev again from your AWS Marketplace subscription."
-msgstr "이 링크는 유효하지 않습니다. AWS Marketplace 구독에서 Paradev를 다시 여세요."
+msgid "This link is not valid. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "이 링크는 유효하지 않습니다. AWS Marketplace 구독에서 Ultraset를 다시 여세요."
 
 msgid "This looks like a binary file. Opening it as text may show garbled output or freeze the editor for large files."
 msgstr "바이너리 파일로 보입니다. 텍스트로 열면 깨진 내용이 표시되거나, 파일이 크면 에디터가 멈출 수 있습니다."
@@ -22435,8 +22444,8 @@ msgstr "메시지가 너무 깁니다"
 msgid "This Microsoft tenant is already connected by {detail}. Ask them to disconnect first."
 msgstr "이 Microsoft 테넌트는 이미 {detail}이(가) 연결했습니다. 먼저 연결을 해제해 달라고 요청하세요."
 
-msgid "This Microsoft tenant is already connected by another Paradev organization."
-msgstr "이 Microsoft 테넌트는 이미 다른 Paradev 조직이 연결했습니다."
+msgid "This Microsoft tenant is already connected by another Ultraset organization."
+msgstr "이 Microsoft 테넌트는 이미 다른 Ultraset 조직이 연결했습니다."
 
 msgid "This model isn't available"
 msgstr "이 모델은 사용할 수 없습니다"
@@ -22480,8 +22489,8 @@ msgstr "이 페이지는 여기에 없습니다"
 msgid "This page no longer exists"
 msgstr "이 페이지는 더 이상 존재하지 않습니다"
 
-msgid "This page was published by a Paradev user. Its contents are unverified."
-msgstr "이 페이지는 Paradev 사용자가 게시했습니다. 내용은 검증되지 않았습니다."
+msgid "This page was published by a Ultraset user. Its contents are unverified."
+msgstr "이 페이지는 Ultraset 사용자가 게시했습니다. 내용은 검증되지 않았습니다."
 
 msgid "This page was taken down and can no longer be changed"
 msgstr "이 페이지는 게시가 중단되어 더 이상 변경할 수 없습니다"
@@ -22567,8 +22576,8 @@ msgstr "이 화면은 존재하지 않습니다"
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "이 Slack 워크스페이스는 이미 {owner}이(가) 연결했습니다. 먼저 연결을 해제해 달라고 요청하세요."
 
-msgid "This Slack workspace is already connected by another Paradev organization."
-msgstr "이 Slack 워크스페이스는 이미 다른 Paradev 조직이 연결했습니다."
+msgid "This Slack workspace is already connected by another Ultraset organization."
+msgstr "이 Slack 워크스페이스는 이미 다른 Ultraset 조직이 연결했습니다."
 
 msgid "This slug is already taken"
 msgstr "이미 사용 중인 슬러그입니다"
@@ -22850,6 +22859,9 @@ msgstr "토큰"
 
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "토큰은 Paradev가 보관하며 서버에서 요청에 첨부됩니다. 로컬 에이전트 설정에는 기록되지 않습니다."
+
+msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
+msgstr "토큰은 Ultraset가 보관하며 서버에서 요청에 첨부됩니다. 로컬 에이전트 설정에는 기록되지 않습니다."
 
 msgid "Tokens per session"
 msgstr "세션당 토큰"
@@ -23170,6 +23182,9 @@ msgstr "V2 편집기와 차이 보기에 사용하는 타이포그래피입니�
 
 msgid "Ultraset"
 msgstr "Ultraset"
+
+msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
+msgstr "Ultraset는 이 커넥터가 요청한 권한만 받습니다. 언제든지 연결을 해제해 취소할 수 있습니다."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "업데이트를 확인할 수 없습니다. 인터넷 연결을 확인해 주세요."
@@ -25076,12 +25091,6 @@ msgstr "직접 설치한 버전"
 msgid "Your Paradev access"
 msgstr "내 Paradev 액세스 권한"
 
-msgid "Your Paradev session in this browser has expired. Sign in again to continue to {connectorName}."
-msgstr "이 브라우저의 Paradev 세션이 만료되었습니다. 다시 로그인하여 {connectorName}(으)로 계속하세요."
-
-msgid "Your Paradev session in this browser has expired. Sign in again to continue."
-msgstr "이 브라우저의 Paradev 세션이 만료되었습니다. 계속하려면 다시 로그인하세요."
-
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "현재 플랜은 멤버를 {limit}명까지 허용합니다. 더 추가하려면 Team으로 업그레이드하세요."
 
@@ -25116,8 +25125,8 @@ msgstr "로그인을 갱신하지 못했습니다. 연결을 확인한 후 다�
 msgid "Your signed-in session"
 msgstr "로그인된 내 세션"
 
-msgid "Your Slack account has been linked to Paradev. You can close this tab and return to Slack."
-msgstr "Slack 계정이 Paradev에 연결되었습니다. 이 탭을 닫고 Slack으로 돌아가셔도 됩니다."
+msgid "Your Slack account has been linked to Ultraset. You can close this tab and return to Slack."
+msgstr "Slack 계정이 Ultraset에 연결되었습니다. 이 탭을 닫고 Slack으로 돌아가셔도 됩니다."
 
 msgid "Your stats, settled in mortal combat"
 msgstr "당신의 기록, 목숨을 건 대결로 결판내세요"
@@ -25143,6 +25152,12 @@ msgstr "티어는 측정된 {0}개 축의 가중 점수라서 강한 축이 약�
 
 msgid "Your tokens"
 msgstr "내 토큰"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
+msgstr "이 브라우저의 Ultraset 세션이 만료되었습니다. 다시 로그인하여 {connectorName}(으)로 계속하세요."
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue."
+msgstr "이 브라우저의 Ultraset 세션이 만료되었습니다. 계속하려면 다시 로그인하세요."
 
 msgid "Your usage by day"
 msgstr "내 일별 사용량"

@@ -89,7 +89,7 @@ export function PlanList({
 				</div>
 				<div className="mt-1 text-sm text-muted-foreground">
 					<Trans>
-						Every paid plan includes Paradev Mobile and automations. Plans with
+						Every paid plan includes Ultraset Mobile and automations. Plans with
 						cloud workspaces give your team one shared pool of GB-hours.
 					</Trans>
 				</div>

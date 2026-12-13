@@ -195,21 +195,21 @@ export function SignInForm({
 					>
 						{connectorName && sessionExpired ? (
 							<Trans>
-								Your Paradev session in this browser has expired. Sign in again
+								Your Ultraset session in this browser has expired. Sign in again
 								to continue to {connectorName}.
 							</Trans>
 						) : connectorName ? (
 							<Trans>
-								This browser is not signed in to Paradev. Sign in to continue to{" "}
-								{connectorName}.
+								This browser is not signed in to Ultraset. Sign in to continue
+								to {connectorName}.
 							</Trans>
 						) : sessionExpired ? (
 							<Trans>
-								Your Paradev session in this browser has expired. Sign in again
+								Your Ultraset session in this browser has expired. Sign in again
 								to continue.
 							</Trans>
 						) : (
-							<Trans>Sign in to continue to Paradev</Trans>
+							<Trans>Sign in to continue to Ultraset</Trans>
 						)}
 					</p>
 					<p role="alert" className="text-destructive [grid-area:1/1]">

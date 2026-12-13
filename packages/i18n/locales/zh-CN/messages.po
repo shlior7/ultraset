@@ -1722,8 +1722,8 @@ msgstr "更早的+{hiddenCount}条"
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0>没有连接到Paradev中继，它的运行会被跳过。请检查它的<1>主机设置</1>，并确认该设备的“设置>远程访问”中开启了中继访问。"
 
-msgid "<0>{displayName}</0> is requesting access to your Paradev account"
-msgstr "<0>{displayName}</0>请求访问你的Paradev账户"
+msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
+msgstr "<0>{displayName}</0>请求访问你的Ultraset账户"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "此系统未安装<0>{primaryFont}</0>。将回退到下一个可用字体。"
@@ -3557,11 +3557,11 @@ msgstr "授权"
 msgid "Authorize {displayName}"
 msgstr "授权{displayName}"
 
-msgid "Authorize Paradev so your plugins, automations and triggers can act on your behalf."
-msgstr "授权 Paradev，使您的插件、自动化和触发器可以代表您执行操作。"
-
 msgid "Authorize Paradev to act on your behalf."
 msgstr "授权 Paradev 代表你执行操作。"
+
+msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
+msgstr "授权 Ultraset，使您的插件、自动化和触发器可以代表您执行操作。"
 
 msgid "Authorizing..."
 msgstr "正在授权..."
@@ -5536,8 +5536,8 @@ msgstr "配置应用的通用偏好设置"
 msgid "Configure GitHub App…"
 msgstr "配置 GitHub App…"
 
-msgid "Configure how tasks sync between Paradev and Linear."
-msgstr "配置任务在Paradev和Linear之间的同步方式。"
+msgid "Configure how tasks sync between Ultraset and Linear."
+msgstr "配置任务在Ultraset和Linear之间的同步方式。"
 
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "配置终端行为和可复用的终端脚本"
@@ -8224,6 +8224,9 @@ msgstr "下载上面的主题文件。"
 msgid "Download theme file"
 msgstr "下载主题文件"
 
+msgid "Download Ultraset"
+msgstr "下载Ultraset"
+
 msgid "downloaded"
 msgstr "已下载"
 
@@ -8724,8 +8727,8 @@ msgstr "所有目标都在为下一档位发力。按最近 30 天计算。"
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "直到 #{prNumber} 的所有打开的拉取请求会按顺序加入 {base} 的合并队列。轮到它们且检查通过时，GitHub 会合并它们。"
 
-msgid "Every paid plan includes Paradev Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
-msgstr "每个付费套餐都包含 Paradev Mobile 和自动化。带云端工作区的套餐为团队提供一个共享的 GB 小时额度池。"
+msgid "Every paid plan includes Ultraset Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
+msgstr "每个付费套餐都包含 Ultraset Mobile 和自动化。带云端工作区的套餐为团队提供一个共享的 GB 小时额度池。"
 
 msgid "Every publish is a version"
 msgstr "每次发布都是一个版本"
@@ -10271,9 +10274,6 @@ msgstr "前往主页"
 msgid "Go to next page"
 msgstr "转到下一页"
 
-msgid "Go to Paradev"
-msgstr "前往Paradev"
-
 msgid "Go to previous page"
 msgstr "转到上一页"
 
@@ -10283,11 +10283,14 @@ msgstr "前往“设置”，然后打开“远程访问”"
 msgid "Go to Slack integration settings"
 msgstr "前往Slack集成设置"
 
+msgid "Go to Ultraset"
+msgstr "前往Ultraset"
+
 msgid "Go to workspace"
 msgstr "前往工作区"
 
-msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
-msgstr "Google没有授予持久访问权限。请在你的Google账户的第三方访问中移除Paradev，然后重试。"
+msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+msgstr "Google没有授予持久访问权限。请在你的Google账户的第三方访问中移除Ultraset，然后重试。"
 
 msgid "Google or another search engine"
 msgstr "Google 或其他搜索引擎"
@@ -11162,8 +11165,8 @@ msgstr "安装脚本"
 msgid "Install the desktop app"
 msgstr "安装桌面应用"
 
-msgid "Install the Paradev GitHub App on each GitHub organization or account whose repositories you want to connect."
-msgstr "在每个你想连接其仓库的 GitHub 组织或账号上安装 Paradev GitHub App。"
+msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
+msgstr "在每个你想连接其仓库的 GitHub 组织或账号上安装 Ultraset GitHub App。"
 
 msgid "Install the update. Sessions keep running"
 msgstr "安装更新。会话会继续运行"
@@ -15096,9 +15099,6 @@ msgstr "在新标签页打开"
 msgid "Open in New Tab"
 msgstr "在新标签页中打开"
 
-msgid "Open in Paradev"
-msgstr "在 Paradev 中打开"
-
 msgid "Open in Pull Requests"
 msgstr "在拉取请求中打开"
 
@@ -15116,6 +15116,9 @@ msgstr "在T3 Chat中打开"
 
 msgid "Open in tab"
 msgstr "在标签页中打开"
+
+msgid "Open in Ultraset"
+msgstr "在 Ultraset 中打开"
 
 msgid "Open in…"
 msgstr "打开方式…"
@@ -15965,8 +15968,8 @@ msgstr "改为粘贴 API 密钥"
 msgid "Paste attachment"
 msgstr "粘贴附件"
 
-msgid "Paste this into Paradev CLI:"
-msgstr "把它粘贴到Paradev CLI："
+msgid "Paste this into Ultraset CLI:"
+msgstr "把它粘贴到Ultraset CLI："
 
 msgid "Path"
 msgstr "路径"
@@ -20074,8 +20077,8 @@ msgstr "登录以连接 {connectorName}"
 msgid "Sign in to continue"
 msgstr "登录以继续"
 
-msgid "Sign in to continue to Paradev"
-msgstr "登录以继续使用Paradev"
+msgid "Sign in to continue to Ultraset"
+msgstr "登录以继续使用Ultraset"
 
 msgid "Sign in to get started"
 msgstr "登录即可开始"
@@ -20139,8 +20142,8 @@ msgstr "将系统默认的{0}登录切换到另一个账户。它会替换本机
 msgid "Sign up in one step"
 msgstr "一步完成注册"
 
-msgid "Sign up to get started with Paradev"
-msgstr "注册以开始使用Paradev"
+msgid "Sign up to get started with Ultraset"
+msgstr "注册以开始使用Ultraset"
 
 msgid "Sign up with GitHub"
 msgstr "使用GitHub注册"
@@ -20434,8 +20437,8 @@ msgstr "你编辑时有其他人保存了此环境的配置"
 msgid "Someone is moving this workspace…"
 msgstr "有人正在移动此工作区…"
 
-msgid "Someone on the Paradev team will review this page. We only follow up if we need more from you."
-msgstr "Paradev 团队会审核此页面。只有在需要你补充信息时我们才会联系你。"
+msgid "Someone on the Ultraset team will review this page. We only follow up if we need more from you."
+msgstr "Ultraset 团队会审核此页面。只有在需要你补充信息时我们才会联系你。"
 
 msgid "Someone saved this config while you were editing. Saving replaces their version."
 msgstr "你编辑时有人保存了此配置。保存会替换对方的版本。"
@@ -21240,8 +21243,8 @@ msgstr "同步失败"
 msgid "Sync issues bidirectionally with Linear."
 msgstr "与Linear双向同步议题。"
 
-msgid "Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues."
-msgstr "与Linear双向同步议题。在Paradev中创建任务并让它们出现在Linear里，也可以导入已有的Linear议题。"
+msgid "Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues."
+msgstr "与Linear双向同步议题。在Ultraset中创建任务并让它们出现在Linear里，也可以导入已有的Linear议题。"
 
 msgid "Sync now"
 msgstr "立即同步"
@@ -21399,8 +21402,8 @@ msgstr "任务管理位置已更新"
 msgid "Tasks"
 msgstr "任务"
 
-msgid "Tasks created in Paradev will be synced to this Linear team."
-msgstr "在Paradev中创建的任务会同步到这个Linear团队。"
+msgid "Tasks created in Ultraset will be synced to this Linear team."
+msgstr "在Ultraset中创建的任务会同步到这个Linear团队。"
 
 msgid "Tasks, the CLI and agents follow this. Each member uses their own Linear account."
 msgstr "任务、CLI 和智能体都遵循此设置。每位成员使用自己的 Linear 账户。"
@@ -22207,8 +22210,14 @@ msgstr "三十天"
 msgid "This {plugin} account is already connected by another Paradev organization."
 msgstr "该 {plugin} 账户已被另一个 Paradev 组织连接。"
 
+msgid "This {plugin} account is already connected by another Ultraset organization."
+msgstr "该 {plugin} 账户已被另一个 Ultraset 组织连接。"
+
 msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
 msgstr "该 {plugin} 账户已由 {owner} 连接到另一个 Paradev 组织。请先请其在那里断开连接。"
+
+msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
+msgstr "该 {plugin} 账户已由 {owner} 连接到另一个 Ultraset 组织。请先请其在那里断开连接。"
 
 msgid "This action is irreversible."
 msgstr "此操作不可逆。"
@@ -22256,8 +22265,8 @@ msgstr "此自动化已归档。请先恢复。"
 msgid "This automation is in another organization"
 msgstr "此自动化位于其他组织"
 
-msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
-msgstr "此浏览器未登录 Paradev。请登录以继续前往 {connectorName}。"
+msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
+msgstr "此浏览器未登录 Ultraset。请登录以继续前往 {connectorName}。"
 
 msgid "This build has no snapshot to restore"
 msgstr "此构建没有可恢复的快照"
@@ -22369,8 +22378,8 @@ msgstr "该文件"
 msgid "This file is empty or was deleted."
 msgstr "这个文件为空或已被删除。"
 
-msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
-msgstr "这个GitHub安装已连接到另一个Paradev组织。请先在那里断开连接，或卸载Paradev GitHub App，然后重试。"
+msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
+msgstr "这个GitHub安装已连接到另一个Ultraset组织。请先在那里断开连接，或卸载Ultraset GitHub App，然后重试。"
 
 msgid "This host"
 msgstr "此主机"
@@ -22408,14 +22417,14 @@ msgstr "此议题链接无效。"
 msgid "This Linear workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "这个Linear工作区已被{owner}连接。请让对方先断开连接。"
 
-msgid "This Linear workspace is already connected by another Paradev organization."
-msgstr "这个Linear工作区已被另一个Paradev组织连接。"
+msgid "This Linear workspace is already connected by another Ultraset organization."
+msgstr "这个Linear工作区已被另一个Ultraset组织连接。"
 
-msgid "This link has expired. Open Paradev again from your AWS Marketplace subscription."
-msgstr "此链接已过期。请从你的 AWS Marketplace 订阅再次打开 Paradev。"
+msgid "This link has expired. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "此链接已过期。请从你的 AWS Marketplace 订阅再次打开 Ultraset。"
 
-msgid "This link is not valid. Open Paradev again from your AWS Marketplace subscription."
-msgstr "此链接无效。请从你的 AWS Marketplace 订阅再次打开 Paradev。"
+msgid "This link is not valid. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "此链接无效。请从你的 AWS Marketplace 订阅再次打开 Ultraset。"
 
 msgid "This looks like a binary file. Opening it as text may show garbled output or freeze the editor for large files."
 msgstr "这看起来是二进制文件。以文本方式打开可能显示乱码，文件较大时还可能让编辑器卡死。"
@@ -22435,8 +22444,8 @@ msgstr "此消息过长"
 msgid "This Microsoft tenant is already connected by {detail}. Ask them to disconnect first."
 msgstr "这个Microsoft租户已被{detail}连接。请让对方先断开连接。"
 
-msgid "This Microsoft tenant is already connected by another Paradev organization."
-msgstr "这个Microsoft租户已被另一个Paradev组织连接。"
+msgid "This Microsoft tenant is already connected by another Ultraset organization."
+msgstr "这个Microsoft租户已被另一个Ultraset组织连接。"
 
 msgid "This model isn't available"
 msgstr "此模型不可用"
@@ -22480,8 +22489,8 @@ msgstr "找不到这个页面"
 msgid "This page no longer exists"
 msgstr "这个页面已不存在"
 
-msgid "This page was published by a Paradev user. Its contents are unverified."
-msgstr "此页面由 Paradev 用户发布，内容未经核实。"
+msgid "This page was published by a Ultraset user. Its contents are unverified."
+msgstr "此页面由 Ultraset 用户发布，内容未经核实。"
 
 msgid "This page was taken down and can no longer be changed"
 msgstr "此页面已下架，无法再修改"
@@ -22567,8 +22576,8 @@ msgstr "此页面不存在"
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "这个Slack工作区已被{owner}连接。请让对方先断开连接。"
 
-msgid "This Slack workspace is already connected by another Paradev organization."
-msgstr "这个Slack工作区已被另一个Paradev组织连接。"
+msgid "This Slack workspace is already connected by another Ultraset organization."
+msgstr "这个Slack工作区已被另一个Ultraset组织连接。"
 
 msgid "This slug is already taken"
 msgstr "此slug已被占用"
@@ -22850,6 +22859,9 @@ msgstr "Token"
 
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "令牌由 Paradev 保管，并在服务端附加到请求中，绝不会写入你本地的智能体配置。"
+
+msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
+msgstr "令牌由 Ultraset 保管，并在服务端附加到请求中，绝不会写入你本地的智能体配置。"
 
 msgid "Tokens per session"
 msgstr "每次会话的 Token"
@@ -23170,6 +23182,9 @@ msgstr "V2编辑器和差异视图中使用的排版。"
 
 msgid "Ultraset"
 msgstr "Ultraset"
+
+msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
+msgstr "Ultraset 只获得此连接器请求的权限。你可以随时断开连接以撤销。"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "无法检查更新。请检查你的网络连接。"
@@ -25076,12 +25091,6 @@ msgstr "你自己安装的版本"
 msgid "Your Paradev access"
 msgstr "你的 Paradev 访问权限"
 
-msgid "Your Paradev session in this browser has expired. Sign in again to continue to {connectorName}."
-msgstr "此浏览器中的 Paradev 会话已过期。请重新登录以继续前往 {connectorName}。"
-
-msgid "Your Paradev session in this browser has expired. Sign in again to continue."
-msgstr "此浏览器中的 Paradev 会话已过期。请重新登录以继续。"
-
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "你的套餐最多允许 {limit} 名成员。升级到 Team 以添加更多成员。"
 
@@ -25116,8 +25125,8 @@ msgstr "无法刷新您的登录状态。请检查网络连接，然后重试。
 msgid "Your signed-in session"
 msgstr "你已登录的会话"
 
-msgid "Your Slack account has been linked to Paradev. You can close this tab and return to Slack."
-msgstr "你的Slack账户已关联到Paradev。你可以关闭这个标签页并返回Slack。"
+msgid "Your Slack account has been linked to Ultraset. You can close this tab and return to Slack."
+msgstr "你的Slack账户已关联到Ultraset。你可以关闭这个标签页并返回Slack。"
 
 msgid "Your stats, settled in mortal combat"
 msgstr "用你的数据，在生死对决中一决高下"
@@ -25143,6 +25152,12 @@ msgstr "你的等级是为你测得的 {0} 个维度的加权得分，强项可�
 
 msgid "Your tokens"
 msgstr "你的token数"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
+msgstr "此浏览器中的 Ultraset 会话已过期。请重新登录以继续前往 {connectorName}。"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue."
+msgstr "此浏览器中的 Ultraset 会话已过期。请重新登录以继续。"
 
 msgid "Your usage by day"
 msgstr "你的按天用量"

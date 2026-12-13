@@ -163,7 +163,7 @@ export function ConsentForm({
 					>
 						<Trans>
 							<span className="font-medium text-foreground">{displayName}</span>{" "}
-							is requesting access to your Paradev account
+							is requesting access to your Ultraset account
 						</Trans>
 					</p>
 					<p role="alert" className="text-destructive [grid-area:1/1]">
@@ -301,7 +301,7 @@ export function ConsentForm({
 function getClientDisplayName(clientId: string, i18n: I18n): string {
 	const knownClients: Record<string, string> = {
 		"claude-code": "Claude Code",
-		"superset-desktop": "Paradev Desktop",
+		"superset-desktop": "Ultraset Desktop",
 	};
 	if (knownClients[clientId]) {
 		return knownClients[clientId];

@@ -85,7 +85,7 @@ export default function SignUpPage() {
 							error && "invisible",
 						)}
 					>
-						<Trans>Sign up to get started with Paradev</Trans>
+						<Trans>Sign up to get started with Ultraset</Trans>
 					</p>
 					<p role="alert" className="text-destructive [grid-area:1/1]">
 						{error}

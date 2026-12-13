@@ -1722,8 +1722,8 @@ msgstr "+{hiddenCount} trước đó"
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> chưa kết nối tới relay của Paradev nên các lần chạy sẽ bị bỏ qua. Kiểm tra <1>cài đặt host</1> và đảm bảo đã bật truy cập relay trong Cài đặt > Truy cập từ xa trên thiết bị đó."
 
-msgid "<0>{displayName}</0> is requesting access to your Paradev account"
-msgstr "<0>{displayName}</0> đang yêu cầu truy cập tài khoản Paradev của bạn"
+msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
+msgstr "<0>{displayName}</0> đang yêu cầu truy cập tài khoản Ultraset của bạn"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> chưa được cài trên hệ thống này. Đang dùng font khả dụng kế tiếp."
@@ -3557,11 +3557,11 @@ msgstr "Cấp quyền"
 msgid "Authorize {displayName}"
 msgstr "Cấp quyền cho {displayName}"
 
-msgid "Authorize Paradev so your plugins, automations and triggers can act on your behalf."
-msgstr "Ủy quyền cho Paradev để các plugin, tự động hóa và trình kích hoạt có thể hành động thay bạn."
-
 msgid "Authorize Paradev to act on your behalf."
 msgstr "Cho phép Paradev thay mặt bạn thực hiện thao tác."
+
+msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
+msgstr "Ủy quyền cho Ultraset để các plugin, tự động hóa và trình kích hoạt có thể hành động thay bạn."
 
 msgid "Authorizing..."
 msgstr "Đang cấp quyền..."
@@ -5536,8 +5536,8 @@ msgstr "Cấu hình tùy chọn chung của ứng dụng"
 msgid "Configure GitHub App…"
 msgstr "Cấu hình GitHub App…"
 
-msgid "Configure how tasks sync between Paradev and Linear."
-msgstr "Cấu hình cách tác vụ đồng bộ giữa Paradev và Linear."
+msgid "Configure how tasks sync between Ultraset and Linear."
+msgstr "Cấu hình cách tác vụ đồng bộ giữa Ultraset và Linear."
 
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Cấu hình hành vi terminal và các script terminal dùng lại được"
@@ -8224,6 +8224,9 @@ msgstr "Tải tệp chủ đề ở trên."
 msgid "Download theme file"
 msgstr "Tải tệp chủ đề"
 
+msgid "Download Ultraset"
+msgstr "Tải Ultraset"
+
 msgid "downloaded"
 msgstr "đã tải"
 
@@ -8724,8 +8727,8 @@ msgstr "Mọi mục tiêu đều đang đóng góp cho bậc kế tiếp. Đo tr
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "Mọi pull request đang mở đến #{prNumber} sẽ lần lượt vào hàng đợi merge của {base}. GitHub sẽ merge chúng khi đến lượt và các kiểm tra đều qua."
 
-msgid "Every paid plan includes Paradev Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
-msgstr "Mọi gói trả phí đều có Paradev Mobile và tự động hóa. Các gói có không gian làm việc đám mây cho nhóm bạn một quỹ GB-giờ dùng chung."
+msgid "Every paid plan includes Ultraset Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
+msgstr "Mọi gói trả phí đều có Ultraset Mobile và tự động hóa. Các gói có không gian làm việc đám mây cho nhóm bạn một quỹ GB-giờ dùng chung."
 
 msgid "Every publish is a version"
 msgstr "Mỗi lần xuất bản là một phiên bản"
@@ -10271,9 +10274,6 @@ msgstr "Về trang chủ"
 msgid "Go to next page"
 msgstr "Tới trang sau"
 
-msgid "Go to Paradev"
-msgstr "Tới Paradev"
-
 msgid "Go to previous page"
 msgstr "Tới trang trước"
 
@@ -10283,11 +10283,14 @@ msgstr "Vào Cài đặt, rồi Truy cập từ xa"
 msgid "Go to Slack integration settings"
 msgstr "Tới cài đặt tích hợp Slack"
 
+msgid "Go to Ultraset"
+msgstr "Tới Ultraset"
+
 msgid "Go to workspace"
 msgstr "Đi tới workspace"
 
-msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
-msgstr "Google không cấp quyền truy cập lâu dài. Hãy gỡ Paradev khỏi phần truy cập của bên thứ ba trong tài khoản Google của bạn rồi thử lại."
+msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+msgstr "Google không cấp quyền truy cập lâu dài. Hãy gỡ Ultraset khỏi phần truy cập của bên thứ ba trong tài khoản Google của bạn rồi thử lại."
 
 msgid "Google or another search engine"
 msgstr "Google hoặc công cụ tìm kiếm khác"
@@ -11162,8 +11165,8 @@ msgstr "Script cài đặt"
 msgid "Install the desktop app"
 msgstr "Cài ứng dụng máy tính"
 
-msgid "Install the Paradev GitHub App on each GitHub organization or account whose repositories you want to connect."
-msgstr "Cài đặt Paradev GitHub App trên từng tổ chức hoặc tài khoản GitHub có kho mã bạn muốn kết nối."
+msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
+msgstr "Cài đặt Ultraset GitHub App trên từng tổ chức hoặc tài khoản GitHub có kho mã bạn muốn kết nối."
 
 msgid "Install the update. Sessions keep running"
 msgstr "Cài đặt bản cập nhật. Các phiên vẫn tiếp tục chạy"
@@ -15096,9 +15099,6 @@ msgstr "Mở ở tab mới"
 msgid "Open in New Tab"
 msgstr "Mở ở tab mới"
 
-msgid "Open in Paradev"
-msgstr "Mở trong Paradev"
-
 msgid "Open in Pull Requests"
 msgstr "Mở trong Pull request"
 
@@ -15116,6 +15116,9 @@ msgstr "Mở trong T3 Chat"
 
 msgid "Open in tab"
 msgstr "Mở trong tab"
+
+msgid "Open in Ultraset"
+msgstr "Mở trong Ultraset"
 
 msgid "Open in…"
 msgstr "Mở trong…"
@@ -15965,8 +15968,8 @@ msgstr "Dán khóa API thay thế"
 msgid "Paste attachment"
 msgstr "Dán tệp đính kèm"
 
-msgid "Paste this into Paradev CLI:"
-msgstr "Dán mã này vào Paradev CLI:"
+msgid "Paste this into Ultraset CLI:"
+msgstr "Dán mã này vào Ultraset CLI:"
 
 msgid "Path"
 msgstr "Đường dẫn"
@@ -20074,8 +20077,8 @@ msgstr "Đăng nhập để kết nối {connectorName}"
 msgid "Sign in to continue"
 msgstr "Đăng nhập để tiếp tục"
 
-msgid "Sign in to continue to Paradev"
-msgstr "Đăng nhập để tiếp tục vào Paradev"
+msgid "Sign in to continue to Ultraset"
+msgstr "Đăng nhập để tiếp tục vào Ultraset"
 
 msgid "Sign in to get started"
 msgstr "Đăng nhập để bắt đầu"
@@ -20139,8 +20142,8 @@ msgstr "Đăng nhập lần đăng nhập {0} mặc định của hệ thống b
 msgid "Sign up in one step"
 msgstr "Đăng ký trong một bước"
 
-msgid "Sign up to get started with Paradev"
-msgstr "Đăng ký để bắt đầu với Paradev"
+msgid "Sign up to get started with Ultraset"
+msgstr "Đăng ký để bắt đầu với Ultraset"
 
 msgid "Sign up with GitHub"
 msgstr "Đăng ký bằng GitHub"
@@ -20434,8 +20437,8 @@ msgstr "Người khác đã lưu cấu hình của environment này trong lúc b
 msgid "Someone is moving this workspace…"
 msgstr "Có người đang di chuyển không gian làm việc này…"
 
-msgid "Someone on the Paradev team will review this page. We only follow up if we need more from you."
-msgstr "Một thành viên của nhóm Paradev sẽ xem xét trang này. Chúng tôi chỉ liên hệ lại nếu cần thêm thông tin từ bạn."
+msgid "Someone on the Ultraset team will review this page. We only follow up if we need more from you."
+msgstr "Một thành viên của nhóm Ultraset sẽ xem xét trang này. Chúng tôi chỉ liên hệ lại nếu cần thêm thông tin từ bạn."
 
 msgid "Someone saved this config while you were editing. Saving replaces their version."
 msgstr "Có người đã lưu cấu hình này trong lúc bạn đang sửa. Lưu sẽ thay thế phiên bản của họ."
@@ -21240,8 +21243,8 @@ msgstr "Đồng bộ thất bại"
 msgid "Sync issues bidirectionally with Linear."
 msgstr "Đồng bộ issue hai chiều với Linear."
 
-msgid "Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues."
-msgstr "Đồng bộ issue hai chiều với Linear. Tạo tác vụ trong Paradev để chúng xuất hiện trong Linear, hoặc nhập issue Linear có sẵn."
+msgid "Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues."
+msgstr "Đồng bộ issue hai chiều với Linear. Tạo tác vụ trong Ultraset để chúng xuất hiện trong Linear, hoặc nhập issue Linear có sẵn."
 
 msgid "Sync now"
 msgstr "Đồng bộ ngay"
@@ -21399,8 +21402,8 @@ msgstr "Đã cập nhật nơi theo dõi công việc"
 msgid "Tasks"
 msgstr "Tác vụ"
 
-msgid "Tasks created in Paradev will be synced to this Linear team."
-msgstr "Tác vụ tạo trong Paradev sẽ được đồng bộ sang nhóm Linear này."
+msgid "Tasks created in Ultraset will be synced to this Linear team."
+msgstr "Tác vụ tạo trong Ultraset sẽ được đồng bộ sang nhóm Linear này."
 
 msgid "Tasks, the CLI and agents follow this. Each member uses their own Linear account."
 msgstr "Công việc, CLI và agent làm theo thiết lập này. Mỗi thành viên dùng tài khoản Linear của riêng mình."
@@ -22207,8 +22210,14 @@ msgstr "Ba mươi"
 msgid "This {plugin} account is already connected by another Paradev organization."
 msgstr "Tài khoản {plugin} này đã được một tổ chức Paradev khác kết nối."
 
+msgid "This {plugin} account is already connected by another Ultraset organization."
+msgstr "Tài khoản {plugin} này đã được một tổ chức Ultraset khác kết nối."
+
 msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
 msgstr "Tài khoản {plugin} này đã được {owner} kết nối với một tổ chức Paradev khác. Hãy đề nghị họ ngắt kết nối ở đó trước."
+
+msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
+msgstr "Tài khoản {plugin} này đã được {owner} kết nối với một tổ chức Ultraset khác. Hãy đề nghị họ ngắt kết nối ở đó trước."
 
 msgid "This action is irreversible."
 msgstr "Không thể hoàn tác thao tác này."
@@ -22256,8 +22265,8 @@ msgstr "Tự động hóa này đã được lưu trữ. Hãy khôi phục nó t
 msgid "This automation is in another organization"
 msgstr "Tự động hóa này nằm trong một tổ chức khác"
 
-msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
-msgstr "Trình duyệt này chưa đăng nhập vào Paradev. Hãy đăng nhập để tiếp tục đến {connectorName}."
+msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
+msgstr "Trình duyệt này chưa đăng nhập vào Ultraset. Hãy đăng nhập để tiếp tục đến {connectorName}."
 
 msgid "This build has no snapshot to restore"
 msgstr "Bản build này không có snapshot để khôi phục"
@@ -22369,8 +22378,8 @@ msgstr "tệp này"
 msgid "This file is empty or was deleted."
 msgstr "Tệp này rỗng hoặc đã bị xóa."
 
-msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
-msgstr "Bản cài đặt GitHub này đã kết nối với một tổ chức Paradev khác. Hãy ngắt kết nối ở đó, hoặc gỡ Paradev GitHub App, rồi thử lại."
+msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
+msgstr "Bản cài đặt GitHub này đã kết nối với một tổ chức Ultraset khác. Hãy ngắt kết nối ở đó, hoặc gỡ Ultraset GitHub App, rồi thử lại."
 
 msgid "This host"
 msgstr "Host này"
@@ -22408,14 +22417,14 @@ msgstr "Liên kết issue này không hợp lệ."
 msgid "This Linear workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Linear này đã được {owner} kết nối. Hãy nhờ họ ngắt kết nối trước."
 
-msgid "This Linear workspace is already connected by another Paradev organization."
-msgstr "Workspace Linear này đã được một tổ chức Paradev khác kết nối."
+msgid "This Linear workspace is already connected by another Ultraset organization."
+msgstr "Workspace Linear này đã được một tổ chức Ultraset khác kết nối."
 
-msgid "This link has expired. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Liên kết này đã hết hạn. Hãy mở lại Paradev từ gói đăng ký AWS Marketplace của bạn."
+msgid "This link has expired. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Liên kết này đã hết hạn. Hãy mở lại Ultraset từ gói đăng ký AWS Marketplace của bạn."
 
-msgid "This link is not valid. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Liên kết này không hợp lệ. Hãy mở lại Paradev từ gói đăng ký AWS Marketplace của bạn."
+msgid "This link is not valid. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Liên kết này không hợp lệ. Hãy mở lại Ultraset từ gói đăng ký AWS Marketplace của bạn."
 
 msgid "This looks like a binary file. Opening it as text may show garbled output or freeze the editor for large files."
 msgstr "Đây có vẻ là tệp nhị phân. Mở dưới dạng văn bản có thể hiện ra ký tự lỗi hoặc làm treo trình soạn thảo với tệp lớn."
@@ -22435,8 +22444,8 @@ msgstr "Tin nhắn này quá dài"
 msgid "This Microsoft tenant is already connected by {detail}. Ask them to disconnect first."
 msgstr "Tenant Microsoft này đã được {detail} kết nối. Hãy nhờ họ ngắt kết nối trước."
 
-msgid "This Microsoft tenant is already connected by another Paradev organization."
-msgstr "Tenant Microsoft này đã được một tổ chức Paradev khác kết nối."
+msgid "This Microsoft tenant is already connected by another Ultraset organization."
+msgstr "Tenant Microsoft này đã được một tổ chức Ultraset khác kết nối."
 
 msgid "This model isn't available"
 msgstr "Mô hình này không khả dụng"
@@ -22480,8 +22489,8 @@ msgstr "Trang này không có ở đây"
 msgid "This page no longer exists"
 msgstr "Trang này không còn tồn tại"
 
-msgid "This page was published by a Paradev user. Its contents are unverified."
-msgstr "Trang này do một người dùng Paradev đăng. Nội dung chưa được xác minh."
+msgid "This page was published by a Ultraset user. Its contents are unverified."
+msgstr "Trang này do một người dùng Ultraset đăng. Nội dung chưa được xác minh."
 
 msgid "This page was taken down and can no longer be changed"
 msgstr "Trang này đã bị gỡ và không thể chỉnh sửa nữa"
@@ -22567,8 +22576,8 @@ msgstr "Màn hình này không tồn tại"
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Slack này đã được {owner} kết nối. Hãy nhờ họ ngắt kết nối trước."
 
-msgid "This Slack workspace is already connected by another Paradev organization."
-msgstr "Workspace Slack này đã được một tổ chức Paradev khác kết nối."
+msgid "This Slack workspace is already connected by another Ultraset organization."
+msgstr "Workspace Slack này đã được một tổ chức Ultraset khác kết nối."
 
 msgid "This slug is already taken"
 msgstr "Slug này đã có người dùng"
@@ -22850,6 +22859,9 @@ msgstr "Token"
 
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Paradev giữ các token và đính kèm chúng vào yêu cầu tại máy chủ. Chúng không bao giờ được ghi vào cấu hình tác nhân cục bộ của bạn."
+
+msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
+msgstr "Ultraset giữ các token và đính kèm chúng vào yêu cầu tại máy chủ. Chúng không bao giờ được ghi vào cấu hình tác nhân cục bộ của bạn."
 
 msgid "Tokens per session"
 msgstr "Token mỗi phiên"
@@ -23170,6 +23182,9 @@ msgstr "Kiểu chữ dùng trong trình soạn thảo và khung diff V2."
 
 msgid "Ultraset"
 msgstr "Ultraset"
+
+msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
+msgstr "Ultraset chỉ nhận các quyền mà trình kết nối này yêu cầu. Ngắt kết nối bất cứ lúc nào để thu hồi."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Không thể kiểm tra cập nhật. Vui lòng kiểm tra kết nối internet."
@@ -25076,12 +25091,6 @@ msgstr "bản cài đặt của bạn"
 msgid "Your Paradev access"
 msgstr "Quyền truy cập Paradev của bạn"
 
-msgid "Your Paradev session in this browser has expired. Sign in again to continue to {connectorName}."
-msgstr "Phiên Paradev của bạn trong trình duyệt này đã hết hạn. Hãy đăng nhập lại để tiếp tục đến {connectorName}."
-
-msgid "Your Paradev session in this browser has expired. Sign in again to continue."
-msgstr "Phiên Paradev của bạn trong trình duyệt này đã hết hạn. Hãy đăng nhập lại để tiếp tục."
-
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "Gói của bạn cho phép tối đa {limit} thành viên. Nâng cấp lên Team để thêm nữa."
 
@@ -25116,8 +25125,8 @@ msgstr "Không thể làm mới phiên đăng nhập của bạn. Hãy kiểm tr
 msgid "Your signed-in session"
 msgstr "Phiên đã đăng nhập của bạn"
 
-msgid "Your Slack account has been linked to Paradev. You can close this tab and return to Slack."
-msgstr "Tài khoản Slack của bạn đã được liên kết với Paradev. Bạn có thể đóng tab này và quay lại Slack."
+msgid "Your Slack account has been linked to Ultraset. You can close this tab and return to Slack."
+msgstr "Tài khoản Slack của bạn đã được liên kết với Ultraset. Bạn có thể đóng tab này và quay lại Slack."
 
 msgid "Your stats, settled in mortal combat"
 msgstr "Chỉ số của bạn phân thắng bại trong trận tử chiến"
@@ -25143,6 +25152,12 @@ msgstr "Hạng của bạn là điểm số có trọng số trên {0} trục đ
 
 msgid "Your tokens"
 msgstr "Token của bạn"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
+msgstr "Phiên Ultraset của bạn trong trình duyệt này đã hết hạn. Hãy đăng nhập lại để tiếp tục đến {connectorName}."
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue."
+msgstr "Phiên Ultraset của bạn trong trình duyệt này đã hết hạn. Hãy đăng nhập lại để tiếp tục."
 
 msgid "Your usage by day"
 msgstr "Mức sử dụng của bạn theo ngày"

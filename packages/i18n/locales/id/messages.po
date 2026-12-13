@@ -1722,8 +1722,8 @@ msgstr "+{hiddenCount} sebelumnya"
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> tidak terhubung ke relay Paradev, jadi run-nya akan dilewati. Periksa <1>pengaturan host</1>-nya, dan pastikan akses relay aktif di Pengaturan > Akses Jarak Jauh pada perangkat itu."
 
-msgid "<0>{displayName}</0> is requesting access to your Paradev account"
-msgstr "<0>{displayName}</0> meminta akses ke akun Paradev Anda"
+msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
+msgstr "<0>{displayName}</0> meminta akses ke akun Ultraset Anda"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> tidak terpasang di sistem ini. Beralih ke font berikutnya yang tersedia."
@@ -3557,11 +3557,11 @@ msgstr "Otorisasi"
 msgid "Authorize {displayName}"
 msgstr "Otorisasi {displayName}"
 
-msgid "Authorize Paradev so your plugins, automations and triggers can act on your behalf."
-msgstr "Izinkan Paradev agar plugin, otomatisasi, dan pemicu Anda dapat bertindak atas nama Anda."
-
 msgid "Authorize Paradev to act on your behalf."
 msgstr "Izinkan Paradev bertindak atas nama Anda."
+
+msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
+msgstr "Izinkan Ultraset agar plugin, otomatisasi, dan pemicu Anda dapat bertindak atas nama Anda."
 
 msgid "Authorizing..."
 msgstr "Mengotorisasi..."
@@ -5536,8 +5536,8 @@ msgstr "Atur preferensi umum aplikasi"
 msgid "Configure GitHub App…"
 msgstr "Konfigurasi GitHub App…"
 
-msgid "Configure how tasks sync between Paradev and Linear."
-msgstr "Atur cara tugas disinkronkan antara Paradev dan Linear."
+msgid "Configure how tasks sync between Ultraset and Linear."
+msgstr "Atur cara tugas disinkronkan antara Ultraset dan Linear."
 
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Atur perilaku terminal dan skrip terminal pakai ulang"
@@ -8224,6 +8224,9 @@ msgstr "Unduh file tema di atas."
 msgid "Download theme file"
 msgstr "Unduh file tema"
 
+msgid "Download Ultraset"
+msgstr "Unduh Ultraset"
+
 msgid "downloaded"
 msgstr "terunduh"
 
@@ -8724,8 +8727,8 @@ msgstr "Semua sasaran sudah berkontribusi sesuai bobotnya untuk tingkat berikutn
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "Setiap pull request terbuka sampai #{prNumber} masuk ke antrean merge untuk {base} secara berurutan. GitHub me-merge-nya saat gilirannya tiba dan check-nya lulus."
 
-msgid "Every paid plan includes Paradev Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
-msgstr "Setiap paket berbayar mencakup Paradev Mobile dan otomatisasi. Paket dengan ruang kerja cloud memberi tim Anda satu kumpulan GB-jam bersama."
+msgid "Every paid plan includes Ultraset Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
+msgstr "Setiap paket berbayar mencakup Ultraset Mobile dan otomatisasi. Paket dengan ruang kerja cloud memberi tim Anda satu kumpulan GB-jam bersama."
 
 msgid "Every publish is a version"
 msgstr "Setiap publikasi adalah satu versi"
@@ -10271,9 +10274,6 @@ msgstr "Ke beranda"
 msgid "Go to next page"
 msgstr "Ke halaman berikutnya"
 
-msgid "Go to Paradev"
-msgstr "Ke Paradev"
-
 msgid "Go to previous page"
 msgstr "Ke halaman sebelumnya"
 
@@ -10283,11 +10283,14 @@ msgstr "Buka Pengaturan, lalu Akses Jarak Jauh"
 msgid "Go to Slack integration settings"
 msgstr "Ke pengaturan integrasi Slack"
 
+msgid "Go to Ultraset"
+msgstr "Ke Ultraset"
+
 msgid "Go to workspace"
 msgstr "Ke workspace"
 
-msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
-msgstr "Google tidak memberikan akses jangka panjang. Hapus Paradev dari akses pihak ketiga di akun Google Anda lalu coba lagi."
+msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+msgstr "Google tidak memberikan akses jangka panjang. Hapus Ultraset dari akses pihak ketiga di akun Google Anda lalu coba lagi."
 
 msgid "Google or another search engine"
 msgstr "Google atau mesin pencari lain"
@@ -11162,8 +11165,8 @@ msgstr "Skrip instalasi"
 msgid "Install the desktop app"
 msgstr "Pasang aplikasi desktop"
 
-msgid "Install the Paradev GitHub App on each GitHub organization or account whose repositories you want to connect."
-msgstr "Pasang Paradev GitHub App di setiap organisasi atau akun GitHub yang repositorinya ingin Anda hubungkan."
+msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
+msgstr "Pasang Ultraset GitHub App di setiap organisasi atau akun GitHub yang repositorinya ingin Anda hubungkan."
 
 msgid "Install the update. Sessions keep running"
 msgstr "Pasang pembaruan. Sesi tetap berjalan"
@@ -15096,9 +15099,6 @@ msgstr "Buka di tab baru"
 msgid "Open in New Tab"
 msgstr "Buka di Tab Baru"
 
-msgid "Open in Paradev"
-msgstr "Buka di Paradev"
-
 msgid "Open in Pull Requests"
 msgstr "Buka di Pull request"
 
@@ -15116,6 +15116,9 @@ msgstr "Buka di T3 Chat"
 
 msgid "Open in tab"
 msgstr "Buka di tab"
+
+msgid "Open in Ultraset"
+msgstr "Buka di Ultraset"
 
 msgid "Open in…"
 msgstr "Buka di…"
@@ -15965,8 +15968,8 @@ msgstr "Tempel kunci API saja"
 msgid "Paste attachment"
 msgstr "Tempel lampiran"
 
-msgid "Paste this into Paradev CLI:"
-msgstr "Tempel ini ke Paradev CLI:"
+msgid "Paste this into Ultraset CLI:"
+msgstr "Tempel ini ke Ultraset CLI:"
 
 msgid "Path"
 msgstr "Path"
@@ -20074,8 +20077,8 @@ msgstr "Masuk untuk menghubungkan {connectorName}"
 msgid "Sign in to continue"
 msgstr "Masuk untuk melanjutkan"
 
-msgid "Sign in to continue to Paradev"
-msgstr "Masuk untuk melanjutkan ke Paradev"
+msgid "Sign in to continue to Ultraset"
+msgstr "Masuk untuk melanjutkan ke Ultraset"
 
 msgid "Sign in to get started"
 msgstr "Masuk untuk memulai"
@@ -20139,8 +20142,8 @@ msgstr "Masukkan login {0} bawaan sistem ke akun lain. Ini menggantikan sesi mas
 msgid "Sign up in one step"
 msgstr "Daftar dalam satu langkah"
 
-msgid "Sign up to get started with Paradev"
-msgstr "Daftar untuk mulai memakai Paradev"
+msgid "Sign up to get started with Ultraset"
+msgstr "Daftar untuk mulai memakai Ultraset"
 
 msgid "Sign up with GitHub"
 msgstr "Daftar dengan GitHub"
@@ -20434,8 +20437,8 @@ msgstr "Orang lain menyimpan konfigurasi environment ini saat Anda sedang menged
 msgid "Someone is moving this workspace…"
 msgstr "Seseorang sedang memindahkan workspace ini…"
 
-msgid "Someone on the Paradev team will review this page. We only follow up if we need more from you."
-msgstr "Seseorang dari tim Paradev akan meninjau halaman ini. Kami hanya menghubungi Anda jika perlu informasi tambahan."
+msgid "Someone on the Ultraset team will review this page. We only follow up if we need more from you."
+msgstr "Seseorang dari tim Ultraset akan meninjau halaman ini. Kami hanya menghubungi Anda jika perlu informasi tambahan."
 
 msgid "Someone saved this config while you were editing. Saving replaces their version."
 msgstr "Seseorang menyimpan konfigurasi ini saat Anda sedang mengeditnya. Menyimpan akan menggantikan versinya."
@@ -21240,8 +21243,8 @@ msgstr "Sinkronisasi gagal"
 msgid "Sync issues bidirectionally with Linear."
 msgstr "Sinkronkan issue dua arah dengan Linear."
 
-msgid "Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues."
-msgstr "Sinkronkan issue dua arah dengan Linear. Buat tugas di Paradev dan tugas itu muncul di Linear, atau impor issue Linear yang sudah ada."
+msgid "Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues."
+msgstr "Sinkronkan issue dua arah dengan Linear. Buat tugas di Ultraset dan tugas itu muncul di Linear, atau impor issue Linear yang sudah ada."
 
 msgid "Sync now"
 msgstr "Sinkronkan sekarang"
@@ -21399,8 +21402,8 @@ msgstr "Pelacak tugas diperbarui"
 msgid "Tasks"
 msgstr "Tugas"
 
-msgid "Tasks created in Paradev will be synced to this Linear team."
-msgstr "Tugas yang dibuat di Paradev akan disinkronkan ke tim Linear ini."
+msgid "Tasks created in Ultraset will be synced to this Linear team."
+msgstr "Tugas yang dibuat di Ultraset akan disinkronkan ke tim Linear ini."
 
 msgid "Tasks, the CLI and agents follow this. Each member uses their own Linear account."
 msgstr "Tugas, CLI, dan agen mengikuti ini. Setiap anggota memakai akun Linear miliknya sendiri."
@@ -22207,8 +22210,14 @@ msgstr "Tiga puluh"
 msgid "This {plugin} account is already connected by another Paradev organization."
 msgstr "Akun {plugin} ini sudah dihubungkan oleh organisasi Paradev lain."
 
+msgid "This {plugin} account is already connected by another Ultraset organization."
+msgstr "Akun {plugin} ini sudah dihubungkan oleh organisasi Ultraset lain."
+
 msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
 msgstr "Akun {plugin} ini sudah dihubungkan ke organisasi Paradev lain oleh {owner}. Minta dia memutuskannya di sana terlebih dahulu."
+
+msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
+msgstr "Akun {plugin} ini sudah dihubungkan ke organisasi Ultraset lain oleh {owner}. Minta dia memutuskannya di sana terlebih dahulu."
 
 msgid "This action is irreversible."
 msgstr "Tindakan ini tidak bisa dibatalkan."
@@ -22256,8 +22265,8 @@ msgstr "Otomatisasi ini diarsipkan. Pulihkan terlebih dahulu."
 msgid "This automation is in another organization"
 msgstr "Otomatisasi ini berada di organisasi lain"
 
-msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
-msgstr "Browser ini belum masuk ke Paradev. Masuk untuk melanjutkan ke {connectorName}."
+msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
+msgstr "Browser ini belum masuk ke Ultraset. Masuk untuk melanjutkan ke {connectorName}."
 
 msgid "This build has no snapshot to restore"
 msgstr "Build ini tidak memiliki snapshot untuk dipulihkan"
@@ -22369,8 +22378,8 @@ msgstr "file ini"
 msgid "This file is empty or was deleted."
 msgstr "File ini kosong atau sudah dihapus."
 
-msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
-msgstr "Instalasi GitHub ini sudah terhubung ke organisasi Paradev lain. Putuskan di sana, atau copot GitHub App Paradev, lalu coba lagi."
+msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
+msgstr "Instalasi GitHub ini sudah terhubung ke organisasi Ultraset lain. Putuskan di sana, atau copot GitHub App Ultraset, lalu coba lagi."
 
 msgid "This host"
 msgstr "Host ini"
@@ -22408,14 +22417,14 @@ msgstr "Tautan issue ini tidak valid."
 msgid "This Linear workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Linear ini sudah terhubung oleh {owner}. Minta mereka memutuskannya dulu."
 
-msgid "This Linear workspace is already connected by another Paradev organization."
-msgstr "Workspace Linear ini sudah terhubung oleh organisasi Paradev lain."
+msgid "This Linear workspace is already connected by another Ultraset organization."
+msgstr "Workspace Linear ini sudah terhubung oleh organisasi Ultraset lain."
 
-msgid "This link has expired. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Tautan ini sudah kedaluwarsa. Buka Paradev lagi dari langganan AWS Marketplace Anda."
+msgid "This link has expired. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Tautan ini sudah kedaluwarsa. Buka Ultraset lagi dari langganan AWS Marketplace Anda."
 
-msgid "This link is not valid. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Tautan ini tidak valid. Buka Paradev lagi dari langganan AWS Marketplace Anda."
+msgid "This link is not valid. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Tautan ini tidak valid. Buka Ultraset lagi dari langganan AWS Marketplace Anda."
 
 msgid "This looks like a binary file. Opening it as text may show garbled output or freeze the editor for large files."
 msgstr "Ini tampak seperti file biner. Membukanya sebagai teks bisa menampilkan output kacau atau membekukan editor untuk file besar."
@@ -22435,8 +22444,8 @@ msgstr "Pesan ini terlalu panjang"
 msgid "This Microsoft tenant is already connected by {detail}. Ask them to disconnect first."
 msgstr "Tenant Microsoft ini sudah terhubung oleh {detail}. Minta mereka memutuskannya dulu."
 
-msgid "This Microsoft tenant is already connected by another Paradev organization."
-msgstr "Tenant Microsoft ini sudah terhubung oleh organisasi Paradev lain."
+msgid "This Microsoft tenant is already connected by another Ultraset organization."
+msgstr "Tenant Microsoft ini sudah terhubung oleh organisasi Ultraset lain."
 
 msgid "This model isn't available"
 msgstr "Model ini tidak tersedia"
@@ -22480,8 +22489,8 @@ msgstr "Halaman ini tidak ada di sini"
 msgid "This page no longer exists"
 msgstr "Halaman ini sudah tidak ada"
 
-msgid "This page was published by a Paradev user. Its contents are unverified."
-msgstr "Halaman ini diterbitkan oleh pengguna Paradev. Isinya belum diverifikasi."
+msgid "This page was published by a Ultraset user. Its contents are unverified."
+msgstr "Halaman ini diterbitkan oleh pengguna Ultraset. Isinya belum diverifikasi."
 
 msgid "This page was taken down and can no longer be changed"
 msgstr "Halaman ini telah ditarik dan tidak bisa diubah lagi"
@@ -22567,8 +22576,8 @@ msgstr "Layar ini tidak ada"
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Slack ini sudah terhubung oleh {owner}. Minta mereka memutuskannya dulu."
 
-msgid "This Slack workspace is already connected by another Paradev organization."
-msgstr "Workspace Slack ini sudah terhubung oleh organisasi Paradev lain."
+msgid "This Slack workspace is already connected by another Ultraset organization."
+msgstr "Workspace Slack ini sudah terhubung oleh organisasi Ultraset lain."
 
 msgid "This slug is already taken"
 msgstr "Slug ini sudah dipakai"
@@ -22850,6 +22859,9 @@ msgstr "Token"
 
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Token disimpan oleh Paradev dan dilampirkan ke permintaan di sana. Token tidak pernah ditulis ke konfigurasi agen lokal Anda."
+
+msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
+msgstr "Token disimpan oleh Ultraset dan dilampirkan ke permintaan di sana. Token tidak pernah ditulis ke konfigurasi agen lokal Anda."
 
 msgid "Tokens per session"
 msgstr "Token per sesi"
@@ -23170,6 +23182,9 @@ msgstr "Tipografi yang dipakai di editor dan tampilan diff V2."
 
 msgid "Ultraset"
 msgstr "Ultraset"
+
+msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
+msgstr "Ultraset hanya menerima izin yang diminta konektor ini. Putuskan koneksi kapan saja untuk mencabutnya."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Tidak bisa memeriksa pembaruan. Silakan periksa koneksi internet Anda."
@@ -25076,12 +25091,6 @@ msgstr "pemasangan Anda sendiri"
 msgid "Your Paradev access"
 msgstr "Akses Paradev Anda"
 
-msgid "Your Paradev session in this browser has expired. Sign in again to continue to {connectorName}."
-msgstr "Sesi Paradev Anda di browser ini telah kedaluwarsa. Masuk lagi untuk melanjutkan ke {connectorName}."
-
-msgid "Your Paradev session in this browser has expired. Sign in again to continue."
-msgstr "Sesi Paradev Anda di browser ini telah kedaluwarsa. Masuk lagi untuk melanjutkan."
-
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "Paket Anda mengizinkan hingga {limit} anggota. Upgrade ke Team untuk menambah lebih banyak."
 
@@ -25116,8 +25125,8 @@ msgstr "Sesi masuk Anda tidak dapat diperbarui. Periksa koneksi Anda, lalu coba 
 msgid "Your signed-in session"
 msgstr "Sesi login Anda"
 
-msgid "Your Slack account has been linked to Paradev. You can close this tab and return to Slack."
-msgstr "Akun Slack Anda sudah ditautkan ke Paradev. Anda bisa menutup tab ini dan kembali ke Slack."
+msgid "Your Slack account has been linked to Ultraset. You can close this tab and return to Slack."
+msgstr "Akun Slack Anda sudah ditautkan ke Ultraset. Anda bisa menutup tab ini dan kembali ke Slack."
 
 msgid "Your stats, settled in mortal combat"
 msgstr "Statistikmu menentukan hasil pertarungan hidup mati"
@@ -25143,6 +25152,12 @@ msgstr "Peringkat Anda adalah skor berbobot dari {0} sumbu yang terukur untuk An
 
 msgid "Your tokens"
 msgstr "Token Anda"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
+msgstr "Sesi Ultraset Anda di browser ini telah kedaluwarsa. Masuk lagi untuk melanjutkan ke {connectorName}."
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue."
+msgstr "Sesi Ultraset Anda di browser ini telah kedaluwarsa. Masuk lagi untuk melanjutkan."
 
 msgid "Your usage by day"
 msgstr "Penggunaan Anda per hari"

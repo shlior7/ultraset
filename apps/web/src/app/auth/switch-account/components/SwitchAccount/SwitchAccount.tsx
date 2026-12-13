@@ -73,7 +73,7 @@ export function SwitchAccount({
 				</Button>
 				<Button variant="outline" asChild>
 					<a href="/">
-						<Trans>Go to Paradev</Trans>
+						<Trans>Go to Ultraset</Trans>
 					</a>
 				</Button>
 			</div>

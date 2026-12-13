@@ -1716,8 +1716,8 @@ msgstr "ще +{hiddenCount} раніше"
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> не підключено до релея Paradev, тому його запуски буде пропущено. Перевірте <1>налаштування хоста</1> і переконайтеся, що на тому пристрої в «Налаштування > Віддалений доступ» увімкнено доступ через релей."
 
-msgid "<0>{displayName}</0> is requesting access to your Paradev account"
-msgstr "<0>{displayName}</0> запитує доступ до вашого облікового запису Paradev"
+msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
+msgstr "<0>{displayName}</0> запитує доступ до вашого облікового запису Ultraset"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> не встановлено в системі. Використовується наступний доступний шрифт."
@@ -3551,11 +3551,11 @@ msgstr "Авторизувати"
 msgid "Authorize {displayName}"
 msgstr "Авторизувати {displayName}"
 
-msgid "Authorize Paradev so your plugins, automations and triggers can act on your behalf."
-msgstr "Авторизуйте Paradev, щоб ваші плагіни, автоматизації й тригери могли діяти від вашого імені."
-
 msgid "Authorize Paradev to act on your behalf."
 msgstr "Дозвольте Paradev діяти від вашого імені."
+
+msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
+msgstr "Авторизуйте Ultraset, щоб ваші плагіни, автоматизації й тригери могли діяти від вашого імені."
 
 msgid "Authorizing..."
 msgstr "Авторизація..."
@@ -5530,8 +5530,8 @@ msgstr "Налаштуйте загальні параметри застосу�
 msgid "Configure GitHub App…"
 msgstr "Налаштувати GitHub App…"
 
-msgid "Configure how tasks sync between Paradev and Linear."
-msgstr "Налаштуйте синхронізацію завдань між Paradev і Linear."
+msgid "Configure how tasks sync between Ultraset and Linear."
+msgstr "Налаштуйте синхронізацію завдань між Ultraset і Linear."
 
 msgid "Configure terminal behavior and reusable terminal scripts"
 msgstr "Налаштуйте поведінку термінала й багаторазові скрипти термінала"
@@ -8218,6 +8218,9 @@ msgstr "Завантажте файл теми вище."
 msgid "Download theme file"
 msgstr "Завантажити файл теми"
 
+msgid "Download Ultraset"
+msgstr "Завантажити Ultraset"
+
 msgid "downloaded"
 msgstr "завантажено"
 
@@ -8718,8 +8721,8 @@ msgstr "Кожна мета робить свій внесок у наступн
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "Усі відкриті пул-реквести до #{prNumber} по черзі потраплять до черги злиття для {base}. GitHub зіллє їх, коли настане їхня черга і пройдуть перевірки."
 
-msgid "Every paid plan includes Paradev Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
-msgstr "Кожен платний тариф містить Paradev Mobile та автоматизації. Тарифи з хмарними робочими просторами дають вашій команді спільний пул ГБ-годин."
+msgid "Every paid plan includes Ultraset Mobile and automations. Plans with cloud workspaces give your team one shared pool of GB-hours."
+msgstr "Кожен платний тариф містить Ultraset Mobile та автоматизації. Тарифи з хмарними робочими просторами дають вашій команді спільний пул ГБ-годин."
 
 msgid "Every publish is a version"
 msgstr "Кожна публікація стає версією"
@@ -10265,9 +10268,6 @@ msgstr "На головну"
 msgid "Go to next page"
 msgstr "На наступну сторінку"
 
-msgid "Go to Paradev"
-msgstr "Перейти до Paradev"
-
 msgid "Go to previous page"
 msgstr "На попередню сторінку"
 
@@ -10277,11 +10277,14 @@ msgstr "Відкрийте «Налаштування», потім «Відда
 msgid "Go to Slack integration settings"
 msgstr "Перейти до налаштувань інтеграції Slack"
 
+msgid "Go to Ultraset"
+msgstr "Перейти до Ultraset"
+
 msgid "Go to workspace"
 msgstr "Перейти до робочого простору"
 
-msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
-msgstr "Google не надав постійного доступу. Видаліть Paradev зі списку сторонніх застосунків із доступом у своєму обліковому записі Google і спробуйте ще раз."
+msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+msgstr "Google не надав постійного доступу. Видаліть Ultraset зі списку сторонніх застосунків із доступом у своєму обліковому записі Google і спробуйте ще раз."
 
 msgid "Google or another search engine"
 msgstr "Google або інша пошукова система"
@@ -11156,8 +11159,8 @@ msgstr "Скрипт встановлення"
 msgid "Install the desktop app"
 msgstr "Встановити десктопний застосунок"
 
-msgid "Install the Paradev GitHub App on each GitHub organization or account whose repositories you want to connect."
-msgstr "Установіть GitHub App Paradev у кожну організацію або обліковий запис GitHub, репозиторії яких хочете під’єднати."
+msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
+msgstr "Установіть GitHub App Ultraset у кожну організацію або обліковий запис GitHub, репозиторії яких хочете під’єднати."
 
 msgid "Install the update. Sessions keep running"
 msgstr "Установіть оновлення. Сеанси працюватимуть далі"
@@ -15090,9 +15093,6 @@ msgstr "Відкрити в новій вкладці"
 msgid "Open in New Tab"
 msgstr "Відкрити в новій вкладці"
 
-msgid "Open in Paradev"
-msgstr "Відкрити в Paradev"
-
 msgid "Open in Pull Requests"
 msgstr "Відкрити в розділі «Пул-реквести»"
 
@@ -15110,6 +15110,9 @@ msgstr "Відкрити в T3 Chat"
 
 msgid "Open in tab"
 msgstr "Відкрити у вкладці"
+
+msgid "Open in Ultraset"
+msgstr "Відкрити в Ultraset"
 
 msgid "Open in…"
 msgstr "Відкрити в…"
@@ -15959,8 +15962,8 @@ msgstr "Натомість вставити ключ API"
 msgid "Paste attachment"
 msgstr "Вставити вкладення"
 
-msgid "Paste this into Paradev CLI:"
-msgstr "Вставте це в Paradev CLI:"
+msgid "Paste this into Ultraset CLI:"
+msgstr "Вставте це в Ultraset CLI:"
 
 msgid "Path"
 msgstr "Шлях"
@@ -20068,8 +20071,8 @@ msgstr "Увійдіть, щоб підключити {connectorName}"
 msgid "Sign in to continue"
 msgstr "Увійдіть, щоб продовжити"
 
-msgid "Sign in to continue to Paradev"
-msgstr "Увійдіть, щоб перейти до Paradev"
+msgid "Sign in to continue to Ultraset"
+msgstr "Увійдіть, щоб перейти до Ultraset"
 
 msgid "Sign in to get started"
 msgstr "Увійдіть, щоб почати"
@@ -20133,8 +20136,8 @@ msgstr "Перемкніть системний вхід {0} за замовчу
 msgid "Sign up in one step"
 msgstr "Реєстрація за один крок"
 
-msgid "Sign up to get started with Paradev"
-msgstr "Зареєструйтеся, щоб почати роботу з Paradev"
+msgid "Sign up to get started with Ultraset"
+msgstr "Зареєструйтеся, щоб почати роботу з Ultraset"
 
 msgid "Sign up with GitHub"
 msgstr "Зареєструватися через GitHub"
@@ -20428,8 +20431,8 @@ msgstr "Хтось інший зберіг конфігурацію цього �
 msgid "Someone is moving this workspace…"
 msgstr "Хтось переміщує цей робочий простір…"
 
-msgid "Someone on the Paradev team will review this page. We only follow up if we need more from you."
-msgstr "Команда Paradev перевірить цю сторінку. Ми зв'яжемося з вами, лише якщо нам знадобиться щось іще."
+msgid "Someone on the Ultraset team will review this page. We only follow up if we need more from you."
+msgstr "Команда Ultraset перевірить цю сторінку. Ми зв'яжемося з вами, лише якщо нам знадобиться щось іще."
 
 msgid "Someone saved this config while you were editing. Saving replaces their version."
 msgstr "Хтось зберіг цю конфігурацію, поки ви її редагували. Збереження замінить його версію."
@@ -21234,8 +21237,8 @@ msgstr "Не вдалося синхронізувати"
 msgid "Sync issues bidirectionally with Linear."
 msgstr "Двостороння синхронізація issues з Linear."
 
-msgid "Sync issues bidirectionally with Linear. Create tasks in Paradev and have them appear in Linear, or import existing Linear issues."
-msgstr "Двостороння синхронізація issues з Linear. Створюйте завдання в Paradev, і вони з'являться в Linear, або імпортуйте наявні issues з Linear."
+msgid "Sync issues bidirectionally with Linear. Create tasks in Ultraset and have them appear in Linear, or import existing Linear issues."
+msgstr "Двостороння синхронізація issues з Linear. Створюйте завдання в Ultraset, і вони з'являться в Linear, або імпортуйте наявні issues з Linear."
 
 msgid "Sync now"
 msgstr "Синхронізувати зараз"
@@ -21393,8 +21396,8 @@ msgstr "Трекер завдань оновлено"
 msgid "Tasks"
 msgstr "Завдання"
 
-msgid "Tasks created in Paradev will be synced to this Linear team."
-msgstr "Завдання, створені в Paradev, синхронізуватимуться з цією командою Linear."
+msgid "Tasks created in Ultraset will be synced to this Linear team."
+msgstr "Завдання, створені в Ultraset, синхронізуватимуться з цією командою Linear."
 
 msgid "Tasks, the CLI and agents follow this. Each member uses their own Linear account."
 msgstr "Завдання, CLI та агенти використовують цей вибір. Кожен учасник користується власним обліковим записом Linear."
@@ -22201,8 +22204,14 @@ msgstr "Тридцять"
 msgid "This {plugin} account is already connected by another Paradev organization."
 msgstr "Цей обліковий запис {plugin} уже підключено до іншої організації Paradev."
 
+msgid "This {plugin} account is already connected by another Ultraset organization."
+msgstr "Цей обліковий запис {plugin} уже підключено до іншої організації Ultraset."
+
 msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
 msgstr "Цей обліковий запис {plugin} уже підключив {owner} до іншої організації Paradev. Попросіть спершу відключити його там."
+
+msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
+msgstr "Цей обліковий запис {plugin} уже підключив {owner} до іншої організації Ultraset. Попросіть спершу відключити його там."
 
 msgid "This action is irreversible."
 msgstr "Цю дію неможливо скасувати."
@@ -22250,8 +22259,8 @@ msgstr "Цю автоматизацію архівовано. Спочатку �
 msgid "This automation is in another organization"
 msgstr "Ця автоматизація в іншій організації"
 
-msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
-msgstr "У цьому браузері не виконано вхід у Paradev. Увійдіть, щоб перейти до {connectorName}."
+msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
+msgstr "У цьому браузері не виконано вхід у Ultraset. Увійдіть, щоб перейти до {connectorName}."
 
 msgid "This build has no snapshot to restore"
 msgstr "Ця збірка не має знімка для відновлення"
@@ -22363,8 +22372,8 @@ msgstr "цей файл"
 msgid "This file is empty or was deleted."
 msgstr "Цей файл порожній або його видалено."
 
-msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
-msgstr "Цю інсталяцію GitHub уже підключено до іншої організації Paradev. Відключіть її там або видаліть GitHub App Paradev, а потім спробуйте знову."
+msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
+msgstr "Цю інсталяцію GitHub уже підключено до іншої організації Ultraset. Відключіть її там або видаліть GitHub App Ultraset, а потім спробуйте знову."
 
 msgid "This host"
 msgstr "Цей хост"
@@ -22402,14 +22411,14 @@ msgstr "Це посилання на issue недійсне."
 msgid "This Linear workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Цей робочий простір Linear уже підключив {owner}. Попросіть спершу відключити його."
 
-msgid "This Linear workspace is already connected by another Paradev organization."
-msgstr "Цей робочий простір Linear уже підключено до іншої організації Paradev."
+msgid "This Linear workspace is already connected by another Ultraset organization."
+msgstr "Цей робочий простір Linear уже підключено до іншої організації Ultraset."
 
-msgid "This link has expired. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Термін дії посилання минув. Знову відкрийте Paradev із підписки AWS Marketplace."
+msgid "This link has expired. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Термін дії посилання минув. Знову відкрийте Ultraset із підписки AWS Marketplace."
 
-msgid "This link is not valid. Open Paradev again from your AWS Marketplace subscription."
-msgstr "Посилання недійсне. Знову відкрийте Paradev із підписки AWS Marketplace."
+msgid "This link is not valid. Open Ultraset again from your AWS Marketplace subscription."
+msgstr "Посилання недійсне. Знову відкрийте Ultraset із підписки AWS Marketplace."
 
 msgid "This looks like a binary file. Opening it as text may show garbled output or freeze the editor for large files."
 msgstr "Схоже, це бінарний файл. Якщо відкрити його як текст, вміст може відобразитися некоректно, а великі файли можуть спричинити зависання редактора."
@@ -22429,8 +22438,8 @@ msgstr "Це повідомлення задовге"
 msgid "This Microsoft tenant is already connected by {detail}. Ask them to disconnect first."
 msgstr "Цей тенант Microsoft уже підключив {detail}. Попросіть спершу відключити його."
 
-msgid "This Microsoft tenant is already connected by another Paradev organization."
-msgstr "Цей тенант Microsoft уже підключено до іншої організації Paradev."
+msgid "This Microsoft tenant is already connected by another Ultraset organization."
+msgstr "Цей тенант Microsoft уже підключено до іншої організації Ultraset."
 
 msgid "This model isn't available"
 msgstr "Ця модель недоступна"
@@ -22474,8 +22483,8 @@ msgstr "Цієї сторінки тут немає"
 msgid "This page no longer exists"
 msgstr "Цієї сторінки більше не існує"
 
-msgid "This page was published by a Paradev user. Its contents are unverified."
-msgstr "Цю сторінку опублікував користувач Paradev. Її вміст не перевірено."
+msgid "This page was published by a Ultraset user. Its contents are unverified."
+msgstr "Цю сторінку опублікував користувач Ultraset. Її вміст не перевірено."
 
 msgid "This page was taken down and can no longer be changed"
 msgstr "Цю сторінку знято з публікації, і її більше не можна змінити"
@@ -22561,8 +22570,8 @@ msgstr "Цього екрана не існує"
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Цей робочий простір Slack уже підключив {owner}. Попросіть спершу відключити його."
 
-msgid "This Slack workspace is already connected by another Paradev organization."
-msgstr "Цей робочий простір Slack уже підключено до іншої організації Paradev."
+msgid "This Slack workspace is already connected by another Ultraset organization."
+msgstr "Цей робочий простір Slack уже підключено до іншої організації Ultraset."
 
 msgid "This slug is already taken"
 msgstr "Цей slug уже зайнятий"
@@ -22844,6 +22853,9 @@ msgstr "Токени"
 
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Токени зберігає Paradev і додає їх до запитів на своєму боці. Їх ніколи не записують у локальну конфігурацію вашого агента."
+
+msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
+msgstr "Токени зберігає Ultraset і додає їх до запитів на своєму боці. Їх ніколи не записують у локальну конфігурацію вашого агента."
 
 msgid "Tokens per session"
 msgstr "Токенів за сеанс"
@@ -23164,6 +23176,9 @@ msgstr "Типографіка в редакторах і переглядах d
 
 msgid "Ultraset"
 msgstr "Ultraset"
+
+msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
+msgstr "Ultraset отримує лише ті дозволи, які запитує цей конектор. Від'єднайте його будь-коли, щоб відкликати їх."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Не вдалося перевірити оновлення. Перевірте підключення до інтернету."
@@ -25070,12 +25085,6 @@ msgstr "ваше власне встановлення"
 msgid "Your Paradev access"
 msgstr "Ваш доступ до Paradev"
 
-msgid "Your Paradev session in this browser has expired. Sign in again to continue to {connectorName}."
-msgstr "Ваш сеанс Paradev у цьому браузері завершився. Увійдіть знову, щоб перейти до {connectorName}."
-
-msgid "Your Paradev session in this browser has expired. Sign in again to continue."
-msgstr "Ваш сеанс Paradev у цьому браузері завершився. Увійдіть знову, щоб продовжити."
-
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "Максимум учасників у вашому тарифі: {limit}. Щоб додати більше, перейдіть на Team."
 
@@ -25110,8 +25119,8 @@ msgstr "Не вдалося оновити вхід. Перевірте з'єд�
 msgid "Your signed-in session"
 msgstr "Ваш сеанс входу"
 
-msgid "Your Slack account has been linked to Paradev. You can close this tab and return to Slack."
-msgstr "Ваш обліковий запис Slack пов'язано з Paradev. Можете закрити цю вкладку й повернутися до Slack."
+msgid "Your Slack account has been linked to Ultraset. You can close this tab and return to Slack."
+msgstr "Ваш обліковий запис Slack пов'язано з Ultraset. Можете закрити цю вкладку й повернутися до Slack."
 
 msgid "Your stats, settled in mortal combat"
 msgstr "Ваша статистика — у смертельному двобої"
@@ -25137,6 +25146,12 @@ msgstr "Ваш рівень — це зважена оцінка за вимір
 
 msgid "Your tokens"
 msgstr "Ваші токени"
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
+msgstr "Ваш сеанс Ultraset у цьому браузері завершився. Увійдіть знову, щоб перейти до {connectorName}."
+
+msgid "Your Ultraset session in this browser has expired. Sign in again to continue."
+msgstr "Ваш сеанс Ultraset у цьому браузері завершився. Увійдіть знову, щоб продовжити."
 
 msgid "Your usage by day"
 msgstr "Ваше використання за днями"

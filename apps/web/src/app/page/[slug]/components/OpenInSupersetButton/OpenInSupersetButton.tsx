@@ -12,7 +12,7 @@ interface OpenInSupersetButtonProps {
 
 export function OpenInSupersetButton({ slug }: OpenInSupersetButtonProps) {
 	const { t } = useLingui();
-	const label = t({ message: "Open in Paradev" });
+	const label = t({ message: "Open in Ultraset" });
 
 	return (
 		<Tooltip>

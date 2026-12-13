@@ -35,11 +35,11 @@ export function LinkOrganizationForm({
 	const failureMessages: Record<string, string> = {
 		not_found: t({
 			message:
-				"This link is not valid. Open Paradev again from your AWS Marketplace subscription.",
+				"This link is not valid. Open Ultraset again from your AWS Marketplace subscription.",
 		}),
 		expired: t({
 			message:
-				"This link has expired. Open Paradev again from your AWS Marketplace subscription.",
+				"This link has expired. Open Ultraset again from your AWS Marketplace subscription.",
 		}),
 		forbidden: t({
 			message: "Only an owner or admin can link this organization.",

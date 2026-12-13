@@ -111,7 +111,7 @@ export function ReportPageDialog({ slug, signedIn }: ReportPageDialogProps) {
 							</DialogTitle>
 							<DialogDescription>
 								<Trans>
-									Someone on the Paradev team will review this page. We only
+									Someone on the Ultraset team will review this page. We only
 									follow up if we need more from you.
 								</Trans>
 							</DialogDescription>

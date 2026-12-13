@@ -39,7 +39,7 @@ export function DeepLinkRedirect({ path, browserHref }: DeepLinkRedirectProps) {
 			<div className="flex flex-col items-center gap-6">
 				<Image
 					src="/title.svg"
-					alt="Paradev"
+					alt="Ultraset"
 					width={280}
 					height={86}
 					priority
