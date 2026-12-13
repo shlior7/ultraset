@@ -1,0 +1,7 @@
+{
+	"name": "ultraset-web-proxy",
+	"main": "worker.js",
+	"compatibility_date": "2026-07-01",
+	"workers_dev": false,
+	"routes": [{ "pattern": "ultraset.epox.ai/*", "zone_name": "epox.ai" }]
+}
