@@ -30,7 +30,7 @@ export const env = createEnv({
 		STREAMS_URL: z.url().default("https://superset-stream.fly.dev"),
 		RELAY_URL: z.url().default("https://relay.superset.sh"),
 		REALTIME_URL: z.url().default("https://realtime.superset.sh"),
-		DESKTOP_DISPLAY_NAME: z.string().default("Paradev"),
+		DESKTOP_DISPLAY_NAME: z.string().default("Ultraset"),
 	},
 
 	runtimeEnv: {

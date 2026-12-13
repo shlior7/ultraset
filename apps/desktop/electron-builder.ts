@@ -25,7 +25,7 @@ const productName = pkg.productName;
 // the bundle file name, which breaks the terminal handoff of released builds.
 // The executable keeps this name so existing Superset.app installs stay put.
 export const legacyAppName = "Superset";
-export const displayName = process.env.DESKTOP_DISPLAY_NAME || productName;
+export const displayName = process.env.DESKTOP_DISPLAY_NAME || "Ultraset";
 export const toInstallerFileName = (name: string) =>
 	name.trim().replace(/\s+/g, "-");
 const macIconPath = join(pkg.resources, "build/icons/icon.icns");
