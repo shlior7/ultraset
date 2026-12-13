@@ -1330,6 +1330,9 @@ msgstr "{name} 的盒子沒有回報這一輪做了什麼。"
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} 仍在使用你先前的登入。重新啟動以使用新的登入。"
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, other {# 項需要你處理}} · {inFlightCount, plural, other {# 項進行中}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {請至少指定一個人員，或選擇{choice}。} sender {請至少指定一個寄件者，或選擇{choice}。} other {請至少指定一個項目，或選擇{choice}。}}"
 
@@ -2496,6 +2499,9 @@ msgstr "代理程式"
 msgid "Agent Configs"
 msgstr "代理程式配置"
 
+msgid "Agent errored"
+msgstr "代理程式出錯"
+
 msgid "Agent finished"
 msgstr "代理程式已完成"
 
@@ -2540,6 +2546,9 @@ msgstr "代理程式設定"
 
 msgid "Agent settings"
 msgstr "代理程式設定"
+
+msgid "Agent still working"
+msgstr "代理程式仍在工作"
 
 msgid "Agent usage"
 msgstr "代理程式用量"
@@ -2684,6 +2693,9 @@ msgstr "全部檢查通過"
 
 msgid "All checks skipped or cancelled"
 msgstr "所有檢查已跳過或取消"
+
+msgid "All clear"
+msgstr "一切就緒"
 
 msgid "All comments"
 msgstr "所有評論"
@@ -3215,6 +3227,9 @@ msgstr "已核准"
 
 msgid "Approved"
 msgstr "已批准"
+
+msgid "Approved and green — ready to merge"
+msgstr "已批准且 CI 通過 — 可以合併"
 
 msgid "Approved review"
 msgstr "審查已批准"
@@ -4843,6 +4858,9 @@ msgstr "清空終端"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "清除篩選即可重新排列側邊欄"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "將新標記清除至最新活動"
 
 msgid "Clear workspace selection"
 msgstr "清除工作區選擇"
@@ -7890,6 +7908,9 @@ msgstr "在新分頁看差異"
 msgid "Diff opens when the workspace wakes up"
 msgstr "工作區喚醒後將開啟差異"
 
+msgid "Digest"
+msgstr "摘要"
+
 msgid "Digital Product Designer"
 msgstr "數位產品設計師"
 
@@ -9615,6 +9636,9 @@ msgstr "請在瀏覽器中完成 {agentLabel} 登入"
 
 msgid "Finished"
 msgstr "已完成"
+
+msgid "Finished — needs your review"
+msgstr "已完成 — 待你審查"
 
 msgid "Finished · unread"
 msgstr "已完成 · 未讀"
@@ -12594,6 +12618,9 @@ msgstr "手動"
 msgid "Manual order"
 msgstr "手動排序"
 
+msgid "Mark all seen"
+msgstr "全部標示為已讀"
+
 msgid "Mark as not viewed"
 msgstr "標記為未檢視"
 
@@ -13410,6 +13437,9 @@ msgstr "新建會話"
 msgid "New shell"
 msgstr "新增 Shell"
 
+msgid "New since you last looked"
+msgstr "自上次查看以來的新內容"
+
 msgid "New stars"
 msgstr "新增星標"
 
@@ -13579,6 +13609,9 @@ msgstr "沒有可用來設定環境的代理程式"
 
 msgid "No agent is configured on this host"
 msgstr "此主機上未設定任何代理程式"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "沒有卡住的代理程式，沒有等待的審查，也沒有失敗的檢查。等代理程式執行後再來看看。"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14446,6 +14479,9 @@ msgstr "沒有待辦事項。可從任一聊天的加號選單新增任務。"
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "目前沒有可開啟的內容。請先傳送一則訊息。"
+
+msgid "Nothing waiting on you"
+msgstr "沒有需要你處理的事項"
 
 msgid "Nothing was missed"
 msgstr "沒有錯過的執行"
@@ -23058,6 +23094,9 @@ msgstr "開啟 {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "開啟「設計」，然後點擊頁面上想修改的部分。"
 
+msgid "Turn on Sentry"
+msgstr "開啟 Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
 
@@ -23128,6 +23167,9 @@ msgstr "V2終端面板中使用的排版和游標行為。"
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "V2編輯器和差異檢視中使用的排版。"
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "無法檢查更新。請檢查你的網路連線。"
@@ -23377,6 +23419,9 @@ msgstr "未命名指令碼"
 
 msgid "Untitled workspace"
 msgstr "未命名工作區"
+
+msgid "Untouched — cleanup candidates"
+msgstr "長期未動 — 可清理"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "不可信的佈景主題可能危及你的資料安全。"
@@ -24037,6 +24082,12 @@ msgstr "等待你的輸入"
 
 msgid "Waiting on background work"
 msgstr "正在等待背景工作"
+
+msgid "Waiting on CI"
+msgstr "等待 CI"
+
+msgid "Waiting on your answer"
+msgstr "等待你的回覆"
 
 msgid "Waking up…"
 msgstr "正在喚醒…"

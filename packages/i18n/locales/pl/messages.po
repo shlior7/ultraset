@@ -1330,6 +1330,9 @@ msgstr "Box agenta {name} nie zgłosił, co zrobił w tej turze."
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} nadal używa poprzedniego logowania. Uruchom ponownie, aby użyć nowego."
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, one {# wymaga Twojej uwagi} few {# wymagają Twojej uwagi} many {# wymaga Twojej uwagi} other {# wymaga Twojej uwagi}} · {inFlightCount, plural, one {# w toku} few {# w toku} many {# w toku} other {# w toku}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {Podaj co najmniej jedną osobę lub wybierz {choice}.} sender {Podaj co najmniej jednego nadawcę lub wybierz {choice}.} other {Podaj co najmniej jedną pozycję lub wybierz {choice}.}}"
 
@@ -2496,6 +2499,9 @@ msgstr "Agent"
 msgid "Agent Configs"
 msgstr "Konfiguracje agentów"
 
+msgid "Agent errored"
+msgstr "Agent zakończył się błędem"
+
 msgid "Agent finished"
 msgstr "Agent zakończył"
 
@@ -2540,6 +2546,9 @@ msgstr "ustawienia agenta"
 
 msgid "Agent settings"
 msgstr "Ustawienia agentów"
+
+msgid "Agent still working"
+msgstr "Agent nadal pracuje"
 
 msgid "Agent usage"
 msgstr "Zużycie agentów"
@@ -2684,6 +2693,9 @@ msgstr "Wszystkie kontrole przeszły"
 
 msgid "All checks skipped or cancelled"
 msgstr "Wszystkie kontrole pominięte lub anulowane"
+
+msgid "All clear"
+msgstr "Wszystko ogarnięte"
 
 msgid "All comments"
 msgstr "Wszystkie komentarze"
@@ -3215,6 +3227,9 @@ msgstr "zatwierdził(a)"
 
 msgid "Approved"
 msgstr "Zatwierdzony"
+
+msgid "Approved and green — ready to merge"
+msgstr "Zatwierdzony i na zielono — gotowy do scalenia"
 
 msgid "Approved review"
 msgstr "Przegląd zatwierdzony"
@@ -4843,6 +4858,9 @@ msgstr "Wyczyść terminal"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "Wyczyść filtr, aby zmienić układ paska bocznego"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "Czyści oznaczenia nowości do ostatniej aktywności"
 
 msgid "Clear workspace selection"
 msgstr "Wyczyść zaznaczenie obszarów roboczych"
@@ -7890,6 +7908,9 @@ msgstr "różnice w nowej karcie"
 msgid "Diff opens when the workspace wakes up"
 msgstr "Różnice otworzą się, gdy obszar roboczy się wybudzi"
 
+msgid "Digest"
+msgstr "Podsumowanie"
+
 msgid "Digital Product Designer"
 msgstr "Projektant produktów cyfrowych"
 
@@ -9615,6 +9636,9 @@ msgstr "Dokończ logowanie do {agentLabel} w przeglądarce"
 
 msgid "Finished"
 msgstr "Zakończono"
+
+msgid "Finished — needs your review"
+msgstr "Skończył — wymaga Twojego przeglądu"
 
 msgid "Finished · unread"
 msgstr "Zakończone · nieprzeczytane"
@@ -12594,6 +12618,9 @@ msgstr "Ręczny"
 msgid "Manual order"
 msgstr "Kolejność ręczna"
 
+msgid "Mark all seen"
+msgstr "Oznacz wszystko jako obejrzane"
+
 msgid "Mark as not viewed"
 msgstr "Oznacz jako nieprzejrzany"
 
@@ -13410,6 +13437,9 @@ msgstr "Nowa sesja"
 msgid "New shell"
 msgstr "Nowa powłoka"
 
+msgid "New since you last looked"
+msgstr "Nowe od ostatniego spojrzenia"
+
 msgid "New stars"
 msgstr "Nowe gwiazdki"
 
@@ -13579,6 +13609,9 @@ msgstr "Brak dostępnego agenta do skonfigurowania środowiska"
 
 msgid "No agent is configured on this host"
 msgstr "Na tym hoście nie skonfigurowano żadnego agenta"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "Żaden agent nie utknął, żaden przegląd nie czeka i nic nie świeci na czerwono. Wróć, gdy Twoi agenci popracują."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14446,6 +14479,9 @@ msgstr "Nie ma nic do zrobienia. Dodaj zadanie z menu plus w dowolnym czacie."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Nie ma jeszcze czego otworzyć. Najpierw wyślij wiadomość."
+
+msgid "Nothing waiting on you"
+msgstr "Nic na Ciebie nie czeka"
 
 msgid "Nothing was missed"
 msgstr "Nic nie zostało pominięte"
@@ -23058,6 +23094,9 @@ msgstr "Włącz {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Włącz Design i kliknij fragment strony, który chcesz zmienić."
 
+msgid "Turn on Sentry"
+msgstr "Włącz Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zamieniaj rozmowy na Slacku w zadania, uruchamiaj agentów ze swojego obszaru roboczego i informuj zespół tam, gdzie zaczyna się praca."
 
@@ -23128,6 +23167,9 @@ msgstr "Typografia i zachowanie kursora w panelach terminala V2."
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "Typografia używana w edytorach i widokach różnic V2."
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Nie można sprawdzić aktualizacji. Sprawdź połączenie z internetem."
@@ -23377,6 +23419,9 @@ msgstr "Skrypt bez nazwy"
 
 msgid "Untitled workspace"
 msgstr "Obszar roboczy bez tytułu"
+
+msgid "Untouched — cleanup candidates"
+msgstr "Nietknięte — kandydaci do sprzątnięcia"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "Niezaufane motywy mogą narazić Twoje dane na niebezpieczeństwo."
@@ -24037,6 +24082,12 @@ msgstr "Czeka na Twoją odpowiedź"
 
 msgid "Waiting on background work"
 msgstr "Oczekiwanie na zadania w tle"
+
+msgid "Waiting on CI"
+msgstr "Czeka na CI"
+
+msgid "Waiting on your answer"
+msgstr "Czeka na Twoją odpowiedź"
 
 msgid "Waking up…"
 msgstr "Budzi się…"

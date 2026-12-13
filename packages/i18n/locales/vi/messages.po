@@ -1330,6 +1330,9 @@ msgstr "Box của {name} không báo cáo những gì nó đã làm trong lượ
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} vẫn dùng thông tin đăng nhập trước đây của bạn. Hãy khởi động lại để dùng thông tin mới."
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, other {# cần bạn xử lý}} · {inFlightCount, plural, other {# đang chạy}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {Hãy chỉ định ít nhất một người, hoặc chọn {choice}.} sender {Hãy chỉ định ít nhất một người gửi, hoặc chọn {choice}.} other {Hãy chỉ định ít nhất một mục, hoặc chọn {choice}.}}"
 
@@ -2496,6 +2499,9 @@ msgstr "Agent"
 msgid "Agent Configs"
 msgstr "Cấu hình agent"
 
+msgid "Agent errored"
+msgstr "Agent bị lỗi"
+
 msgid "Agent finished"
 msgstr "Agent đã xong"
 
@@ -2540,6 +2546,9 @@ msgstr "cài đặt agent"
 
 msgid "Agent settings"
 msgstr "Cài đặt agent"
+
+msgid "Agent still working"
+msgstr "Agent vẫn đang làm"
 
 msgid "Agent usage"
 msgstr "Mức sử dụng agent"
@@ -2684,6 +2693,9 @@ msgstr "Tất cả check đã qua"
 
 msgid "All checks skipped or cancelled"
 msgstr "Tất cả check bị bỏ qua hoặc hủy"
+
+msgid "All clear"
+msgstr "Không có gì cần xử lý"
 
 msgid "All comments"
 msgstr "Tất cả bình luận"
@@ -3215,6 +3227,9 @@ msgstr "đã phê duyệt"
 
 msgid "Approved"
 msgstr "Đã duyệt"
+
+msgid "Approved and green — ready to merge"
+msgstr "Đã duyệt và CI xanh — sẵn sàng merge"
 
 msgid "Approved review"
 msgstr "Review đã duyệt"
@@ -4843,6 +4858,9 @@ msgstr "Xóa terminal"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "Xóa bộ lọc để sắp xếp lại thanh bên"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "Xóa dấu mới cho đến hoạt động gần nhất"
 
 msgid "Clear workspace selection"
 msgstr "Bỏ chọn workspace"
@@ -7890,6 +7908,9 @@ msgstr "diff ở tab mới"
 msgid "Diff opens when the workspace wakes up"
 msgstr "Diff sẽ mở khi workspace thức dậy"
 
+msgid "Digest"
+msgstr "Tổng hợp"
+
 msgid "Digital Product Designer"
 msgstr "Nhà thiết kế sản phẩm số"
 
@@ -9615,6 +9636,9 @@ msgstr "Hoàn tất đăng nhập {agentLabel} trong trình duyệt"
 
 msgid "Finished"
 msgstr "Đã xong"
+
+msgid "Finished — needs your review"
+msgstr "Đã xong — cần bạn review"
 
 msgid "Finished · unread"
 msgstr "Đã xong · chưa đọc"
@@ -12594,6 +12618,9 @@ msgstr "Thủ công"
 msgid "Manual order"
 msgstr "Thứ tự thủ công"
 
+msgid "Mark all seen"
+msgstr "Đánh dấu tất cả đã xem"
+
 msgid "Mark as not viewed"
 msgstr "Đánh dấu chưa xem"
 
@@ -13410,6 +13437,9 @@ msgstr "Phiên mới"
 msgid "New shell"
 msgstr "Shell mới"
 
+msgid "New since you last looked"
+msgstr "Mới từ lần bạn xem trước"
+
 msgid "New stars"
 msgstr "Star mới"
 
@@ -13579,6 +13609,9 @@ msgstr "Không có agent nào để thiết lập environment"
 
 msgid "No agent is configured on this host"
 msgstr "Không có tác nhân nào được cấu hình trên máy chủ này"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "Không có agent nào kẹt, không có review nào chờ và không có gì đỏ. Quay lại sau khi các agent của bạn chạy xong."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14446,6 +14479,9 @@ msgstr "Không có việc gì cần làm. Thêm nhiệm vụ từ menu dấu c�
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Chưa có gì để mở. Hãy gửi tin nhắn trước."
+
+msgid "Nothing waiting on you"
+msgstr "Không có gì chờ bạn"
 
 msgid "Nothing was missed"
 msgstr "Không có lần chạy nào bị bỏ lỡ"
@@ -23058,6 +23094,9 @@ msgstr "Bật {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Bật Thiết kế và nhấp vào phần của trang mà bạn muốn thay đổi."
 
+msgid "Turn on Sentry"
+msgstr "Bật Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Biến hội thoại Slack thành tác vụ, chạy agent từ workspace của bạn và giữ đồng đội nắm thông tin ngay nơi công việc bắt đầu."
 
@@ -23128,6 +23167,9 @@ msgstr "Kiểu chữ và hành vi con trỏ dùng trong khung terminal V2."
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "Kiểu chữ dùng trong trình soạn thảo và khung diff V2."
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Không thể kiểm tra cập nhật. Vui lòng kiểm tra kết nối internet."
@@ -23377,6 +23419,9 @@ msgstr "Script chưa đặt tên"
 
 msgid "Untitled workspace"
 msgstr "Workspace không tên"
+
+msgid "Untouched — cleanup candidates"
+msgstr "Không động đến — ứng viên dọn dẹp"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "Giao diện không đáng tin cậy có thể gây rủi ro cho dữ liệu của bạn."
@@ -24037,6 +24082,12 @@ msgstr "Đang chờ bạn phản hồi"
 
 msgid "Waiting on background work"
 msgstr "Đang chờ tác vụ nền"
+
+msgid "Waiting on CI"
+msgstr "Đang chờ CI"
+
+msgid "Waiting on your answer"
+msgstr "Đang chờ bạn trả lời"
 
 msgid "Waking up…"
 msgstr "Đang thức dậy…"

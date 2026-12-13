@@ -1324,6 +1324,9 @@ msgstr "Бокс {name} не повідомив, що він зробив за �
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} досі використовує ваш попередній вхід. Перезапустіть, щоб використати новий."
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, one {# потребує вашої уваги} few {# потребують вашої уваги} many {# потребують вашої уваги} other {# потребують вашої уваги}} · {inFlightCount, plural, one {# у роботі} few {# у роботі} many {# у роботі} other {# у роботі}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {Укажіть принаймні одну людину або виберіть {choice}.} sender {Укажіть принаймні одного відправника або виберіть {choice}.} other {Укажіть принаймні одне значення або виберіть {choice}.}}"
 
@@ -2490,6 +2493,9 @@ msgstr "Агент"
 msgid "Agent Configs"
 msgstr "Конфігурації агентів"
 
+msgid "Agent errored"
+msgstr "Агент завершився з помилкою"
+
 msgid "Agent finished"
 msgstr "Агент завершив роботу"
 
@@ -2534,6 +2540,9 @@ msgstr "налаштування агента"
 
 msgid "Agent settings"
 msgstr "Налаштування агентів"
+
+msgid "Agent still working"
+msgstr "Агент ще працює"
 
 msgid "Agent usage"
 msgstr "Використання агентів"
@@ -2678,6 +2687,9 @@ msgstr "Усі перевірки пройдено"
 
 msgid "All checks skipped or cancelled"
 msgstr "Усі перевірки пропущено або скасовано"
+
+msgid "All clear"
+msgstr "Усе гаразд"
 
 msgid "All comments"
 msgstr "Усі коментарі"
@@ -3209,6 +3221,9 @@ msgstr "схвалив(-ла)"
 
 msgid "Approved"
 msgstr "Схвалено"
+
+msgid "Approved and green — ready to merge"
+msgstr "Схвалено, перевірки зелені — готово до злиття"
 
 msgid "Approved review"
 msgstr "Схвалене рев'ю"
@@ -4837,6 +4852,9 @@ msgstr "Очистити термінал"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "Скиньте фільтр, щоб змінити порядок у бічній панелі"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "Прибрати нові позначки до останньої активності"
 
 msgid "Clear workspace selection"
 msgstr "Скасувати вибір робочого простору"
@@ -7884,6 +7902,9 @@ msgstr "diff у новій вкладці"
 msgid "Diff opens when the workspace wakes up"
 msgstr "Diff відкриється, коли робочий простір прокинеться"
 
+msgid "Digest"
+msgstr "Огляд"
+
 msgid "Digital Product Designer"
 msgstr "Дизайнер цифрових продуктів"
 
@@ -9609,6 +9630,9 @@ msgstr "Завершіть вхід у {agentLabel} у браузері"
 
 msgid "Finished"
 msgstr "Завершено"
+
+msgid "Finished — needs your review"
+msgstr "Завершено — потрібен ваш перегляд"
 
 msgid "Finished · unread"
 msgstr "Завершено · не прочитано"
@@ -12588,6 +12612,9 @@ msgstr "Вручну"
 msgid "Manual order"
 msgstr "Порядок вручну"
 
+msgid "Mark all seen"
+msgstr "Позначити все переглянутим"
+
 msgid "Mark as not viewed"
 msgstr "Позначити як непереглянуте"
 
@@ -13404,6 +13431,9 @@ msgstr "Новий сеанс"
 msgid "New shell"
 msgstr "Нова оболонка"
 
+msgid "New since you last looked"
+msgstr "Нове з вашого останнього перегляду"
+
 msgid "New stars"
 msgstr "Нові зірки"
 
@@ -13573,6 +13603,9 @@ msgstr "Немає агента, який може налаштувати сер
 
 msgid "No agent is configured on this host"
 msgstr "На цьому хості не налаштовано жодного агента"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "Жоден агент не застряг, жоден перегляд не чекає, і нічого не стало червоним. Поверніться, коли ваші агенти попрацюють."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14440,6 +14473,9 @@ msgstr "Робити нічого. Додайте завдання з меню �
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Поки що нічого відкривати. Спершу надішліть повідомлення."
+
+msgid "Nothing waiting on you"
+msgstr "Ніщо не чекає на вас"
 
 msgid "Nothing was missed"
 msgstr "Нічого не пропущено"
@@ -23052,6 +23088,9 @@ msgstr "Увімкнути {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Увімкніть «Дизайн» і клацніть ту частину сторінки, яку хочете змінити."
 
+msgid "Turn on Sentry"
+msgstr "Увімкнути Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Перетворюйте розмови в Slack на завдання, запускайте агентів зі свого робочого простору й тримайте колег у курсі там, де починається робота."
 
@@ -23122,6 +23161,9 @@ msgstr "Типографіка й поведінка курсора в пане�
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "Типографіка в редакторах і переглядах diff V2."
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Не вдалося перевірити оновлення. Перевірте підключення до інтернету."
@@ -23371,6 +23413,9 @@ msgstr "Скрипт без назви"
 
 msgid "Untitled workspace"
 msgstr "Робочий простір без назви"
+
+msgid "Untouched — cleanup candidates"
+msgstr "Неторкані — кандидати на очищення"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "Теми з ненадійних джерел можуть поставити ваші дані під загрозу."
@@ -24031,6 +24076,12 @@ msgstr "Чекає на вашу відповідь"
 
 msgid "Waiting on background work"
 msgstr "Очікування фонових завдань"
+
+msgid "Waiting on CI"
+msgstr "Очікує на CI"
+
+msgid "Waiting on your answer"
+msgstr "Очікує на вашу відповідь"
 
 msgid "Waking up…"
 msgstr "Прокидається…"

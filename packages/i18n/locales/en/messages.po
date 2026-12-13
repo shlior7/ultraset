@@ -1330,6 +1330,9 @@ msgstr "{name}'s box didn't report what it did in this turn."
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} still uses your previous sign-in. Restart to use the new one."
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 
@@ -2496,6 +2499,9 @@ msgstr "Agent"
 msgid "Agent Configs"
 msgstr "Agent Configs"
 
+msgid "Agent errored"
+msgstr "Agent errored"
+
 msgid "Agent finished"
 msgstr "Agent finished"
 
@@ -2540,6 +2546,9 @@ msgstr "agent settings"
 
 msgid "Agent settings"
 msgstr "Agent settings"
+
+msgid "Agent still working"
+msgstr "Agent still working"
 
 msgid "Agent usage"
 msgstr "Agent usage"
@@ -2684,6 +2693,9 @@ msgstr "All Checks Passed"
 
 msgid "All checks skipped or cancelled"
 msgstr "All checks skipped or cancelled"
+
+msgid "All clear"
+msgstr "All clear"
 
 msgid "All comments"
 msgstr "All comments"
@@ -3215,6 +3227,9 @@ msgstr "approved"
 
 msgid "Approved"
 msgstr "Approved"
+
+msgid "Approved and green — ready to merge"
+msgstr "Approved and green — ready to merge"
 
 msgid "Approved review"
 msgstr "Approved review"
@@ -4843,6 +4858,9 @@ msgstr "Clear Terminal"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "Clear the filter to rearrange the sidebar"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "Clear the new markers up to the latest activity"
 
 msgid "Clear workspace selection"
 msgstr "Clear workspace selection"
@@ -7890,6 +7908,9 @@ msgstr "diff in new tab"
 msgid "Diff opens when the workspace wakes up"
 msgstr "Diff opens when the workspace wakes up"
 
+msgid "Digest"
+msgstr "Digest"
+
 msgid "Digital Product Designer"
 msgstr "Digital Product Designer"
 
@@ -9615,6 +9636,9 @@ msgstr "Finish signing in to {agentLabel} in your browser"
 
 msgid "Finished"
 msgstr "Finished"
+
+msgid "Finished — needs your review"
+msgstr "Finished — needs your review"
 
 msgid "Finished · unread"
 msgstr "Finished · unread"
@@ -12594,6 +12618,9 @@ msgstr "Manual"
 msgid "Manual order"
 msgstr "Manual order"
 
+msgid "Mark all seen"
+msgstr "Mark all seen"
+
 msgid "Mark as not viewed"
 msgstr "Mark as not viewed"
 
@@ -13410,6 +13437,9 @@ msgstr "New session"
 msgid "New shell"
 msgstr "New shell"
 
+msgid "New since you last looked"
+msgstr "New since you last looked"
+
 msgid "New stars"
 msgstr "New stars"
 
@@ -13579,6 +13609,9 @@ msgstr "No agent is available to set up the environment"
 
 msgid "No agent is configured on this host"
 msgstr "No agent is configured on this host"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14446,6 +14479,9 @@ msgstr "Nothing to do. Add a task from any chat's plus menu."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Nothing to open yet. Send a message first."
+
+msgid "Nothing waiting on you"
+msgstr "Nothing waiting on you"
 
 msgid "Nothing was missed"
 msgstr "Nothing was missed"
@@ -23058,6 +23094,9 @@ msgstr "Turn on {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Turn on Design and click the part of the page you want to change."
 
+msgid "Turn on Sentry"
+msgstr "Turn on Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 
@@ -23128,6 +23167,9 @@ msgstr "Typography and cursor behavior used in V2 terminal panels."
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "Typography used in V2 editors and diff views."
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Unable to check for updates. Please check your internet connection."
@@ -23377,6 +23419,9 @@ msgstr "Untitled script"
 
 msgid "Untitled workspace"
 msgstr "Untitled workspace"
+
+msgid "Untouched — cleanup candidates"
+msgstr "Untouched — cleanup candidates"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "Untrusted themes may put your data at risk."
@@ -24037,6 +24082,12 @@ msgstr "Waiting for your input"
 
 msgid "Waiting on background work"
 msgstr "Waiting on background work"
+
+msgid "Waiting on CI"
+msgstr "Waiting on CI"
+
+msgid "Waiting on your answer"
+msgstr "Waiting on your answer"
 
 msgid "Waking up…"
 msgstr "Waking up…"

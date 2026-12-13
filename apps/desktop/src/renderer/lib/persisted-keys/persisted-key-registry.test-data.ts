@@ -178,6 +178,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["pull-requests-split-view-state"],
 	],
 	[
+		"src/renderer/routes/_authenticated/_dashboard/digest/stores/digestSeenStore/digestSeenStore.ts",
+		["digest-seen-v1"],
+	],
+	[
 		"src/renderer/routes/_authenticated/_dashboard/chats/$chatId/components/TaskPanel/stores/taskPanelWidthStore/taskPanelWidthStore.ts",
 		["chat-task-panel-width"],
 	],

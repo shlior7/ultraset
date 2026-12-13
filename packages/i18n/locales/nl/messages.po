@@ -1330,6 +1330,9 @@ msgstr "De box van {name} heeft niet gemeld wat er in deze beurt is gedaan."
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} gebruikt nog je vorige aanmelding. Herstart om de nieuwe te gebruiken."
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, one {# wacht op jou} other {# wachten op jou}} · {inFlightCount, plural, one {# loopt} other {# lopen}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {Geef minstens één persoon op, of kies {choice}.} sender {Geef minstens één afzender op, of kies {choice}.} other {Geef minstens één item op, of kies {choice}.}}"
 
@@ -2496,6 +2499,9 @@ msgstr "Agent"
 msgid "Agent Configs"
 msgstr "Agentconfiguraties"
 
+msgid "Agent errored"
+msgstr "Agent liep vast met een fout"
+
 msgid "Agent finished"
 msgstr "Agent klaar"
 
@@ -2540,6 +2546,9 @@ msgstr "agentinstellingen"
 
 msgid "Agent settings"
 msgstr "Agentinstellingen"
+
+msgid "Agent still working"
+msgstr "Agent is nog bezig"
 
 msgid "Agent usage"
 msgstr "Agentgebruik"
@@ -2684,6 +2693,9 @@ msgstr "Alle checks geslaagd"
 
 msgid "All checks skipped or cancelled"
 msgstr "Alle checks overgeslagen of geannuleerd"
+
+msgid "All clear"
+msgstr "Alles opgeruimd"
 
 msgid "All comments"
 msgstr "Alle opmerkingen"
@@ -3215,6 +3227,9 @@ msgstr "heeft goedgekeurd"
 
 msgid "Approved"
 msgstr "Goedgekeurd"
+
+msgid "Approved and green — ready to merge"
+msgstr "Goedgekeurd en groen — klaar om te mergen"
 
 msgid "Approved review"
 msgstr "Goedgekeurde review"
@@ -4843,6 +4858,9 @@ msgstr "Terminal wissen"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "Wis het filter om de zijbalk te herschikken"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "Wist de nieuw-markeringen tot de laatste activiteit"
 
 msgid "Clear workspace selection"
 msgstr "Werkruimteselectie wissen"
@@ -7890,6 +7908,9 @@ msgstr "diff in nieuw tabblad"
 msgid "Diff opens when the workspace wakes up"
 msgstr "Diff opent zodra de werkruimte gewekt is"
 
+msgid "Digest"
+msgstr "Overzicht"
+
 msgid "Digital Product Designer"
 msgstr "Ontwerper van digitale producten"
 
@@ -9615,6 +9636,9 @@ msgstr "Rond het inloggen bij {agentLabel} af in je browser"
 
 msgid "Finished"
 msgstr "Voltooid"
+
+msgid "Finished — needs your review"
+msgstr "Klaar — jouw review nodig"
 
 msgid "Finished · unread"
 msgstr "Klaar · ongelezen"
@@ -12594,6 +12618,9 @@ msgstr "Handmatig"
 msgid "Manual order"
 msgstr "Handmatige volgorde"
 
+msgid "Mark all seen"
+msgstr "Alles als gezien markeren"
+
 msgid "Mark as not viewed"
 msgstr "Markeren als niet bekeken"
 
@@ -13410,6 +13437,9 @@ msgstr "Nieuwe sessie"
 msgid "New shell"
 msgstr "Nieuwe shell"
 
+msgid "New since you last looked"
+msgstr "Nieuw sinds je laatste blik"
+
 msgid "New stars"
 msgstr "Nieuwe sterren"
 
@@ -13579,6 +13609,9 @@ msgstr "Er is geen agent beschikbaar om de omgeving in te richten"
 
 msgid "No agent is configured on this host"
 msgstr "Er is geen agent geconfigureerd op deze host"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "Geen agent zit vast, geen review wacht en niets staat op rood. Kom terug nadat je agents hebben gedraaid."
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14446,6 +14479,9 @@ msgstr "Niets te doen. Voeg een taak toe via het plusmenu van een chat."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Nog niets om te openen. Stuur eerst een bericht."
+
+msgid "Nothing waiting on you"
+msgstr "Er wacht niets op jou"
 
 msgid "Nothing was missed"
 msgstr "Er is niets gemist"
@@ -23058,6 +23094,9 @@ msgstr "{displayName} aanzetten"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zet Design aan en klik op het deel van de pagina dat je wilt wijzigen."
 
+msgid "Turn on Sentry"
+msgstr "Sentry inschakelen"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
 
@@ -23128,6 +23167,9 @@ msgstr "Typografie en cursorgedrag in V2-terminalpanelen."
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "Typografie in V2-editors en diff-weergaven."
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Kan niet op updates controleren. Controleer je internetverbinding."
@@ -23377,6 +23419,9 @@ msgstr "Naamloos script"
 
 msgid "Untitled workspace"
 msgstr "Naamloze werkruimte"
+
+msgid "Untouched — cleanup candidates"
+msgstr "Onaangeroerd — kandidaten om op te ruimen"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "Onbetrouwbare thema’s kunnen je gegevens in gevaar brengen."
@@ -24037,6 +24082,12 @@ msgstr "Wacht op je invoer"
 
 msgid "Waiting on background work"
 msgstr "Wacht op achtergrondwerk"
+
+msgid "Waiting on CI"
+msgstr "Wacht op CI"
+
+msgid "Waiting on your answer"
+msgstr "Wacht op jouw antwoord"
 
 msgid "Waking up…"
 msgstr "Wordt wakker…"

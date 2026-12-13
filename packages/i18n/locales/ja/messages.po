@@ -1330,6 +1330,9 @@ msgstr "{name} のボックスはこのターンで行ったことを報告し�
 msgid "{names} still uses your previous sign-in. Restart to use the new one."
 msgstr "{names} は以前のサインインを使用したままです。新しいサインインを使うには再起動してください。"
 
+msgid "{needsYouCount, plural, one {# needs you} other {# need you}} · {inFlightCount, plural, one {# in flight} other {# in flight}}"
+msgstr "{needsYouCount, plural, other {#件が対応待ち}} · {inFlightCount, plural, other {#件が実行中}}"
+
 msgid "{noun, select, person {Specify at least one person, or choose {choice}.} sender {Specify at least one sender, or choose {choice}.} other {Specify at least one entry, or choose {choice}.}}"
 msgstr "{noun, select, person {人を1人以上指定するか、{choice}を選択してください。} sender {送信者を1人以上指定するか、{choice}を選択してください。} other {項目を1つ以上指定するか、{choice}を選択してください。}}"
 
@@ -2496,6 +2499,9 @@ msgstr "エージェント"
 msgid "Agent Configs"
 msgstr "エージェント設定"
 
+msgid "Agent errored"
+msgstr "エージェントがエラーで停止しました"
+
 msgid "Agent finished"
 msgstr "エージェントが完了しました"
 
@@ -2540,6 +2546,9 @@ msgstr "エージェント設定"
 
 msgid "Agent settings"
 msgstr "エージェント設定"
+
+msgid "Agent still working"
+msgstr "エージェントは作業中"
 
 msgid "Agent usage"
 msgstr "エージェントの使用量"
@@ -2684,6 +2693,9 @@ msgstr "すべてのチェックが成功"
 
 msgid "All checks skipped or cancelled"
 msgstr "すべてのチェックがスキップまたはキャンセルされました"
+
+msgid "All clear"
+msgstr "すべて対応済み"
 
 msgid "All comments"
 msgstr "すべてのコメント"
@@ -3215,6 +3227,9 @@ msgstr "が承認しました"
 
 msgid "Approved"
 msgstr "承認"
+
+msgid "Approved and green — ready to merge"
+msgstr "承認済み・CIグリーン — マージ可能"
 
 msgid "Approved review"
 msgstr "承認済みレビュー"
@@ -4843,6 +4858,9 @@ msgstr "ターミナルをクリア"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "サイドバーを並べ替えるにはフィルターをクリアしてください"
+
+msgid "Clear the new markers up to the latest activity"
+msgstr "最新のアクティビティまでの新着マークを消します"
 
 msgid "Clear workspace selection"
 msgstr "ワークスペースの選択を解除"
@@ -7890,6 +7908,9 @@ msgstr "新しいタブで差分"
 msgid "Diff opens when the workspace wakes up"
 msgstr "ワークスペースが起動すると差分が開きます"
 
+msgid "Digest"
+msgstr "ダイジェスト"
+
 msgid "Digital Product Designer"
 msgstr "デジタルプロダクトデザイナー"
 
@@ -9615,6 +9636,9 @@ msgstr "ブラウザで {agentLabel} へのサインインを完了してくだ�
 
 msgid "Finished"
 msgstr "完了"
+
+msgid "Finished — needs your review"
+msgstr "完了 — レビューが必要"
 
 msgid "Finished · unread"
 msgstr "完了 · 未読"
@@ -12594,6 +12618,9 @@ msgstr "手作業"
 msgid "Manual order"
 msgstr "手動順"
 
+msgid "Mark all seen"
+msgstr "すべて既読にする"
+
 msgid "Mark as not viewed"
 msgstr "未確認にする"
 
@@ -13410,6 +13437,9 @@ msgstr "新規セッション"
 msgid "New shell"
 msgstr "新しいシェル"
 
+msgid "New since you last looked"
+msgstr "前回確認以降の新着"
+
 msgid "New stars"
 msgstr "新規スター"
 
@@ -13579,6 +13609,9 @@ msgstr "環境をセットアップできるエージェントがありません
 
 msgid "No agent is configured on this host"
 msgstr "このホストにはエージェントが設定されていません"
+
+msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
+msgstr "停止しているエージェントも、待機中のレビューも、失敗したチェックもありません。エージェントの実行後にまた確認してください。"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -14446,6 +14479,9 @@ msgstr "やることはありません。任意のチャットのプラスメニ
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "まだ開く内容がありません。先にメッセージを送信してください。"
+
+msgid "Nothing waiting on you"
+msgstr "対応待ちはありません"
 
 msgid "Nothing was missed"
 msgstr "未実行はありません"
@@ -23058,6 +23094,9 @@ msgstr "{displayName} をオンにする"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "デザインをオンにして、変更したいページの部分をクリックします。"
 
+msgid "Turn on Sentry"
+msgstr "Sentry をオンにする"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
 
@@ -23128,6 +23167,9 @@ msgstr "V2ターミナルパネルで使用するタイポグラフィとカー�
 
 msgid "Typography used in V2 editors and diff views."
 msgstr "V2エディタと差分ビューで使用するタイポグラフィ。"
+
+msgid "Ultraset"
+msgstr "Ultraset"
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "アップデートを確認できません。インターネット接続を確認してください。"
@@ -23377,6 +23419,9 @@ msgstr "無題のスクリプト"
 
 msgid "Untitled workspace"
 msgstr "無題のワークスペース"
+
+msgid "Untouched — cleanup candidates"
+msgstr "長期間未使用 — 整理の候補"
 
 msgid "Untrusted themes may put your data at risk."
 msgstr "信頼できないテーマは、データを危険にさらすおそれがあります。"
@@ -24037,6 +24082,12 @@ msgstr "入力を待っています"
 
 msgid "Waiting on background work"
 msgstr "バックグラウンド処理を待っています"
+
+msgid "Waiting on CI"
+msgstr "CI待ち"
+
+msgid "Waiting on your answer"
+msgstr "あなたの応答待ち"
 
 msgid "Waking up…"
 msgstr "起動中…"

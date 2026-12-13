@@ -14,6 +14,7 @@ import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
 import {
 	LuClock,
 	LuFileText,
+	LuInbox,
 	LuPlus,
 	LuPuzzle,
 	LuSearch,
@@ -155,6 +156,30 @@ export function DashboardSidebarHeader({
 						</TooltipTrigger>
 						<TooltipContent side="right">
 							<Trans>Workspaces</Trans>
+						</TooltipContent>
+					</Tooltip>
+
+					<Tooltip delayDuration={300}>
+						<TooltipTrigger asChild>
+							<button
+								type="button"
+								onClick={navigation.openDigest}
+								aria-label={t({
+									message: "Digest",
+								})}
+								aria-current={navigation.isDigestOpen ? "page" : undefined}
+								className={cn(
+									"flex size-7 items-center justify-center rounded-md transition-colors",
+									navigation.isDigestOpen
+										? "bg-fill-selected text-muted-foreground"
+										: "text-muted-foreground hover:bg-fill-hover",
+								)}
+							>
+								<LuInbox className="size-3.5" strokeWidth={1.5} />
+							</button>
+						</TooltipTrigger>
+						<TooltipContent side="right">
+							<Trans>Digest</Trans>
 						</TooltipContent>
 					</Tooltip>
 
@@ -400,6 +425,26 @@ export function DashboardSidebarHeader({
 				/>
 				<span {...recordingUnmaskProps} className="flex-1 text-left">
 					<Trans>Workspaces</Trans>
+				</span>
+			</button>
+
+			<button
+				type="button"
+				onClick={navigation.openDigest}
+				aria-label={t({
+					message: "Digest",
+				})}
+				aria-current={navigation.isDigestOpen ? "page" : undefined}
+				className={cn(
+					"flex h-7 w-full items-center gap-2 rounded-md px-2 text-[13px] font-medium transition-colors",
+					navigation.isDigestOpen
+						? "bg-fill-selected text-foreground"
+						: "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
+				)}
+			>
+				<LuInbox className="size-4 shrink-0 text-muted-foreground" />
+				<span {...recordingUnmaskProps} className="flex-1 text-left">
+					<Trans>Digest</Trans>
 				</span>
 			</button>
 
