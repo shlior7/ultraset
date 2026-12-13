@@ -5622,6 +5622,9 @@ msgstr "본인 계정으로 풀 리퀘스트를 처리하려면 설정에서 Git
 msgid "Connect GitHub to continue"
 msgstr "계속하려면 GitHub를 연결하세요"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "GitHub를 연결하면 GitHub 이슈를 보고 작업을 시작할 수 있습니다."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "본인 계정으로 리뷰 댓글을 보려면 GitHub를 연결하세요."
 
@@ -5633,6 +5636,9 @@ msgstr "Google 연결"
 
 msgid "Connect Linear"
 msgstr "Linear 연결"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Linear를 연결하면 Linear 워크스페이스에서 작업을 추적할 수 있습니다."
 
 msgid "Connect Microsoft Teams"
 msgstr "Microsoft Teams 연결"

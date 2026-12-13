@@ -5622,6 +5622,9 @@ msgstr "Połącz GitHub w Ustawieniach, aby wykonywać działania dotyczące pul
 msgid "Connect GitHub to continue"
 msgstr "Połącz GitHub, aby kontynuować"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Połącz GitHub, aby widzieć zgłoszenia GitHub i zacząć nad nimi pracę."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Połącz GitHub, aby widzieć komentarze z przeglądu z Twojego konta."
 
@@ -5633,6 +5636,9 @@ msgstr "Połącz Google"
 
 msgid "Connect Linear"
 msgstr "Połącz Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Połącz Linear, aby śledzić zadania w swoim obszarze roboczym Linear."
 
 msgid "Connect Microsoft Teams"
 msgstr "Połącz Microsoft Teams"

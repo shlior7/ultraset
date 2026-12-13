@@ -5622,6 +5622,9 @@ msgstr "Hubungkan GitHub di Pengaturan untuk bertindak pada pull request atas na
 msgid "Connect GitHub to continue"
 msgstr "Hubungkan GitHub untuk melanjutkan"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Hubungkan GitHub untuk melihat dan mulai mengerjakan issue GitHub."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Hubungkan GitHub untuk melihat komentar review atas nama Anda sendiri."
 
@@ -5633,6 +5636,9 @@ msgstr "Hubungkan Google"
 
 msgid "Connect Linear"
 msgstr "Hubungkan Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Hubungkan Linear untuk melacak tugas di workspace Linear Anda."
 
 msgid "Connect Microsoft Teams"
 msgstr "Hubungkan Microsoft Teams"

@@ -18,6 +18,7 @@ import { OpenClosedFilter } from "renderer/routes/_authenticated/_dashboard/comp
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { ProjectFilter } from "renderer/routes/_authenticated/_dashboard/components/ProjectFilter";
 import { WorkItemsSearch } from "renderer/routes/_authenticated/_dashboard/components/WorkItemsSearch";
+import { TaskTrackerSelect } from "renderer/routes/_authenticated/components/TaskTrackerSelect";
 import type { ViewMode } from "../../../../stores/tasks-filter-state";
 import { RunInWorkspacePopover } from "../../../RunInWorkspacePopover";
 import type { TaskWithStatus } from "../../hooks/useTasksData";
@@ -252,6 +253,10 @@ export function TasksTopBar({
 					<div className="flex shrink-0 items-center gap-2">
 						{showViewControls && (
 							<>
+								<TaskTrackerSelect
+									triggerClassName="h-8 w-28 text-xs"
+									ariaLabel={t({ message: "Track tasks in" })}
+								/>
 								<Button
 									variant="outline"
 									size="sm"

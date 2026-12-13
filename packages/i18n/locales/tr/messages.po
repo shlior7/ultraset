@@ -5622,6 +5622,9 @@ msgstr "Pull request'lerde kendi adınıza işlem yapmak için Ayarlar'dan GitHu
 msgid "Connect GitHub to continue"
 msgstr "Devam etmek için GitHub'ı bağlayın"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "GitHub issue'larını görmek ve üzerinde çalışmaya başlamak için GitHub'ı bağlayın."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "İnceleme yorumlarını kendi adınıza görmek için GitHub'ı bağlayın."
 
@@ -5633,6 +5636,9 @@ msgstr "Google'ı bağla"
 
 msgid "Connect Linear"
 msgstr "Linear'ı bağla"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Görevleri Linear çalışma alanınızda takip etmek için Linear'ı bağlayın."
 
 msgid "Connect Microsoft Teams"
 msgstr "Microsoft Teams'i bağla"

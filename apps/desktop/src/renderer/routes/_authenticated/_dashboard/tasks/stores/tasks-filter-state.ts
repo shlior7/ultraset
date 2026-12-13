@@ -8,6 +8,7 @@ import { persist } from "zustand/middleware";
 
 export type ViewMode = "table" | "board";
 export type TypeTab = "tasks" | "linear" | "issues";
+export type IntegrationSuggestion = "linear" | "github";
 export type FilterTab =
 	| "all"
 	| "active"
@@ -42,6 +43,7 @@ interface TasksFilterState {
 	linearTeamFilter: string | null;
 	linearAssigneeFilter: string | null;
 	includeClosedIssues: boolean;
+	dismissedIntegrationSuggestions: IntegrationSuggestion[];
 	setTab: (tab: FilterTab) => void;
 	setAssignee: (assignee: string | null) => void;
 	setLabel: (label: string | null) => void;
@@ -52,6 +54,7 @@ interface TasksFilterState {
 	setLinearTeamFilter: (linearTeamFilter: string | null) => void;
 	setLinearAssigneeFilter: (linearAssigneeFilter: string | null) => void;
 	setIncludeClosedIssues: (includeClosedIssues: boolean) => void;
+	dismissIntegrationSuggestion: (suggestion: IntegrationSuggestion) => void;
 }
 
 type PersistedTasksFilterState = Pick<
@@ -63,6 +66,7 @@ type PersistedTasksFilterState = Pick<
 	| "linearTeamFilter"
 	| "linearAssigneeFilter"
 	| "includeClosedIssues"
+	| "dismissedIntegrationSuggestions"
 >;
 
 export function migrateTasksFilterState(
@@ -92,6 +96,15 @@ export function migrateTasksFilterState(
 			typeof state.linearAssigneeFilter === "string"
 				? state.linearAssigneeFilter
 				: null,
+		dismissedIntegrationSuggestions: Array.isArray(
+			state.dismissedIntegrationSuggestions,
+		)
+			? (["linear", "github"] as const).filter((suggestion) =>
+					(state.dismissedIntegrationSuggestions as unknown[]).includes(
+						suggestion,
+					),
+				)
+			: [],
 	};
 }
 
@@ -108,6 +121,7 @@ export const useTasksFilterStore = create<TasksFilterState>()(
 			linearTeamFilter: null,
 			linearAssigneeFilter: null,
 			includeClosedIssues: false,
+			dismissedIntegrationSuggestions: [],
 			setTab: (tab) => set({ tab }),
 			setAssignee: (assignee) => set({ assignee }),
 			setLabel: (label) => set({ label }),
@@ -128,6 +142,17 @@ export const useTasksFilterStore = create<TasksFilterState>()(
 				set({ linearAssigneeFilter }),
 			setIncludeClosedIssues: (includeClosedIssues) =>
 				set({ includeClosedIssues }),
+			dismissIntegrationSuggestion: (suggestion) =>
+				set((state) =>
+					state.dismissedIntegrationSuggestions.includes(suggestion)
+						? state
+						: {
+								dismissedIntegrationSuggestions: [
+									...state.dismissedIntegrationSuggestions,
+									suggestion,
+								],
+							},
+				),
 		}),
 		{
 			name: "tasks-filter-state",
@@ -141,6 +166,7 @@ export const useTasksFilterStore = create<TasksFilterState>()(
 				typeTab: state.typeTab,
 				viewMode: state.viewMode,
 				includeClosedIssues: state.includeClosedIssues,
+				dismissedIntegrationSuggestions: state.dismissedIntegrationSuggestions,
 			}),
 		},
 	),

@@ -5616,6 +5616,9 @@ msgstr "Підключіть GitHub у налаштуваннях, щоб пра
 msgid "Connect GitHub to continue"
 msgstr "Підключіть GitHub, щоб продовжити"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Підключіть GitHub, щоб бачити задачі GitHub і починати роботу над ними."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Підключіть GitHub, щоб бачити коментарі рев'ю від власного імені."
 
@@ -5627,6 +5630,9 @@ msgstr "Підключити Google"
 
 msgid "Connect Linear"
 msgstr "Підключити Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Підключіть Linear, щоб вести задачі у своєму робочому просторі Linear."
 
 msgid "Connect Microsoft Teams"
 msgstr "Підключити Microsoft Teams"

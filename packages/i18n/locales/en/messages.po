@@ -5622,6 +5622,9 @@ msgstr "Connect GitHub in Settings to act on pull requests as yourself"
 msgid "Connect GitHub to continue"
 msgstr "Connect GitHub to continue"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Connect GitHub to see and start work on GitHub issues."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Connect GitHub to see review comments as yourself."
 
@@ -5633,6 +5636,9 @@ msgstr "Connect Google"
 
 msgid "Connect Linear"
 msgstr "Connect Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Connect Linear to track tasks in your Linear workspace."
 
 msgid "Connect Microsoft Teams"
 msgstr "Connect Microsoft Teams"

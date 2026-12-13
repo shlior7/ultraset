@@ -21,6 +21,7 @@ import {
 	GitHubIssuesContent,
 	type SelectedIssue,
 } from "./components/GitHubIssuesContent";
+import { IntegrationSuggestions } from "./components/IntegrationSuggestions";
 import { LinearIssuesContent } from "./components/LinearIssuesContent";
 import { TableContent } from "./components/TableContent";
 import {
@@ -371,6 +372,8 @@ export function TasksView({
 				includeClosedIssues={includeClosedIssues}
 				onIncludeClosedIssuesChange={handleIncludeClosedIssuesChange}
 			/>
+
+			<IntegrationSuggestions />
 
 			<div className="flex-1 flex flex-col min-h-0 min-w-0 overflow-hidden">
 				{showTasks &&

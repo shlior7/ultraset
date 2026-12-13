@@ -5622,6 +5622,9 @@ msgstr "Collega GitHub nelle Impostazioni per agire sulle pull request a tuo nom
 msgid "Connect GitHub to continue"
 msgstr "Collega GitHub per continuare"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Collega GitHub per vedere le issue di GitHub e iniziare a lavorarci."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Collega GitHub per vedere i commenti di revisione a tuo nome."
 
@@ -5633,6 +5636,9 @@ msgstr "Collega Google"
 
 msgid "Connect Linear"
 msgstr "Collega Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Collega Linear per tenere traccia delle attività nel tuo workspace Linear."
 
 msgid "Connect Microsoft Teams"
 msgstr "Collega Microsoft Teams"

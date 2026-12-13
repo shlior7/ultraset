@@ -5622,6 +5622,9 @@ msgstr "在設定中連接 GitHub，以你自己的身分處理拉取請求"
 msgid "Connect GitHub to continue"
 msgstr "連接 GitHub 以繼續"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "連結 GitHub 以檢視 GitHub issue 並開始處理。"
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "連接 GitHub，以你自己的身分查看審查留言。"
 
@@ -5633,6 +5636,9 @@ msgstr "連線Google"
 
 msgid "Connect Linear"
 msgstr "連線Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "連結 Linear 以在你的 Linear 工作區中追蹤任務。"
 
 msgid "Connect Microsoft Teams"
 msgstr "連線Microsoft Teams"

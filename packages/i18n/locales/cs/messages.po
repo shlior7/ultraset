@@ -5622,6 +5622,9 @@ msgstr "Připojte GitHub v Nastavení, abyste s pull requesty pracovali sami za 
 msgid "Connect GitHub to continue"
 msgstr "Pro pokračování připojte GitHub"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Připojte GitHub, abyste viděli GitHub issues a mohli na nich začít pracovat."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Připojte GitHub, abyste viděli komentáře z revize pod svým jménem."
 
@@ -5633,6 +5636,9 @@ msgstr "Připojit Google"
 
 msgid "Connect Linear"
 msgstr "Připojit Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Připojte Linear a sledujte úkoly ve svém pracovním prostoru Linear."
 
 msgid "Connect Microsoft Teams"
 msgstr "Připojit Microsoft Teams"

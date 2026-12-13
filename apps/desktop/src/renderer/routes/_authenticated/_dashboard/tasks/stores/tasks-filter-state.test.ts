@@ -79,6 +79,14 @@ describe("tasksSearchFromFilters", () => {
 });
 
 describe("migrateTasksFilterState", () => {
+	test("keeps only known dismissed integration suggestions", () => {
+		expect(
+			migrateTasksFilterState({
+				dismissedIntegrationSuggestions: ["github", "slack", 3],
+			}).dismissedIntegrationSuggestions,
+		).toEqual(["github"]);
+	});
+
 	test("moves legacy PR tabs back to Tasks and defaults issue state safely", () => {
 		expect(
 			migrateTasksFilterState({

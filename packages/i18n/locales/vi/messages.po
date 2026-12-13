@@ -5622,6 +5622,9 @@ msgstr "Kết nối GitHub trong Cài đặt để thao tác với pull request 
 msgid "Connect GitHub to continue"
 msgstr "Kết nối GitHub để tiếp tục"
 
+msgid "Connect GitHub to see and start work on GitHub issues."
+msgstr "Kết nối GitHub để xem và bắt đầu làm việc với các issue GitHub."
+
 msgid "Connect GitHub to see review comments as yourself."
 msgstr "Kết nối GitHub để xem bình luận review dưới tên của bạn."
 
@@ -5633,6 +5636,9 @@ msgstr "Kết nối Google"
 
 msgid "Connect Linear"
 msgstr "Kết nối Linear"
+
+msgid "Connect Linear to track tasks in your Linear workspace."
+msgstr "Kết nối Linear để theo dõi công việc trong workspace Linear của bạn."
 
 msgid "Connect Microsoft Teams"
 msgstr "Kết nối Microsoft Teams"
