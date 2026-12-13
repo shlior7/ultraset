@@ -7,7 +7,8 @@ import { requireOrgMember } from "@/lib/integrations/requireOrgMember";
 export async function GET(request: Request) {
 	const url = new URL(request.url);
 	const callbackOrigin = new URL(getBrowserApiUrl(env)).origin;
-	if (url.origin !== callbackOrigin) {
+	// Host only: behind a TLS-terminating proxy the request URL can say http.
+	if (url.host !== new URL(callbackOrigin).host) {
 		const destination = new URL("/api/github/install", callbackOrigin);
 		destination.search = url.search;
 		return new Response(null, {
