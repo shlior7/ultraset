@@ -2,7 +2,7 @@
  * Electron Builder Configuration - Ultraset
  *
  * Installs beside the stable app. Build with SUPERSET_WORKSPACE_NAME set (e.g.
- * "ultraset", "ultraset-local") so the app also gets its own profile, home dir
+ * "ultraset-epox") so the app also gets its own profile, home dir
  * and link scheme at runtime; this config matches its bundle id and scheme.
  */
 
