@@ -42,6 +42,7 @@ import {
 	DEFAULT_CONFIRM_ON_QUIT,
 	REGISTERED_PROTOCOL_SCHEMES,
 } from "shared/constants";
+import { getWorkspaceName } from "shared/worktree-id";
 import { sweepDevAppProfiles } from "./dev-app-profile-sweep";
 import { registerTelemetryIpc } from "./lib/analytics";
 import { getAppDisplayName } from "./lib/app-display-name";
@@ -680,15 +681,18 @@ if (!gotTheLock) {
 		void adoptDesktopInstalls().catch((error) =>
 			console.error("[main] Failed to move the desktop's plugin list:", error),
 		);
-		try {
-			installBundledCliShim();
-		} catch (error) {
-			console.error("[main] Failed to install bundled CLI shim:", error);
-		}
-		try {
-			installBundledPdevShim();
-		} catch (error) {
-			console.error("[main] Failed to install bundled pdev shim:", error);
+		// A packaged side-by-side build shares ~/.paradev/bin with the stable app.
+		if (!(app.isPackaged && getWorkspaceName())) {
+			try {
+				installBundledCliShim();
+			} catch (error) {
+				console.error("[main] Failed to install bundled CLI shim:", error);
+			}
+			try {
+				installBundledPdevShim();
+			} catch (error) {
+				console.error("[main] Failed to install bundled pdev shim:", error);
+			}
 		}
 
 		if (IS_DEV) {
