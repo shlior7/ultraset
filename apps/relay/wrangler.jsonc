@@ -43,5 +43,24 @@
 			"head_sampling_rate": 0.01,
 			"persist": false
 		}
+	},
+	"env": {
+		// Ultraset (fork) on the EPOX Cloudflare account; see deploy/gcp/README.md.
+		"ultraset": {
+			"name": "ultraset-relay",
+			"routes": [{ "pattern": "relay.ultraset.epox.ai", "custom_domain": true }],
+			"vars": { "NEXT_PUBLIC_API_URL": "https://api.ultraset.epox.ai" },
+			"durable_objects": {
+				"bindings": [{ "name": "HostTunnel", "class_name": "HostTunnel" }]
+			},
+			"kv_namespaces": [
+				{ "binding": "PLACEMENT", "id": "1ad4aba05e3848d099ec42cdcb37b822" }
+			],
+			"observability": {
+				"enabled": true,
+				"redact_query_string": true,
+				"logs": { "enabled": true, "invocation_logs": false }
+			}
+		}
 	}
 }

@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Deploys ultraset-api and ultraset-web to Cloud Run from images built by
+# cloudbuild.yaml.
+#
+#   deploy/gcp/deploy.sh api|web [TAG]        (TAG defaults to git HEAD)
+#
+# Settings: every key in .env.local.example (fake values for services this
+# deploy doesn't use), overridden by the production values below, and real
+# secrets from Secret Manager. External-service secrets that are not set up
+# yet are created with the template's fake value; replace them with
+# `gcloud secrets versions add NAME --data-file=-` and redeploy.
+set -euo pipefail
+
+APP="${1:-}"; [[ "$APP" == "api" || "$APP" == "web" ]] || { echo "usage: $0 api|web [TAG]"; exit 2; }
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+TAG="${2:-$(git -C "$ROOT" rev-parse --short HEAD)}"
+PROJECT=epox-ultraset
+REGION=europe-west1
+SQL_INSTANCE="$PROJECT:$REGION:ultraset-db"
+IMAGE="$REGION-docker.pkg.dev/$PROJECT/ultraset/$APP:$TAG"
+WEB_URL=https://ultraset.epox.ai
+API_URL=https://api.ultraset.epox.ai
+CONTENT_DOMAIN=ultraset.page
+CF_ACCOUNT=547d6457f67d94abe7af9e22c200d523
+
+# env name -> Secret Manager secret
+SECRETS=(
+	DATABASE_URL=database-url
+	DATABASE_URL_UNPOOLED=database-url
+	BETTER_AUTH_SECRET=better-auth-secret
+	JOBS_SECRET=jobs-secret
+	AGENT_SESSION_SECRET=agent-session-secret
+	AGENT_TURN_SIGNING_SECRET=agent-turn-signing-secret
+	AGENT_WORKER_SECRET=agent-worker-secret
+	USERCONTENT_TOKEN_SECRET=usercontent-token-secret
+	REALTIME_NUDGE_SECRET=realtime-nudge-secret
+	SANDBOX_GATE_SECRET=sandbox-gate-secret
+	R2_ACCESS_KEY_ID=r2-access-key-id
+	R2_SECRET_ACCESS_KEY=r2-secret-access-key
+	GOOGLE_CLIENT_ID=google-client-id
+	GOOGLE_CLIENT_SECRET=google-client-secret
+	KV_URL=upstash-redis-url
+	KV_REST_API_URL=upstash-redis-rest-url
+	KV_REST_API_TOKEN=upstash-redis-rest-token
+	QSTASH_URL=qstash-url
+	QSTASH_TOKEN=qstash-token
+	QSTASH_CURRENT_SIGNING_KEY=qstash-current-signing-key
+	QSTASH_NEXT_SIGNING_KEY=qstash-next-signing-key
+	LINEAR_CLIENT_ID=linear-client-id
+	LINEAR_CLIENT_SECRET=linear-client-secret
+	LINEAR_WEBHOOK_SECRET=linear-webhook-secret
+)
+
+# Production values that replace the template's local ones.
+OVERRIDES=(
+	NODE_ENV=production
+	VERCEL_ENV=production
+	DATABASE_DRIVER=pg
+	DATABASE_POOL_MAX=5
+	NEXT_PUBLIC_API_URL=$API_URL
+	NEXT_PUBLIC_WEB_URL=$WEB_URL
+	NEXT_PUBLIC_ADMIN_URL=$WEB_URL
+	NEXT_PUBLIC_MARKETING_URL=$WEB_URL
+	NEXT_PUBLIC_DOCS_URL=$WEB_URL
+	NEXT_PUBLIC_COOKIE_DOMAIN=ultraset.epox.ai
+	MOBILE_WEB_ORIGINS=$WEB_URL
+	EXPO_PUBLIC_API_URL=$API_URL
+	RELAY_URL=https://relay.ultraset.epox.ai
+	NEXT_PUBLIC_RELAY_URL=https://relay.ultraset.epox.ai
+	EXPO_PUBLIC_RELAY_URL=https://relay.ultraset.epox.ai
+	REALTIME_URL=https://realtime.ultraset.epox.ai
+	NEXT_PUBLIC_REALTIME_URL=https://realtime.ultraset.epox.ai
+	EXPO_PUBLIC_REALTIME_URL=https://realtime.ultraset.epox.ai
+	CLOUDFLARE_ACCOUNT_ID=$CF_ACCOUNT
+	R2_ENDPOINT=https://$CF_ACCOUNT.r2.cloudflarestorage.com
+	R2_PRIVATE_BUCKET=ultraset-private
+	R2_PUBLIC_BUCKET=ultraset-public
+	USERCONTENT_URL=https://frame.$CONTENT_DOMAIN
+	MEDIA_URL=https://media.$CONTENT_DOMAIN
+	STATIC_URL=https://static.$CONTENT_DOMAIN
+	SLACK_BILLING_WEBHOOK_URL=https://hooks.slack.invalid/disabled
+	DURABLE_STREAMS_URL=https://streams.invalid
+	SANDBOX_GATE_ORIGIN=https://gate.invalid
+)
+# Unset in production: AGENTS_URL turns on web rewrites to an agents service we don't run.
+DROP=(AGENTS_URL PORT)
+
+secret_names() { printf '%s\n' "${SECRETS[@]}" | cut -d= -f2 | sort -u; }
+
+# Create any external-service secret that doesn't exist yet from the template's fake value.
+for pair in "${SECRETS[@]}"; do
+	key="${pair%%=*}"; name="${pair#*=}"
+	gcloud secrets describe "$name" --project "$PROJECT" >/dev/null 2>&1 && continue
+	value="$(grep -E "^$key=" "$ROOT/.env.local.example" | head -1 | cut -d= -f2-)"
+	[[ -n "$value" ]] || value="unset-$name"
+	printf '%s' "$value" | gcloud secrets create "$name" --project "$PROJECT" \
+		--replication-policy=automatic --data-file=- >/dev/null
+	echo "Created placeholder secret $name"
+done
+
+ENV_FILE="$(mktemp)"; trap 'rm -f "$ENV_FILE"' EXIT
+python3 -I - "$ROOT/.env.local.example" "$ENV_FILE" \
+	"$(printf '%s\n' "${OVERRIDES[@]}")" \
+	"$(printf '%s\n' "${SECRETS[@]}" | cut -d= -f1)" \
+	"$(printf '%s\n' "${DROP[@]}")" <<'EOF'
+import json, re, sys
+template, out, overrides, secret_keys, drop = sys.argv[1:6]
+env = {}
+for line in open(template):
+    m = re.match(r'^([A-Z][A-Z0-9_]*)=(.*)$', line.rstrip("\n"))
+    if m and m.group(2) != "":
+        env[m.group(1)] = m.group(2).strip('"')
+for line in overrides.splitlines():
+    k, _, v = line.partition("=")
+    env[k] = v
+for k in secret_keys.splitlines() + drop.splitlines():
+    env.pop(k, None)
+with open(out, "w") as f:
+    for k, v in sorted(env.items()):
+        f.write(f"{k}: {json.dumps(v)}\n")
+EOF
+
+SECRET_FLAGS="$(printf '%s:latest,' "${SECRETS[@]}")"
+gcloud run deploy "ultraset-$APP" \
+	--project "$PROJECT" --region "$REGION" \
+	--image "$IMAGE" \
+	--service-account "ultraset-run@$PROJECT.iam.gserviceaccount.com" \
+	--add-cloudsql-instances "$SQL_INSTANCE" \
+	--env-vars-file "$ENV_FILE" \
+	--set-secrets "${SECRET_FLAGS%,}" \
+	--port 8080 --cpu 1 --memory 1Gi \
+	--min-instances 0 --max-instances 3 \
+	--timeout 300 \
+	--no-cpu-throttling \
+	--allow-unauthenticated

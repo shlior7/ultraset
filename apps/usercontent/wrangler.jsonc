@@ -62,6 +62,29 @@
 			"r2_buckets": [
 				{ "binding": "PRIVATE", "bucket_name": "superset-private-dev" }
 			]
+		},
+		// Ultraset (fork) on the EPOX Cloudflare account; see deploy/gcp/README.md.
+		"ultraset": {
+			"name": "ultraset-usercontent",
+			"routes": [
+				{ "pattern": "*.frame.ultraset.page/*", "zone_name": "ultraset.page" },
+				{ "pattern": "frame.ultraset.page/*", "zone_name": "ultraset.page" },
+				{ "pattern": "media.ultraset.page/*", "zone_name": "ultraset.page" },
+				{ "pattern": "ultraset.page/*", "zone_name": "ultraset.page" }
+			],
+			"vars": {
+				"USERCONTENT_URL": "https://frame.ultraset.page",
+				"MEDIA_URL": "https://media.ultraset.page",
+				"APP_URL": "https://ultraset.epox.ai",
+				"REALTIME_URL": "https://realtime.ultraset.epox.ai",
+				"FRAME_ANCESTORS": "https://ultraset.epox.ai file:"
+			},
+			"r2_buckets": [{ "binding": "PRIVATE", "bucket_name": "ultraset-private" }],
+			"observability": {
+				"enabled": true,
+				"redact_query_string": true,
+				"logs": { "enabled": true, "invocation_logs": false }
+			}
 		}
 	}
 }
