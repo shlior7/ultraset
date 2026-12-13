@@ -10,6 +10,10 @@ export const env = createEnv({
 	server: {
 		DATABASE_URL: z.string().url(),
 		DATABASE_URL_UNPOOLED: z.string().url(),
+		// "neon" (default) for Neon and the local Neon proxy, "pg" for a plain
+		// Postgres server such as Cloud SQL.
+		DATABASE_DRIVER: z.enum(["neon", "pg"]).default("neon"),
+		DATABASE_POOL_MAX: z.coerce.number().int().positive().default(10),
 	},
 
 	clientPrefix: "PUBLIC_",

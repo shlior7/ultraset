@@ -155,6 +155,13 @@ const securityHeaders: Array<{ key: string; value: string }> = [
 
 const config: NextConfig = {
 	reactCompiler: true,
+	// Container builds (Cloud Run) set NEXT_OUTPUT=standalone; Vercel builds don't.
+	...(process.env.NEXT_OUTPUT === "standalone"
+		? {
+				output: "standalone" as const,
+				outputFileTracingRoot: join(process.cwd(), "../.."),
+			}
+		: {}),
 	env: { AGENTS_ENABLED: process.env.AGENTS_URL ? "true" : "" },
 	typescript: { ignoreBuildErrors: true },
 

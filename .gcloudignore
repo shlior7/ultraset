@@ -1,0 +1,3 @@
+# Cloud Build uploads: the same exclusions as Docker builds.
+#!include:.dockerignore
+.git

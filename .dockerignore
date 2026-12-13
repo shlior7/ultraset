@@ -10,3 +10,11 @@
 .idea
 *.log
 .DS_Store
+
+# Never ship local secrets or build output into an image
+.env
+.env.*
+!.env.example
+!.env.local.example
+.ultraset
+apps/desktop/release

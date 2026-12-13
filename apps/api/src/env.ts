@@ -29,6 +29,9 @@ export const env = createEnv({
 		// Static bearer token for the read-only support account lookup; the
 		// endpoint answers 404 while unset.
 		SUPPORT_LOOKUP_TOKEN: z.string().regex(/^\S+$/).optional(),
+		// Bearer token the scheduled-job routes require off Vercel (Cloud
+		// Scheduler sends it). On Vercel the triggers are private and it is unused.
+		JOBS_SECRET: z.string().min(32).optional(),
 		BETTER_AUTH_SECRET: z.string(),
 		LINEAR_CLIENT_ID: z.string().min(1),
 		LINEAR_CLIENT_SECRET: z.string().min(1),
