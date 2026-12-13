@@ -15,14 +15,13 @@ The API and web apps run on Cloud Run in project `epox-ultraset`, region
 | Shared pages | content domain `ultraset.page` (Cloudflare) |
 | Crons | Cloud Scheduler → `POST /api/jobs/scheduled` with `ce-vssschedulename` and `Authorization: Bearer $JOBS_SECRET` |
 
-## Build an image
+## Build and deploy
 
 ```bash
-gcloud builds submit --project epox-ultraset --region europe-west1 \
-  --config deploy/gcp/cloudbuild.yaml \
-  --service-account=projects/epox-ultraset/serviceAccounts/ultraset-build@epox-ultraset.iam.gserviceaccount.com \
-  --substitutions=_APP=api,_TAG=$(git rev-parse --short HEAD) .
+deploy/gcp/deploy.sh api   # or web; builds HEAD's image first if the registry lacks it
 ```
+
+The build uses a clean `git archive` of the tag, so uncommitted work never ships.
 
 `NEXT_PUBLIC_*` URLs are baked in at build time (see `cloudbuild.yaml`
 substitutions); changing a domain means rebuilding both images.

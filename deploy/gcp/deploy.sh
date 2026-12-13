@@ -4,6 +4,9 @@
 #
 #   deploy/gcp/deploy.sh api|web [TAG]        (TAG defaults to git HEAD)
 #
+# Builds the image first, from a clean `git archive` of TAG, when the
+# registry does not have it yet.
+#
 # Settings: every key in .env.local.example (fake values for services this
 # deploy doesn't use), overridden by the production values below, and real
 # secrets from Secret Manager. External-service secrets that are not set up
@@ -22,6 +25,16 @@ WEB_URL=https://ultraset.epox.ai
 API_URL=https://api.ultraset.epox.ai
 CONTENT_DOMAIN=ultraset.page
 CF_ACCOUNT=547d6457f67d94abe7af9e22c200d523
+
+if ! gcloud artifacts docker images describe "$IMAGE" --project "$PROJECT" >/dev/null 2>&1; then
+	SRC="$(mktemp -d)"
+	git -C "$ROOT" archive "$TAG" | tar -x -C "$SRC"
+	gcloud builds submit "$SRC" --project "$PROJECT" --region "$REGION" \
+		--config "$SRC/deploy/gcp/cloudbuild.yaml" \
+		--service-account="projects/$PROJECT/serviceAccounts/ultraset-build@$PROJECT.iam.gserviceaccount.com" \
+		--substitutions="_APP=$APP,_TAG=$TAG" || { rm -rf "$SRC"; exit 1; }
+	rm -rf "$SRC"
+fi
 
 # env name -> Secret Manager secret
 SECRETS=(
