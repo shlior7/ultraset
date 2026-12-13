@@ -79,7 +79,7 @@ export function ConnectGitHubStep({
 								)
 							}
 							tag={<Trans>Required</Trans>}
-							title={<Trans>Paradev GitHub App</Trans>}
+							title={<Trans>Ultraset GitHub App</Trans>}
 						/>
 						{accountAvailable && (
 							<ConnectionRow

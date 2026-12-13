@@ -65,7 +65,7 @@ export function MemberRow({
 				<div
 					className="text-right tabular-nums"
 					title={t({
-						message: `${formatCompactNumber(payers.own)} on own accounts, ${formatCompactNumber(payers.company)} on company keys, ${formatCompactNumber(payers.paradev)} paid by Paradev`,
+						message: `${formatCompactNumber(payers.own)} on own accounts, ${formatCompactNumber(payers.company)} on company keys, ${formatCompactNumber(payers.paradev)} paid by Ultraset`,
 					})}
 				>
 					{formatCompactNumber(member.usage.requests)}
@@ -89,7 +89,7 @@ export function MemberRow({
 							{member.agents[key].length === 0 ? (
 								<p className="rounded-md border border-dashed p-3 text-xs text-muted-foreground">
 									<Trans>
-										No account. Calls go to company keys or Paradev.
+										No account. Calls go to company keys or Ultraset.
 									</Trans>
 								</p>
 							) : (

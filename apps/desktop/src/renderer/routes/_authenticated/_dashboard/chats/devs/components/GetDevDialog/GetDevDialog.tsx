@@ -43,7 +43,7 @@ interface GetDevDialogProps {
 	onGot: (chatId: string) => void;
 }
 
-/** Getting a ready-made Dev: its name, where it goes, and whether it may act in Paradev. */
+/** Getting a ready-made Dev: its name, where it goes, and whether it may act in Ultraset. */
 export function GetDevDialog({
 	state,
 	card,
@@ -175,7 +175,7 @@ export function GetDevDialog({
 									htmlFor="get-dev-paradev-access"
 									className="font-medium text-sm"
 								>
-									<Trans>Let it act in Paradev as you</Trans>
+									<Trans>Let it act in Ultraset as you</Trans>
 								</label>
 								<span className="text-muted-foreground text-xs">
 									<Trans>

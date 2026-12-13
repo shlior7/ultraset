@@ -44,7 +44,7 @@ export function ErrorPage({ error, info }: ErrorComponentProps) {
 						</h1>
 						<p className="text-sm text-muted-foreground">
 							<Trans>
-								Paradev hit an unexpected error. Reload to try again.
+								Ultraset hit an unexpected error. Reload to try again.
 							</Trans>
 						</p>
 					</div>

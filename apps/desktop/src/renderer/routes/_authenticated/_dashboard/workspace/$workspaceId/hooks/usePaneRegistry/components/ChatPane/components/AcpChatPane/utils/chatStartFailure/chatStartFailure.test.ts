@@ -54,7 +54,7 @@ describe("chatStartFailure", () => {
 				sessionDead: true,
 				stored: { live: false },
 				storedError:
-					"session/new failed: claude auth status failed: Paradev: claude not found in PATH. Install it and ensure it is on PATH, then retry.",
+					"session/new failed: claude auth status failed: Ultraset: claude not found in PATH. Install it and ensure it is on PATH, then retry.",
 			}),
 		).toEqual({ path: "stopped", agent: "claude" });
 	});

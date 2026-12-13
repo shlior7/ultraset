@@ -127,7 +127,7 @@ export function SecretRow({
 						</TooltipTrigger>
 						<TooltipContent className="max-w-xs">
 							<Trans>
-								Paradev reserves this name, so workspaces do not receive it.
+								Ultraset reserves this name, so workspaces do not receive it.
 								Delete it and add the value under another name.
 							</Trans>
 						</TooltipContent>

@@ -79,7 +79,7 @@ test("a command title is unwrapped and set as a command; a description is not", 
 	).toMatchObject({ label: "Run the unit tests", command: false });
 });
 
-test("a Paradev tool reads as its translated action, not its raw name", () => {
+test("a Ultraset tool reads as its translated action, not its raw name", () => {
 	const list: ToolCall = {
 		...tool,
 		title: "mcp__superset__tasks_list",

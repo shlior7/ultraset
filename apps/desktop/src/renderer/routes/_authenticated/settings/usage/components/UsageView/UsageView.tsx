@@ -81,7 +81,7 @@ export function UsageView({
 
 			{routerQuery.isError && (
 				<p className="text-xs text-muted-foreground">
-					<Trans>Can't load your Paradev accounts right now.</Trans>
+					<Trans>Can't load your Ultraset accounts right now.</Trans>
 				</p>
 			)}
 

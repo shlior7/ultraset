@@ -15,7 +15,7 @@ describe("isDeepLinkUrl", () => {
 	test("rejects other schemes and look-alike prefixes", () => {
 		expect(isDeepLinkUrl("https://paradev.com")).toBe(false);
 		expect(isDeepLinkUrl("paradevx://tasks/a")).toBe(false);
-		expect(isDeepLinkUrl("C:\\Program Files\\Paradev")).toBe(false);
+		expect(isDeepLinkUrl("C:\\Program Files\\Ultraset")).toBe(false);
 		expect(isDeepLinkUrl("superset-other://tasks/a", ["superset"])).toBe(false);
 	});
 });

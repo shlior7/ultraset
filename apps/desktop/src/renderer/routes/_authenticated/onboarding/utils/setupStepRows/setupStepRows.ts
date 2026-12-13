@@ -23,7 +23,7 @@ export interface SetupStepStatus {
 /**
  * Each row shows only when that tool is missing. One coding agent is enough,
  * so the agent rows show only when neither is installed. The Git row installs
- * Apple's Command Line Tools and Paradev installs agents itself only on a Mac,
+ * Apple's Command Line Tools and Ultraset installs agents itself only on a Mac,
  * so those rows are macOS only; elsewhere the project step says Git is missing.
  */
 export function setupStepRows({

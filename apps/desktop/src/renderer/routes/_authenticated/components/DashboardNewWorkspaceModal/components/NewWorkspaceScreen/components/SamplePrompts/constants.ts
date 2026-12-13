@@ -18,9 +18,9 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 	"set-up-project": {
 		id: "set-up-project",
 		label: msg({
-			message: "Set up this project for Paradev",
+			message: "Set up this project for Ultraset",
 		}),
-		prompt: `Set up this repository to work well with Paradev workspaces. Read ${CANONICAL_URLS.DOCS}/setup-teardown-scripts and create a .paradev/config.json (if .superset/ already has a config.json or config.toml and .paradev/ has neither, edit that config and keep its scripts in .superset/ instead) with: setup commands that install dependencies and copy untracked files (like .env) from "$SUPERSET_ROOT_PATH" into new workspaces, teardown commands that stop anything setup starts, and a run command that launches the dev server. If parallel workspaces would collide on dev-server ports, make the scripts pick a free port per workspace (see ${CANONICAL_URLS.DOCS}/ports). When you're done, summarize what you configured and how to use it.`,
+		prompt: `Set up this repository to work well with Ultraset workspaces. Read ${CANONICAL_URLS.DOCS}/setup-teardown-scripts and create a .paradev/config.json (if .superset/ already has a config.json or config.toml and .paradev/ has neither, edit that config and keep its scripts in .superset/ instead) with: setup commands that install dependencies and copy untracked files (like .env) from "$SUPERSET_ROOT_PATH" into new workspaces, teardown commands that stop anything setup starts, and a run command that launches the dev server. If parallel workspaces would collide on dev-server ports, make the scripts pick a free port per workspace (see ${CANONICAL_URLS.DOCS}/ports). When you're done, summarize what you configured and how to use it.`,
 	},
 	"explain-repo": {
 		id: "explain-repo",
@@ -65,9 +65,9 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 	"explain-superset": {
 		id: "explain-superset",
 		label: msg({
-			message: "Get more out of Paradev",
+			message: "Get more out of Ultraset",
 		}),
-		prompt: `Read ${CANONICAL_URLS.DOCS} and figure out how I should be using Paradev for this specific repository. Cover how to run several workspaces in parallel without them colliding, what belongs in the repository's Paradev config (.paradev/, or .superset/ in older setups), and which agent settings suit this codebase. Be concrete about this repo rather than generic, and end with the two or three changes worth making first.`,
+		prompt: `Read ${CANONICAL_URLS.DOCS} and figure out how I should be using Ultraset for this specific repository. Cover how to run several workspaces in parallel without them colliding, what belongs in the repository's Ultraset config (.paradev/, or .superset/ in older setups), and which agent settings suit this codebase. Be concrete about this repo rather than generic, and end with the two or three changes worth making first.`,
 	},
 };
 

@@ -41,7 +41,7 @@ async function registeredToolNames(): Promise<string[]> {
 	return names;
 }
 
-test("every registered Paradev tool has a label", async () => {
+test("every registered Ultraset tool has a label", async () => {
 	const names = await registeredToolNames();
 	expect(names.length).toBeGreaterThanOrEqual(90);
 	const missing = names.filter(
@@ -50,7 +50,7 @@ test("every registered Paradev tool has a label", async () => {
 	expect(missing).toEqual([]);
 });
 
-test("a Paradev tool reads as its action under either server key", () => {
+test("a Ultraset tool reads as its action under either server key", () => {
 	expect(paradevToolLabel(call("superset", "tasks_list"))?.message).toBe(
 		"Listed tasks",
 	);

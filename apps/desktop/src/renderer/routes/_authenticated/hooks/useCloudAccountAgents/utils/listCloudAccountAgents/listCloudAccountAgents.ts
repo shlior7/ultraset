@@ -1,7 +1,7 @@
 import { isCloudAgentId } from "@superset/shared/cloud-agent-launch";
 import { HOST_AGENT_PRESETS } from "@superset/shared/host-agent-presets";
 
-/** Cloud agents that run on Paradev credits and take no account of their own. */
+/** Cloud agents that run on Ultraset credits and take no account of their own. */
 const BUILT_IN_AGENTS = new Set(["pdev"]);
 
 export function isBuiltInCloudAgent(agentId: string): boolean {

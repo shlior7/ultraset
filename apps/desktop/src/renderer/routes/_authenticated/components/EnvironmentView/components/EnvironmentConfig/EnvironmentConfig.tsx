@@ -248,8 +248,8 @@ export function EnvironmentConfig({
 			) : (
 				<p className="rounded-md border border-border/70 px-3 py-2 text-xs text-muted-foreground">
 					<Trans>
-						This config has settings this version of Paradev can't show, so it
-						can't be edited here. Update Paradev, or change it with superset
+						This config has settings this version of Ultraset can't show, so it
+						can't be edited here. Update Ultraset, or change it with superset
 						environments update.
 					</Trans>
 				</p>

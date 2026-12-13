@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { resolveScreenshotsDir } from "./screenshots-dir";
 
 describe("resolveScreenshotsDir", () => {
-	test("a machine with no screenshots folder gets the Paradev one", () => {
+	test("a machine with no screenshots folder gets the Ultraset one", () => {
 		expect(resolveScreenshotsDir("/pics", () => false)).toBe(
-			join("/pics", "Paradev Screenshots"),
+			join("/pics", "Ultraset Screenshots"),
 		);
 	});
 

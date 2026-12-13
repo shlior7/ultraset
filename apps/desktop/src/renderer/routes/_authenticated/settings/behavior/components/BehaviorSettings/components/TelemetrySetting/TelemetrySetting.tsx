@@ -57,7 +57,7 @@ export function TelemetrySetting() {
 				</Label>
 				<p className="text-xs text-muted-foreground">
 					<Trans>
-						Help improve Paradev by sending usage data and crash reports.{" "}
+						Help improve Ultraset by sending usage data and crash reports.{" "}
 						<a
 							href={COMPANY.PRIVACY_URL}
 							target="_blank"
@@ -71,7 +71,7 @@ export function TelemetrySetting() {
 				</p>
 				{needsRestart && (
 					<p className="text-xs text-muted-foreground">
-						<Trans>Restart Paradev to apply</Trans>
+						<Trans>Restart Ultraset to apply</Trans>
 					</p>
 				)}
 				{doNotTrack && (

@@ -71,7 +71,7 @@ export function UpdateRequiredPage({
 						<p className="max-w-md text-muted-foreground">
 							{message || (
 								<Trans>
-									A new version of Paradev is required to continue. Please
+									A new version of Ultraset is required to continue. Please
 									update to the latest version.
 								</Trans>
 							)}

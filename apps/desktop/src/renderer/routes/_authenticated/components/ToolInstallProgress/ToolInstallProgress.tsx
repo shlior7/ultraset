@@ -41,12 +41,12 @@ export function ToolInstallProgress({
 
 	if (state.stage === "failed") {
 		const messages: Record<ToolInstallFailure, string> = {
-			unsupported: t`Paradev can install ${name} on a Mac only. Install it yourself, then click Check again.`,
+			unsupported: t`Ultraset can install ${name} on a Mac only. Install it yourself, then click Check again.`,
 			offline: t`Couldn't reach ${vendor}. Check your internet connection and try again.`,
 			"rate-limited": t`${vendor} is limiting downloads right now. Wait a minute and try again.`,
 			download: t`The download didn't finish. Try again.`,
-			checksum: t`The download looked wrong, so Paradev didn't install it. Try again.`,
-			signature: t`The download isn't signed by ${vendor}, so Paradev didn't install it.`,
+			checksum: t`The download looked wrong, so Ultraset didn't install it. Try again.`,
+			signature: t`The download isn't signed by ${vendor}, so Ultraset didn't install it.`,
 			"disk-full": t`There isn't enough free disk space to install ${name}. Free up some space and try again.`,
 			install: t`Couldn't set up ${name} on this computer.`,
 			stalled: t`The install stopped responding.`,
@@ -93,7 +93,7 @@ export function ToolInstallProgress({
 				/>
 				<p className="text-xs text-muted-foreground">
 					{stillMissing ? (
-						<Trans>Paradev still can't find {name}.</Trans>
+						<Trans>Ultraset still can't find {name}.</Trans>
 					) : (
 						<Trans>Installed it another way? Click Check again.</Trans>
 					)}

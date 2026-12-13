@@ -58,7 +58,7 @@ export class RendererErrorBoundary extends Component<
 						{i18n._(
 							msg({
 								message:
-									"Paradev hit an unexpected error. Reload to try again.",
+									"Ultraset hit an unexpected error. Reload to try again.",
 							}),
 						)}
 					</p>

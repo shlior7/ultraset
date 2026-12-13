@@ -10,7 +10,7 @@ interface ConnectionAttachmentImageProps {
 	fallback: ReactNode;
 }
 
-/** A private repository's attachment, signed by the API with the person's Paradev GitHub connection. */
+/** A private repository's attachment, signed by the API with the person's Ultraset GitHub connection. */
 export function ConnectionAttachmentImage({
 	url,
 	organizationId,

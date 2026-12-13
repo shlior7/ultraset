@@ -700,7 +700,7 @@ describe("env", () => {
 				expect(result.COLORTERM).toBe("truecolor");
 			});
 
-			it("should set Paradev-specific env vars", () => {
+			it("should set Ultraset-specific env vars", () => {
 				const result = buildTerminalEnv(baseParams);
 
 				expect(result.SUPERSET_PANE_ID).toBe("pane-1");

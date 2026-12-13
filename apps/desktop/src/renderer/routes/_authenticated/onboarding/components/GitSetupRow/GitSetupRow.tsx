@@ -104,7 +104,7 @@ export function GitSetupRow({ git, install }: GitSetupRowProps) {
 	const problem = {
 		closed: t`Apple's installer closed before Git was installed.`,
 		"timed-out": t`This is taking longer than expected.`,
-		"not-found": t`Apple says the tools are installed, but Paradev can't find Git.`,
+		"not-found": t`Apple says the tools are installed, but Ultraset can't find Git.`,
 		failed:
 			phase.kind === "failed"
 				? t`Apple's installer did not open: ${phase.reason}`

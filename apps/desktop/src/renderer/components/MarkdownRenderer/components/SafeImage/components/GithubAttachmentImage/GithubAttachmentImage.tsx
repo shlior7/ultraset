@@ -10,7 +10,7 @@ interface GithubAttachmentImageProps {
 	fallback: ReactNode;
 }
 
-/** A private repository's attachment, loaded through the GitHub login on this machine, or the person's Paradev connection without one. */
+/** A private repository's attachment, loaded through the GitHub login on this machine, or the person's Ultraset connection without one. */
 export function GithubAttachmentImage({
 	url,
 	renderImage,

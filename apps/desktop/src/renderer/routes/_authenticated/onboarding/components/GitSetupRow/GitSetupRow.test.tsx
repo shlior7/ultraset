@@ -33,7 +33,7 @@ describe("GitSetupRow", () => {
 			[{ kind: "timed-out" }, "This is taking longer than expected."],
 			[
 				{ kind: "not-found" },
-				"Apple says the tools are installed, but Paradev can't find Git.",
+				"Apple says the tools are installed, but Ultraset can't find Git.",
 			],
 			[
 				{ kind: "failed", reason: "Can't connect to the server." },

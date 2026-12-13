@@ -40,7 +40,7 @@ export function RemoveAccountDialog({
 					<AlertDialogDescription>
 						{inRouter ? (
 							<Trans>
-								Paradev deletes its saved sign-in. Agents on every machine and
+								Ultraset deletes its saved sign-in. Agents on every machine and
 								in cloud workspaces stop using it. The account itself is
 								unaffected.
 							</Trans>

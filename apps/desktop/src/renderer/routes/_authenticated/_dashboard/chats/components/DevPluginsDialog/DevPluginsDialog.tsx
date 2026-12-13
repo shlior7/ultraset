@@ -14,7 +14,7 @@ interface DevPluginsDialogProps {
 }
 
 /**
- * What a Dev may use as its owner: Paradev itself and the owner's installed
+ * What a Dev may use as its owner: Ultraset itself and the owner's installed
  * plugins, each with a switch. Nothing is on until the owner says so.
  */
 export function DevPluginsDialog({

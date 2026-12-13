@@ -70,7 +70,7 @@ export function UsageInsights({ members }: { members: RouterMember[] }) {
 				value={formatCurrency(cost)}
 				label={t({ message: "estimated cost" })}
 				detail={t({
-					message: `${company} calls on company keys, ${paradev} paid by Paradev`,
+					message: `${company} calls on company keys, ${paradev} paid by Ultraset`,
 				})}
 			/>
 			<Insight

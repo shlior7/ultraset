@@ -86,11 +86,11 @@ export function AgentMissingCard({
 							</Trans>
 						) : outdated ? (
 							<Trans>
-								Chat needs {minVersion} or newer. Paradev can update it for you.
+								Chat needs {minVersion} or newer. Ultraset can update it for you.
 							</Trans>
 						) : (
 							<Trans>
-								This chat needs {name}. Paradev can install it for you. It takes
+								This chat needs {name}. Ultraset can install it for you. It takes
 								about a minute, and nothing else on your Mac changes.
 							</Trans>
 						)}

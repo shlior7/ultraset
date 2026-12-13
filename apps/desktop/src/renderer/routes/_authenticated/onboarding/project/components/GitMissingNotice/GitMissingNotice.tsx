@@ -28,7 +28,7 @@ export function GitMissingNotice({
 	if (!needsCommandLineTools) {
 		return (
 			<NoticeRow
-				title={t`Paradev needs Git to add a project.`}
+				title={t`Ultraset needs Git to add a project.`}
 				detail={error ?? t`Install Git, then come back.`}
 				actions={
 					!error && (
@@ -56,7 +56,7 @@ export function GitMissingNotice({
 			case "timed-out":
 				return t`This is taking longer than expected.`;
 			case "not-found":
-				return t`Apple says the tools are installed, but Paradev can't find Git.`;
+				return t`Apple says the tools are installed, but Ultraset can't find Git.`;
 			case "failed":
 				return t`Apple's installer did not open: ${phase.reason}`;
 		}
@@ -74,7 +74,7 @@ export function GitMissingNotice({
 
 	return (
 		<NoticeRow
-			title={t`Paradev needs Git to add a project.`}
+			title={t`Ultraset needs Git to add a project.`}
 			detail={detail}
 			actions={
 				<>

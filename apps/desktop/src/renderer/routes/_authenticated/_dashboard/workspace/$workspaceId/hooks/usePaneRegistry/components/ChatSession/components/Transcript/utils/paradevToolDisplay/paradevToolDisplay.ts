@@ -548,7 +548,7 @@ function parsedText(item: ToolCall): Record<string, unknown> | null {
 	}
 }
 
-/** The tool's result object: `structuredContent`, or the JSON text Paradev tools return beside it. */
+/** The tool's result object: `structuredContent`, or the JSON text Ultraset tools return beside it. */
 function structuredResult(item: ToolCall): Record<string, unknown> | null {
 	const structured = record(record(item.rawOutput)?.structuredContent);
 	return structured ?? parsedText(item);

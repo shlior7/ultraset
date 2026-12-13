@@ -41,7 +41,7 @@ describe("ToolInstallProgress", () => {
 			["offline", /Couldn't reach GitHub/],
 			["rate-limited", /GitHub is limiting downloads/],
 			["download", /The download didn't finish/],
-			["checksum", /The download looked wrong, so Paradev didn't install it/],
+			["checksum", /The download looked wrong, so Ultraset didn't install it/],
 			["signature", /isn't signed by GitHub/],
 			["disk-full", /enough free disk space to install GitHub CLI/],
 			["install", /Couldn't set up GitHub CLI/],
@@ -68,7 +68,7 @@ describe("ToolInstallProgress", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Check again" }));
 		await waitFor(() =>
 			expect(
-				screen.getByText("Paradev still can't find GitHub CLI."),
+				screen.getByText("Ultraset still can't find GitHub CLI."),
 			).toBeTruthy(),
 		);
 		expect(onCheckAgain).toHaveBeenCalledTimes(1);

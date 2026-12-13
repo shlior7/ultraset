@@ -40,7 +40,7 @@ const SETUP_STEP = {
 	title: msg({ message: "Set up your tools" }),
 	subtitle: msg({
 		message:
-			"Paradev uses these to clone repos, open pull requests and run your tasks. You can also do this later.",
+			"Ultraset uses these to clone repos, open pull requests and run your tasks. You can also do this later.",
 	}),
 };
 

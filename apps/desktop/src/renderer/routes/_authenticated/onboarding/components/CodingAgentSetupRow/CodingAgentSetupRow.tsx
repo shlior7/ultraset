@@ -43,7 +43,7 @@ export function CodingAgentSetupRow({ agent }: CodingAgentSetupRowProps) {
 				? t`Installing… Nothing else on your Mac changes.`
 				: signedIn
 					? signIn.viaRouter
-						? t`Signed in through Paradev as ${account}`
+						? t`Signed in through Ultraset as ${account}`
 						: account
 							? t`Signed in as ${account}`
 							: t`Signed in`

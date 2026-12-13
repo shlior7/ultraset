@@ -8,7 +8,7 @@ const LOGIN_ARGS: Record<CodingAgentId, string> = {
 
 /**
  * Runs the binary detection found, by its absolute path. Before onboarding
- * ends, the terminal has no Paradev agent wrappers, so a bare name does not
+ * ends, the terminal has no Ultraset agent wrappers, so a bare name does not
  * reach a copy the app installed.
  */
 export function agentSignInCommand(

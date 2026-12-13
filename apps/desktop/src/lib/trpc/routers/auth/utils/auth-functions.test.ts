@@ -73,7 +73,7 @@ afterAll(() => {
 });
 
 describe("auth token storage", () => {
-	test("atomically stores credentials only in the test Paradev home", async () => {
+	test("atomically stores credentials only in the test Ultraset home", async () => {
 		await saveToken({ token: "token", expiresAt: "2099-01-01" });
 
 		expect(fs.statSync(tokenFile).isFile()).toBe(true);

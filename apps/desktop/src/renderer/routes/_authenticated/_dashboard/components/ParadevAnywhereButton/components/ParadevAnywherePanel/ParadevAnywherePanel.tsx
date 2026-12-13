@@ -88,7 +88,7 @@ export function ParadevAnywherePanel({
 		<div className="flex flex-col gap-3">
 			<div className="flex items-center justify-between pl-0.5">
 				<h2 className="text-sm font-medium text-foreground">
-					<Trans>Use Paradev anywhere</Trans>
+					<Trans>Use Ultraset anywhere</Trans>
 				</h2>
 				<button
 					type="button"

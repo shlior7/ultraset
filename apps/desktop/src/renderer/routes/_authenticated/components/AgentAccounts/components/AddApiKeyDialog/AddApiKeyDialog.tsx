@@ -72,7 +72,7 @@ export function AddApiKeyDialog({
 					</DialogTitle>
 					<DialogDescription>
 						<Trans>
-							Paradev keeps the key encrypted and never shows it again.
+							Ultraset keeps the key encrypted and never shows it again.
 						</Trans>
 					</DialogDescription>
 				</DialogHeader>

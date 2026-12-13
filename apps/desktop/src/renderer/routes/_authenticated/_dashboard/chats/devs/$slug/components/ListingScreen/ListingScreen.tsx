@@ -227,7 +227,7 @@ export function ListingScreen({ slug, groupId }: ListingScreenProps) {
 													<span className="flex items-center gap-2 font-medium">
 														<DevPluginIcons plugins={[need.app]} />
 														{need.app === "paradev" ? (
-															<Trans>Your Paradev access</Trans>
+															<Trans>Your Ultraset access</Trans>
 														) : (
 															<span className="capitalize">
 																{need.app.replace(/[-_]/g, " ")}

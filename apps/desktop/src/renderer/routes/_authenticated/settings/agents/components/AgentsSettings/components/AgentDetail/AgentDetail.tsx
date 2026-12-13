@@ -358,7 +358,7 @@ export function AgentDetail({
 							<div className="min-w-0 flex-1">
 								<div className="flex items-center gap-1.5">
 									<div className="text-sm font-medium">
-										<Trans>Paradev hooks</Trans>
+										<Trans>Ultraset hooks</Trans>
 									</div>
 									<Tooltip>
 										<TooltipTrigger asChild>
@@ -367,10 +367,10 @@ export function AgentDetail({
 										<TooltipContent side="top" className="max-w-[320px]">
 											<Trans>
 												Registers lifecycle hooks in this agent's global config
-												so Paradev can show status and send notifications.
-												Turning this off removes Paradev's entries everywhere.
+												so Ultraset can show status and send notifications.
+												Turning this off removes Ultraset's entries everywhere.
 												Status and notifications stop for this agent, including
-												inside Paradev.
+												inside Ultraset.
 											</Trans>
 										</TooltipContent>
 									</Tooltip>
@@ -383,7 +383,7 @@ export function AgentDetail({
 							</div>
 							<Switch
 								aria-label={t({
-									message: "Paradev hooks",
+									message: "Ultraset hooks",
 								})}
 								checked={hooksEnabled}
 								onCheckedChange={(enabled) =>

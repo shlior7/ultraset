@@ -16,12 +16,12 @@ export function CloudSetupHint({ steps, agentLabel }: CloudSetupHintProps) {
 			<span>
 				{needsGitHub && needsAccount ? (
 					<Trans>
-						Before the first cloud run, install the Paradev GitHub App and add
+						Before the first cloud run, install the Ultraset GitHub App and add
 						an account for {agentLabel}.
 					</Trans>
 				) : needsGitHub ? (
 					<Trans>
-						Before the first cloud run, install the Paradev GitHub App.
+						Before the first cloud run, install the Ultraset GitHub App.
 					</Trans>
 				) : (
 					<Trans>

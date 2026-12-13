@@ -193,7 +193,7 @@ function AuthenticatedLayout() {
 								Still restoring your session
 							</h2>
 							<p className="text-sm text-muted-foreground">
-								Paradev can't confirm your sign-in with the server.
+								Ultraset can't confirm your sign-in with the server.
 							</p>
 						</div>
 						<div className="flex gap-2">

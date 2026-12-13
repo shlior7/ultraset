@@ -126,8 +126,8 @@ export function SetUpOverSshDialog({
 					</DialogTitle>
 					<DialogDescription>
 						<Trans>
-							Installs Paradev on a machine you can reach with ssh, signs
-							Paradev in to your account, and keeps it running as a service.
+							Installs Ultraset on a machine you can reach with ssh, signs
+							Ultraset in to your account, and keeps it running as a service.
 						</Trans>
 					</DialogDescription>
 				</DialogHeader>

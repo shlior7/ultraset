@@ -47,13 +47,13 @@ describe("TelemetrySetting", () => {
 		await waitFor(() => expect(toggle.disabled).toBe(false));
 
 		expect(toggle.closest(".ph-no-capture")).not.toBeNull();
-		expect(view.queryByText("Restart Paradev to apply")).toBeNull();
+		expect(view.queryByText("Restart Ultraset to apply")).toBeNull();
 
 		await act(async () => {
 			fireEvent.click(toggle);
 		});
 		expect(isTelemetryEnabled()).toBe(false);
-		expect(await view.findByText("Restart Paradev to apply")).not.toBeNull();
+		expect(await view.findByText("Restart Ultraset to apply")).not.toBeNull();
 	});
 
 	test("a failed save puts telemetry back to the restored setting", async () => {

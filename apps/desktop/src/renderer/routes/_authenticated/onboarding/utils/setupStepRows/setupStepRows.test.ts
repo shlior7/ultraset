@@ -74,7 +74,7 @@ describe("setupStepRows", () => {
 		}
 	});
 
-	test("shows no Git or agent rows off macOS, where Paradev can't install them", () => {
+	test("shows no Git or agent rows off macOS, where Ultraset can't install them", () => {
 		for (const platform of ["linux", "win32"]) {
 			expect(
 				setupStepRows({

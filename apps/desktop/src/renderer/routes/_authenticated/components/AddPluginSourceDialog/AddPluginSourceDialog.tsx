@@ -88,7 +88,7 @@ export function AddPluginSourceDialog({
 					</DialogTitle>
 					<DialogDescription>
 						<Trans>
-							Pick a repository with a plugin marketplace file. Paradev syncs
+							Pick a repository with a plugin marketplace file. Ultraset syncs
 							its plugins now and each time you sync again.
 						</Trans>
 					</DialogDescription>
@@ -107,7 +107,7 @@ export function AddPluginSourceDialog({
 						/>
 						<p className="text-xs text-muted-foreground">
 							<Trans>
-								Paradev reads it with your connected GitHub account. Connect one
+								Ultraset reads it with your connected GitHub account. Connect one
 								in{" "}
 								<Link
 									to="/settings/integrations"

@@ -36,7 +36,7 @@ export function ExistingTaskPicker({
 			<Input
 				autoFocus
 				value={query}
-				placeholder={t({ message: "Search your Paradev tasks" })}
+				placeholder={t({ message: "Search your Ultraset tasks" })}
 				onChange={(event) => setQuery(event.target.value)}
 			/>
 			<div className="-mx-1 flex h-64 flex-col overflow-y-auto">

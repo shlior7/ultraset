@@ -44,12 +44,12 @@ export function MobileSettings() {
 							<AppStoreQr
 								className="size-[180px]"
 								label={t({
-									message: "Scan to download Paradev for iPhone or Android",
+									message: "Scan to download Ultraset for iPhone or Android",
 								})}
 							/>
 							<p className="min-w-56 max-w-sm flex-1 text-sm leading-relaxed text-muted-foreground">
 								<Trans>
-									Scan the QR code, then sign in with the same Paradev account
+									Scan the QR code, then sign in with the same Ultraset account
 									and select this organization.
 								</Trans>
 							</p>
@@ -58,7 +58,7 @@ export function MobileSettings() {
 				) : (
 					<div className="space-y-4">
 						<p className="text-sm text-muted-foreground">
-							<Trans>Use Paradev on your phone with Pro.</Trans>
+							<Trans>Use Ultraset on your phone with Pro.</Trans>
 						</p>
 						<Button
 							onClick={() => gateFeature(GATED_FEATURES.MOBILE_APP, () => {})}
@@ -82,7 +82,7 @@ export function MobileSettings() {
 					<div className="space-y-4 pl-9">
 						<p className="text-sm text-muted-foreground">
 							<Trans>
-								Enable Remote Access and keep this computer awake with Paradev
+								Enable Remote Access and keep this computer awake with Ultraset
 								running.
 							</Trans>
 						</p>

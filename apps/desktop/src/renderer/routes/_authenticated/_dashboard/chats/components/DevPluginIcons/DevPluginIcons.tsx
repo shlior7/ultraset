@@ -9,7 +9,7 @@ import { cn } from "@superset/ui/utils";
 import { useState } from "react";
 import { PluginIcon } from "renderer/components/PluginIcon";
 
-/** The app a Dev uses to act in Paradev itself, as plugins name it. */
+/** The app a Dev uses to act in Ultraset itself, as plugins name it. */
 const PARADEV_PLUGIN = "superset";
 
 const MAX_VISIBLE_PLUGINS = 5;
@@ -24,7 +24,7 @@ function pluginLabel(plugin: string) {
 }
 
 interface DevPluginIconsProps {
-	/** Plugin names; `paradev` is Paradev itself. */
+	/** Plugin names; `paradev` is Ultraset itself. */
 	plugins: string[];
 	className?: string;
 }

@@ -563,8 +563,8 @@ msgstr "{0} z {totalCount}"
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
-msgid "{0} on own accounts, {1} on company keys, {2} paid by Paradev"
-msgstr "{0} na vlastních účtech, {1} na firemních klíčích, {2} hradí Paradev"
+msgid "{0} on own accounts, {1} on company keys, {2} paid by Ultraset"
+msgstr "{0} na vlastních účtech, {1} na firemních klíčích, {2} hradí Ultraset"
 
 #. placeholder {0}: plugin.interface.displayName
 msgid "{0} options"
@@ -646,8 +646,8 @@ msgid "{0}: device offline"
 msgstr "{0}: zařízení offline"
 
 #. placeholder {0}: error.message.replace(/[.\s]+$/, "")
-msgid "{0}. Try the Paradev tray menu > Host Service > Restart."
-msgstr "{0}. Zkuste nabídku Paradev v liště > Host Service > Restart."
+msgid "{0}. Try the Ultraset tray menu > Host Service > Restart."
+msgstr "{0}. Zkuste nabídku Ultraset v liště > Host Service > Restart."
 
 #. placeholder {0}: agent.name
 msgid "{0}'s memory"
@@ -850,8 +850,8 @@ msgstr "{closedCount} zavřených"
 msgid "{commitCount, plural, one {# commit} other {# commits}}"
 msgstr "{commitCount, plural, one {# commit} few {# commity} many {# commitu} other {# commitů}}"
 
-msgid "{company} calls on company keys, {paradev} paid by Paradev"
-msgstr "{company} na firemních klíčích, {paradev} hradí Paradev"
+msgid "{company} calls on company keys, {paradev} paid by Ultraset"
+msgstr "{company} na firemních klíčích, {paradev} hradí Ultraset"
 
 msgid "{companyName} finds your Conductor worktrees and imports them in place, with uncommitted changes."
 msgstr "{companyName} najde vaše worktree z Conductor a naimportuje je na místě, včetně necommitnutých změn."
@@ -986,8 +986,8 @@ msgstr "{count, plural, one {# automatizace odebrána ze skupiny} few {# automat
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Obnovit # chat?} few {Obnovit # chaty?} many {Obnovit # chatu?} other {Obnovit # chatů?}}"
 
-msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
-msgstr "{count, plural, one {Tento chat nebyl dokončen, když se Paradev zavřel} few {Tyto chaty nebyly dokončeny, když se Paradev zavřel} many {Tyto chaty nebyly dokončeny, když se Paradev zavřel} other {Tyto chaty nebyly dokončeny, když se Paradev zavřel}}"
+msgid "{count, plural, one {This chat hadn't finished when Ultraset closed} other {These chats hadn't finished when Ultraset closed}}"
+msgstr "{count, plural, one {Tento chat nebyl dokončen, když se Ultraset zavřel} few {Tyto chaty nebyly dokončeny, když se Ultraset zavřel} many {Tyto chaty nebyly dokončeny, když se Ultraset zavřel} other {Tyto chaty nebyly dokončeny, když se Ultraset zavřel}}"
 
 msgid "{count, plural, one {Up to # member} other {Up to # members}}"
 msgstr "{count, plural, one {Až # člen} few {Až # členové} many {Až # člena} other {Až # členů}}"
@@ -1719,8 +1719,8 @@ msgid "+{hiddenCount} earlier"
 msgstr "+{hiddenCount} dřívějších"
 
 #. placeholder {0}: remoteHost.name
-msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
-msgstr "<0>{0}</0> není připojen k Paradev relay, takže jeho běhy budou přeskočeny. Zkontrolujte jeho <1>nastavení hosta</1> a ujistěte se, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup."
+msgid "<0>{0}</0> isn't connected to the Ultraset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
+msgstr "<0>{0}</0> není připojen k Ultraset relay, takže jeho běhy budou přeskočeny. Zkontrolujte jeho <1>nastavení hosta</1> a ujistěte se, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup."
 
 msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
 msgstr "<0>{displayName}</0> žádá o přístup k vašemu účtu Ultraset"
@@ -1951,8 +1951,8 @@ msgstr "Manifest a pár souborů se skills. Paradev ho umístí tam, kde ho kaž
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Je k dispozici nová verze Paradevu. Pokračujte po opětovném načtení."
 
-msgid "A new version of Paradev is required to continue. Please update to the latest version."
-msgstr "Pro pokračování je potřeba novější verze Paradev. Aktualizujte prosím na nejnovější verzi."
+msgid "A new version of Ultraset is required to continue. Please update to the latest version."
+msgstr "Pro pokračování je potřeba novější verze Ultraset. Aktualizujte prosím na nejnovější verzi."
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Nový pracovní prostor z této větve; konverzace se předá novému agentovi"
@@ -3169,8 +3169,8 @@ msgstr "Vzhled"
 msgid "Apple logo"
 msgstr "Logo Apple"
 
-msgid "Apple says the tools are installed, but Paradev can't find Git."
-msgstr "Apple uvádí, že nástroje jsou nainstalované, ale Paradev nemůže najít Git."
+msgid "Apple says the tools are installed, but Ultraset can't find Git."
+msgstr "Apple uvádí, že nástroje jsou nainstalované, ale Ultraset nemůže najít Git."
 
 msgid "Apple's installer closed before Git was installed."
 msgstr "Instalátor od Applu se zavřel dřív, než se Git nainstaloval."
@@ -3557,11 +3557,11 @@ msgstr "Autorizovat"
 msgid "Authorize {displayName}"
 msgstr "Autorizovat {displayName}"
 
-msgid "Authorize Paradev to act on your behalf."
-msgstr "Autorizujte Paradev, aby jednal vaším jménem."
-
 msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
 msgstr "Autorizujte Ultraset, aby vaše pluginy, automatizace a spouštěče mohly jednat vaším jménem."
+
+msgid "Authorize Ultraset to act on your behalf."
+msgstr "Autorizujte Ultraset, aby jednal vaším jménem."
 
 msgid "Authorizing..."
 msgstr "Autorizuji..."
@@ -3789,11 +3789,11 @@ msgstr "Na základě {0} tokenů za posledních 30 dní, počítáno z {1}."
 msgid "Before"
 msgstr "Před"
 
-msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
-msgstr "Před prvním spuštěním v cloudu nainstalujte Paradev GitHub App a přidejte účet {agentLabel}."
+msgid "Before the first cloud run, install the Ultraset GitHub App and add an account for {agentLabel}."
+msgstr "Před prvním spuštěním v cloudu nainstalujte Ultraset GitHub App a přidejte účet {agentLabel}."
 
-msgid "Before the first cloud run, install the Paradev GitHub App."
-msgstr "Před prvním spuštěním v cloudu nainstalujte Paradev GitHub App."
+msgid "Before the first cloud run, install the Ultraset GitHub App."
+msgstr "Před prvním spuštěním v cloudu nainstalujte Ultraset GitHub App."
 
 msgid "Behind base"
 msgstr "Za základní větví"
@@ -4095,11 +4095,11 @@ msgstr "Odrážkový seznam"
 msgid "bundled {0}"
 msgstr "dodáváno {0}"
 
-msgid "Bundled with the Paradev app on this device."
-msgstr "Součást aplikace Paradev na tomto zařízení."
+msgid "Bundled with the Ultraset app on this device."
+msgstr "Součást aplikace Ultraset na tomto zařízení."
 
-msgid "Bundled with the Paradev app on this device. Updates with the app."
-msgstr "Součást aplikace Paradev na tomto zařízení. Aktualizuje se spolu s aplikací."
+msgid "Bundled with the Ultraset app on this device. Updates with the app."
+msgstr "Součást aplikace Ultraset na tomto zařízení. Aktualizuje se spolu s aplikací."
 
 msgid "Button — sizes"
 msgstr "Tlačítko — velikosti"
@@ -4257,8 +4257,8 @@ msgstr "Sekci aktuálního pracovního prostoru nelze sbalit"
 msgid "Can't connect right now"
 msgstr "Teď se nelze připojit"
 
-msgid "Can't load your Paradev accounts right now."
-msgstr "Vaše účty Paradev teď nelze načíst."
+msgid "Can't load your Ultraset accounts right now."
+msgstr "Vaše účty Ultraset teď nelze načíst."
 
 msgid "Can't open remote workspace paths in an external editor"
 msgstr "Cesty vzdáleného pracovního prostoru nejde otevřít v externím editoru"
@@ -4512,8 +4512,8 @@ msgstr "Rozhraní chatu"
 msgid "Chat name"
 msgstr "Název chatu"
 
-msgid "Chat needs {minVersion} or newer. Paradev can update it for you."
-msgstr "Chat potřebuje verzi {minVersion} nebo novější. Paradev ji může aktualizovat za vás."
+msgid "Chat needs {minVersion} or newer. Ultraset can update it for you."
+msgstr "Chat potřebuje verzi {minVersion} nebo novější. Ultraset ji může aktualizovat za vás."
 
 msgid "Chat needs {minVersion} or newer. Update your {name}, then click Try again."
 msgstr "Chat potřebuje verzi {minVersion} nebo novější. Aktualizujte {name} a pak klikněte na Zkusit znovu."
@@ -5247,8 +5247,8 @@ msgstr "Cloudové pracovní prostory vyžadují placený plán."
 msgid "Cloud workspaces need the Team or Ultra plan. Upgrade in Settings, Billing to start one."
 msgstr "Cloudové pracovní prostory vyžadují plán Team nebo Ultra. Přejděte na vyšší plán v Nastavení, Fakturace, abyste ho mohli spustit."
 
-msgid "Cloud workspaces open on it, and its Paradev config runs setup. The others are checked out beside it."
-msgstr "Cloudové pracovní prostory se otevírají v něm a jeho konfigurace Paradev spouští nastavení. Ostatní se stáhnou vedle něj."
+msgid "Cloud workspaces open on it, and its Ultraset config runs setup. The others are checked out beside it."
+msgstr "Cloudové pracovní prostory se otevírají v něm a jeho konfigurace Ultraset spouští nastavení. Ostatní se stáhnou vedle něj."
 
 msgid "Cloud workspaces run each agent on its own account. Add the agents you use. You can add more later in Settings → Agents."
 msgstr "Cloudové pracovní prostory spouštějí každého agenta pod jeho vlastním účtem. Přidejte agenty, které používáte. Další můžete přidat později v Nastavení → Agenti."
@@ -5683,8 +5683,8 @@ msgstr "Připojte své GitHub repozitáře a synchronizujte pull requesty. Sledu
 msgid "Connect your Linear account before tracking tasks in Linear."
 msgstr "Než začnete sledovat úkoly v Linearu, připojte svůj účet Linear."
 
-msgid "Connect your Linear account to browse, update and start work on Linear issues from Paradev."
-msgstr "Připojte svůj účet Linear a procházejte, upravujte a začněte pracovat na Linear issues přímo ze Paradev."
+msgid "Connect your Linear account to browse, update and start work on Linear issues from Ultraset."
+msgstr "Připojte svůj účet Linear a procházejte, upravujte a začněte pracovat na Linear issues přímo ze Ultraset."
 
 msgid "Connect your Linear account to use Linear here."
 msgstr "Připojte svůj účet Linear, abyste mohli Linear používat zde."
@@ -5970,8 +5970,8 @@ msgstr "Kopírovat název větve"
 msgid "Copy Branch Name"
 msgstr "Kopírovat název větve"
 
-msgid "Copy browsing history and logins from Chrome, Brave, Arc, or another Chromium browser into Paradev."
-msgstr "Zkopírujte historii prohlížení a přihlášení z Chrome, Brave, Arc nebo jiného prohlížeče na Chromiu do Paradev."
+msgid "Copy browsing history and logins from Chrome, Brave, Arc, or another Chromium browser into Ultraset."
+msgstr "Zkopírujte historii prohlížení a přihlášení z Chrome, Brave, Arc nebo jiného prohlížeče na Chromiu do Ultraset."
 
 msgid "Copy code"
 msgstr "Kopírovat kód"
@@ -6106,8 +6106,8 @@ msgstr "Kopírovat uživatelské jméno"
 msgid "Copy Workspace ID"
 msgstr "Kopírovat ID pracovního prostoru"
 
-msgid "Copy your browsing history and logins from another browser into Paradev. Your original browser isn't changed."
-msgstr "Zkopírujte historii prohlížení a přihlášení z jiného prohlížeče do Paradev. Původní prohlížeč se nijak nezmění."
+msgid "Copy your browsing history and logins from another browser into Ultraset. Your original browser isn't changed."
+msgstr "Zkopírujte historii prohlížení a přihlášení z jiného prohlížeče do Ultraset. Původní prohlížeč se nijak nezmění."
 
 msgid "Copy your key now. You won't be able to see it again."
 msgstr "Zkopírujte si klíč teď. Už ho znovu neuvidíte."
@@ -7300,8 +7300,8 @@ msgstr "Vlastní rozsah…"
 msgid "Custom themes"
 msgstr "Vlastní motivy"
 
-msgid "Customize how Paradev looks on your device"
-msgstr "Přizpůsobte si, jak Paradev na vašem zařízení vypadá"
+msgid "Customize how Ultraset looks on your device"
+msgstr "Přizpůsobte si, jak Ultraset na vašem zařízení vypadá"
 
 #. placeholder {0}: showHotkeysKeys.map((key) => ( <Kbd key={key}>{key}</Kbd> ))
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
@@ -8080,8 +8080,8 @@ msgstr "Zobrazí mobilní postranní panel."
 msgid "Do anything"
 msgstr "Zadejte cokoli"
 
-msgid "Do anything in Paradev"
-msgstr "Zadejte cokoli v Paradev"
+msgid "Do anything in Ultraset"
+msgstr "Zadejte cokoli v Ultraset"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "Potřebuji vlastní předplatné kódovacích agentů?"
@@ -8574,8 +8574,8 @@ msgstr "Povolit přístup přes relay…"
 msgid "Enable remote access"
 msgstr "Povolte vzdálený přístup"
 
-msgid "Enable Remote Access and keep this computer awake with Paradev running."
-msgstr "Zapněte vzdálený přístup a nechte tento počítač aktivní se spuštěným Paradev."
+msgid "Enable Remote Access and keep this computer awake with Ultraset running."
+msgstr "Zapněte vzdálený přístup a nechte tento počítač aktivní se spuštěným Ultraset."
 
 msgid "Enable skill"
 msgstr "Zapnout skill"
@@ -10072,8 +10072,8 @@ msgstr "Získat rozšíření"
 msgid "Get Git"
 msgstr "Stáhnout Git"
 
-msgid "Get more out of Paradev"
-msgstr "Využít Paradev naplno"
+msgid "Get more out of Ultraset"
+msgstr "Využít Ultraset naplno"
 
 msgid "Get more plugins"
 msgstr "Získat další pluginy"
@@ -10193,8 +10193,8 @@ msgstr "Dosažen limit požadavků GitHubu"
 msgid "GitHub refused the merge"
 msgstr "GitHub sloučení odmítl"
 
-msgid "GitHub repositories with a plugin marketplace file. Paradev syncs their plugins into your organization."
-msgstr "Repozitáře GitHub se souborem marketplace pluginů. Paradev synchronizuje jejich pluginy do vaší organizace."
+msgid "GitHub repositories with a plugin marketplace file. Ultraset syncs their plugins into your organization."
+msgstr "Repozitáře GitHub se souborem marketplace pluginů. Ultraset synchronizuje jejich pluginy do vaší organizace."
 
 msgid "GitHub sign-in needed"
 msgstr "Je vyžadováno přihlášení ke GitHubu"
@@ -10302,8 +10302,8 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "Odkaz na pracovní prostor získán"
 
-msgid "Grant the OS permissions Paradev needs."
-msgstr "Udělte systémová oprávnění, která Paradev potřebuje."
+msgid "Grant the OS permissions Ultraset needs."
+msgstr "Udělte systémová oprávnění, která Ultraset potřebuje."
 
 msgid "Granted"
 msgstr "Povoleno"
@@ -10428,8 +10428,8 @@ msgstr "Nápověda"
 msgid "Help & Docs"
 msgstr "Nápověda a dokumentace"
 
-msgid "Help improve Paradev by sending usage data and crash reports. <0>Learn more<1/></0>"
-msgstr "Pomozte vylepšit Paradev odesíláním údajů o používání a hlášení o pádech. <0>Další informace<1/></0>"
+msgid "Help improve Ultraset by sending usage data and crash reports. <0>Learn more<1/></0>"
+msgstr "Pomozte vylepšit Ultraset odesíláním údajů o používání a hlášení o pádech. <0>Další informace<1/></0>"
 
 msgid "Henry Ford"
 msgstr "Henry Ford"
@@ -10630,8 +10630,8 @@ msgstr "Jak se u tohoto projektu vytvářejí větve a názvy pracovních prosto
 msgid "How can we help?"
 msgstr "S čím vám můžeme pomoct?"
 
-msgid "How did you hear about Paradev?"
-msgstr "Jak jste se o Paradev dozvěděli?"
+msgid "How did you hear about Ultraset?"
+msgstr "Jak jste se o Ultraset dozvěděli?"
 
 msgid "How do cloud hours work?"
 msgstr "Jak fungují cloudové hodiny?"
@@ -10790,8 +10790,8 @@ msgstr "Pokud ChatGPT hlásí, že přihlášení kódem zařízení je vypnuté
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Pokud se rozhodnete přejít, uložte větve a exportujte data, která chcete zachovat. Exporty neimportují chaty Conductor do {companyName}."
 
-msgid "If you're enjoying Paradev so far, a GitHub star helps other developers discover it."
-msgstr "Pokud se vám Paradev zatím líbí, hvězda na GitHubu pomůže dalším vývojářům ho objevit."
+msgid "If you're enjoying Ultraset so far, a GitHub star helps other developers discover it."
+msgstr "Pokud se vám Ultraset zatím líbí, hvězda na GitHubu pomůže dalším vývojářům ho objevit."
 
 msgid "Illegal content"
 msgstr "Nelegální obsah"
@@ -10960,8 +10960,8 @@ msgstr "Za pouhých pár měsíců používají Paradev jako hlavní IDE <0>des�
 msgid "In local workspaces, your code and agent sessions stay on your machine. Cloud workspaces run in a sandbox."
 msgstr "V lokálních pracovních prostorech zůstávají váš kód a relace agentů na vašem počítači. Cloudové pracovní prostory běží v sandboxu."
 
-msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
-msgstr "V ručním režimu Paradev tohoto agenta nepřihlašuje. Nechte svůj skript, ať ho znovu přihlásí, a pokračujte, nebo vypněte ruční režim v nastavení agentů."
+msgid "In manual mode, Ultraset doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
+msgstr "V ručním režimu Ultraset tohoto agenta nepřihlašuje. Nechte svůj skript, ať ho znovu přihlásí, a pokračujte, nebo vypněte ruční režim v nastavení agentů."
 
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Osobně v San Franciscu, pět dní v týdnu. Pracujete přímo se zakladateli."
@@ -11230,8 +11230,8 @@ msgstr "Instaluji…"
 msgid "Installing… Nothing else on your Mac changes."
 msgstr "Instaluji… Na vašem Macu se nic jiného nezmění."
 
-msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
-msgstr "Nainstaluje Paradev na počítač dostupný přes ssh, přihlásí Paradev k vašemu účtu a udržuje Paradev spuštěný jako službu."
+msgid "Installs Ultraset on a machine you can reach with ssh, signs Ultraset in to your account, and keeps it running as a service."
+msgstr "Nainstaluje Ultraset na počítač dostupný přes ssh, přihlásí Ultraset k vašemu účtu a udržuje Ultraset spuštěný jako službu."
 
 msgid "Instructions"
 msgstr "Instrukce"
@@ -11518,8 +11518,8 @@ msgstr "Jeho terminál se otevře tady, až ho cloudový pracovní prostor spust
 msgid "Its work, including uncommitted changes, is pushed to a new branch. A workspace on {computerName} starts from that branch, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay where they are."
 msgstr "Jeho práce včetně necommitnutých změn se odešle do nové větve. Pracovní prostor na {computerName} začne z této větve a každý chat Claude tam bude pokračovat. Agenti, kteří pracují, se nejdřív zastaví. Terminály a ostatní chaty zůstanou, kde jsou."
 
-msgid "Its workspaces and terminals are unavailable until it restarts. Use the Paradev tray menu > Host Service > Restart."
-msgstr "Její pracovní prostory a terminály nebudou dostupné, dokud se nerestartuje. Použijte nabídku Paradev na liště > Host Service > Restart."
+msgid "Its workspaces and terminals are unavailable until it restarts. Use the Ultraset tray menu > Host Service > Restart."
+msgstr "Její pracovní prostory a terminály nebudou dostupné, dokud se nerestartuje. Použijte nabídku Ultraset na liště > Host Service > Restart."
 
 msgid "Its workspaces and their worktrees are removed from disk now instead of after 30 days. The repository folder and worktrees with uncommitted changes are kept."
 msgstr "Jeho pracovní prostory a jejich worktree se odstraní z disku hned, ne až za 30 dní. Složka repozitáře a worktree s necommitnutými změnami zůstanou zachovány."
@@ -11898,8 +11898,8 @@ msgstr "před méně než minutou"
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Povolit agentovi používat vaše přihlášení z {browserName}?"
 
-msgid "Let it act in Paradev as you"
-msgstr "Dovolit mu jednat v Paradev vaším jménem"
+msgid "Let it act in Ultraset as you"
+msgstr "Dovolit mu jednat v Ultraset vaším jménem"
 
 msgid "Let the agent drive."
 msgstr "Nechte agenta řídit."
@@ -11934,8 +11934,8 @@ msgstr "Světlý"
 msgid "Light theme"
 msgstr "Světlý motiv"
 
-msgid "Like building with Paradev?"
-msgstr "Baví vás vývoj v Paradev?"
+msgid "Like building with Ultraset?"
+msgstr "Baví vás vývoj v Ultraset?"
 
 msgid "Lime"
 msgstr "Limetková"
@@ -12537,8 +12537,8 @@ msgstr "Nastavit jako výchozí"
 msgid "Make public"
 msgstr "Zveřejnit"
 
-msgid "Make sure the device is awake, online, and running Paradev."
-msgstr "Ujistěte se, že je zařízení probuzené, online a běží na něm Paradev."
+msgid "Make sure the device is awake, online, and running Ultraset."
+msgstr "Ujistěte se, že je zařízení probuzené, online a běží na něm Ultraset."
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "Udělat ze stylu čipu výchozí TooltipContent"
@@ -13583,8 +13583,8 @@ msgstr "Na tomto hostu nejsou žádná přihlášení {0}. Přihlaste se a využ
 msgid "No access to this host"
 msgstr "K tomuto hostu nemáte přístup"
 
-msgid "No account. Calls go to company keys or Paradev."
-msgstr "Žádný účet. Volání jdou na firemní klíče nebo na Paradev."
+msgid "No account. Calls go to company keys or Ultraset."
+msgstr "Žádný účet. Volání jdou na firemní klíče nebo na Ultraset."
 
 msgid "No active host"
 msgstr "Žádný aktivní host"
@@ -15704,29 +15704,17 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
-msgid "Paradev {version}"
-msgstr "Paradev {version}"
-
 msgid "Paradev acts on GitHub as you. Connect your GitHub account to merge, comment on and update pull requests."
 msgstr "Paradev jedná na GitHubu za vás. Připojte svůj účet GitHub, abyste mohli slučovat, komentovat a aktualizovat pull requesty."
 
 msgid "Paradev Agent"
 msgstr "Paradev Agent"
 
-msgid "Paradev app"
-msgstr "Aplikace Paradev"
-
 msgid "Paradev Automations"
 msgstr "Automatizace Paradev"
 
 msgid "Paradev automations run an agent from a prompt on a schedule or an event, like a Slack message, a Linear issue, or a webhook. Review each run in its workspace."
 msgstr "Automatizace v Paradevu spustí agenta z promptu podle plánu nebo při události (Slack, Linear, webhook). Každý běh zkontrolujete v jeho pracovním prostoru."
-
-msgid "Paradev can install {name} on a Mac only. Install it yourself, then click Check again."
-msgstr "Paradev umí nainstalovat {name} jen na Macu. Nainstalujte ho ručně a pak klikněte na Zkontrolovat znovu."
-
-msgid "Paradev CLI"
-msgstr "Paradev CLI"
 
 msgid "Paradev cloud workspaces"
 msgstr "Cloudové pracovní prostory Paradev"
@@ -15737,29 +15725,11 @@ msgstr "Komponenty Paradev"
 msgid "Paradev Components"
 msgstr "Komponenty Paradev"
 
-msgid "Paradev could not bring over some of your v1 projects or workspaces. Open the importer to see why and retry each one."
-msgstr "Paradev nemohl přenést některé vaše projekty nebo pracovní prostory z v1. Otevřete importér, zjistěte proč a zkuste každou položku znovu."
-
-msgid "Paradev could not complete sign-in. Please try again."
-msgstr "Paradev nedokázal dokončit přihlášení. Zkuste to prosím znovu."
-
-msgid "Paradev CPU"
-msgstr "CPU Paradev"
-
-msgid "Paradev CPU · last 5 min"
-msgstr "CPU Paradev · posledních 5 min"
-
-msgid "Paradev deletes its saved sign-in. Agents on every machine and in cloud workspaces stop using it. The account itself is unaffected."
-msgstr "Paradev smaže uložené přihlášení. Agenti na všech počítačích a v cloudových pracovních prostorech ho přestanou používat. Samotný účet to neovlivní."
-
 msgid "Paradev Design System"
 msgstr "Design systém Paradev"
 
 msgid "Paradev desktop app"
 msgstr "Desktopová aplikace Paradev"
-
-msgid "Paradev doesn't have permission to read \"{name}\"."
-msgstr "Paradev nemá oprávnění ke čtení „{name}“."
 
 msgid "Paradev Enterprise is Paradev for teams. Reach out to learn more about what's included and how it can work for your organization."
 msgstr "Paradev Enterprise je Paradev pro týmy. Ozvěte se a řekneme vám, co obsahuje a jak může fungovat ve vaší organizaci."
@@ -15773,20 +15743,11 @@ msgstr "Paradev pro váš tým"
 msgid "Paradev forwards the ports a remote workspace opens while you have it selected."
 msgstr "Paradev přesměruje porty, které vzdálený pracovní prostor otevře, dokud máte tento pracovní prostor vybraný."
 
-msgid "Paradev GitHub App"
-msgstr "Paradev GitHub App"
-
 msgid "Paradev has a free tier. The source code is on GitHub under the MIT License, so you can inspect, modify, and self-host it."
 msgstr "Paradev má bezplatnou verzi. Zdrojový kód je na GitHubu pod licencí MIT, takže si ho můžete prohlédnout, upravit a provozovat na vlastní infrastruktuře."
 
-msgid "Paradev hit an unexpected error. Reload to try again."
-msgstr "V Paradev došlo k neočekávané chybě. Zkuste to znovu načtením."
-
 msgid "Paradev holds the token and makes the calls. Agents never see it."
 msgstr "Paradev drží token a provádí volání. Agenti ho nikdy neuvidí."
-
-msgid "Paradev hooks"
-msgstr "Paradev hooky"
 
 msgid "Paradev in-app browser"
 msgstr "Prohlížeč Paradev v aplikaci"
@@ -15818,18 +15779,6 @@ msgstr "Paradev je pracovní stůl pro přechod z F3 na F4: paralelní agenti na
 msgid "Paradev isn't on Windows yet"
 msgstr "Paradev je zatím jen pro Mac"
 
-msgid "Paradev keeps the key encrypted and never shows it again."
-msgstr "Paradev uchovává klíč zašifrovaný a už ho nikdy nezobrazí."
-
-msgid "Paradev may sign you back in after restart. Please try signing out again."
-msgstr "Paradev vás po restartu možná znovu přihlásí. Zkuste se prosím odhlásit znovu."
-
-msgid "Paradev memory"
-msgstr "Paměť Paradev"
-
-msgid "Paradev memory · last 5 min"
-msgstr "Paměť Paradev · posledních 5 min"
-
 msgid "Paradev Mobile code diff on iPhone"
 msgstr "Diff kódu v Paradev Mobile na iPhonu"
 
@@ -15839,20 +15788,11 @@ msgstr "Paradev mobile mi dává výkon mého počítače, ať jsem kdekoli."
 msgid "Paradev Mobile terminal on iPhone"
 msgstr "Terminál Paradev Mobile na iPhonu"
 
-msgid "Paradev needs Full Disk Access to read another browser's data. Grant it in System Settings, then check again."
-msgstr "Paradev potřebuje Plný přístup k disku, aby mohl číst data jiného prohlížeče. Povolte ho v Nastavení systému a zkontrolujte to znovu."
-
-msgid "Paradev needs Git to add a project."
-msgstr "Paradev potřebuje Git, aby mohl přidat projekt."
-
 msgid "Paradev next to others"
 msgstr "Paradev vedle ostatních"
 
 msgid "Paradev on iPad, showing a pull request and a workspace list"
 msgstr "Paradev na iPadu s pull requestem a seznamem workspaců"
-
-msgid "Paradev only receives the permissions this connector asks for. Disconnect at any time to revoke them."
-msgstr "Paradev získá pouze oprávnění, o která tento konektor žádá. Kdykoli je můžete odvolat odpojením."
 
 msgid "Paradev originals"
 msgstr "Originály Paradev"
@@ -15866,14 +15806,8 @@ msgstr "Ukázka Paradev Stránky"
 msgid "Paradev Plugins"
 msgstr "Pluginy Paradev"
 
-msgid "Paradev reads it with your connected GitHub account. Connect one in <0>Settings › Integrations</0> if you have not yet."
-msgstr "Paradev jej čte pomocí připojeného účtu GitHub. Pokud jste účet ještě nepřipojili, připojte jej v <0>Nastavení › Integrace</0>."
-
 msgid "Paradev release notes, week by week: new features, fixes, and improvements across the desktop app, mobile apps, CLI, and cloud workspaces."
 msgstr "Poznámky k vydání Paradevu týden po týdnu: nové funkce, opravy a vylepšení v desktopové aplikaci, mobilních aplikacích, CLI a cloudových pracovních prostorech."
-
-msgid "Paradev reserves this name, so workspaces do not receive it. Delete it and add the value under another name."
-msgstr "Paradev si tento název vyhrazuje, takže ho workspacy nedostanou. Smažte ho a přidejte hodnotu pod jiným názvem."
 
 msgid "Paradev runs locally on your developers' machines. We don't store your code or AI conversations, and Paradev has completed a SOC 2 Type II audit with an independent auditor. Request the report and review our security documentation at {trustHost}."
 msgstr "Paradev běží lokálně na počítačích vašich vývojářů. Neukládáme váš kód ani konverzace s AI a Paradev prošel auditem SOC 2 Type II u nezávislého auditora. Vyžádejte si zprávu a projděte si dokumentaci k bezpečnosti na {trustHost}."
@@ -15884,17 +15818,11 @@ msgstr "Paradev Skills"
 msgid "Paradev started as a hackathon project in November 2025. It was a simple desktop app for managing worktrees."
 msgstr "Paradev vznikl jako projekt na hackathonu v listopadu 2025. Byla to jednoduchá desktopová aplikace na správu worktree."
 
-msgid "Paradev still can't find {name}."
-msgstr "Paradev stále nemůže najít {name}."
-
 msgid "Paradev Teams"
 msgstr "Týmy Paradev"
 
 msgid "Paradev UI"
 msgstr "Paradev UI"
-
-msgid "Paradev uses these to clone repos, open pull requests and run your tasks. You can also do this later."
-msgstr "Paradev je používá ke klonování repozitářů, otevírání pull requestů a spouštění vašich úloh. Můžete to udělat i později."
 
 msgid "Paradev vs the Alternatives"
 msgstr "Paradev vs. alternativy"
@@ -16011,6 +15939,9 @@ msgstr "Automatizace pozastavena"
 
 msgid "Paused when Paradev closed"
 msgstr "Pozastaveno při zavření aplikace Paradev"
+
+msgid "Paused when Ultraset closed"
+msgstr "Pozastaveno při zavření aplikace Ultraset"
 
 msgctxt "Paradev tool"
 msgid "Pausing automation"
@@ -16155,8 +16086,8 @@ msgstr "Vyberte důvod"
 msgid "Pick a reason to send this report."
 msgstr "Pro odeslání hlášení vyberte důvod."
 
-msgid "Pick a repository with a plugin marketplace file. Paradev syncs its plugins now and each time you sync again."
-msgstr "Vyberte repozitář se souborem marketplace pluginů. Paradev synchronizuje jeho pluginy nyní a při každé další synchronizaci."
+msgid "Pick a repository with a plugin marketplace file. Ultraset syncs its plugins now and each time you sync again."
+msgstr "Vyberte repozitář se souborem marketplace pluginů. Ultraset synchronizuje jeho pluginy nyní a při každé další synchronizaci."
 
 msgid "Pick a sound or add your own. Custom audio supports .mp3, .wav, and .ogg."
 msgstr "Vyberte zvuk nebo přidejte vlastní. Vlastní zvuk podporuje .mp3, .wav a .ogg."
@@ -16300,8 +16231,8 @@ msgstr "Vyberte prosím umístění projektu"
 msgid "Please select an organization"
 msgstr "Vyberte prosím organizaci"
 
-msgid "Please try again, or restart Paradev on that device."
-msgstr "Zkuste to znovu nebo na daném zařízení restartujte Paradev."
+msgid "Please try again, or restart Ultraset on that device."
+msgstr "Zkuste to znovu nebo na daném zařízení restartujte Ultraset."
 
 msgid "Please upload a valid .env file."
 msgstr "Nahrajte prosím platný soubor .env."
@@ -16734,8 +16665,8 @@ msgstr "Projekty"
 msgid "Prompt"
 msgstr "Prompt"
 
-msgid "Prompt a coding agent to build what you want to see in Paradev. If we like your prompt, we'll run it and merge the result."
-msgstr "Zadejte kódovacímu agentovi prompt na to, co chcete v Paradev vidět. Pokud se nám prompt bude líbit, spustíme ho a výsledek sloučíme."
+msgid "Prompt a coding agent to build what you want to see in Ultraset. If we like your prompt, we'll run it and merge the result."
+msgstr "Zadejte kódovacímu agentovi prompt na to, co chcete v Ultraset vidět. Pokud se nám prompt bude líbit, spustíme ho a výsledek sloučíme."
 
 msgid "Prompt history"
 msgstr "Historie promptů"
@@ -16935,6 +16866,9 @@ msgstr "Fronta pozastavena limitem využití"
 
 msgid "Queue paused when Paradev closed"
 msgstr "Fronta pozastavena, když se Paradev zavřel"
+
+msgid "Queue paused when Ultraset closed"
+msgstr "Fronta pozastavena, když se Ultraset zavřel"
 
 msgid "Queue stack"
 msgstr "Zařadit stack do fronty"
@@ -17463,8 +17397,8 @@ msgstr "Vygenerovat znovu"
 msgid "Region"
 msgstr "Region"
 
-msgid "Registers lifecycle hooks in this agent's global config so Paradev can show status and send notifications. Turning this off removes Paradev's entries everywhere. Status and notifications stop for this agent, including inside Paradev."
-msgstr "Zaregistruje lifecycle hooky do globální konfigurace tohoto agenta, aby Paradev mohl zobrazovat stav a posílat oznámení. Vypnutím se záznamy Paradev odeberou všude. Stav a oznámení pro tohoto agenta přestanou fungovat, i uvnitř Paradev."
+msgid "Registers lifecycle hooks in this agent's global config so Ultraset can show status and send notifications. Turning this off removes Ultraset's entries everywhere. Status and notifications stop for this agent, including inside Ultraset."
+msgstr "Zaregistruje lifecycle hooky do globální konfigurace tohoto agenta, aby Ultraset mohl zobrazovat stav a posílat oznámení. Vypnutím se záznamy Ultraset odeberou všude. Stav a oznámení pro tohoto agenta přestanou fungovat, i uvnitř Ultraset."
 
 msgid "Reinstall {name}"
 msgstr "Znovu nainstalovat {name}"
@@ -17505,11 +17439,11 @@ msgstr "Načíst aplikaci znovu"
 msgid "Reload from disk"
 msgstr "Znovu načíst z disku"
 
-msgid "Reload Paradev to refresh the workspace list."
-msgstr "Načtěte Paradev znovu, aby se seznam pracovních prostorů obnovil."
-
 msgid "Reload to apply"
 msgstr "Znovu načíst pro použití"
+
+msgid "Reload Ultraset to refresh the workspace list."
+msgstr "Načtěte Ultraset znovu, aby se seznam pracovních prostorů obnovil."
 
 msgid "Reload window"
 msgstr "Načíst okno znovu"
@@ -18088,14 +18022,14 @@ msgstr "Restartovat host service"
 msgid "Restart onboarding"
 msgstr "Spustit úvodní průvodce znovu"
 
-msgid "Restart Paradev to apply"
-msgstr "Pro použití restartujte Paradev"
-
 msgid "Restart terminal daemon?"
 msgstr "Restartovat terminálového démona?"
 
 msgid "Restart terminals"
 msgstr "Restartovat terminály"
+
+msgid "Restart Ultraset to apply"
+msgstr "Pro použití restartujte Ultraset"
 
 msgid "Restart workspace"
 msgstr "Restartovat pracovní prostor"
@@ -18308,8 +18242,8 @@ msgstr "Zkuste to znovu, až se připojení obnoví."
 msgid "Retry dictation"
 msgstr "Zkusit diktování znovu"
 
-msgid "Retry in a few seconds; if it persists, restart Paradev."
-msgstr "Zkuste to znovu za pár sekund; pokud potíže přetrvávají, restartujte Paradev."
+msgid "Retry in a few seconds; if it persists, restart Ultraset."
+msgstr "Zkuste to znovu za pár sekund; pokud potíže přetrvávají, restartujte Ultraset."
 
 msgid "Retry in a few seconds."
 msgstr "Zkuste to znovu za pár sekund."
@@ -18678,8 +18612,8 @@ msgstr "Spustí se jako bash skript v každém novém cloudovém pracovním pros
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Spustí se jako bash skript při sestavení prostředí. Nové pracovní prostory začínají z jeho výsledku."
 
-msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
-msgstr "Běží uvnitř aplikace Paradev na tom zařízení, takže aktualizace znamená aktualizovat tam aplikaci."
+msgid "Runs inside the Ultraset app on that device, so updating it means updating the app there."
+msgstr "Běží uvnitř aplikace Ultraset na tom zařízení, takže aktualizace znamená aktualizovat tam aplikaci."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Běhy skončí v pracovním prostoru. Projděte rozdíly a slučte, co je dobré."
@@ -18833,11 +18767,11 @@ msgstr "Ukládám…"
 msgid "Scale to 100s of agents, maintain quality bar"
 msgstr "Škálujte na stovky agentů a udržte laťku kvality"
 
-msgid "Scan the QR code, then sign in with the same Paradev account and select this organization."
-msgstr "Naskenujte QR kód, přihlaste se stejným účtem Paradev a vyberte tuto organizaci."
+msgid "Scan the QR code, then sign in with the same Ultraset account and select this organization."
+msgstr "Naskenujte QR kód, přihlaste se stejným účtem Ultraset a vyberte tuto organizaci."
 
-msgid "Scan to download Paradev for iPhone or Android"
-msgstr "Naskenujte a stáhněte Paradev pro iPhone nebo Android"
+msgid "Scan to download Ultraset for iPhone or Android"
+msgstr "Naskenujte a stáhněte Ultraset pro iPhone nebo Android"
 
 msgid "Scanning transcript logs…"
 msgstr "Procházím logy přepisů…"
@@ -19111,8 +19045,8 @@ msgstr "Hledat pracovní prostory…"
 msgid "Search your meeting notes"
 msgstr "Prohledávání poznámek ze schůzek"
 
-msgid "Search your Paradev tasks"
-msgstr "Hledat ve vašich úkolech Paradev"
+msgid "Search your Ultraset tasks"
+msgstr "Hledat ve vašich úkolech Ultraset"
 
 msgid "Search your workspaces and open one, or start a new workspace"
 msgstr "Prohledejte své pracovní prostory a otevřete jeden, nebo založte nový"
@@ -19644,8 +19578,8 @@ msgstr "Nastavit projekt na {hostName}"
 msgid "Set up project…"
 msgstr "Nastavit projekt…"
 
-msgid "Set up this project for Paradev"
-msgstr "Připravit tento projekt pro Paradev"
+msgid "Set up this project for Ultraset"
+msgstr "Připravit tento projekt pro Ultraset"
 
 msgid "Set up your organization to get started"
 msgstr "Nastavte si organizaci a můžete začít"
@@ -19838,8 +19772,8 @@ msgstr "Zobrazit další ({0})"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Zobrazit před ukončením aplikace potvrzovací dialog"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Paradev's servers."
-msgstr "Zobrazit v editoru chatu mikrofon. Řeč přepisuje ChatGPT, pokud je k němu přihlášen Codex, jinak se přepisuje na vašem Macu, když to jde, a jinak na serverech Paradev."
+msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Ultraset's servers."
+msgstr "Zobrazit v editoru chatu mikrofon. Řeč přepisuje ChatGPT, pokud je k němu přihlášen Codex, jinak se přepisuje na vašem Macu, když to jde, a jinak na serverech Ultraset."
 
 msgid "Show all"
 msgstr "Zobrazit vše"
@@ -19946,8 +19880,8 @@ msgstr "Zobrazit nabídku odkazu"
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Ukaž mi posledních 10 běhů mé automatizace na třídění v Linearu"
 
-msgid "Show me what the Paradev CLI can do. Run `paradev --help` and `paradev schema` to see its commands, then try a few read-only ones on my account: `paradev workspaces list`, `paradev tasks list`, `paradev automations list` and `paradev hosts list`. Summarize what you found and suggest three ways I could use or script the CLI in my workflow. Do not create, change or delete anything."
-msgstr "Ukaž mi, co umí Paradev CLI. Spusť `paradev --help` a `paradev schema` pro přehled příkazů a pak vyzkoušej několik příkazů jen pro čtení na mém účtu: `paradev workspaces list`, `paradev tasks list`, `paradev automations list` a `paradev hosts list`. Shrň zjištění a navrhni tři způsoby, jak CLI používat nebo skriptovat v mém pracovním postupu. Nic nevytvářej, neměň ani nemaž."
+msgid "Show me what the Ultraset CLI can do. Run `paradev --help` and `paradev schema` to see its commands, then try a few read-only ones on my account: `paradev workspaces list`, `paradev tasks list`, `paradev automations list` and `paradev hosts list`. Summarize what you found and suggest three ways I could use or script the CLI in my workflow. Do not create, change or delete anything."
+msgstr "Ukaž mi, co umí Ultraset CLI. Spusť `paradev --help` a `paradev schema` pro přehled příkazů a pak vyzkoušej několik příkazů jen pro čtení na mém účtu: `paradev workspaces list`, `paradev tasks list`, `paradev automations list` a `paradev hosts list`. Shrň zjištění a navrhni tři způsoby, jak CLI používat nebo skriptovat v mém pracovním postupu. Nic nevytvářej, neměň ani nemaž."
 
 msgid "Show more"
 msgstr "Zobrazit více"
@@ -20199,11 +20133,11 @@ msgstr "Přihlášeni jako <0>{userName}</0>"
 msgid "Signed in on this machine only. Add the account to use it in cloud workspaces."
 msgstr "Přihlášeno pouze na tomto počítači. Přidejte účet, abyste ho mohli použít v cloudových pracovních prostorech."
 
-msgid "signed in through Paradev as {account}"
-msgstr "přihlášeno přes Paradev jako {account}"
+msgid "signed in through Ultraset as {account}"
+msgstr "přihlášeno přes Ultraset jako {account}"
 
-msgid "Signed in through Paradev as {account}"
-msgstr "Přihlášeno přes Paradev jako {account}"
+msgid "Signed in through Ultraset as {account}"
+msgstr "Přihlášeno přes Ultraset jako {account}"
 
 msgid "Signed in, but {label} did not restart."
 msgstr "Přihlášeno, ale {label} se nerestartoval."
@@ -20292,8 +20226,8 @@ msgstr "Skills"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "Skills a nástroje MCP pro vaše agenty. Odešlete vlastní."
 
-msgid "Skills ship with the Paradev plugin and are kept up to date automatically in every agent you use. Click one to preview it."
-msgstr "Skills se dodávají s pluginem Paradev a v každém agentovi, kterého používáte, se udržují automaticky aktuální. Kliknutím si je zobrazíte."
+msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
+msgstr "Skills se dodávají s pluginem Ultraset a v každém agentovi, kterého používáte, se udržují automaticky aktuální. Kliknutím si je zobrazíte."
 
 msgid "Skills that teach agents to use Paradev."
 msgstr "Skills, které agenty učí používat Paradev."
@@ -20669,8 +20603,8 @@ msgstr "Připomenutí hvězdičky resetováno: znovu se může zobrazit v prázd
 msgid "Star on GitHub"
 msgstr "Dát hvězdu na GitHubu"
 
-msgid "Star Paradev on GitHub"
-msgstr "Dát Paradev hvězdu na GitHubu"
+msgid "Star Ultraset on GitHub"
+msgstr "Dát Ultraset hvězdu na GitHubu"
 
 msgid "Starred"
 msgstr "S hvězdou"
@@ -20926,9 +20860,6 @@ msgstr "Zastavit diktování"
 msgid "Stop local {0}"
 msgstr "Zastavit lokální {0}"
 
-msgid "Stop Paradev here to delete from another device."
-msgstr "Ukončete tady Paradev, ať ho smažete z jiného zařízení."
-
 msgid "Stop response"
 msgstr "Zastavit odpověď"
 
@@ -20937,6 +20868,9 @@ msgstr "Zastavit agenta a odeslat hned"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Před úpravou zprávy zastavte agenta"
+
+msgid "Stop Ultraset here to delete from another device."
+msgstr "Ukončete tady Ultraset, ať ho smažete z jiného zařízení."
 
 msgid "Stop watching"
 msgstr "Přestat sledovat"
@@ -21282,8 +21216,8 @@ msgstr "Podíl systémové RAM"
 #. placeholder {0}: formatMemory(snapshot.totalMemory)
 #. placeholder {1}: formatMemory(otherUsedMemory)
 #. placeholder {2}: formatMemory(freeMemory)
-msgid "System RAM: Paradev {0}, other apps {1}, free {2}"
-msgstr "Systémová RAM: Paradev {0}, ostatní aplikace {1}, volné {2}"
+msgid "System RAM: Ultraset {0}, other apps {1}, free {2}"
+msgstr "Systémová RAM: Ultraset {0}, ostatní aplikace {1}, volné {2}"
 
 msgid "T3 Code details are from its public docs and repository. See the <0>full comparison</0>."
 msgstr "Údaje o T3 Code pocházejí z jeho veřejné dokumentace a repozitáře. Viz <0>úplné srovnání</0>."
@@ -21688,8 +21622,8 @@ msgstr "Agent použije své skills a nástroje. Issue skončí v Linearu."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agent, který stránku sleduje, čte každý komentář. Aktualizuje stránku a odpoví ve vlákně."
 
-msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
-msgstr "Aplikace je ve verzi {appVersion}, ale připojená ke službě hostitele spuštěné něčím jiným, pravděpodobně starší CLI nebo jiným sestavením Paradev. Restart ji nahradí kopií této aplikace."
+msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
+msgstr "Aplikace je ve verzi {appVersion}, ale připojená ke službě hostitele spuštěné něčím jiným, pravděpodobně starší CLI nebo jiným sestavením Ultraset. Restart ji nahradí kopií této aplikace."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Automatizace a její historie spuštění budou odstraněny. Tuto akci nelze vrátit zpět."
@@ -21736,8 +21670,8 @@ msgstr "Cloudový pracovní prostor neběží. Spusťte ho a zkuste to znovu."
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Cloudový pracovní prostor se měl spustit, ale neodpověděl včas. Další běh to zkusí znovu."
 
-msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
-msgstr "Příkazy, které Paradev spouští při přípravě, spuštění a archivaci pracovních prostorů tohoto projektu, ze souboru config.toml v repozitáři."
+msgid "The commands Ultraset runs to set up, run and archive this project's workspaces, from the repository's config.toml."
+msgstr "Příkazy, které Ultraset spouští při přípravě, spuštění a archivaci pracovních prostorů tohoto projektu, ze souboru config.toml v repozitáři."
 
 msgid "The company raised an $11.5M seed round led by Union Square Ventures, with Y Combinator and Paul Graham. TechCrunch named it one of the standout startups from YC Demo Day."
 msgstr "Společnost získala 11,5 milionu dolarů v seed kole, které vedl fond Union Square Ventures za účasti Y Combinatoru a Paula Grahama. TechCrunch ji zařadil mezi nejvýraznější startupy YC Demo Day."
@@ -21796,11 +21730,11 @@ msgstr "Nastupuje dispečer"
 msgid "The download didn't finish. Try again."
 msgstr "Stahování se nedokončilo. Zkuste to znovu."
 
-msgid "The download isn't signed by {vendor}, so Paradev didn't install it."
-msgstr "Stažený soubor není podepsaný společností {vendor}, proto ho Paradev nenainstaloval."
+msgid "The download isn't signed by {vendor}, so Ultraset didn't install it."
+msgstr "Stažený soubor není podepsaný společností {vendor}, proto ho Ultraset nenainstaloval."
 
-msgid "The download looked wrong, so Paradev didn't install it. Try again."
-msgstr "Stažený soubor vypadal špatně, proto ho Paradev nenainstaloval. Zkuste to znovu."
+msgid "The download looked wrong, so Ultraset didn't install it. Try again."
+msgstr "Stažený soubor vypadal špatně, proto ho Ultraset nenainstaloval. Zkuste to znovu."
 
 msgid "The endpoint must use https."
 msgstr "Koncový bod musí používat https."
@@ -21926,8 +21860,8 @@ msgstr "Místní změna byla vrácena."
 msgid "The local host service is unavailable for {organization} on {device}. Status: {status}. {recovery}"
 msgstr "Místní host service není dostupná pro {organization} na {device}. Stav: {status}. {recovery}"
 
-msgid "The local host service isn't responding. Restarting it usually clears this; if it keeps happening, restart Paradev."
-msgstr "Místní host service neodpovídá. Obvykle pomůže její restart; pokud se to opakuje, restartujte Paradev."
+msgid "The local host service isn't responding. Restarting it usually clears this; if it keeps happening, restart Ultraset."
+msgstr "Místní host service neodpovídá. Obvykle pomůže její restart; pokud se to opakuje, restartujte Ultraset."
 
 msgid "The local host service isn't running, so nothing on this device can serve the workspace. Restarting it reattaches your terminals and files. Nothing on disk is lost."
 msgstr "Místní host service neběží, takže pracovní prostor nemá na tomto zařízení kdo obsloužit. Po restartu se terminály i soubory znovu připojí. Na disku se nic neztratí."
@@ -22010,12 +21944,6 @@ msgstr "Panel používá vaše skutečná přihlášení. Agenti se před důle�
 msgid "The Paradev desktop app is available for macOS and Linux."
 msgstr "Desktopová aplikace Paradev je dostupná pro macOS a Linux."
 
-msgid "The Paradev host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
-msgstr "Host service Paradev pro {organization} se nečekaně zastavila ({cause}) a nešlo ji automaticky restartovat."
-
-msgid "The Paradev host service stopped unexpectedly ({cause}) and could not be restarted automatically."
-msgstr "Host service Paradev se nečekaně zastavila ({cause}) a nešlo ji automaticky restartovat."
-
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "Cesta musí zůstat uvnitř repozitáře"
@@ -22055,11 +21983,11 @@ msgid "The rubric"
 msgstr "Hodnoticí tabulka"
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
-msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
-msgstr "Běh byl přeskočen, protože <0>{0}</0> není připojen k Paradev relay. Zkontrolujte, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup, a spusťte ji znovu."
+msgid "The run was skipped because <0>{0}</0> isn't connected to the Ultraset relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
+msgstr "Běh byl přeskočen, protože <0>{0}</0> není připojen k Ultraset relay. Zkontrolujte, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup, a spusťte ji znovu."
 
-msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
-msgstr "Běh byl přeskočen, protože toto zařízení není připojené k Paradev relay. Automatizace jdou přes relay, i když běží na tomto zařízení. Povolte přístup přes relay a spusťte ji znovu."
+msgid "The run was skipped because this device isn't connected to the Ultraset relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
+msgstr "Běh byl přeskočen, protože toto zařízení není připojené k Ultraset relay. Automatizace jdou přes relay, i když běží na tomto zařízení. Povolte přístup přes relay a spusťte ji znovu."
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Stejná aplikace běží na iPadu nativně, na výšku i na šířku."
@@ -22114,6 +22042,12 @@ msgstr "Název se zobrazuje všude, kde je tato stránka uvedena, a v náhledu o
 
 msgid "The turn failed"
 msgstr "Tah selhal"
+
+msgid "The Ultraset host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
+msgstr "Host service Ultraset pro {organization} se nečekaně zastavila ({cause}) a nešlo ji automaticky restartovat."
+
+msgid "The Ultraset host service stopped unexpectedly ({cause}) and could not be restarted automatically."
+msgstr "Host service Ultraset se nečekaně zastavila ({cause}) a nešlo ji automaticky restartovat."
 
 msgid "The update can also:"
 msgstr "Aktualizace může navíc:"
@@ -22183,8 +22117,8 @@ msgstr "Na disku není dost volného místa pro instalaci {name}. Uvolněte mís
 msgid "These are linked by base branch, so each merges into the one below it. A GitHub stack merges them in one step."
 msgstr "Jsou propojeny základní větví, takže se každý sloučí do toho pod ním. Stack na GitHubu je sloučí v jednom kroku."
 
-msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
-msgstr "Tyto složky stále obsahují vaše soubory, ale do nového Paradevu se samy nepřenesly."
+msgid "These folders still have your files, but they did not come over to the new Ultraset on their own."
+msgstr "Tyto složky stále obsahují vaše soubory, ale do nového Ultrasetu se samy nepřenesly."
 
 msgid "These ports are still in use"
 msgstr "Tyto porty se stále používají"
@@ -22207,14 +22141,8 @@ msgstr "Přemýšlí…"
 msgid "Thirty"
 msgstr "Třicet"
 
-msgid "This {plugin} account is already connected by another Paradev organization."
-msgstr "Tento účet {plugin} už je připojený k jiné organizaci Paradevu."
-
 msgid "This {plugin} account is already connected by another Ultraset organization."
 msgstr "Tento účet {plugin} už je připojený k jiné organizaci Ultrasetu."
-
-msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
-msgstr "Účet {plugin} už připojil(a) {owner} k jiné organizaci Paradevu. Požádejte ho/ji, aby ho tam nejprve odpojil(a)."
 
 msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
 msgstr "Účet {plugin} už připojil(a) {owner} k jiné organizaci Ultrasetu. Požádejte ho/ji, aby ho tam nejprve odpojil(a)."
@@ -22237,8 +22165,8 @@ msgstr "Tento agent vám nedovolí posílat zprávy svým subagentům."
 msgid "This agent no longer exists on the selected device (its agents may have been reset). Runs will fail until you pick a new one."
 msgstr "Tento agent už na vybraném zařízení neexistuje (jeho agenti mohli být resetováni). Běhy budou selhávat, dokud nevyberete jiného."
 
-msgid "This agent only shows chats saved in Paradev."
-msgstr "Tento agent zobrazuje pouze chaty uložené v Paradev."
+msgid "This agent only shows chats saved in Ultraset."
+msgstr "Tento agent zobrazuje pouze chaty uložené v Ultraset."
 
 msgid "This also:"
 msgstr "Zároveň:"
@@ -22292,8 +22220,8 @@ msgstr "Tento chat je dlouhý, proto se zobrazuje jen jeho nejnovější část.
 msgid "This chat may have been removed or you may not have access."
 msgstr "Tento chat mohl být odstraněn, nebo k němu nemáte přístup."
 
-msgid "This chat needs {name}. Paradev can install it for you. It takes about a minute, and nothing else on your Mac changes."
-msgstr "Tento chat potřebuje {name}. Paradev ho může nainstalovat za vás. Trvá to asi minutu a na vašem Macu se nic jiného nezmění."
+msgid "This chat needs {name}. Ultraset can install it for you. It takes about a minute, and nothing else on your Mac changes."
+msgstr "Tento chat potřebuje {name}. Ultraset ho může nainstalovat za vás. Trvá to asi minutu a na vašem Macu se nic jiného nezmění."
 
 msgid "This chat stopped because the conversation continued in a terminal."
 msgstr "Tento chat se zastavil, protože konverzace pokračovala v terminálu."
@@ -22316,8 +22244,8 @@ msgstr "Tím se zavřou vybrané pracovní prostory a jejich terminály. Soubory
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Tím se zavře pracovní prostor a jeho terminály. Soubory, větve a ostatní pracovní prostory projektu zůstanou beze změny."
 
-msgid "This config has settings this version of Paradev can't show, so it can't be edited here. Update Paradev, or change it with superset environments update."
-msgstr "Tato konfigurace obsahuje nastavení, která tato verze Paradev nedokáže zobrazit, takže ji zde nelze upravit. Aktualizujte Paradev, nebo ji změňte příkazem superset environments update."
+msgid "This config has settings this version of Ultraset can't show, so it can't be edited here. Update Ultraset, or change it with superset environments update."
+msgstr "Tato konfigurace obsahuje nastavení, která tato verze Ultraset nedokáže zobrazit, takže ji zde nelze upravit. Aktualizujte Ultraset, nebo ji změňte příkazem superset environments update."
 
 #. placeholder {0}: params?.details
 msgid "This config is invalid: {0}"
@@ -22344,8 +22272,8 @@ msgstr "Toto zařízení"
 msgid "this device ({id})"
 msgstr "tomto zařízení ({id})"
 
-msgid "This device isn't connected to the Paradev relay, so automation runs will be skipped."
-msgstr "Toto zařízení není připojené k Paradev relay, takže běhy automatizací budou přeskočeny."
+msgid "This device isn't connected to the Ultraset relay, so automation runs will be skipped."
+msgstr "Toto zařízení není připojené k Ultraset relay, takže běhy automatizací budou přeskočeny."
 
 msgid "This device's host is not running"
 msgstr "Hostitel tohoto zařízení neběží"
@@ -22857,9 +22785,6 @@ msgstr "Využití tokenů"
 msgid "Tokens"
 msgstr "Tokeny"
 
-msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
-msgstr "Tokeny uchovává Paradev a připojuje je k požadavkům na své straně. Nikdy se nezapisují do vaší místní konfigurace agenta."
-
 msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
 msgstr "Tokeny uchovává Ultraset a připojuje je k požadavkům na své straně. Nikdy se nezapisují do vaší místní konfigurace agenta."
 
@@ -22911,8 +22836,8 @@ msgstr "Příliš mnoho hlášení na podporu. Zkuste to později."
 msgid "Too many untitled items here already."
 msgstr "Tady už je nepojmenovaných položek příliš mnoho."
 
-msgid "Too old for this app to talk to. Update the Paradev app on that device to reconnect."
-msgstr "Příliš staré pro komunikaci s touto aplikací. Aktualizujte aplikaci Paradev na tom zařízení pro opětovné připojení."
+msgid "Too old for this app to talk to. Update the Ultraset app on that device to reconnect."
+msgstr "Příliš staré pro komunikaci s touto aplikací. Aktualizujte aplikaci Ultraset na tom zařízení pro opětovné připojení."
 
 msgid "Too old for this app to talk to. Workspaces on this host will not open until it is updated."
 msgstr "Příliš staré pro komunikaci s touto aplikací. Pracovní prostory na tomto hostiteli se neotevřou, dokud nebude aktualizován."
@@ -23061,11 +22986,11 @@ msgstr "Zkuste to znovu a spusťte tento chat."
 msgid "Try again, or close this and press Continue in the chat."
 msgstr "Zkuste to znovu, nebo okno zavřete a v chatu stiskněte Pokračovat."
 
-msgid "Try again, or restart the host service from the Paradev tray menu."
-msgstr "Zkuste to znovu nebo restartujte službu hostitele z nabídky Paradev v systémové liště."
+msgid "Try again, or restart the host service from the Ultraset tray menu."
+msgstr "Zkuste to znovu nebo restartujte službu hostitele z nabídky Ultraset v systémové liště."
 
-msgid "Try again. If the problem continues, reload Paradev."
-msgstr "Zkuste to znovu. Pokud potíže přetrvávají, načtěte Paradev znovu."
+msgid "Try again. If the problem continues, reload Ultraset."
+msgstr "Zkuste to znovu. Pokud potíže přetrvávají, načtěte Ultraset znovu."
 
 msgid "Try early access features and previews."
 msgstr "Vyzkoušejte funkce a náhledy v předstihu."
@@ -23183,8 +23108,77 @@ msgstr "Typografie použitá v editorech V2 a v zobrazení rozdílů."
 msgid "Ultraset"
 msgstr "Ultraset"
 
+msgid "Ultraset {version}"
+msgstr "Ultraset {version}"
+
+msgid "Ultraset app"
+msgstr "Aplikace Ultraset"
+
+msgid "Ultraset can install {name} on a Mac only. Install it yourself, then click Check again."
+msgstr "Ultraset umí nainstalovat {name} jen na Macu. Nainstalujte ho ručně a pak klikněte na Zkontrolovat znovu."
+
+msgid "Ultraset CLI"
+msgstr "Ultraset CLI"
+
+msgid "Ultraset could not bring over some of your v1 projects or workspaces. Open the importer to see why and retry each one."
+msgstr "Ultraset nemohl přenést některé vaše projekty nebo pracovní prostory z v1. Otevřete importér, zjistěte proč a zkuste každou položku znovu."
+
+msgid "Ultraset could not complete sign-in. Please try again."
+msgstr "Ultraset nedokázal dokončit přihlášení. Zkuste to prosím znovu."
+
+msgid "Ultraset CPU"
+msgstr "CPU Ultraset"
+
+msgid "Ultraset CPU · last 5 min"
+msgstr "CPU Ultraset · posledních 5 min"
+
+msgid "Ultraset deletes its saved sign-in. Agents on every machine and in cloud workspaces stop using it. The account itself is unaffected."
+msgstr "Ultraset smaže uložené přihlášení. Agenti na všech počítačích a v cloudových pracovních prostorech ho přestanou používat. Samotný účet to neovlivní."
+
+msgid "Ultraset doesn't have permission to read \"{name}\"."
+msgstr "Ultraset nemá oprávnění ke čtení „{name}“."
+
+msgid "Ultraset GitHub App"
+msgstr "Ultraset GitHub App"
+
+msgid "Ultraset hit an unexpected error. Reload to try again."
+msgstr "V Ultraset došlo k neočekávané chybě. Zkuste to znovu načtením."
+
+msgid "Ultraset hooks"
+msgstr "Ultraset hooky"
+
+msgid "Ultraset keeps the key encrypted and never shows it again."
+msgstr "Ultraset uchovává klíč zašifrovaný a už ho nikdy nezobrazí."
+
+msgid "Ultraset may sign you back in after restart. Please try signing out again."
+msgstr "Ultraset vás po restartu možná znovu přihlásí. Zkuste se prosím odhlásit znovu."
+
+msgid "Ultraset memory"
+msgstr "Paměť Ultraset"
+
+msgid "Ultraset memory · last 5 min"
+msgstr "Paměť Ultraset · posledních 5 min"
+
+msgid "Ultraset needs Full Disk Access to read another browser's data. Grant it in System Settings, then check again."
+msgstr "Ultraset potřebuje Plný přístup k disku, aby mohl číst data jiného prohlížeče. Povolte ho v Nastavení systému a zkontrolujte to znovu."
+
+msgid "Ultraset needs Git to add a project."
+msgstr "Ultraset potřebuje Git, aby mohl přidat projekt."
+
 msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
 msgstr "Ultraset získá pouze oprávnění, o která tento konektor žádá. Kdykoli je můžete odvolat odpojením."
+
+msgid "Ultraset reads it with your connected GitHub account. Connect one in <0>Settings › Integrations</0> if you have not yet."
+msgstr "Ultraset jej čte pomocí připojeného účtu GitHub. Pokud jste účet ještě nepřipojili, připojte jej v <0>Nastavení › Integrace</0>."
+
+msgid "Ultraset reserves this name, so workspaces do not receive it. Delete it and add the value under another name."
+msgstr "Ultraset si tento název vyhrazuje, takže ho workspacy nedostanou. Smažte ho a přidejte hodnotu pod jiným názvem."
+
+msgid "Ultraset still can't find {name}."
+msgstr "Ultraset stále nemůže najít {name}."
+
+msgid "Ultraset uses these to clone repos, open pull requests and run your tasks. You can also do this later."
+msgstr "Ultraset je používá ke klonování repozitářů, otevírání pull requestů a spouštění vašich úloh. Můžete to udělat i později."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Aktualizace nelze zkontrolovat. Zkontrolujte prosím připojení k internetu."
@@ -23509,12 +23503,6 @@ msgstr "Pokud chcete pokračovat, aktualizujte Paradev z Google Play."
 msgid "Update Paradev on {sourceName} to move its workspaces from this phone."
 msgstr "Aktualizujte Paradev na {sourceName}, abyste mohli jeho pracovní prostory přesouvat z tohoto telefonu."
 
-msgid "Update Paradev on that device. In-app updates require a supported standalone install and a released app version."
-msgstr "Aktualizujte Paradev na daném zařízení. Aktualizace z aplikace vyžadují podporovanou samostatnou instalaci a vydanou verzi aplikace."
-
-msgid "Update Paradev on this host to edit its workspace config."
-msgstr "Pro úpravu konfigurace pracovního prostoru aktualizujte Paradev na tomto hostiteli."
-
 msgid "Update payment method"
 msgstr "Aktualizovat způsob platby"
 
@@ -23547,6 +23535,12 @@ msgstr "Aktualizujte tohoto hostitele, abyste mohli posílat zprávy subagentům
 
 msgid "Update this host to move subagents to the background"
 msgstr "Aktualizujte tohoto hostitele, abyste mohli přesouvat subagenty na pozadí"
+
+msgid "Update Ultraset on that device. In-app updates require a supported standalone install and a released app version."
+msgstr "Aktualizujte Ultraset na daném zařízení. Aktualizace z aplikace vyžadují podporovanou samostatnou instalaci a vydanou verzi aplikace."
+
+msgid "Update Ultraset on this host to edit its workspace config."
+msgstr "Pro úpravu konfigurace pracovního prostoru aktualizujte Ultraset na tomto hostiteli."
 
 msgid "Updated"
 msgstr "Aktualizováno"
@@ -23740,18 +23734,6 @@ msgstr "Použijte malá písmena, číslice, pomlčky a podtržítka"
 msgid "Use more browser features: {features}"
 msgstr "Používat další funkce prohlížeče: {features}"
 
-msgid "Use Paradev anywhere"
-msgstr "Používejte Paradev kdekoli"
-
-msgid "Use Paradev anywhere button"
-msgstr "Tlačítko „Používejte Paradev kdekoli“"
-
-msgid "Use Paradev on mobile"
-msgstr "Používejte Paradev na mobilu"
-
-msgid "Use Paradev on your phone with Pro."
-msgstr "Používejte Paradev na telefonu s Pro."
-
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Používejte tarify agentů a API klíče, které už máte. Volání modelů jdou přímo k vašemu poskytovateli."
 
@@ -23764,14 +23746,14 @@ msgstr "Používejte nejlepší agenty, jakmile vyjdou. Vaše artefakty, větve 
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Pro spouštění paralelních kódovacích agentů použijte desktopovou aplikaci."
 
-msgid "Use the Paradev tray menu > Host Service > Restart, then retry."
-msgstr "Použijte nabídku Paradev na liště > Host Service > Restart a zkuste to znovu."
-
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Použít přepracovanou stránku „Nový pracovní prostor“: pole pro zadání uprostřed, nad ním výběr projektu a větve."
 
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Použít přepracované rozvržení okna: lištu ikon, karty v záhlaví okna a panely jako karty."
+
+msgid "Use the Ultraset tray menu > Host Service > Restart, then retry."
+msgstr "Použijte nabídku Ultraset na liště > Host Service > Restart a zkuste to znovu."
 
 msgid "Use this account"
 msgstr "Použít tento účet"
@@ -23782,8 +23764,20 @@ msgstr "Použít tuto složku"
 msgid "Use this repo"
 msgstr "Použít tento repozitář"
 
-msgid "Use this when calling the Paradev API."
-msgstr "Použijte při volání Paradev API."
+msgid "Use this when calling the Ultraset API."
+msgstr "Použijte při volání Ultraset API."
+
+msgid "Use Ultraset anywhere"
+msgstr "Používejte Ultraset kdekoli"
+
+msgid "Use Ultraset anywhere button"
+msgstr "Tlačítko „Používejte Ultraset kdekoli“"
+
+msgid "Use Ultraset on mobile"
+msgstr "Používejte Ultraset na mobilu"
+
+msgid "Use Ultraset on your phone with Pro."
+msgstr "Používejte Ultraset na telefonu s Pro."
 
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Používat přepis řeči a funkce push-to-talk."
@@ -24251,11 +24245,11 @@ msgstr "Vítejte zpět"
 msgid "Welcome to {appName}"
 msgstr "Vítejte v {appName}"
 
-msgid "Welcome to Paradev"
-msgstr "Vítejte v Paradev"
+msgid "Welcome to the new Ultraset"
+msgstr "Vítejte v novém Ultraset"
 
-msgid "Welcome to the new Paradev"
-msgstr "Vítejte v novém Paradev"
+msgid "Welcome to Ultraset"
+msgstr "Vítejte v Ultraset"
 
 #. placeholder {0}: BRAND.INTRO_NAME
 msgid "What {0} is, who builds it, and who it's for: a San Francisco team led by three ex-YC CTOs, building a workspace for coding agents."
@@ -24402,8 +24396,8 @@ msgstr "Když celkový zůstatek klesne pod"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Kam vedou odznaky rozpoznaných portů v postranním panelu po kliknutí."
 
-msgid "Where did you hear about Paradev?"
-msgstr "Kde jste se o Paradev dozvěděli?"
+msgid "Where did you hear about Ultraset?"
+msgstr "Kde jste se o Ultraset dozvěděli?"
 
 msgid "Where do you rank?"
 msgstr "Jak si stojíte?"
@@ -24941,8 +24935,8 @@ msgstr "Byli byste <0>#{0}</0> z {1}."
 msgid "You'd be one of the first on the board."
 msgstr "Byli byste mezi prvními v žebříčku."
 
-msgid "You'll need to sign in again to use Paradev on this device."
-msgstr "Pro používání Paradev na tomto zařízení se budete muset znovu přihlásit."
+msgid "You'll need to sign in again to use Ultraset on this device."
+msgstr "Pro používání Ultraset na tomto zařízení se budete muset znovu přihlásit."
 
 msgid "You'll stop being a member of this team. You can be re-added by another team member."
 msgstr "Přestanete být členem tohoto týmu. Jiný člen týmu vás může přidat zpět."
@@ -25082,14 +25076,11 @@ msgstr "Vaše organizace přechází na tarif s maximálním počtem členů {li
 msgid "Your organization reached its environment limit."
 msgstr "Vaše organizace dosáhla limitu prostředí."
 
-msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
-msgstr "Vaše vlastní účty. Integrace vaší organizace umožňují Paradevu přístup k jejím nástrojům; když připojíte své účty, práce, kterou pro vás Paradev udělá, se zobrazí pod vaším jménem."
+msgid "Your own accounts. Your organization's integrations let Ultraset reach its tools; connecting yours makes the work Ultraset does for you show up as you."
+msgstr "Vaše vlastní účty. Integrace vaší organizace umožňují Ultrasetu přístup k jejím nástrojům; když připojíte své účty, práce, kterou pro vás Ultraset udělá, se zobrazí pod vaším jménem."
 
 msgid "your own install"
 msgstr "vaše vlastní instalace"
-
-msgid "Your Paradev access"
-msgstr "Váš přístup k Paradev"
 
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "Maximální počet členů ve vašem tarifu: {limit}. Pro přidání dalších přejděte na Team."
@@ -25153,6 +25144,9 @@ msgstr "Tvoje úroveň je vážené skóre z os, kterých bylo změřeno {0}, ta
 msgid "Your tokens"
 msgstr "Vaše tokeny"
 
+msgid "Your Ultraset access"
+msgstr "Váš přístup k Ultraset"
+
 msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
 msgstr "Vaše relace Ultraset v tomto prohlížeči vypršela. Přihlaste se znovu a pokračujte do {connectorName}."
 
@@ -25162,8 +25156,8 @@ msgstr "Vaše relace Ultraset v tomto prohlížeči vypršela. Pro pokračován�
 msgid "Your usage by day"
 msgstr "Vaše využití podle dnů"
 
-msgid "Your v1 projects and workspaces are moving to the new Paradev. They appear in the sidebar as each one is ready."
-msgstr "Vaše projekty a pracovní prostory z v1 se přenášejí do nového Paradevu. V postranním panelu se zobrazí, jakmile bude každá položka připravena."
+msgid "Your v1 projects and workspaces are moving to the new Ultraset. They appear in the sidebar as each one is ready."
+msgstr "Vaše projekty a pracovní prostory z v1 se přenášejí do nového Ultrasetu. V postranním panelu se zobrazí, jakmile bude každá položka připravena."
 
 msgid "Your version: {currentVersion}"
 msgstr "Vaše verze: {currentVersion}"

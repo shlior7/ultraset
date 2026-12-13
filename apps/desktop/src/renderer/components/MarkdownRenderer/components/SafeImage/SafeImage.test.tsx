@@ -91,7 +91,7 @@ describe("SafeImage on the web", () => {
 		expect(asked).toEqual([]);
 	});
 
-	test("in a pull request with no login on this machine, the person's Paradev connection signs it", async () => {
+	test("in a pull request with no login on this machine, the person's Ultraset connection signs it", async () => {
 		const queryClient = new QueryClient();
 		const asked: unknown[] = [];
 		const local: TRPCLink<AppRouter> = () => (call) =>

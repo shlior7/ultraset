@@ -135,7 +135,7 @@ describe("agent and finish-type matrix", () => {
 			it(`${agentId} ${eventType} preserves context, status, and preview`, () => {
 				expect(
 					getNativeNotificationContent({
-						projectName: "Paradev",
+						projectName: "Ultraset",
 						workspaceName: "test",
 						payload: payload({
 							agent: { agentId },
@@ -144,7 +144,7 @@ describe("agent and finish-type matrix", () => {
 						}),
 					}),
 				).toEqual({
-					title: "Paradev › test",
+					title: "Ultraset › test",
 					subtitle: `${label} · ${status}`,
 					body: "Actual agent text.",
 				});

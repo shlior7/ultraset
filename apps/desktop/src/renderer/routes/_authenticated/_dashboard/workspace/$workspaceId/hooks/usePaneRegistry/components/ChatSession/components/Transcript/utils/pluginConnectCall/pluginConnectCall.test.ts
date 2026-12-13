@@ -60,7 +60,7 @@ describe("pluginConnectCall", () => {
 		).toEqual({ server: "gmail", request });
 	});
 
-	test("reads a setup request from Paradev's JSON text in a Claude Code chat", () => {
+	test("reads a setup request from Ultraset's JSON text in a Claude Code chat", () => {
 		const call = pluginConnectCall(
 			claudeAuthenticateCall({
 				toolName: "mcp__paradev__plugins_request_connection",
@@ -89,7 +89,7 @@ describe("pluginConnectCall", () => {
 		});
 	});
 
-	test("does not take a setup request from a tool outside Paradev", () => {
+	test("does not take a setup request from a tool outside Ultraset", () => {
 		expect(
 			pluginConnectCall(
 				claudeAuthenticateCall({

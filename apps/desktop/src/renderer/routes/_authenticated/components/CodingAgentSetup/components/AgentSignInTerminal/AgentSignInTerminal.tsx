@@ -22,7 +22,7 @@ interface AgentSignInTerminalProps {
 }
 
 /**
- * The agent's own login in a terminal, as Settings → Usage runs it. Paradev
+ * The agent's own login in a terminal, as Settings → Usage runs it. Ultraset
  * never handles the credentials: it watches the host's logins for the result.
  */
 export function AgentSignInTerminal({

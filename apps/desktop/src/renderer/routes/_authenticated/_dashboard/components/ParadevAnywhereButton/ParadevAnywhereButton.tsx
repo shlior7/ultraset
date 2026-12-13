@@ -38,7 +38,7 @@ export function ParadevAnywhereButton({
 	const [isOpen, setIsOpen] = useState(false);
 	const isShown = useSettings((s) => s.showParadevAnywhereButton);
 	const updateSetting = useSettings((s) => s.update);
-	const label = t({ message: "Use Paradev anywhere" });
+	const label = t({ message: "Use Ultraset anywhere" });
 
 	const handleOpenChange = (open: boolean) => {
 		if (open) track("paradev_anywhere_opened", { variant });

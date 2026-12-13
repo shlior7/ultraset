@@ -214,7 +214,7 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 											className="text-sm font-medium"
 										>
 											<HighlightText
-												text={t({ message: "Use Paradev anywhere button" })}
+												text={t({ message: "Use Ultraset anywhere button" })}
 												query={searchQuery}
 											/>
 										</Label>
@@ -308,7 +308,7 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 												Show a microphone in the chat composer. Speech is
 												transcribed by ChatGPT when Codex is signed in to it,
 												otherwise on your Mac when possible, and otherwise by
-												Paradev's servers.
+												Ultraset's servers.
 											</Trans>
 										</p>
 									</div>

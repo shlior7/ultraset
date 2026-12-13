@@ -563,8 +563,8 @@ msgstr "{0} dari {totalCount}"
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
-msgid "{0} on own accounts, {1} on company keys, {2} paid by Paradev"
-msgstr "{0} di akun sendiri, {1} di kunci perusahaan, {2} dibayar oleh Paradev"
+msgid "{0} on own accounts, {1} on company keys, {2} paid by Ultraset"
+msgstr "{0} di akun sendiri, {1} di kunci perusahaan, {2} dibayar oleh Ultraset"
 
 #. placeholder {0}: plugin.interface.displayName
 msgid "{0} options"
@@ -646,8 +646,8 @@ msgid "{0}: device offline"
 msgstr "{0}: perangkat offline"
 
 #. placeholder {0}: error.message.replace(/[.\s]+$/, "")
-msgid "{0}. Try the Paradev tray menu > Host Service > Restart."
-msgstr "{0}. Coba menu tray Paradev > Host Service > Restart."
+msgid "{0}. Try the Ultraset tray menu > Host Service > Restart."
+msgstr "{0}. Coba menu tray Ultraset > Host Service > Restart."
 
 #. placeholder {0}: agent.name
 msgid "{0}'s memory"
@@ -850,8 +850,8 @@ msgstr "{closedCount} tertutup"
 msgid "{commitCount, plural, one {# commit} other {# commits}}"
 msgstr "{commitCount, plural, one {# commit} other {# commit}}"
 
-msgid "{company} calls on company keys, {paradev} paid by Paradev"
-msgstr "{company} panggilan di kunci perusahaan, {paradev} dibayar oleh Paradev"
+msgid "{company} calls on company keys, {paradev} paid by Ultraset"
+msgstr "{company} panggilan di kunci perusahaan, {paradev} dibayar oleh Ultraset"
 
 msgid "{companyName} finds your Conductor worktrees and imports them in place, with uncommitted changes."
 msgstr "{companyName} menemukan worktree Conductor Anda dan mengimpornya di tempat, beserta perubahan yang belum di-commit."
@@ -986,8 +986,8 @@ msgstr "{count, plural, one {# otomatisasi dikeluarkan dari grupnya} other {# ot
 msgid "{count, plural, one {Resume # chat?} other {Resume # chats?}}"
 msgstr "{count, plural, one {Lanjutkan # chat?} other {Lanjutkan # chat?}}"
 
-msgid "{count, plural, one {This chat hadn't finished when Paradev closed} other {These chats hadn't finished when Paradev closed}}"
-msgstr "{count, plural, one {Chat ini belum selesai saat Paradev ditutup} other {Chat-chat ini belum selesai saat Paradev ditutup}}"
+msgid "{count, plural, one {This chat hadn't finished when Ultraset closed} other {These chats hadn't finished when Ultraset closed}}"
+msgstr "{count, plural, one {Chat ini belum selesai saat Ultraset ditutup} other {Chat-chat ini belum selesai saat Ultraset ditutup}}"
 
 msgid "{count, plural, one {Up to # member} other {Up to # members}}"
 msgstr "{count, plural, other {Hingga # anggota}}"
@@ -1719,8 +1719,8 @@ msgid "+{hiddenCount} earlier"
 msgstr "+{hiddenCount} sebelumnya"
 
 #. placeholder {0}: remoteHost.name
-msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
-msgstr "<0>{0}</0> tidak terhubung ke relay Paradev, jadi run-nya akan dilewati. Periksa <1>pengaturan host</1>-nya, dan pastikan akses relay aktif di Pengaturan > Akses Jarak Jauh pada perangkat itu."
+msgid "<0>{0}</0> isn't connected to the Ultraset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
+msgstr "<0>{0}</0> tidak terhubung ke relay Ultraset, jadi run-nya akan dilewati. Periksa <1>pengaturan host</1>-nya, dan pastikan akses relay aktif di Pengaturan > Akses Jarak Jauh pada perangkat itu."
 
 msgid "<0>{displayName}</0> is requesting access to your Ultraset account"
 msgstr "<0>{displayName}</0> meminta akses ke akun Ultraset Anda"
@@ -1951,8 +1951,8 @@ msgstr "Sebuah manifest dan beberapa file skill. Paradev menaruhnya di tempat se
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Versi baru Paradev sudah tersedia. Muat ulang untuk melanjutkan."
 
-msgid "A new version of Paradev is required to continue. Please update to the latest version."
-msgstr "Versi baru Paradev diperlukan untuk melanjutkan. Silakan perbarui ke versi terbaru."
+msgid "A new version of Ultraset is required to continue. Please update to the latest version."
+msgstr "Versi baru Ultraset diperlukan untuk melanjutkan. Silakan perbarui ke versi terbaru."
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Ruang kerja baru dari cabang ini, dengan percakapan diserahkan ke agen baru"
@@ -3169,8 +3169,8 @@ msgstr "Tampilan"
 msgid "Apple logo"
 msgstr "Logo Apple"
 
-msgid "Apple says the tools are installed, but Paradev can't find Git."
-msgstr "Apple menyatakan alat sudah terpasang, tetapi Paradev tidak dapat menemukan Git."
+msgid "Apple says the tools are installed, but Ultraset can't find Git."
+msgstr "Apple menyatakan alat sudah terpasang, tetapi Ultraset tidak dapat menemukan Git."
 
 msgid "Apple's installer closed before Git was installed."
 msgstr "Penginstal Apple tertutup sebelum Git terpasang."
@@ -3557,11 +3557,11 @@ msgstr "Otorisasi"
 msgid "Authorize {displayName}"
 msgstr "Otorisasi {displayName}"
 
-msgid "Authorize Paradev to act on your behalf."
-msgstr "Izinkan Paradev bertindak atas nama Anda."
-
 msgid "Authorize Ultraset so your plugins, automations and triggers can act on your behalf."
 msgstr "Izinkan Ultraset agar plugin, otomatisasi, dan pemicu Anda dapat bertindak atas nama Anda."
+
+msgid "Authorize Ultraset to act on your behalf."
+msgstr "Izinkan Ultraset bertindak atas nama Anda."
 
 msgid "Authorizing..."
 msgstr "Mengotorisasi..."
@@ -3789,11 +3789,11 @@ msgstr "Berdasarkan {0} token dalam 30 hari terakhir, menghitung {1}."
 msgid "Before"
 msgstr "Sebelum"
 
-msgid "Before the first cloud run, install the Paradev GitHub App and add an account for {agentLabel}."
-msgstr "Sebelum menjalankan di cloud pertama kali, pasang Paradev GitHub App dan tambahkan akun {agentLabel}."
+msgid "Before the first cloud run, install the Ultraset GitHub App and add an account for {agentLabel}."
+msgstr "Sebelum menjalankan di cloud pertama kali, pasang Ultraset GitHub App dan tambahkan akun {agentLabel}."
 
-msgid "Before the first cloud run, install the Paradev GitHub App."
-msgstr "Sebelum menjalankan di cloud pertama kali, pasang Paradev GitHub App."
+msgid "Before the first cloud run, install the Ultraset GitHub App."
+msgstr "Sebelum menjalankan di cloud pertama kali, pasang Ultraset GitHub App."
 
 msgid "Behind base"
 msgstr "Tertinggal dari base"
@@ -4095,11 +4095,11 @@ msgstr "Daftar berpoin"
 msgid "bundled {0}"
 msgstr "bawaan {0}"
 
-msgid "Bundled with the Paradev app on this device."
-msgstr "Disertakan bersama aplikasi Paradev di perangkat ini."
+msgid "Bundled with the Ultraset app on this device."
+msgstr "Disertakan bersama aplikasi Ultraset di perangkat ini."
 
-msgid "Bundled with the Paradev app on this device. Updates with the app."
-msgstr "Disertakan bersama aplikasi Paradev di perangkat ini. Diperbarui bersama aplikasi."
+msgid "Bundled with the Ultraset app on this device. Updates with the app."
+msgstr "Disertakan bersama aplikasi Ultraset di perangkat ini. Diperbarui bersama aplikasi."
 
 msgid "Button — sizes"
 msgstr "Tombol — ukuran"
@@ -4257,8 +4257,8 @@ msgstr "Bagian workspace saat ini tidak bisa diciutkan"
 msgid "Can't connect right now"
 msgstr "Belum bisa terhubung"
 
-msgid "Can't load your Paradev accounts right now."
-msgstr "Tidak dapat memuat akun Paradev Anda saat ini."
+msgid "Can't load your Ultraset accounts right now."
+msgstr "Tidak dapat memuat akun Ultraset Anda saat ini."
 
 msgid "Can't open remote workspace paths in an external editor"
 msgstr "Tidak bisa membuka path workspace jarak jauh di editor eksternal"
@@ -4512,8 +4512,8 @@ msgstr "Antarmuka chat"
 msgid "Chat name"
 msgstr "Nama obrolan"
 
-msgid "Chat needs {minVersion} or newer. Paradev can update it for you."
-msgstr "Chat memerlukan {minVersion} atau yang lebih baru. Paradev dapat memperbaruinya untuk Anda."
+msgid "Chat needs {minVersion} or newer. Ultraset can update it for you."
+msgstr "Chat memerlukan {minVersion} atau yang lebih baru. Ultraset dapat memperbaruinya untuk Anda."
 
 msgid "Chat needs {minVersion} or newer. Update your {name}, then click Try again."
 msgstr "Chat memerlukan {minVersion} atau yang lebih baru. Perbarui {name} Anda, lalu klik Coba lagi."
@@ -5247,8 +5247,8 @@ msgstr "Workspace cloud memerlukan paket berbayar."
 msgid "Cloud workspaces need the Team or Ultra plan. Upgrade in Settings, Billing to start one."
 msgstr "Workspace cloud memerlukan paket Team atau Ultra. Upgrade di Pengaturan, Penagihan untuk memulainya."
 
-msgid "Cloud workspaces open on it, and its Paradev config runs setup. The others are checked out beside it."
-msgstr "Workspace cloud dibuka di repositori ini, dan konfigurasi Paradev miliknya menjalankan penyiapan. Yang lain diambil di sampingnya."
+msgid "Cloud workspaces open on it, and its Ultraset config runs setup. The others are checked out beside it."
+msgstr "Workspace cloud dibuka di repositori ini, dan konfigurasi Ultraset miliknya menjalankan penyiapan. Yang lain diambil di sampingnya."
 
 msgid "Cloud workspaces run each agent on its own account. Add the agents you use. You can add more later in Settings → Agents."
 msgstr "Workspace cloud menjalankan setiap agen dengan akunnya sendiri. Tambahkan agen yang Anda gunakan. Anda bisa menambahkan lainnya nanti di Pengaturan → Agen."
@@ -5683,8 +5683,8 @@ msgstr "Hubungkan repositori GitHub Anda dan sinkronkan pull request. Lacak stat
 msgid "Connect your Linear account before tracking tasks in Linear."
 msgstr "Hubungkan akun Linear Anda sebelum melacak tugas di Linear."
 
-msgid "Connect your Linear account to browse, update and start work on Linear issues from Paradev."
-msgstr "Hubungkan akun Linear Anda untuk menelusuri, memperbarui, dan mulai mengerjakan issue Linear dari Paradev."
+msgid "Connect your Linear account to browse, update and start work on Linear issues from Ultraset."
+msgstr "Hubungkan akun Linear Anda untuk menelusuri, memperbarui, dan mulai mengerjakan issue Linear dari Ultraset."
 
 msgid "Connect your Linear account to use Linear here."
 msgstr "Hubungkan akun Linear Anda untuk menggunakan Linear di sini."
@@ -5970,8 +5970,8 @@ msgstr "Salin nama branch"
 msgid "Copy Branch Name"
 msgstr "Salin Nama Branch"
 
-msgid "Copy browsing history and logins from Chrome, Brave, Arc, or another Chromium browser into Paradev."
-msgstr "Salin riwayat penjelajahan dan login dari Chrome, Brave, Arc, atau browser Chromium lain ke Paradev."
+msgid "Copy browsing history and logins from Chrome, Brave, Arc, or another Chromium browser into Ultraset."
+msgstr "Salin riwayat penjelajahan dan login dari Chrome, Brave, Arc, atau browser Chromium lain ke Ultraset."
 
 msgid "Copy code"
 msgstr "Salin kode"
@@ -6106,8 +6106,8 @@ msgstr "Salin username"
 msgid "Copy Workspace ID"
 msgstr "Salin ID Workspace"
 
-msgid "Copy your browsing history and logins from another browser into Paradev. Your original browser isn't changed."
-msgstr "Salin riwayat penjelajahan dan login Anda dari browser lain ke Paradev. Browser asal Anda tidak diubah."
+msgid "Copy your browsing history and logins from another browser into Ultraset. Your original browser isn't changed."
+msgstr "Salin riwayat penjelajahan dan login Anda dari browser lain ke Ultraset. Browser asal Anda tidak diubah."
 
 msgid "Copy your key now. You won't be able to see it again."
 msgstr "Salin kunci Anda sekarang. Anda tidak akan bisa melihatnya lagi."
@@ -7300,8 +7300,8 @@ msgstr "Rentang kustom…"
 msgid "Custom themes"
 msgstr "Tema kustom"
 
-msgid "Customize how Paradev looks on your device"
-msgstr "Sesuaikan tampilan Paradev di perangkat Anda"
+msgid "Customize how Ultraset looks on your device"
+msgstr "Sesuaikan tampilan Ultraset di perangkat Anda"
 
 #. placeholder {0}: showHotkeysKeys.map((key) => ( <Kbd key={key}>{key}</Kbd> ))
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
@@ -8080,8 +8080,8 @@ msgstr "Menampilkan sidebar mobile."
 msgid "Do anything"
 msgstr "Lakukan apa saja"
 
-msgid "Do anything in Paradev"
-msgstr "Lakukan apa saja di Paradev"
+msgid "Do anything in Ultraset"
+msgstr "Lakukan apa saja di Ultraset"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "Apakah saya perlu langganan agen coding sendiri?"
@@ -8574,8 +8574,8 @@ msgstr "Aktifkan akses relay…"
 msgid "Enable remote access"
 msgstr "Aktifkan akses jarak jauh"
 
-msgid "Enable Remote Access and keep this computer awake with Paradev running."
-msgstr "Aktifkan akses jarak jauh dan biarkan komputer ini tetap aktif dengan Paradev berjalan."
+msgid "Enable Remote Access and keep this computer awake with Ultraset running."
+msgstr "Aktifkan akses jarak jauh dan biarkan komputer ini tetap aktif dengan Ultraset berjalan."
 
 msgid "Enable skill"
 msgstr "Aktifkan skill"
@@ -10072,8 +10072,8 @@ msgstr "Dapatkan ekstensi"
 msgid "Get Git"
 msgstr "Dapatkan Git"
 
-msgid "Get more out of Paradev"
-msgstr "Manfaatkan Paradev lebih jauh"
+msgid "Get more out of Ultraset"
+msgstr "Manfaatkan Ultraset lebih jauh"
 
 msgid "Get more plugins"
 msgstr "Dapatkan plugin lain"
@@ -10193,8 +10193,8 @@ msgstr "Batas laju GitHub tercapai"
 msgid "GitHub refused the merge"
 msgstr "GitHub menolak merge-nya"
 
-msgid "GitHub repositories with a plugin marketplace file. Paradev syncs their plugins into your organization."
-msgstr "Repositori GitHub dengan file marketplace plugin. Paradev menyinkronkan plugin-pluginnya ke organisasi Anda."
+msgid "GitHub repositories with a plugin marketplace file. Ultraset syncs their plugins into your organization."
+msgstr "Repositori GitHub dengan file marketplace plugin. Ultraset menyinkronkan plugin-pluginnya ke organisasi Anda."
 
 msgid "GitHub sign-in needed"
 msgstr "Perlu masuk ke GitHub"
@@ -10302,8 +10302,8 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "Tautan workspace diambil"
 
-msgid "Grant the OS permissions Paradev needs."
-msgstr "Berikan izin OS yang dibutuhkan Paradev."
+msgid "Grant the OS permissions Ultraset needs."
+msgstr "Berikan izin OS yang dibutuhkan Ultraset."
 
 msgid "Granted"
 msgstr "Diberikan"
@@ -10428,8 +10428,8 @@ msgstr "Bantuan"
 msgid "Help & Docs"
 msgstr "Bantuan & Dokumentasi"
 
-msgid "Help improve Paradev by sending usage data and crash reports. <0>Learn more<1/></0>"
-msgstr "Bantu tingkatkan Paradev dengan mengirim data penggunaan dan laporan crash. <0>Pelajari lebih lanjut<1/></0>"
+msgid "Help improve Ultraset by sending usage data and crash reports. <0>Learn more<1/></0>"
+msgstr "Bantu tingkatkan Ultraset dengan mengirim data penggunaan dan laporan crash. <0>Pelajari lebih lanjut<1/></0>"
 
 msgid "Henry Ford"
 msgstr "Henry Ford"
@@ -10630,8 +10630,8 @@ msgstr "Bagaimana branch dan nama workspace dibuat untuk proyek ini."
 msgid "How can we help?"
 msgstr "Ada yang bisa kami bantu?"
 
-msgid "How did you hear about Paradev?"
-msgstr "Dari mana Anda tahu tentang Paradev?"
+msgid "How did you hear about Ultraset?"
+msgstr "Dari mana Anda tahu tentang Ultraset?"
 
 msgid "How do cloud hours work?"
 msgstr "Bagaimana cara kerja jam cloud?"
@@ -10790,8 +10790,8 @@ msgstr "Jika ChatGPT menyatakan masuk dengan kode perangkat nonaktif, aktifkan d
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Jika memilih pindah, simpan branch dan ekspor data yang ingin disimpan. Ekspor tidak mengimpor percakapan Conductor ke {companyName}."
 
-msgid "If you're enjoying Paradev so far, a GitHub star helps other developers discover it."
-msgstr "Kalau sejauh ini Anda menikmati Paradev, satu star GitHub membantu developer lain menemukannya."
+msgid "If you're enjoying Ultraset so far, a GitHub star helps other developers discover it."
+msgstr "Kalau sejauh ini Anda menikmati Ultraset, satu star GitHub membantu developer lain menemukannya."
 
 msgid "Illegal content"
 msgstr "Konten ilegal"
@@ -10960,8 +10960,8 @@ msgstr "Hanya dalam beberapa bulan, <0>puluhan ribu engineer</0> memakai Paradev
 msgid "In local workspaces, your code and agent sessions stay on your machine. Cloud workspaces run in a sandbox."
 msgstr "Di workspace lokal, kode dan sesi agen Anda tetap di mesin Anda. Workspace cloud berjalan di sandbox."
 
-msgid "In manual mode, Paradev doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
-msgstr "Dalam mode manual, Paradev tidak melakukan login untuk agen ini. Minta skrip Anda login lagi, lalu lanjutkan, atau matikan mode manual di pengaturan agen."
+msgid "In manual mode, Ultraset doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
+msgstr "Dalam mode manual, Ultraset tidak melakukan login untuk agen ini. Minta skrip Anda login lagi, lalu lanjutkan, atau matikan mode manual di pengaturan agen."
 
 msgid "In person in San Francisco, five days a week. You work directly with the founders."
 msgstr "Bekerja langsung di kantor San Francisco, lima hari seminggu. Anda bekerja langsung dengan para pendiri."
@@ -11230,8 +11230,8 @@ msgstr "Memasang…"
 msgid "Installing… Nothing else on your Mac changes."
 msgstr "Memasang… Tidak ada lagi yang berubah di Mac Anda."
 
-msgid "Installs Paradev on a machine you can reach with ssh, signs Paradev in to your account, and keeps it running as a service."
-msgstr "Memasang Paradev di mesin yang bisa Anda jangkau dengan ssh, menghubungkan Paradev ke akun Anda, dan menjaga Paradev tetap berjalan sebagai layanan."
+msgid "Installs Ultraset on a machine you can reach with ssh, signs Ultraset in to your account, and keeps it running as a service."
+msgstr "Memasang Ultraset di mesin yang bisa Anda jangkau dengan ssh, menghubungkan Ultraset ke akun Anda, dan menjaga Ultraset tetap berjalan sebagai layanan."
 
 msgid "Instructions"
 msgstr "Instruksi"
@@ -11518,8 +11518,8 @@ msgstr "Terminalnya terbuka di sini saat workspace cloud memulainya."
 msgid "Its work, including uncommitted changes, is pushed to a new branch. A workspace on {computerName} starts from that branch, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay where they are."
 msgstr "Pekerjaannya, termasuk perubahan yang belum di-commit, di-push ke branch baru. Workspace di {computerName} dimulai dari branch itu, dan setiap obrolan Claude berlanjut di sana. Agen yang sedang bekerja dihentikan terlebih dahulu. Terminal dan obrolan lain tetap di tempatnya."
 
-msgid "Its workspaces and terminals are unavailable until it restarts. Use the Paradev tray menu > Host Service > Restart."
-msgstr "Workspace dan terminalnya tidak tersedia sampai layanan ini dimulai ulang. Pakai menu tray Paradev > Host Service > Restart."
+msgid "Its workspaces and terminals are unavailable until it restarts. Use the Ultraset tray menu > Host Service > Restart."
+msgstr "Workspace dan terminalnya tidak tersedia sampai layanan ini dimulai ulang. Pakai menu tray Ultraset > Host Service > Restart."
 
 msgid "Its workspaces and their worktrees are removed from disk now instead of after 30 days. The repository folder and worktrees with uncommitted changes are kept."
 msgstr "Workspace dan worktree-nya dihapus dari disk sekarang, bukan setelah 30 hari. Folder repositori dan worktree dengan perubahan yang belum di-commit tetap disimpan."
@@ -11898,8 +11898,8 @@ msgstr "kurang dari semenit lalu"
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Izinkan agen memakai login {browserName} Anda?"
 
-msgid "Let it act in Paradev as you"
-msgstr "Izinkan ia bertindak di Paradev atas nama Anda"
+msgid "Let it act in Ultraset as you"
+msgstr "Izinkan ia bertindak di Ultraset atas nama Anda"
 
 msgid "Let the agent drive."
 msgstr "Biarkan agen yang mengemudi."
@@ -11934,8 +11934,8 @@ msgstr "Terang"
 msgid "Light theme"
 msgstr "Tema terang"
 
-msgid "Like building with Paradev?"
-msgstr "Suka membangun dengan Paradev?"
+msgid "Like building with Ultraset?"
+msgstr "Suka membangun dengan Ultraset?"
 
 msgid "Lime"
 msgstr "Limau"
@@ -12537,8 +12537,8 @@ msgstr "Jadikan bawaan"
 msgid "Make public"
 msgstr "Jadikan publik"
 
-msgid "Make sure the device is awake, online, and running Paradev."
-msgstr "Pastikan perangkat aktif, terhubung ke internet, dan menjalankan Paradev."
+msgid "Make sure the device is awake, online, and running Ultraset."
+msgstr "Pastikan perangkat aktif, terhubung ke internet, dan menjalankan Ultraset."
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "Jadikan gaya chip sebagai bawaan TooltipContent"
@@ -13583,8 +13583,8 @@ msgstr "Tidak ada login {0} di host ini. Masuk dan penggunaannya akan muncul di 
 msgid "No access to this host"
 msgstr "Tidak ada akses ke host ini"
 
-msgid "No account. Calls go to company keys or Paradev."
-msgstr "Tidak ada akun. Panggilan masuk ke kunci perusahaan atau Paradev."
+msgid "No account. Calls go to company keys or Ultraset."
+msgstr "Tidak ada akun. Panggilan masuk ke kunci perusahaan atau Ultraset."
 
 msgid "No active host"
 msgstr "Tidak ada host aktif"
@@ -15704,29 +15704,17 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
-msgid "Paradev {version}"
-msgstr "Paradev {version}"
-
 msgid "Paradev acts on GitHub as you. Connect your GitHub account to merge, comment on and update pull requests."
 msgstr "Paradev bertindak di GitHub atas nama Anda. Hubungkan akun GitHub Anda untuk menggabungkan, mengomentari, dan memperbarui pull request."
 
 msgid "Paradev Agent"
 msgstr "Paradev Agent"
 
-msgid "Paradev app"
-msgstr "Aplikasi Paradev"
-
 msgid "Paradev Automations"
 msgstr "Otomatisasi Paradev"
 
 msgid "Paradev automations run an agent from a prompt on a schedule or an event, like a Slack message, a Linear issue, or a webhook. Review each run in its workspace."
 msgstr "Otomatisasi Paradev menjalankan agen dari prompt sesuai jadwal atau event, seperti pesan Slack, issue Linear, atau webhook. Tinjau setiap run di workspace-nya."
-
-msgid "Paradev can install {name} on a Mac only. Install it yourself, then click Check again."
-msgstr "Paradev hanya bisa memasang {name} di Mac. Pasang sendiri, lalu klik Periksa lagi."
-
-msgid "Paradev CLI"
-msgstr "Paradev CLI"
 
 msgid "Paradev cloud workspaces"
 msgstr "Workspace cloud Paradev"
@@ -15737,29 +15725,11 @@ msgstr "Komponen Paradev"
 msgid "Paradev Components"
 msgstr "Komponen Paradev"
 
-msgid "Paradev could not bring over some of your v1 projects or workspaces. Open the importer to see why and retry each one."
-msgstr "Paradev tidak dapat memindahkan beberapa proyek atau workspace v1 Anda. Buka importer untuk melihat alasannya dan mencoba ulang masing-masing."
-
-msgid "Paradev could not complete sign-in. Please try again."
-msgstr "Paradev tidak bisa menyelesaikan proses masuk. Silakan coba lagi."
-
-msgid "Paradev CPU"
-msgstr "CPU Paradev"
-
-msgid "Paradev CPU · last 5 min"
-msgstr "CPU Paradev · 5 menit terakhir"
-
-msgid "Paradev deletes its saved sign-in. Agents on every machine and in cloud workspaces stop using it. The account itself is unaffected."
-msgstr "Paradev menghapus data masuk yang tersimpan. Agen di semua mesin dan di workspace cloud berhenti menggunakannya. Akunnya sendiri tidak terpengaruh."
-
 msgid "Paradev Design System"
 msgstr "Design System Paradev"
 
 msgid "Paradev desktop app"
 msgstr "Aplikasi desktop Paradev"
-
-msgid "Paradev doesn't have permission to read \"{name}\"."
-msgstr "Paradev tidak memiliki izin untuk membaca \"{name}\"."
 
 msgid "Paradev Enterprise is Paradev for teams. Reach out to learn more about what's included and how it can work for your organization."
 msgstr "Paradev Enterprise adalah Paradev untuk tim. Hubungi kami untuk tahu lebih banyak soal apa saja yang termasuk dan bagaimana cocoknya untuk organisasi Anda."
@@ -15773,20 +15743,11 @@ msgstr "Paradev untuk tim Anda"
 msgid "Paradev forwards the ports a remote workspace opens while you have it selected."
 msgstr "Paradev meneruskan port yang dibuka workspace jarak jauh selama workspace itu Anda pilih."
 
-msgid "Paradev GitHub App"
-msgstr "Paradev GitHub App"
-
 msgid "Paradev has a free tier. The source code is on GitHub under the MIT License, so you can inspect, modify, and self-host it."
 msgstr "Paradev punya paket gratis. Kode sumbernya ada di GitHub dengan Lisensi MIT, jadi Anda bisa memeriksa, mengubah, dan meng-host-nya sendiri."
 
-msgid "Paradev hit an unexpected error. Reload to try again."
-msgstr "Paradev mengalami kesalahan tak terduga. Muat ulang untuk mencoba lagi."
-
 msgid "Paradev holds the token and makes the calls. Agents never see it."
 msgstr "Paradev menyimpan token dan melakukan panggilannya. Agen tidak pernah melihatnya."
-
-msgid "Paradev hooks"
-msgstr "Hook Paradev"
 
 msgid "Paradev in-app browser"
 msgstr "Browser dalam aplikasi Paradev"
@@ -15818,18 +15779,6 @@ msgstr "Paradev adalah meja kerja untuk transisi dari F3 ke F4: agen paralel di 
 msgid "Paradev isn't on Windows yet"
 msgstr "Paradev baru tersedia untuk Mac"
 
-msgid "Paradev keeps the key encrypted and never shows it again."
-msgstr "Paradev menyimpan kunci dalam bentuk terenkripsi dan tidak pernah menampilkannya lagi."
-
-msgid "Paradev may sign you back in after restart. Please try signing out again."
-msgstr "Paradev mungkin memasukkan Anda lagi setelah mulai ulang. Silakan coba keluar sekali lagi."
-
-msgid "Paradev memory"
-msgstr "Memori Paradev"
-
-msgid "Paradev memory · last 5 min"
-msgstr "Memori Paradev · 5 menit terakhir"
-
 msgid "Paradev Mobile code diff on iPhone"
 msgstr "Diff kode Paradev Mobile di iPhone"
 
@@ -15839,20 +15788,11 @@ msgstr "Paradev mobile memberi saya kekuatan desktop ke mana pun saya pergi."
 msgid "Paradev Mobile terminal on iPhone"
 msgstr "Terminal Paradev Mobile di iPhone"
 
-msgid "Paradev needs Full Disk Access to read another browser's data. Grant it in System Settings, then check again."
-msgstr "Paradev butuh Full Disk Access untuk membaca data browser lain. Berikan izinnya di System Settings, lalu periksa lagi."
-
-msgid "Paradev needs Git to add a project."
-msgstr "Paradev memerlukan Git untuk menambahkan proyek."
-
 msgid "Paradev next to others"
 msgstr "Paradev dibanding yang lain"
 
 msgid "Paradev on iPad, showing a pull request and a workspace list"
 msgstr "Paradev di iPad, menampilkan pull request dan daftar workspace"
-
-msgid "Paradev only receives the permissions this connector asks for. Disconnect at any time to revoke them."
-msgstr "Paradev hanya menerima izin yang diminta konektor ini. Putuskan koneksi kapan saja untuk mencabutnya."
 
 msgid "Paradev originals"
 msgstr "Orisinal Paradev"
@@ -15866,14 +15806,8 @@ msgstr "Demo Halaman Paradev"
 msgid "Paradev Plugins"
 msgstr "Plugin Paradev"
 
-msgid "Paradev reads it with your connected GitHub account. Connect one in <0>Settings › Integrations</0> if you have not yet."
-msgstr "Paradev membacanya dengan akun GitHub yang terhubung. Jika belum, hubungkan akun di <0>Pengaturan › Integrasi</0>."
-
 msgid "Paradev release notes, week by week: new features, fixes, and improvements across the desktop app, mobile apps, CLI, and cloud workspaces."
 msgstr "Catatan rilis Paradev, minggu demi minggu: fitur baru, perbaikan, dan peningkatan di aplikasi desktop, aplikasi seluler, CLI, dan workspace cloud."
-
-msgid "Paradev reserves this name, so workspaces do not receive it. Delete it and add the value under another name."
-msgstr "Paradev mencadangkan nama ini, jadi workspace tidak menerimanya. Hapus lalu tambahkan nilainya dengan nama lain."
 
 msgid "Paradev runs locally on your developers' machines. We don't store your code or AI conversations, and Paradev has completed a SOC 2 Type II audit with an independent auditor. Request the report and review our security documentation at {trustHost}."
 msgstr "Paradev berjalan lokal di mesin developer Anda. Kami tidak menyimpan kode atau percakapan AI Anda, dan Paradev telah menyelesaikan audit SOC 2 Type II dengan auditor independen. Minta laporannya dan tinjau dokumentasi keamanan kami di {trustHost}."
@@ -15884,17 +15818,11 @@ msgstr "Skill Paradev"
 msgid "Paradev started as a hackathon project in November 2025. It was a simple desktop app for managing worktrees."
 msgstr "Paradev bermula sebagai proyek hackathon pada November 2025. Waktu itu sekadar aplikasi desktop untuk mengelola worktree."
 
-msgid "Paradev still can't find {name}."
-msgstr "Paradev masih tidak dapat menemukan {name}."
-
 msgid "Paradev Teams"
 msgstr "Tim Paradev"
 
 msgid "Paradev UI"
 msgstr "Paradev UI"
-
-msgid "Paradev uses these to clone repos, open pull requests and run your tasks. You can also do this later."
-msgstr "Paradev memakai alat-alat ini untuk meng-clone repo, membuka pull request, dan menjalankan tugas Anda. Anda juga bisa melakukannya nanti."
 
 msgid "Paradev vs the Alternatives"
 msgstr "Paradev vs Alternatifnya"
@@ -16011,6 +15939,9 @@ msgstr "Otomatisasi dijeda"
 
 msgid "Paused when Paradev closed"
 msgstr "Dijeda saat Paradev ditutup"
+
+msgid "Paused when Ultraset closed"
+msgstr "Dijeda saat Ultraset ditutup"
 
 msgctxt "Paradev tool"
 msgid "Pausing automation"
@@ -16155,8 +16086,8 @@ msgstr "Pilih alasan"
 msgid "Pick a reason to send this report."
 msgstr "Pilih alasan untuk mengirim laporan ini."
 
-msgid "Pick a repository with a plugin marketplace file. Paradev syncs its plugins now and each time you sync again."
-msgstr "Pilih repositori dengan file marketplace plugin. Paradev menyinkronkan plugin-pluginnya sekarang dan setiap kali Anda menyinkronkan lagi."
+msgid "Pick a repository with a plugin marketplace file. Ultraset syncs its plugins now and each time you sync again."
+msgstr "Pilih repositori dengan file marketplace plugin. Ultraset menyinkronkan plugin-pluginnya sekarang dan setiap kali Anda menyinkronkan lagi."
 
 msgid "Pick a sound or add your own. Custom audio supports .mp3, .wav, and .ogg."
 msgstr "Pilih suara atau tambahkan milik Anda sendiri. Audio kustom mendukung .mp3, .wav, dan .ogg."
@@ -16300,8 +16231,8 @@ msgstr "Silakan pilih lokasi proyek"
 msgid "Please select an organization"
 msgstr "Silakan pilih sebuah organisasi"
 
-msgid "Please try again, or restart Paradev on that device."
-msgstr "Coba lagi, atau mulai ulang Paradev di perangkat tersebut."
+msgid "Please try again, or restart Ultraset on that device."
+msgstr "Coba lagi, atau mulai ulang Ultraset di perangkat tersebut."
 
 msgid "Please upload a valid .env file."
 msgstr "Unggah file .env yang valid."
@@ -16734,8 +16665,8 @@ msgstr "Proyek"
 msgid "Prompt"
 msgstr "Prompt"
 
-msgid "Prompt a coding agent to build what you want to see in Paradev. If we like your prompt, we'll run it and merge the result."
-msgstr "Beri prompt ke agen coding untuk membangun apa yang ingin Anda lihat di Paradev. Kalau kami suka prompt Anda, kami akan menjalankannya dan me-merge hasilnya."
+msgid "Prompt a coding agent to build what you want to see in Ultraset. If we like your prompt, we'll run it and merge the result."
+msgstr "Beri prompt ke agen coding untuk membangun apa yang ingin Anda lihat di Ultraset. Kalau kami suka prompt Anda, kami akan menjalankannya dan me-merge hasilnya."
 
 msgid "Prompt history"
 msgstr "Riwayat prompt"
@@ -16935,6 +16866,9 @@ msgstr "Antrean dijeda oleh batas penggunaan"
 
 msgid "Queue paused when Paradev closed"
 msgstr "Antrean dijeda saat Paradev ditutup"
+
+msgid "Queue paused when Ultraset closed"
+msgstr "Antrean dijeda saat Ultraset ditutup"
 
 msgid "Queue stack"
 msgstr "Antrekan stack"
@@ -17463,8 +17397,8 @@ msgstr "Buat ulang"
 msgid "Region"
 msgstr "Region"
 
-msgid "Registers lifecycle hooks in this agent's global config so Paradev can show status and send notifications. Turning this off removes Paradev's entries everywhere. Status and notifications stop for this agent, including inside Paradev."
-msgstr "Mendaftarkan hook lifecycle di konfigurasi global agen ini agar Paradev bisa menampilkan status dan mengirim notifikasi. Mematikannya menghapus entri Paradev di mana-mana. Status dan notifikasi berhenti untuk agen ini, termasuk di dalam Paradev."
+msgid "Registers lifecycle hooks in this agent's global config so Ultraset can show status and send notifications. Turning this off removes Ultraset's entries everywhere. Status and notifications stop for this agent, including inside Ultraset."
+msgstr "Mendaftarkan hook lifecycle di konfigurasi global agen ini agar Ultraset bisa menampilkan status dan mengirim notifikasi. Mematikannya menghapus entri Ultraset di mana-mana. Status dan notifikasi berhenti untuk agen ini, termasuk di dalam Ultraset."
 
 msgid "Reinstall {name}"
 msgstr "Pasang ulang {name}"
@@ -17505,11 +17439,11 @@ msgstr "Muat ulang aplikasi"
 msgid "Reload from disk"
 msgstr "Muat ulang dari disk"
 
-msgid "Reload Paradev to refresh the workspace list."
-msgstr "Muat ulang Paradev untuk menyegarkan daftar workspace."
-
 msgid "Reload to apply"
 msgstr "Muat ulang untuk menerapkan"
+
+msgid "Reload Ultraset to refresh the workspace list."
+msgstr "Muat ulang Ultraset untuk menyegarkan daftar workspace."
 
 msgid "Reload window"
 msgstr "Muat ulang jendela"
@@ -18088,14 +18022,14 @@ msgstr "Mulai ulang layanan host"
 msgid "Restart onboarding"
 msgstr "Mulai ulang orientasi"
 
-msgid "Restart Paradev to apply"
-msgstr "Mulai ulang Paradev untuk menerapkan"
-
 msgid "Restart terminal daemon?"
 msgstr "Mulai ulang daemon terminal?"
 
 msgid "Restart terminals"
 msgstr "Mulai ulang terminal"
+
+msgid "Restart Ultraset to apply"
+msgstr "Mulai ulang Ultraset untuk menerapkan"
 
 msgid "Restart workspace"
 msgstr "Mulai ulang workspace"
@@ -18308,8 +18242,8 @@ msgstr "Coba lagi setelah koneksi disegarkan."
 msgid "Retry dictation"
 msgstr "Coba dikte lagi"
 
-msgid "Retry in a few seconds; if it persists, restart Paradev."
-msgstr "Coba lagi dalam beberapa detik; kalau terus terjadi, mulai ulang Paradev."
+msgid "Retry in a few seconds; if it persists, restart Ultraset."
+msgstr "Coba lagi dalam beberapa detik; kalau terus terjadi, mulai ulang Ultraset."
 
 msgid "Retry in a few seconds."
 msgstr "Coba lagi dalam beberapa detik."
@@ -18678,8 +18612,8 @@ msgstr "Berjalan sebagai skrip bash di setiap workspace cloud baru sebelum agen 
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Berjalan sebagai skrip bash saat lingkungan di-build. Workspace baru dimulai dari hasilnya."
 
-msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
-msgstr "Berjalan di dalam aplikasi Paradev di perangkat itu, jadi memperbaruinya berarti memperbarui aplikasi di sana."
+msgid "Runs inside the Ultraset app on that device, so updating it means updating the app there."
+msgstr "Berjalan di dalam aplikasi Ultraset di perangkat itu, jadi memperbaruinya berarti memperbarui aplikasi di sana."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Run mendarat di sebuah workspace. Review diff-nya, merge yang bagus."
@@ -18833,11 +18767,11 @@ msgstr "Menyimpan…"
 msgid "Scale to 100s of agents, maintain quality bar"
 msgstr "Skalakan hingga ratusan agen, pertahankan standar kualitas"
 
-msgid "Scan the QR code, then sign in with the same Paradev account and select this organization."
-msgstr "Pindai kode QR, lalu masuk dengan akun Paradev yang sama dan pilih organisasi ini."
+msgid "Scan the QR code, then sign in with the same Ultraset account and select this organization."
+msgstr "Pindai kode QR, lalu masuk dengan akun Ultraset yang sama dan pilih organisasi ini."
 
-msgid "Scan to download Paradev for iPhone or Android"
-msgstr "Pindai untuk mengunduh Paradev untuk iPhone atau Android"
+msgid "Scan to download Ultraset for iPhone or Android"
+msgstr "Pindai untuk mengunduh Ultraset untuk iPhone atau Android"
 
 msgid "Scanning transcript logs…"
 msgstr "Memindai log transkrip…"
@@ -19111,8 +19045,8 @@ msgstr "Cari workspace…"
 msgid "Search your meeting notes"
 msgstr "Cari catatan rapat Anda"
 
-msgid "Search your Paradev tasks"
-msgstr "Cari tugas Paradev Anda"
+msgid "Search your Ultraset tasks"
+msgstr "Cari tugas Ultraset Anda"
 
 msgid "Search your workspaces and open one, or start a new workspace"
 msgstr "Cari workspace Anda dan buka salah satunya, atau mulai workspace baru"
@@ -19644,8 +19578,8 @@ msgstr "Siapkan proyek di {hostName}"
 msgid "Set up project…"
 msgstr "Siapkan proyek…"
 
-msgid "Set up this project for Paradev"
-msgstr "Siapkan proyek ini untuk Paradev"
+msgid "Set up this project for Ultraset"
+msgstr "Siapkan proyek ini untuk Ultraset"
 
 msgid "Set up your organization to get started"
 msgstr "Siapkan organisasi Anda untuk memulai"
@@ -19838,8 +19772,8 @@ msgstr "Tampilkan {0} lagi"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Tampilkan dialog konfirmasi saat keluar dari aplikasi"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Paradev's servers."
-msgstr "Tampilkan mikrofon di kolom chat. Ucapan ditranskripsi oleh ChatGPT jika Codex masuk ke ChatGPT, jika tidak di Mac Anda bila memungkinkan, dan jika tidak oleh server Paradev."
+msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Ultraset's servers."
+msgstr "Tampilkan mikrofon di kolom chat. Ucapan ditranskripsi oleh ChatGPT jika Codex masuk ke ChatGPT, jika tidak di Mac Anda bila memungkinkan, dan jika tidak oleh server Ultraset."
 
 msgid "Show all"
 msgstr "Tampilkan semua"
@@ -19946,8 +19880,8 @@ msgstr "Tampilkan menu tautan"
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Tunjukkan 10 run terakhir otomatisasi triase Linear saya"
 
-msgid "Show me what the Paradev CLI can do. Run `paradev --help` and `paradev schema` to see its commands, then try a few read-only ones on my account: `paradev workspaces list`, `paradev tasks list`, `paradev automations list` and `paradev hosts list`. Summarize what you found and suggest three ways I could use or script the CLI in my workflow. Do not create, change or delete anything."
-msgstr "Tunjukkan apa yang bisa dilakukan CLI Paradev. Jalankan `paradev --help` dan `paradev schema` untuk melihat perintahnya, lalu coba beberapa perintah baca-saja di akun saya: `paradev workspaces list`, `paradev tasks list`, `paradev automations list`, dan `paradev hosts list`. Rangkum hasilnya dan sarankan tiga cara saya bisa memakai atau membuat skrip CLI dalam alur kerja saya. Jangan membuat, mengubah, atau menghapus apa pun."
+msgid "Show me what the Ultraset CLI can do. Run `paradev --help` and `paradev schema` to see its commands, then try a few read-only ones on my account: `paradev workspaces list`, `paradev tasks list`, `paradev automations list` and `paradev hosts list`. Summarize what you found and suggest three ways I could use or script the CLI in my workflow. Do not create, change or delete anything."
+msgstr "Tunjukkan apa yang bisa dilakukan CLI Ultraset. Jalankan `paradev --help` dan `paradev schema` untuk melihat perintahnya, lalu coba beberapa perintah baca-saja di akun saya: `paradev workspaces list`, `paradev tasks list`, `paradev automations list`, dan `paradev hosts list`. Rangkum hasilnya dan sarankan tiga cara saya bisa memakai atau membuat skrip CLI dalam alur kerja saya. Jangan membuat, mengubah, atau menghapus apa pun."
 
 msgid "Show more"
 msgstr "Tampilkan selengkapnya"
@@ -20199,11 +20133,11 @@ msgstr "Masuk sebagai <0>{userName}</0>"
 msgid "Signed in on this machine only. Add the account to use it in cloud workspaces."
 msgstr "Hanya masuk di perangkat ini. Tambahkan akun untuk menggunakannya di workspace cloud."
 
-msgid "signed in through Paradev as {account}"
-msgstr "masuk melalui Paradev sebagai {account}"
+msgid "signed in through Ultraset as {account}"
+msgstr "masuk melalui Ultraset sebagai {account}"
 
-msgid "Signed in through Paradev as {account}"
-msgstr "Masuk melalui Paradev sebagai {account}"
+msgid "Signed in through Ultraset as {account}"
+msgstr "Masuk melalui Ultraset sebagai {account}"
 
 msgid "Signed in, but {label} did not restart."
 msgstr "Berhasil masuk, tetapi {label} tidak dimulai ulang."
@@ -20292,8 +20226,8 @@ msgstr "Skill"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "Skill dan alat MCP untuk agen Anda. Kirimkan milik Anda sendiri."
 
-msgid "Skills ship with the Paradev plugin and are kept up to date automatically in every agent you use. Click one to preview it."
-msgstr "Skill hadir bersama plugin Paradev dan selalu diperbarui otomatis di setiap agen yang Anda pakai. Klik salah satu untuk melihat pratinjaunya."
+msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
+msgstr "Skill hadir bersama plugin Ultraset dan selalu diperbarui otomatis di setiap agen yang Anda pakai. Klik salah satu untuk melihat pratinjaunya."
 
 msgid "Skills that teach agents to use Paradev."
 msgstr "Skill yang mengajari agen cara memakai Paradev."
@@ -20669,8 +20603,8 @@ msgstr "Pengingat bintang direset: dapat muncul kembali pada keadaan kosong dan 
 msgid "Star on GitHub"
 msgstr "Star di GitHub"
 
-msgid "Star Paradev on GitHub"
-msgstr "Beri star Paradev di GitHub"
+msgid "Star Ultraset on GitHub"
+msgstr "Beri star Ultraset di GitHub"
 
 msgid "Starred"
 msgstr "Sudah di-star"
@@ -20926,9 +20860,6 @@ msgstr "Hentikan dikte"
 msgid "Stop local {0}"
 msgstr "Hentikan {0} lokal"
 
-msgid "Stop Paradev here to delete from another device."
-msgstr "Hentikan Paradev di sini untuk menghapus dari perangkat lain."
-
 msgid "Stop response"
 msgstr "Hentikan respons"
 
@@ -20937,6 +20868,9 @@ msgstr "Hentikan agen dan kirim sekarang"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Hentikan agen sebelum mengedit pesan"
+
+msgid "Stop Ultraset here to delete from another device."
+msgstr "Hentikan Ultraset di sini untuk menghapus dari perangkat lain."
 
 msgid "Stop watching"
 msgstr "Berhenti memantau"
@@ -21282,8 +21216,8 @@ msgstr "Porsi RAM sistem"
 #. placeholder {0}: formatMemory(snapshot.totalMemory)
 #. placeholder {1}: formatMemory(otherUsedMemory)
 #. placeholder {2}: formatMemory(freeMemory)
-msgid "System RAM: Paradev {0}, other apps {1}, free {2}"
-msgstr "RAM sistem: Paradev {0}, aplikasi lain {1}, bebas {2}"
+msgid "System RAM: Ultraset {0}, other apps {1}, free {2}"
+msgstr "RAM sistem: Ultraset {0}, aplikasi lain {1}, bebas {2}"
 
 msgid "T3 Code details are from its public docs and repository. See the <0>full comparison</0>."
 msgstr "Detail T3 Code diambil dari dokumentasi publik dan repositorinya. Lihat <0>perbandingan lengkap</0>."
@@ -21688,8 +21622,8 @@ msgstr "Agen memakai skill dan tool-nya. Issue-nya masuk ke Linear."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agen yang memantau halaman membaca setiap komentar. Agen memperbarui halaman dan membalas di utas."
 
-msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
-msgstr "Aplikasi berada di {appVersion} tetapi terhubung ke layanan host yang dimulai oleh hal lain, kemungkinan CLI lama atau build Paradev lain. Memulai ulang akan menggantinya dengan salinan dari aplikasi ini."
+msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
+msgstr "Aplikasi berada di {appVersion} tetapi terhubung ke layanan host yang dimulai oleh hal lain, kemungkinan CLI lama atau build Ultraset lain. Memulai ulang akan menggantinya dengan salinan dari aplikasi ini."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Otomatisasi dan riwayat jalannya dihapus. Tindakan ini tidak dapat dibatalkan."
@@ -21736,8 +21670,8 @@ msgstr "Workspace cloud tidak berjalan. Jalankan, lalu coba lagi."
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Workspace cloud seharusnya sudah berjalan, tetapi tidak merespons tepat waktu. Run berikutnya akan mencoba lagi."
 
-msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
-msgstr "Perintah yang dijalankan Paradev untuk menyiapkan, menjalankan, dan mengarsipkan workspace proyek ini, dari config.toml repositori."
+msgid "The commands Ultraset runs to set up, run and archive this project's workspaces, from the repository's config.toml."
+msgstr "Perintah yang dijalankan Ultraset untuk menyiapkan, menjalankan, dan mengarsipkan workspace proyek ini, dari config.toml repositori."
 
 msgid "The company raised an $11.5M seed round led by Union Square Ventures, with Y Combinator and Paul Graham. TechCrunch named it one of the standout startups from YC Demo Day."
 msgstr "Perusahaan ini meraih pendanaan seed sebesar 11,5 juta dolar AS yang dipimpin oleh Union Square Ventures, bersama Y Combinator dan Paul Graham. TechCrunch menyebutnya sebagai salah satu startup unggulan dari YC Demo Day."
@@ -21796,11 +21730,11 @@ msgstr "Munculnya sang pengatur"
 msgid "The download didn't finish. Try again."
 msgstr "Unduhan tidak selesai. Coba lagi."
 
-msgid "The download isn't signed by {vendor}, so Paradev didn't install it."
-msgstr "Unduhan tidak ditandatangani oleh {vendor}, jadi Paradev tidak memasangnya."
+msgid "The download isn't signed by {vendor}, so Ultraset didn't install it."
+msgstr "Unduhan tidak ditandatangani oleh {vendor}, jadi Ultraset tidak memasangnya."
 
-msgid "The download looked wrong, so Paradev didn't install it. Try again."
-msgstr "Unduhan tampak tidak benar, jadi Paradev tidak memasangnya. Coba lagi."
+msgid "The download looked wrong, so Ultraset didn't install it. Try again."
+msgstr "Unduhan tampak tidak benar, jadi Ultraset tidak memasangnya. Coba lagi."
 
 msgid "The endpoint must use https."
 msgstr "Endpoint harus menggunakan https."
@@ -21926,8 +21860,8 @@ msgstr "Perubahan lokal dibatalkan."
 msgid "The local host service is unavailable for {organization} on {device}. Status: {status}. {recovery}"
 msgstr "Layanan host lokal tidak tersedia untuk {organization} di {device}. Status: {status}. {recovery}"
 
-msgid "The local host service isn't responding. Restarting it usually clears this; if it keeps happening, restart Paradev."
-msgstr "Layanan host lokal tidak merespons. Memulainya ulang biasanya menyelesaikan ini; kalau terus terjadi, mulai ulang Paradev."
+msgid "The local host service isn't responding. Restarting it usually clears this; if it keeps happening, restart Ultraset."
+msgstr "Layanan host lokal tidak merespons. Memulainya ulang biasanya menyelesaikan ini; kalau terus terjadi, mulai ulang Ultraset."
 
 msgid "The local host service isn't running, so nothing on this device can serve the workspace. Restarting it reattaches your terminals and files. Nothing on disk is lost."
 msgstr "Layanan host lokal tidak berjalan, jadi tidak ada yang bisa melayani workspace di perangkat ini. Memulainya ulang akan menyambungkan kembali terminal dan file Anda. Tidak ada data di disk yang hilang."
@@ -22010,12 +21944,6 @@ msgstr "Panel memakai login asli Anda. Agen bertanya dulu sebelum melakukan tind
 msgid "The Paradev desktop app is available for macOS and Linux."
 msgstr "Aplikasi desktop Paradev tersedia untuk macOS dan Linux."
 
-msgid "The Paradev host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
-msgstr "Layanan host Paradev untuk {organization} berhenti tak terduga ({cause}) dan tidak bisa dimulai ulang otomatis."
-
-msgid "The Paradev host service stopped unexpectedly ({cause}) and could not be restarted automatically."
-msgstr "Layanan host Paradev berhenti tak terduga ({cause}) dan tidak bisa dimulai ulang otomatis."
-
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "Path harus tetap di dalam repositori"
@@ -22055,11 +21983,11 @@ msgid "The rubric"
 msgstr "Rubriknya"
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
-msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
-msgstr "Run dilewati karena <0>{0}</0> tidak terhubung ke relay Paradev. Pastikan akses relay aktif di Pengaturan > Akses Jarak Jauh pada perangkat itu, lalu jalankan lagi."
+msgid "The run was skipped because <0>{0}</0> isn't connected to the Ultraset relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
+msgstr "Run dilewati karena <0>{0}</0> tidak terhubung ke relay Ultraset. Pastikan akses relay aktif di Pengaturan > Akses Jarak Jauh pada perangkat itu, lalu jalankan lagi."
 
-msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
-msgstr "Run dilewati karena perangkat ini tidak terhubung ke relay Paradev. Otomatisasi melewati relay bahkan saat berjalan di perangkat ini. Aktifkan akses relay, lalu jalankan lagi."
+msgid "The run was skipped because this device isn't connected to the Ultraset relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
+msgstr "Run dilewati karena perangkat ini tidak terhubung ke relay Ultraset. Otomatisasi melewati relay bahkan saat berjalan di perangkat ini. Aktifkan akses relay, lalu jalankan lagi."
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Aplikasi yang sama berjalan native di iPad, dalam mode potret dan lanskap."
@@ -22114,6 +22042,12 @@ msgstr "Judul muncul di semua tempat halaman ini terdaftar dan di pratinjau taut
 
 msgid "The turn failed"
 msgstr "Giliran gagal"
+
+msgid "The Ultraset host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
+msgstr "Layanan host Ultraset untuk {organization} berhenti tak terduga ({cause}) dan tidak bisa dimulai ulang otomatis."
+
+msgid "The Ultraset host service stopped unexpectedly ({cause}) and could not be restarted automatically."
+msgstr "Layanan host Ultraset berhenti tak terduga ({cause}) dan tidak bisa dimulai ulang otomatis."
 
 msgid "The update can also:"
 msgstr "Pembaruan ini juga dapat:"
@@ -22183,8 +22117,8 @@ msgstr "Ruang disk tidak cukup untuk memasang {name}. Kosongkan sebagian ruang, 
 msgid "These are linked by base branch, so each merges into the one below it. A GitHub stack merges them in one step."
 msgstr "Ini terhubung melalui branch dasar, jadi masing-masing di-merge ke yang di bawahnya. Stack GitHub me-merge semuanya dalam satu langkah."
 
-msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
-msgstr "Folder ini masih berisi file Anda, tetapi tidak otomatis dipindahkan ke Paradev yang baru."
+msgid "These folders still have your files, but they did not come over to the new Ultraset on their own."
+msgstr "Folder ini masih berisi file Anda, tetapi tidak otomatis dipindahkan ke Ultraset yang baru."
 
 msgid "These ports are still in use"
 msgstr "Port ini masih dipakai"
@@ -22207,14 +22141,8 @@ msgstr "Berpikir…"
 msgid "Thirty"
 msgstr "Tiga puluh"
 
-msgid "This {plugin} account is already connected by another Paradev organization."
-msgstr "Akun {plugin} ini sudah dihubungkan oleh organisasi Paradev lain."
-
 msgid "This {plugin} account is already connected by another Ultraset organization."
 msgstr "Akun {plugin} ini sudah dihubungkan oleh organisasi Ultraset lain."
-
-msgid "This {plugin} account is already connected to another Paradev organization by {owner}. Ask them to disconnect it there first."
-msgstr "Akun {plugin} ini sudah dihubungkan ke organisasi Paradev lain oleh {owner}. Minta dia memutuskannya di sana terlebih dahulu."
 
 msgid "This {plugin} account is already connected to another Ultraset organization by {owner}. Ask them to disconnect it there first."
 msgstr "Akun {plugin} ini sudah dihubungkan ke organisasi Ultraset lain oleh {owner}. Minta dia memutuskannya di sana terlebih dahulu."
@@ -22237,8 +22165,8 @@ msgstr "Agen ini tidak mengizinkan Anda mengirim pesan ke subagennya."
 msgid "This agent no longer exists on the selected device (its agents may have been reset). Runs will fail until you pick a new one."
 msgstr "Agen ini sudah tidak ada di perangkat yang dipilih (agennya mungkin telah direset). Run akan gagal sampai Anda memilih yang baru."
 
-msgid "This agent only shows chats saved in Paradev."
-msgstr "Agen ini hanya menampilkan obrolan yang disimpan di Paradev."
+msgid "This agent only shows chats saved in Ultraset."
+msgstr "Agen ini hanya menampilkan obrolan yang disimpan di Ultraset."
 
 msgid "This also:"
 msgstr "Ini juga akan:"
@@ -22292,8 +22220,8 @@ msgstr "Chat ini panjang, jadi hanya bagian terbarunya yang ditampilkan. Semuany
 msgid "This chat may have been removed or you may not have access."
 msgstr "Obrolan ini mungkin telah dihapus atau Anda tidak memiliki akses."
 
-msgid "This chat needs {name}. Paradev can install it for you. It takes about a minute, and nothing else on your Mac changes."
-msgstr "Chat ini membutuhkan {name}. Paradev bisa memasangnya untuk Anda. Butuh sekitar satu menit, dan tidak ada lagi yang berubah di Mac Anda."
+msgid "This chat needs {name}. Ultraset can install it for you. It takes about a minute, and nothing else on your Mac changes."
+msgstr "Chat ini membutuhkan {name}. Ultraset bisa memasangnya untuk Anda. Butuh sekitar satu menit, dan tidak ada lagi yang berubah di Mac Anda."
 
 msgid "This chat stopped because the conversation continued in a terminal."
 msgstr "Chat ini berhenti karena percakapan dilanjutkan di terminal."
@@ -22316,8 +22244,8 @@ msgstr "Ini menutup workspace yang dipilih beserta terminalnya. File dan branch 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Ini menutup workspace beserta terminalnya. File, branch, dan workspace lain dari proyek tetap seperti semula."
 
-msgid "This config has settings this version of Paradev can't show, so it can't be edited here. Update Paradev, or change it with superset environments update."
-msgstr "Konfigurasi ini berisi pengaturan yang tidak bisa ditampilkan versi Paradev ini, jadi tidak bisa diedit di sini. Perbarui Paradev, atau ubah dengan superset environments update."
+msgid "This config has settings this version of Ultraset can't show, so it can't be edited here. Update Ultraset, or change it with superset environments update."
+msgstr "Konfigurasi ini berisi pengaturan yang tidak bisa ditampilkan versi Ultraset ini, jadi tidak bisa diedit di sini. Perbarui Ultraset, atau ubah dengan superset environments update."
 
 #. placeholder {0}: params?.details
 msgid "This config is invalid: {0}"
@@ -22344,8 +22272,8 @@ msgstr "Perangkat ini"
 msgid "this device ({id})"
 msgstr "perangkat ini ({id})"
 
-msgid "This device isn't connected to the Paradev relay, so automation runs will be skipped."
-msgstr "Perangkat ini tidak terhubung ke relay Paradev, jadi run otomatisasi akan dilewati."
+msgid "This device isn't connected to the Ultraset relay, so automation runs will be skipped."
+msgstr "Perangkat ini tidak terhubung ke relay Ultraset, jadi run otomatisasi akan dilewati."
 
 msgid "This device's host is not running"
 msgstr "Host perangkat ini tidak berjalan"
@@ -22857,9 +22785,6 @@ msgstr "Penggunaan token"
 msgid "Tokens"
 msgstr "Token"
 
-msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
-msgstr "Token disimpan oleh Paradev dan dilampirkan ke permintaan di sana. Token tidak pernah ditulis ke konfigurasi agen lokal Anda."
-
 msgid "Tokens are held by Ultraset and attached to requests there. They are never written into your local agent config."
 msgstr "Token disimpan oleh Ultraset dan dilampirkan ke permintaan di sana. Token tidak pernah ditulis ke konfigurasi agen lokal Anda."
 
@@ -22911,8 +22836,8 @@ msgstr "Terlalu banyak laporan dukungan. Coba lagi nanti."
 msgid "Too many untitled items here already."
 msgstr "Sudah terlalu banyak item tanpa judul di sini."
 
-msgid "Too old for this app to talk to. Update the Paradev app on that device to reconnect."
-msgstr "Terlalu lama untuk berkomunikasi dengan aplikasi ini. Perbarui aplikasi Paradev di perangkat itu untuk tersambung kembali."
+msgid "Too old for this app to talk to. Update the Ultraset app on that device to reconnect."
+msgstr "Terlalu lama untuk berkomunikasi dengan aplikasi ini. Perbarui aplikasi Ultraset di perangkat itu untuk tersambung kembali."
 
 msgid "Too old for this app to talk to. Workspaces on this host will not open until it is updated."
 msgstr "Terlalu lama untuk berkomunikasi dengan aplikasi ini. Workspace di host ini tidak akan terbuka sampai diperbarui."
@@ -23061,11 +22986,11 @@ msgstr "Coba lagi untuk memulai chat ini."
 msgid "Try again, or close this and press Continue in the chat."
 msgstr "Coba lagi, atau tutup ini dan tekan Lanjutkan di obrolan."
 
-msgid "Try again, or restart the host service from the Paradev tray menu."
-msgstr "Coba lagi, atau mulai ulang layanan host dari menu Paradev di baki sistem."
+msgid "Try again, or restart the host service from the Ultraset tray menu."
+msgstr "Coba lagi, atau mulai ulang layanan host dari menu Ultraset di baki sistem."
 
-msgid "Try again. If the problem continues, reload Paradev."
-msgstr "Coba lagi. Kalau masih bermasalah, muat ulang Paradev."
+msgid "Try again. If the problem continues, reload Ultraset."
+msgstr "Coba lagi. Kalau masih bermasalah, muat ulang Ultraset."
 
 msgid "Try early access features and previews."
 msgstr "Coba fitur akses awal dan pratinjau."
@@ -23183,8 +23108,77 @@ msgstr "Tipografi yang dipakai di editor dan tampilan diff V2."
 msgid "Ultraset"
 msgstr "Ultraset"
 
+msgid "Ultraset {version}"
+msgstr "Ultraset {version}"
+
+msgid "Ultraset app"
+msgstr "Aplikasi Ultraset"
+
+msgid "Ultraset can install {name} on a Mac only. Install it yourself, then click Check again."
+msgstr "Ultraset hanya bisa memasang {name} di Mac. Pasang sendiri, lalu klik Periksa lagi."
+
+msgid "Ultraset CLI"
+msgstr "Ultraset CLI"
+
+msgid "Ultraset could not bring over some of your v1 projects or workspaces. Open the importer to see why and retry each one."
+msgstr "Ultraset tidak dapat memindahkan beberapa proyek atau workspace v1 Anda. Buka importer untuk melihat alasannya dan mencoba ulang masing-masing."
+
+msgid "Ultraset could not complete sign-in. Please try again."
+msgstr "Ultraset tidak bisa menyelesaikan proses masuk. Silakan coba lagi."
+
+msgid "Ultraset CPU"
+msgstr "CPU Ultraset"
+
+msgid "Ultraset CPU · last 5 min"
+msgstr "CPU Ultraset · 5 menit terakhir"
+
+msgid "Ultraset deletes its saved sign-in. Agents on every machine and in cloud workspaces stop using it. The account itself is unaffected."
+msgstr "Ultraset menghapus data masuk yang tersimpan. Agen di semua mesin dan di workspace cloud berhenti menggunakannya. Akunnya sendiri tidak terpengaruh."
+
+msgid "Ultraset doesn't have permission to read \"{name}\"."
+msgstr "Ultraset tidak memiliki izin untuk membaca \"{name}\"."
+
+msgid "Ultraset GitHub App"
+msgstr "Ultraset GitHub App"
+
+msgid "Ultraset hit an unexpected error. Reload to try again."
+msgstr "Ultraset mengalami kesalahan tak terduga. Muat ulang untuk mencoba lagi."
+
+msgid "Ultraset hooks"
+msgstr "Hook Ultraset"
+
+msgid "Ultraset keeps the key encrypted and never shows it again."
+msgstr "Ultraset menyimpan kunci dalam bentuk terenkripsi dan tidak pernah menampilkannya lagi."
+
+msgid "Ultraset may sign you back in after restart. Please try signing out again."
+msgstr "Ultraset mungkin memasukkan Anda lagi setelah mulai ulang. Silakan coba keluar sekali lagi."
+
+msgid "Ultraset memory"
+msgstr "Memori Ultraset"
+
+msgid "Ultraset memory · last 5 min"
+msgstr "Memori Ultraset · 5 menit terakhir"
+
+msgid "Ultraset needs Full Disk Access to read another browser's data. Grant it in System Settings, then check again."
+msgstr "Ultraset butuh Full Disk Access untuk membaca data browser lain. Berikan izinnya di System Settings, lalu periksa lagi."
+
+msgid "Ultraset needs Git to add a project."
+msgstr "Ultraset memerlukan Git untuk menambahkan proyek."
+
 msgid "Ultraset only receives the permissions this connector asks for. Disconnect at any time to revoke them."
 msgstr "Ultraset hanya menerima izin yang diminta konektor ini. Putuskan koneksi kapan saja untuk mencabutnya."
+
+msgid "Ultraset reads it with your connected GitHub account. Connect one in <0>Settings › Integrations</0> if you have not yet."
+msgstr "Ultraset membacanya dengan akun GitHub yang terhubung. Jika belum, hubungkan akun di <0>Pengaturan › Integrasi</0>."
+
+msgid "Ultraset reserves this name, so workspaces do not receive it. Delete it and add the value under another name."
+msgstr "Ultraset mencadangkan nama ini, jadi workspace tidak menerimanya. Hapus lalu tambahkan nilainya dengan nama lain."
+
+msgid "Ultraset still can't find {name}."
+msgstr "Ultraset masih tidak dapat menemukan {name}."
+
+msgid "Ultraset uses these to clone repos, open pull requests and run your tasks. You can also do this later."
+msgstr "Ultraset memakai alat-alat ini untuk meng-clone repo, membuka pull request, dan menjalankan tugas Anda. Anda juga bisa melakukannya nanti."
 
 msgid "Unable to check for updates. Please check your internet connection."
 msgstr "Tidak bisa memeriksa pembaruan. Silakan periksa koneksi internet Anda."
@@ -23509,12 +23503,6 @@ msgstr "Perbarui Paradev dari Google Play untuk melanjutkan."
 msgid "Update Paradev on {sourceName} to move its workspaces from this phone."
 msgstr "Perbarui Paradev di {sourceName} untuk memindahkan workspace-nya dari ponsel ini."
 
-msgid "Update Paradev on that device. In-app updates require a supported standalone install and a released app version."
-msgstr "Perbarui Paradev di perangkat tersebut. Pembaruan dari aplikasi memerlukan instalasi mandiri yang didukung dan versi aplikasi yang telah dirilis."
-
-msgid "Update Paradev on this host to edit its workspace config."
-msgstr "Perbarui Paradev di host ini untuk mengedit konfigurasi workspace-nya."
-
 msgid "Update payment method"
 msgstr "Perbarui metode pembayaran"
 
@@ -23547,6 +23535,12 @@ msgstr "Perbarui host ini untuk mengirim pesan ke subagen. Teks Anda kembali ke 
 
 msgid "Update this host to move subagents to the background"
 msgstr "Perbarui host ini untuk memindahkan subagen ke latar belakang"
+
+msgid "Update Ultraset on that device. In-app updates require a supported standalone install and a released app version."
+msgstr "Perbarui Ultraset di perangkat tersebut. Pembaruan dari aplikasi memerlukan instalasi mandiri yang didukung dan versi aplikasi yang telah dirilis."
+
+msgid "Update Ultraset on this host to edit its workspace config."
+msgstr "Perbarui Ultraset di host ini untuk mengedit konfigurasi workspace-nya."
 
 msgid "Updated"
 msgstr "Diperbarui"
@@ -23740,18 +23734,6 @@ msgstr "Gunakan huruf kecil, angka, tanda hubung, dan garis bawah"
 msgid "Use more browser features: {features}"
 msgstr "Memakai fitur browser lainnya: {features}"
 
-msgid "Use Paradev anywhere"
-msgstr "Gunakan Paradev di mana saja"
-
-msgid "Use Paradev anywhere button"
-msgstr "Tombol \"Gunakan Paradev di mana saja\""
-
-msgid "Use Paradev on mobile"
-msgstr "Gunakan Paradev di ponsel"
-
-msgid "Use Paradev on your phone with Pro."
-msgstr "Gunakan Paradev di ponsel dengan Pro."
-
 msgid "Use the agent plans and API keys you already have. Model calls go straight to your provider."
 msgstr "Gunakan paket agen dan kunci API yang sudah Anda punya. Panggilan model langsung ke penyedia Anda."
 
@@ -23764,14 +23746,14 @@ msgstr "Gunakan agen terbaik begitu dirilis. Artefak, branch, dan plugin Anda be
 msgid "Use the desktop app to start running parallel coding agents."
 msgstr "Pakai aplikasi desktop untuk mulai menjalankan agen coding paralel."
 
-msgid "Use the Paradev tray menu > Host Service > Restart, then retry."
-msgstr "Pakai menu tray Paradev > Host Service > Restart, lalu coba lagi."
-
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Gunakan halaman Workspace Baru yang didesain ulang: kotak prompt di tengah, dengan pemilih proyek dan branch di atasnya."
 
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Gunakan tata letak jendela yang didesain ulang: bilah ikon, tab di bilah judul, dan panel sebagai kartu."
+
+msgid "Use the Ultraset tray menu > Host Service > Restart, then retry."
+msgstr "Pakai menu tray Ultraset > Host Service > Restart, lalu coba lagi."
 
 msgid "Use this account"
 msgstr "Gunakan akun ini"
@@ -23782,8 +23764,20 @@ msgstr "Pakai folder ini"
 msgid "Use this repo"
 msgstr "Pakai repo ini"
 
-msgid "Use this when calling the Paradev API."
-msgstr "Pakai ini saat memanggil API Paradev."
+msgid "Use this when calling the Ultraset API."
+msgstr "Pakai ini saat memanggil API Ultraset."
+
+msgid "Use Ultraset anywhere"
+msgstr "Gunakan Ultraset di mana saja"
+
+msgid "Use Ultraset anywhere button"
+msgstr "Tombol \"Gunakan Ultraset di mana saja\""
+
+msgid "Use Ultraset on mobile"
+msgstr "Gunakan Ultraset di ponsel"
+
+msgid "Use Ultraset on your phone with Pro."
+msgstr "Gunakan Ultraset di ponsel dengan Pro."
 
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Memakai transkripsi suara dan fitur push-to-talk."
@@ -24251,11 +24245,11 @@ msgstr "Selamat datang kembali"
 msgid "Welcome to {appName}"
 msgstr "Selamat datang di {appName}"
 
-msgid "Welcome to Paradev"
-msgstr "Selamat datang di Paradev"
+msgid "Welcome to the new Ultraset"
+msgstr "Selamat datang di Ultraset baru"
 
-msgid "Welcome to the new Paradev"
-msgstr "Selamat datang di Paradev baru"
+msgid "Welcome to Ultraset"
+msgstr "Selamat datang di Ultraset"
 
 #. placeholder {0}: BRAND.INTRO_NAME
 msgid "What {0} is, who builds it, and who it's for: a San Francisco team led by three ex-YC CTOs, building a workspace for coding agents."
@@ -24402,8 +24396,8 @@ msgstr "Saat saldo keseluruhan turun di bawah"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Ke mana badge port yang terdeteksi di sidebar terbuka saat diklik."
 
-msgid "Where did you hear about Paradev?"
-msgstr "Di mana Anda tahu tentang Paradev?"
+msgid "Where did you hear about Ultraset?"
+msgstr "Di mana Anda tahu tentang Ultraset?"
 
 msgid "Where do you rank?"
 msgstr "Di peringkat berapa Anda?"
@@ -24941,8 +24935,8 @@ msgstr "Anda akan jadi <0>#{0}</0> dari {1}."
 msgid "You'd be one of the first on the board."
 msgstr "Anda akan jadi salah satu yang pertama di papan ini."
 
-msgid "You'll need to sign in again to use Paradev on this device."
-msgstr "Anda perlu masuk lagi untuk memakai Paradev di perangkat ini."
+msgid "You'll need to sign in again to use Ultraset on this device."
+msgstr "Anda perlu masuk lagi untuk memakai Ultraset di perangkat ini."
 
 msgid "You'll stop being a member of this team. You can be re-added by another team member."
 msgstr "Anda akan berhenti menjadi anggota tim ini. Anggota tim lain bisa menambahkan Anda kembali."
@@ -25082,14 +25076,11 @@ msgstr "Organisasi Anda akan beralih ke paket yang mengizinkan hingga {limit} an
 msgid "Your organization reached its environment limit."
 msgstr "Organisasi Anda telah mencapai batas lingkungan."
 
-msgid "Your own accounts. Your organization's integrations let Paradev reach its tools; connecting yours makes the work Paradev does for you show up as you."
-msgstr "Akun milik Anda sendiri. Integrasi organisasi memungkinkan Paradev menjangkau alat-alatnya; menghubungkan akun Anda membuat pekerjaan yang dilakukan Paradev untuk Anda tampil atas nama Anda."
+msgid "Your own accounts. Your organization's integrations let Ultraset reach its tools; connecting yours makes the work Ultraset does for you show up as you."
+msgstr "Akun milik Anda sendiri. Integrasi organisasi memungkinkan Ultraset menjangkau alat-alatnya; menghubungkan akun Anda membuat pekerjaan yang dilakukan Ultraset untuk Anda tampil atas nama Anda."
 
 msgid "your own install"
 msgstr "pemasangan Anda sendiri"
-
-msgid "Your Paradev access"
-msgstr "Akses Paradev Anda"
 
 msgid "Your plan allows up to {limit} members. Upgrade to Team to add more."
 msgstr "Paket Anda mengizinkan hingga {limit} anggota. Upgrade ke Team untuk menambah lebih banyak."
@@ -25153,6 +25144,9 @@ msgstr "Peringkat Anda adalah skor berbobot dari {0} sumbu yang terukur untuk An
 msgid "Your tokens"
 msgstr "Token Anda"
 
+msgid "Your Ultraset access"
+msgstr "Akses Ultraset Anda"
+
 msgid "Your Ultraset session in this browser has expired. Sign in again to continue to {connectorName}."
 msgstr "Sesi Ultraset Anda di browser ini telah kedaluwarsa. Masuk lagi untuk melanjutkan ke {connectorName}."
 
@@ -25162,8 +25156,8 @@ msgstr "Sesi Ultraset Anda di browser ini telah kedaluwarsa. Masuk lagi untuk me
 msgid "Your usage by day"
 msgstr "Penggunaan Anda per hari"
 
-msgid "Your v1 projects and workspaces are moving to the new Paradev. They appear in the sidebar as each one is ready."
-msgstr "Proyek dan workspace v1 Anda sedang dipindahkan ke Paradev yang baru. Semuanya muncul di sidebar begitu masing-masing siap."
+msgid "Your v1 projects and workspaces are moving to the new Ultraset. They appear in the sidebar as each one is ready."
+msgstr "Proyek dan workspace v1 Anda sedang dipindahkan ke Ultraset yang baru. Semuanya muncul di sidebar begitu masing-masing siap."
 
 msgid "Your version: {currentVersion}"
 msgstr "Versi Anda: {currentVersion}"

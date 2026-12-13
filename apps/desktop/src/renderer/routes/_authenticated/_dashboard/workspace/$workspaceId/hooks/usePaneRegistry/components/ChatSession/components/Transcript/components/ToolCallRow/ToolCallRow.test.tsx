@@ -52,7 +52,7 @@ test("a terminal block that prints the command is not repeated", () => {
 	).toHaveLength(1);
 });
 
-test("a created Paradev task shows its label and a chip for the task", () => {
+test("a created Ultraset task shows its label and a chip for the task", () => {
 	const view = render(
 		<ToolCallRow
 			item={{

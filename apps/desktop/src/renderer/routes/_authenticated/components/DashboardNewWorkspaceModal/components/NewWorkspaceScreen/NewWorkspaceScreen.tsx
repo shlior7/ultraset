@@ -1477,7 +1477,7 @@ export function NewWorkspaceScreen({
 							}}
 							mentionProviders={mentionProviders}
 							pending={isStarting}
-							placeholder={t({ message: "Do anything in Paradev" })}
+							placeholder={t({ message: "Do anything in Ultraset" })}
 						/>
 						<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
 							<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">

@@ -218,7 +218,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		id: SETTING_ITEM_ID.MOBILE_APP,
 		section: "mobile",
 		title: "Mobile",
-		description: "Use Paradev on your phone",
+		description: "Use Ultraset on your phone",
 		keywords: [
 			"phone",
 			"mobile",
@@ -344,7 +344,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		id: SETTING_ITEM_ID.ORGANIZATION_TASK_TRACKER,
 		section: "organization",
 		title: "Track tasks in",
-		description: "Use Paradev tasks or your Linear issues",
+		description: "Use Ultraset tasks or your Linear issues",
 		keywords: [
 			"organization",
 			"tasks",
@@ -823,7 +823,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		section: "behavior",
 		title: "Dictation",
 		description:
-			"Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Paradev's servers.",
+			"Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Ultraset's servers.",
 		keywords: [
 			"dictation",
 			"dictate",
@@ -839,7 +839,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 	{
 		id: SETTING_ITEM_ID.BEHAVIOR_PARADEV_ANYWHERE,
 		section: "behavior",
-		title: "Use Paradev anywhere button",
+		title: "Use Ultraset anywhere button",
 		description:
 			"Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted",
 		keywords: [
@@ -895,7 +895,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		id: SETTING_ITEM_ID.BEHAVIOR_TELEMETRY,
 		section: "behavior",
 		title: "Share usage data",
-		description: "Help improve Paradev by sending usage data and crash reports",
+		description: "Help improve Ultraset by sending usage data and crash reports",
 		keywords: [
 			"telemetry",
 			"analytics",
@@ -912,7 +912,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 	{
 		id: SETTING_ITEM_ID.BEHAVIOR_STAR_GITHUB,
 		section: "behavior",
-		title: "Star Paradev on GitHub",
+		title: "Star Ultraset on GitHub",
 		description: "Support the project with a GitHub star",
 		keywords: [
 			"star",
@@ -1803,7 +1803,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		section: "security",
 		title: "Allow remote access to this device via relay",
 		description:
-			"Controls whether other devices can reach your local host service through the Paradev relay",
+			"Controls whether other devices can reach your local host service through the Ultraset relay",
 		keywords: [
 			"security",
 			"relay",

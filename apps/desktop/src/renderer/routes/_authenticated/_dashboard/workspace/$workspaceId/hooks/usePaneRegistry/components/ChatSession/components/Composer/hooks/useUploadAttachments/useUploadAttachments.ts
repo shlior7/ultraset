@@ -111,7 +111,7 @@ export function useUploadAttachments(workspaceId: string) {
 							});
 						case "unreadable":
 							return t({
-								message: `Paradev doesn't have permission to read "${name}".`,
+								message: `Ultraset doesn't have permission to read "${name}".`,
 							});
 					}
 				}

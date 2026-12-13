@@ -2,7 +2,7 @@ import { createContext, type ReactNode, useContext, useMemo } from "react";
 
 export interface GithubAttachmentRepository {
 	repoFullName: string;
-	/** Whose Paradev GitHub connection to ask when this machine has no login. */
+	/** Whose Ultraset GitHub connection to ask when this machine has no login. */
 	organizationId: string | null;
 }
 

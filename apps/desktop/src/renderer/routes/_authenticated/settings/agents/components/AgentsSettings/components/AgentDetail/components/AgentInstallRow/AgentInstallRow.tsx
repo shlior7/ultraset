@@ -46,7 +46,7 @@ export function AgentInstallRow({ agent }: AgentInstallRowProps) {
 			parts.push(
 				signedIn
 					? viaRouter
-						? t`signed in through Paradev as ${account}`
+						? t`signed in through Ultraset as ${account}`
 						: account
 							? t`signed in as ${account}`
 							: t`signed in`
