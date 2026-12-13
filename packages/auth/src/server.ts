@@ -632,7 +632,11 @@ export const auth = betterAuth({
 				},
 
 				afterCreateOrganization: async ({ organization, user }) => {
-					if (process.env.NODE_ENV !== "development") {
+					// STRIPE_DISABLED: a self-hosted deploy with no Stripe account.
+					if (
+						process.env.NODE_ENV !== "development" &&
+						!process.env.STRIPE_DISABLED
+					) {
 						const customer = await stripeClient.customers.create({
 							name: organization.name,
 							email: user.email,
