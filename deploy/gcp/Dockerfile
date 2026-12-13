@@ -3,7 +3,11 @@
 # NEXT_PUBLIC_* values are inlined at build time, so they are build args.
 ARG BUN_VERSION=1.4.3
 
-FROM oven/bun:${BUN_VERSION} AS build
+FROM oven/bun:${BUN_VERSION} AS bun
+
+# Next needs a current Node; Debian's apt nodejs is v18.
+FROM node:24-bookworm AS build
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 ARG APP
 ARG NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_WEB_URL
@@ -29,13 +33,16 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
     NEXT_OUTPUT=standalone \
     SKIP_ENV_VALIDATION=1 \
     NEXT_TELEMETRY_DISABLED=1
-RUN apt-get update && apt-get install -y --no-install-recommends nodejs ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo
 COPY . .
 # Scripts would rebuild the desktop's native modules, which the server never loads.
 RUN bun install --frozen-lockfile --ignore-scripts
 RUN bun run --filter=@superset/i18n build
-RUN cd apps/${APP} && bun run build && mkdir -p public
+# Modules build their clients on import, so next build needs every key set.
+# The template's fake values serve; real secrets come from Cloud Run at runtime.
+RUN grep -E '^[A-Z][A-Z0-9_]*=' .env.local.example | grep -vE '^(NEXT_PUBLIC_|NODE_ENV=)' > /tmp/build.env \
+ && set -a && . /tmp/build.env && set +a \
+ && cd apps/${APP} && NODE_OPTIONS=--max-old-space-size=12288 bun run build && mkdir -p public
 
 FROM node:24-bookworm-slim
 ARG APP

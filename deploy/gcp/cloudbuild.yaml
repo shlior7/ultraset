@@ -13,7 +13,7 @@ substitutions:
   _POSTHOG_KEY: phc_disabled
   _POSTHOG_HOST: https://us.i.posthog.com
 options:
-  machineType: E2_HIGHCPU_8
+  machineType: E2_HIGHCPU_32
   logging: CLOUD_LOGGING_ONLY
 timeout: 3600s
 steps:

@@ -132,4 +132,4 @@ gcloud run deploy "ultraset-$APP" \
 	--min-instances 0 --max-instances 3 \
 	--timeout 300 \
 	--no-cpu-throttling \
-	--allow-unauthenticated
+	--no-invoker-iam-check
