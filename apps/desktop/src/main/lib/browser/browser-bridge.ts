@@ -27,6 +27,13 @@ import {
 	PaneLayoutRequestError,
 	paneLayoutRequests,
 } from "../pane-layout/pane-layout-requests";
+import {
+	BotSecretError,
+	clickElement,
+	fillBotSecret,
+	holdsSecret,
+	typeText,
+} from "./bot-secret-fill";
 import { setBrowserBridgeInfo } from "./browser-bridge-info";
 import {
 	type BrowserOpenRequest,
@@ -49,6 +56,8 @@ const WAKE_PANE_TIMEOUT_MS = 10_000;
 const MAX_CDP_MESSAGE_BYTES = 4 * 1024 * 1024;
 const MAX_EARLY_CDP_FRAMES = 64;
 const CDP_PATH = /^\/panes\/([^/]+)\/cdp$/;
+const SECRET_ON_PAGE =
+	"A bot secret was typed into this page. Script access returns once the pane navigates.";
 const LOGIN_IMPORT_REFUSED = "The user did not allow this login import.";
 const EXTENSION_ID = /^[a-p]{32}$/;
 const EXTENSION_INSTALL_REFUSED = "The user did not allow this extension.";
@@ -443,12 +452,98 @@ export async function startBrowserBridge({
 			return;
 		}
 		withPane(req, res, wakeTimeoutMs, (pane) => {
+			if (holdsSecret(pane.wc)) {
+				res.status(423).json({ error: SECRET_ON_PAGE });
+				return;
+			}
 			browserManager
 				.evaluateJS(pane.paneId, code, pane.workspaceId)
 				.then((result) => res.json({ result: result ?? null }))
 				.catch((err) => res.status(500).json({ error: errorMessage(err) }));
 		});
 	});
+
+	const paneAction =
+		(
+			parse: (body: Record<string, unknown>) => Record<string, string> | null,
+			run: (
+				wc: Electron.WebContents,
+				input: Record<string, string>,
+			) => Promise<unknown>,
+		) =>
+		(req: Request, res: Response) => {
+			const input = parse(req.body ?? {});
+			if (!input) {
+				res.status(400).json({ error: "selector and its values are required" });
+				return;
+			}
+			withPane(req, res, wakeTimeoutMs, (pane) => {
+				run(pane.wc, input)
+					.then((result) => res.json(result))
+					.catch((err) =>
+						res
+							.status(err instanceof BotSecretError ? err.status : 500)
+							.json({ error: errorMessage(err) }),
+					);
+			});
+		};
+	const strings = (body: Record<string, unknown>, keys: string[]) =>
+		keys.every((key) => typeof body[key] === "string" && body[key] !== "")
+			? (Object.fromEntries(keys.map((key) => [key, body[key]])) as Record<
+					string,
+					string
+				>)
+			: null;
+
+	// Types a Bot's vault secret into a field. The value stays in this process.
+	app.post(
+		"/panes/:paneId/fill-secret",
+		paneAction(
+			(body) => strings(body, ["botId", "secret", "selector"]),
+			(wc, input) =>
+				fillBotSecret(wc, {
+					botId: input.botId as string,
+					name: input.secret as string,
+					selector: input.selector as string,
+				}),
+		),
+	);
+
+	app.post(
+		"/panes/:paneId/click",
+		paneAction(
+			(body) => {
+				const input = strings(body, ["selector"]);
+				if (!input) return null;
+				if (typeof body.consequential === "string" && body.consequential)
+					input.consequential = body.consequential;
+				return input;
+			},
+			(wc, input) =>
+				clickElement(wc, {
+					selector: input.selector as string,
+					consequential: input.consequential,
+				}),
+		),
+	);
+
+	app.post(
+		"/panes/:paneId/type",
+		paneAction(
+			(body) => {
+				const input = strings(body, ["selector"]);
+				// Empty text is allowed: it clears the field.
+				return input && typeof body.text === "string"
+					? { ...input, text: body.text }
+					: null;
+			},
+			(wc, input) =>
+				typeText(wc, {
+					selector: input.selector as string,
+					text: input.text as string,
+				}),
+		),
+	);
 
 	app.get("/panes/:paneId/console", (req, res) => {
 		withPane(req, res, wakeTimeoutMs, (pane) => {
@@ -705,6 +800,10 @@ function handleCdpSocket(
 			);
 			return;
 		}
+		if (holdsSecret(wc)) {
+			ws.close(1008, SECRET_ON_PAGE.slice(0, 100));
+			return;
+		}
 		browserManager.markUse(paneId);
 		let cdp: ReturnType<typeof browserManager.attachCdp>;
 		try {
@@ -726,8 +825,12 @@ function handleCdpSocket(
 			return;
 		}
 		ws.off("message", queue);
-		for (const message of early) cdp.send(message);
+		for (const message of early) if (!holdsSecret(wc)) cdp.send(message);
 		ws.on("message", (data) => {
+			if (holdsSecret(wc)) {
+				ws.close(1008, SECRET_ON_PAGE.slice(0, 100));
+				return;
+			}
 			cdp.send(data.toString());
 		});
 		ws.on("close", () => {

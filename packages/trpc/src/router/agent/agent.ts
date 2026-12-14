@@ -14,6 +14,7 @@ import {
 } from "@superset/db/schema";
 import { findOrgMembership } from "@superset/db/utils";
 import { botAvatarFromSeed, parseBotAvatar } from "@superset/shared/bot-avatar";
+import { parseBotSecrets } from "@superset/shared/bot-secrets";
 import {
 	type DevAvatar,
 	isDevAvatar,
@@ -50,6 +51,11 @@ const botAvatarSchema = z.unknown().transform((value, ctx) => {
 	if (!avatar) ctx.addIssue({ code: "custom", message: "Invalid avatar" });
 	return avatar ?? z.NEVER;
 });
+const botSecretsSchema = z.unknown().transform((value, ctx) => {
+	const secrets = parseBotSecrets(value);
+	if (!secrets) ctx.addIssue({ code: "custom", message: "Invalid secrets" });
+	return secrets ?? z.NEVER;
+});
 const nameSchema = z.string().trim().min(1).max(80);
 const descriptionSchema = z.string().trim().max(2000).nullish();
 const botFieldsSchema = z.object({
@@ -58,6 +64,7 @@ const botFieldsSchema = z.object({
 	effort: z.string().trim().max(40).nullish(),
 	chatColor: z.string().trim().max(32).nullish(),
 	botAvatar: botAvatarSchema.optional(),
+	botSecrets: botSecretsSchema.optional(),
 	localHostId: z.string().trim().min(1).max(200).nullish(),
 	projectId: z.string().trim().min(1).max(200).nullish(),
 });
@@ -72,6 +79,7 @@ const listColumns = {
 	effort: agents.effort,
 	chatColor: agents.chatColor,
 	botAvatar: agents.botAvatar,
+	botSecrets: agents.botSecrets,
 	nextMove: agents.nextMove,
 	nextMoveReason: agents.nextMoveReason,
 	nextMoveAt: agents.nextMoveAt,
@@ -285,6 +293,7 @@ export const agentRouter = {
 					effort: input.effort ?? null,
 					chatColor: input.chatColor ?? null,
 					botAvatar: input.botAvatar ?? botAvatarFromSeed(randomUUID()),
+					botSecrets: input.botSecrets ?? null,
 					localHostId: input.localHostId ?? null,
 					projectId: input.projectId ?? null,
 					createdByUserId: ctx.session.user.id,

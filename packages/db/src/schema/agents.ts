@@ -3,6 +3,7 @@ import type {
 	RoutineTrigger,
 } from "@superset/shared/agent-routines";
 import type { BotAvatar } from "@superset/shared/bot-avatar";
+import type { BotSecret } from "@superset/shared/bot-secrets";
 import type { DevAvatar } from "@superset/shared/dev-avatar";
 import { sql } from "drizzle-orm";
 import {
@@ -61,6 +62,7 @@ export const agents = pgTable(
 		effort: text(),
 		chatColor: text("chat_color"),
 		botAvatar: jsonb("bot_avatar").$type<BotAvatar>(),
+		botSecrets: jsonb("bot_secrets").$type<BotSecret[]>(),
 		/** The one action the Dev wants from its people next, set by the Dev. */
 		nextMove: text("next_move"),
 		nextMoveReason: text("next_move_reason"),

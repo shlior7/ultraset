@@ -7,6 +7,10 @@ import {
 	channels,
 	tasks,
 } from "@superset/db/schema";
+import {
+	botSecretsInstructions,
+	parseBotSecrets,
+} from "@superset/shared/bot-secrets";
 import { signAgentSessionTicket } from "@superset/shared/usercontent";
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import { and, eq, isNull, sql } from "drizzle-orm";
@@ -159,6 +163,7 @@ export const agentWorkerRouter = {
 					devName: agents.name,
 					devDescription: agents.description,
 					devInstructions: agents.instructions,
+					devSecrets: agents.botSecrets,
 					devModel: agents.model,
 					triggerMessageId: agentTurns.triggerMessageId,
 				})
@@ -211,7 +216,16 @@ export const agentWorkerRouter = {
 				dev: {
 					name: turn.devName,
 					description: turn.devDescription,
-					instructions: turn.devInstructions,
+					instructions:
+						[
+							turn.devInstructions,
+							botSecretsInstructions(
+								turn.agentId,
+								parseBotSecrets(turn.devSecrets ?? []) ?? [],
+							),
+						]
+							.filter(Boolean)
+							.join("\n\n") || null,
 					model: turn.devModel,
 				},
 				session: { kind: turn.kind, role: turn.role, title: turn.title },
