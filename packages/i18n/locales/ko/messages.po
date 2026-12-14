@@ -1454,9 +1454,6 @@ msgstr "나만의 Dev와 1:1 채팅"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "{where}에 '{firstName}'(이)라는 파일이 이미 있습니다. 바꿀까요?"
 
-msgid "A friend or colleague"
-msgstr "친구 또는 동료"
-
 msgid "A gateway is signed in with an API key."
 msgstr "게이트웨이는 API 키로 로그인합니다."
 
@@ -1474,9 +1471,6 @@ msgstr "계속하려면 새 버전의 Ultraset가 필요합니다. 최신 버전
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "이 브랜치에서 새 워크스페이스를 만들고 대화를 새 에이전트에 넘깁니다"
-
-msgid "A newsletter or blog"
-msgstr "뉴스레터 또는 블로그"
 
 msgid "A process is still running in this terminal"
 msgstr "이 터미널에서 프로세스가 아직 실행 중입니다"
@@ -2005,9 +1999,6 @@ msgstr "AI · 대화"
 msgid "AI · Status"
 msgstr "AI · 상태"
 
-msgid "AI assistants"
-msgstr "AI 어시스턴트"
-
 msgid "Alert"
 msgstr "경고"
 
@@ -2285,9 +2276,6 @@ msgstr "매년 {date} {time}"
 
 msgid "Anonymous Assembler"
 msgstr "익명의 조립공"
-
-msgid "Another AI assistant"
-msgstr "다른 AI 어시스턴트"
 
 msgid "another Dev"
 msgstr "다른 Dev"
@@ -3700,9 +3688,6 @@ msgstr "상단 바에서 변경 사항 보기를 여는 방식을 선택합니�
 msgid "Choose MCP servers for this message"
 msgstr "이 메시지에 사용할 MCP 서버 선택"
 
-msgid "Choose one"
-msgstr "선택하세요"
-
 msgid "Choose the model"
 msgstr "모델 선택"
 
@@ -3751,9 +3736,6 @@ msgstr "투명"
 
 msgid "Clear all"
 msgstr "모두 지우기"
-
-msgid "Clear answer"
-msgstr "답변 지우기"
 
 msgid "Clear browsing data"
 msgstr "인터넷 사용 기록 삭제"
@@ -8248,9 +8230,6 @@ msgstr "워크스페이스로 이동"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google이 지속적인 접근 권한을 부여하지 않았습니다. Google 계정의 서드파티 접근에서 Ultraset를 제거한 뒤 다시 시도해 주세요."
 
-msgid "Google or another search engine"
-msgstr "Google 또는 다른 검색 엔진"
-
 msgid "Got it"
 msgstr "확인"
 
@@ -8534,9 +8513,6 @@ msgstr "호버 카드"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "이 프로젝트에서 브랜치와 워크스페이스 이름이 만들어지는 방식입니다."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Ultraset를 어떻게 알게 되셨나요?"
 
 msgid "How do you want to work?"
 msgstr "어떻게 작업하시겠어요?"
@@ -12267,9 +12243,6 @@ msgstr "선택 사항"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "터미널 스크립트 목록에 표시되는 선택 설명입니다."
-
-msgid "Optional. Helps us learn what works."
-msgstr "선택 사항입니다. 무엇이 효과적인지 파악하는 데 도움이 됩니다."
 
 msgid "Options"
 msgstr "옵션"
@@ -19383,9 +19356,6 @@ msgstr "전체 잔액이 다음 아래로 떨어질 때"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "사이드바의 감지된 포트 배지를 클릭했을 때 열리는 위치입니다."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Ultraset를 어디에서 알게 되셨나요?"
-
 msgid "Where do you rank?"
 msgstr "내 순위는 몇 위일까요?"
 
@@ -19397,9 +19367,6 @@ msgstr "이 호스트에서 리포지토리와 새 worktree가 자리 잡는 위
 
 msgid "Where this terminal script is available."
 msgstr "이 터미널 스크립트를 사용할 수 있는 범위입니다."
-
-msgid "Where? (optional)"
-msgstr "어디에서? (선택 사항)"
 
 msgid "Which agents are supported?"
 msgstr "어떤 에이전트를 지원하나요?"

@@ -1454,9 +1454,6 @@ msgstr "1:1 sohbetiyle size ait bir Dev"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "{where} konumunda '{firstName}' adlı bir dosya zaten var. Değiştirmek istiyor musunuz?"
 
-msgid "A friend or colleague"
-msgstr "Bir arkadaş veya iş arkadaşı"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Ağ geçidi API anahtarıyla oturum açmış durumda."
 
@@ -1474,9 +1471,6 @@ msgstr "Devam etmek için Ultraset'in yeni bir sürümü gerekiyor. Lütfen en s
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Bu daldan yeni bir çalışma alanı; konuşma yeni bir aracıya devredilir"
-
-msgid "A newsletter or blog"
-msgstr "Bir bülten veya blog"
 
 msgid "A process is still running in this terminal"
 msgstr "Bu terminalde hâlâ bir süreç çalışıyor"
@@ -2005,9 +1999,6 @@ msgstr "AI · Konuşma"
 msgid "AI · Status"
 msgstr "AI · Durum"
 
-msgid "AI assistants"
-msgstr "Yapay zekâ asistanları"
-
 msgid "Alert"
 msgstr "Uyarı"
 
@@ -2285,9 +2276,6 @@ msgstr "Her yıl {date}, saat {time}"
 
 msgid "Anonymous Assembler"
 msgstr "Anonim Montajcı"
-
-msgid "Another AI assistant"
-msgstr "Başka bir yapay zekâ asistanı"
 
 msgid "another Dev"
 msgstr "başka bir Dev"
@@ -3700,9 +3688,6 @@ msgstr "Değişiklikler görünümünün üst çubuktan nasıl açılacağını 
 msgid "Choose MCP servers for this message"
 msgstr "Bu ileti için MCP sunucularını seçin"
 
-msgid "Choose one"
-msgstr "Birini seçin"
-
 msgid "Choose the model"
 msgstr "Modeli seç"
 
@@ -3751,9 +3736,6 @@ msgstr "Şeffaf"
 
 msgid "Clear all"
 msgstr "Tümünü temizle"
-
-msgid "Clear answer"
-msgstr "Yanıtı temizle"
 
 msgid "Clear browsing data"
 msgstr "Tarama verilerini temizle"
@@ -8248,9 +8230,6 @@ msgstr "Çalışma alanına git"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google kalıcı erişim vermedi. Ultraset'i Google hesabınızın üçüncü taraf erişiminden kaldırıp yeniden deneyin."
 
-msgid "Google or another search engine"
-msgstr "Google veya başka bir arama motoru"
-
 msgid "Got it"
 msgstr "Anladım"
 
@@ -8534,9 +8513,6 @@ msgstr "Üzerine gelme kartı"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "Bu proje için dalların ve çalışma alanı adlarının nasıl oluşturulacağı."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Ultraset'i nereden duydunuz?"
 
 msgid "How do you want to work?"
 msgstr "Nasıl çalışmak istersiniz?"
@@ -12267,9 +12243,6 @@ msgstr "İsteğe bağlı"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "Terminal betikleri listesinde gösterilen isteğe bağlı açıklama."
-
-msgid "Optional. Helps us learn what works."
-msgstr "İsteğe bağlı. Neyin işe yaradığını anlamamıza yardımcı olur."
 
 msgid "Options"
 msgstr "Seçenekler"
@@ -19383,9 +19356,6 @@ msgstr "Toplam bakiye şunun altına düştüğünde"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Kenar çubuğundaki algılanan port rozetlerine tıklandığında nerede açılacağı."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Ultraset'i tam olarak nereden duydunuz?"
-
 msgid "Where do you rank?"
 msgstr "Kaçıncı sıradasınız?"
 
@@ -19397,9 +19367,6 @@ msgstr "Deponun ve yeni worktree'lerin bu host'ta nerede bulunacağı."
 
 msgid "Where this terminal script is available."
 msgstr "Bu terminal betiğinin nerede kullanılabilir olduğu."
-
-msgid "Where? (optional)"
-msgstr "Nereden? (isteğe bağlı)"
 
 msgid "Which agents are supported?"
 msgstr "Hangi ajanlar destekleniyor?"

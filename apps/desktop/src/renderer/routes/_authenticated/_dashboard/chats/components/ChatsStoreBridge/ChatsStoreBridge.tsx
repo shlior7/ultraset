@@ -1,7 +1,7 @@
 import { FEATURE_FLAGS } from "@superset/shared/constants";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useEffect } from "react";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { useChatNotifications } from "../../hooks/useChatNotifications";
 import { useChatsStore } from "../../hooks/useChatsStore";
 import { useChatsBridge } from "../../stores/chatsBridge";

@@ -1454,9 +1454,6 @@ msgstr "Váš vlastní Dev s vlastním chatem 1:1"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "V {where} už existuje soubor s názvem „{firstName}“. Chcete ho nahradit?"
 
-msgid "A friend or colleague"
-msgstr "Přítel nebo kolega"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Brána se přihlašuje pomocí API klíče."
 
@@ -1474,9 +1471,6 @@ msgstr "Pro pokračování je potřeba novější verze Ultraset. Aktualizujte p
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Nový pracovní prostor z této větve; konverzace se předá novému agentovi"
-
-msgid "A newsletter or blog"
-msgstr "Newsletter nebo blog"
 
 msgid "A process is still running in this terminal"
 msgstr "V tomto terminálu pořád běží proces"
@@ -2005,9 +1999,6 @@ msgstr "AI · Konverzace"
 msgid "AI · Status"
 msgstr "AI · Stav"
 
-msgid "AI assistants"
-msgstr "AI asistenti"
-
 msgid "Alert"
 msgstr "Upozornění"
 
@@ -2285,9 +2276,6 @@ msgstr "Ročně {date} v {time}"
 
 msgid "Anonymous Assembler"
 msgstr "Anonymní montér"
-
-msgid "Another AI assistant"
-msgstr "Jiný AI asistent"
 
 msgid "another Dev"
 msgstr "jiný Dev"
@@ -3700,9 +3688,6 @@ msgstr "Zvolte, jak se zobrazení změn otevírá z horní lišty"
 msgid "Choose MCP servers for this message"
 msgstr "Vyberte MCP servery pro tuto zprávu"
 
-msgid "Choose one"
-msgstr "Vyberte"
-
 msgid "Choose the model"
 msgstr "Vybrat model"
 
@@ -3751,9 +3736,6 @@ msgstr "Čirý"
 
 msgid "Clear all"
 msgstr "Vymazat vše"
-
-msgid "Clear answer"
-msgstr "Vymazat odpověď"
 
 msgid "Clear browsing data"
 msgstr "Vymazat data prohlížení"
@@ -8248,9 +8230,6 @@ msgstr "Přejít do pracovního prostoru"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google neudělil trvalý přístup. Odeberte Ultraset z přístupu třetích stran ve svém účtu Google a zkuste to znovu."
 
-msgid "Google or another search engine"
-msgstr "Google nebo jiný vyhledávač"
-
 msgid "Got it"
 msgstr "Rozumím"
 
@@ -8534,9 +8513,6 @@ msgstr "Hover Card"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "Jak se u tohoto projektu vytvářejí větve a názvy pracovních prostorů."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Jak jste se o Ultraset dozvěděli?"
 
 msgid "How do you want to work?"
 msgstr "Jak chcete pracovat?"
@@ -12267,9 +12243,6 @@ msgstr "Volitelné"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "Volitelný popis zobrazený v seznamu terminálových skriptů."
-
-msgid "Optional. Helps us learn what works."
-msgstr "Nepovinné. Pomůže nám zjistit, co funguje."
 
 msgid "Options"
 msgstr "Možnosti"
@@ -19383,9 +19356,6 @@ msgstr "Když celkový zůstatek klesne pod"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Kam vedou odznaky rozpoznaných portů v postranním panelu po kliknutí."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Kde jste se o Ultraset dozvěděli?"
-
 msgid "Where do you rank?"
 msgstr "Jak si stojíte?"
 
@@ -19397,9 +19367,6 @@ msgstr "Kde na tomto hostu leží repozitář a nové worktree."
 
 msgid "Where this terminal script is available."
 msgstr "Kde je tento terminálový skript dostupný."
-
-msgid "Where? (optional)"
-msgstr "Kde? (nepovinné)"
 
 msgid "Which agents are supported?"
 msgstr "Kteří agenti jsou podporovaní?"

@@ -1,12 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import { errorMessage, rawErrorMessage } from "@superset/i18n/errors";
+import { errorMessage } from "@superset/i18n/errors";
 
 import { toast } from "@superset/ui/sonner";
 import { useState } from "react";
 import { env } from "renderer/env.renderer";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useCurrentPlan } from "renderer/hooks/useCurrentPlan";
-import { track } from "renderer/lib/analytics";
 import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { PROTOCOL_SCHEME } from "shared/constants";
@@ -17,7 +16,6 @@ interface UpgradeOptions {
 	planName: string;
 	annual: boolean;
 	seats: number;
-	source: "billing_overview" | "billing_plans";
 	returnUrl?: string;
 }
 
@@ -39,7 +37,7 @@ export function useBillingActions() {
 	const { t } = useLingui();
 	const utils = cloudTrpc.useUtils();
 	const activeOrgId = useActiveOrganizationId();
-	const { plan, activePlan } = useCurrentPlan();
+	const { activePlan } = useCurrentPlan();
 	const [isUpgrading, setIsUpgrading] = useState(false);
 	const [isCanceling, setIsCanceling] = useState(false);
 	const [isRestoring, setIsRestoring] = useState(false);
@@ -54,25 +52,6 @@ export function useBillingActions() {
 			(await utils.billing.activePlan.ensureData().catch(() => undefined));
 		return known?.billingProvider === "autumn";
 	};
-
-	const checkoutPropertiesFor = (options: UpgradeOptions) => ({
-		plan: options.planId,
-		annual: options.annual,
-		seats: options.seats,
-		previous_plan: plan,
-		source: options.source,
-	});
-
-	const trackCheckoutFailed = (
-		options: UpgradeOptions,
-		status: number | undefined,
-		error: unknown,
-	) =>
-		track("checkout_failed", {
-			...checkoutPropertiesFor(options),
-			status,
-			error: rawErrorMessage(error),
-		});
 
 	const checkoutUrlsFor = (organizationId: string, planId: string) =>
 		checkoutUrls({
@@ -100,14 +79,12 @@ export function useBillingActions() {
 			},
 			onSuccess: (ctx) => {
 				if (ctx.data?.paymentUrl) {
-					track("checkout_redirected", checkoutPropertiesFor(options));
 					window.open(ctx.data.paymentUrl, "_blank");
 				} else {
 					toast.success(t({ message: "Plan updated" }));
 				}
 			},
 			onError: (ctx) => {
-				trackCheckoutFailed(options, ctx.response?.status, ctx.error);
 				toast.error(errorMessage(ctx.error));
 			},
 		});
@@ -130,8 +107,6 @@ export function useBillingActions() {
 	const upgrade = async (options: UpgradeOptions) => {
 		if (!activeOrgId) return;
 		const { planId, annual, seats, returnUrl } = options;
-		const checkoutProperties = checkoutPropertiesFor(options);
-		track("checkout_started", checkoutProperties);
 
 		const { successUrl, cancelUrl } = checkoutUrlsFor(activeOrgId, planId);
 
@@ -144,7 +119,6 @@ export function useBillingActions() {
 						body: { organizationId: activeOrgId, planId },
 					});
 				if (error || !preview) {
-					trackCheckoutFailed(options, error?.status, error);
 					toast.error(errorMessage(error));
 					return;
 				}
@@ -170,14 +144,9 @@ export function useBillingActions() {
 				{
 					onSuccess: (ctx) => {
 						if (ctx.data?.url) {
-							track("checkout_redirected", checkoutProperties);
 							window.open(ctx.data.url, "_blank");
 						}
 					},
-					// Better Auth resolves rather than throws, so without this hook a
-					// failed checkout is invisible: the button just resets.
-					onError: (ctx) =>
-						trackCheckoutFailed(options, ctx.response?.status, ctx.error),
 				},
 			);
 		} finally {

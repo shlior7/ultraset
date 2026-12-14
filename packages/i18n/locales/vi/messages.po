@@ -1454,9 +1454,6 @@ msgstr "Một Dev của riêng bạn, kèm cuộc trò chuyện 1:1"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "Đã có tệp tên '{firstName}' trong {where}. Bạn có muốn thay thế không?"
 
-msgid "A friend or colleague"
-msgstr "Bạn bè hoặc đồng nghiệp"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Gateway đăng nhập bằng khóa API."
 
@@ -1474,9 +1471,6 @@ msgstr "Cần phiên bản Ultraset mới để tiếp tục. Vui lòng cập nh
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Một workspace mới từ nhánh này, hội thoại được bàn giao cho tác nhân mới"
-
-msgid "A newsletter or blog"
-msgstr "Bản tin hoặc blog"
 
 msgid "A process is still running in this terminal"
 msgstr "Vẫn còn một tiến trình đang chạy trong terminal này"
@@ -2005,9 +1999,6 @@ msgstr "AI · Hội thoại"
 msgid "AI · Status"
 msgstr "AI · Trạng thái"
 
-msgid "AI assistants"
-msgstr "Trợ lý AI"
-
 msgid "Alert"
 msgstr "Alert"
 
@@ -2285,9 +2276,6 @@ msgstr "Hằng năm vào {date} lúc {time}"
 
 msgid "Anonymous Assembler"
 msgstr "Thợ lắp ráp ẩn danh"
-
-msgid "Another AI assistant"
-msgstr "Trợ lý AI khác"
 
 msgid "another Dev"
 msgstr "một Dev khác"
@@ -3700,9 +3688,6 @@ msgstr "Chọn cách chế độ xem thay đổi mở từ thanh trên cùng"
 msgid "Choose MCP servers for this message"
 msgstr "Chọn server MCP cho tin nhắn này"
 
-msgid "Choose one"
-msgstr "Chọn một"
-
 msgid "Choose the model"
 msgstr "Chọn mô hình"
 
@@ -3751,9 +3736,6 @@ msgstr "Trong suốt"
 
 msgid "Clear all"
 msgstr "Xóa tất cả"
-
-msgid "Clear answer"
-msgstr "Xóa câu trả lời"
 
 msgid "Clear browsing data"
 msgstr "Xóa dữ liệu duyệt web"
@@ -8248,9 +8230,6 @@ msgstr "Đi tới workspace"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google không cấp quyền truy cập lâu dài. Hãy gỡ Ultraset khỏi phần truy cập của bên thứ ba trong tài khoản Google của bạn rồi thử lại."
 
-msgid "Google or another search engine"
-msgstr "Google hoặc công cụ tìm kiếm khác"
-
 msgid "Got it"
 msgstr "Đã hiểu"
 
@@ -8534,9 +8513,6 @@ msgstr "Hover Card"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "Cách tạo nhánh và tên workspace cho dự án này."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Bạn biết đến Ultraset qua đâu?"
 
 msgid "How do you want to work?"
 msgstr "Bạn muốn làm việc như thế nào?"
@@ -12267,9 +12243,6 @@ msgstr "Tùy chọn"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "Ghi chú tùy chọn hiện trong danh sách script terminal."
-
-msgid "Optional. Helps us learn what works."
-msgstr "Không bắt buộc. Giúp chúng tôi biết kênh nào hiệu quả."
 
 msgid "Options"
 msgstr "Tùy chọn"
@@ -19383,9 +19356,6 @@ msgstr "Khi tổng số dư xuống dưới"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Nơi mở khi nhấp vào huy hiệu cổng phát hiện được ở thanh bên."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Bạn biết đến Ultraset ở đâu?"
-
 msgid "Where do you rank?"
 msgstr "Bạn xếp hạng bao nhiêu?"
 
@@ -19397,9 +19367,6 @@ msgstr "Nơi repository và các worktree mới nằm trên host này."
 
 msgid "Where this terminal script is available."
 msgstr "Nơi script terminal này khả dụng."
-
-msgid "Where? (optional)"
-msgstr "Ở đâu? (không bắt buộc)"
 
 msgid "Which agents are supported?"
 msgstr "Những agent nào được hỗ trợ?"

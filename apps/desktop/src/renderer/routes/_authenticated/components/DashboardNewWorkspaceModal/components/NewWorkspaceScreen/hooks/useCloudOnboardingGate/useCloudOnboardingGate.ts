@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCloudOnboarded } from "renderer/hooks/useCloudOnboarded";
-import { track } from "renderer/lib/analytics";
 import {
 	isCloudAgentReady,
 	useCloudAccountAgents,
@@ -15,7 +14,6 @@ import {
 	type OnboardingRequirement,
 } from "./utils/alreadyMetRequirements";
 import { applyCloudOnboardingDecision } from "./utils/applyCloudOnboardingDecision";
-import { cloudOnboardingStarted } from "./utils/cloudOnboardingStarted";
 import { firstThisSession } from "./utils/firstThisSession";
 import { pickCloudOnboardingSteps } from "./utils/pickCloudOnboardingSteps";
 import { reportOnboardingRequirement } from "./utils/reportOnboardingRequirement";
@@ -59,10 +57,6 @@ export function useCloudOnboardingGate({
 				reportOnboardingRequirement(step, properties);
 			}
 		},
-		[organizationId],
-	);
-	const groups = useMemo(
-		() => (organizationId ? { $groups: { organization: organizationId } } : {}),
 		[organizationId],
 	);
 
@@ -176,14 +170,6 @@ export function useCloudOnboardingGate({
 					report(step, { via: "product" });
 				}
 			}
-			const started = cloudOnboardingStarted(onboarded, decision);
-			if (
-				started &&
-				organizationId &&
-				firstThisSession(`${organizationId}:started`)
-			) {
-				track("cloud_onboarding_started", { ...started, ...groups });
-			}
 			return applyCloudOnboardingDecision(decision, {
 				markOnboarded,
 				openOnboarding: (steps) =>
@@ -203,7 +189,6 @@ export function useCloudOnboardingGate({
 			hasEnvironment,
 			markOnboarded,
 			organizationId,
-			groups,
 			report,
 		],
 	);
@@ -228,21 +213,7 @@ export function useCloudOnboardingGate({
 		markOnboarded();
 		setOpen(null);
 	}, [open, markOnboarded]);
-	const cancel = useCallback(
-		(step: CloudOnboardingStep | null) => {
-			if (open?.firstTime) {
-				track("onboarding_skipped", {
-					flow: "pro",
-					step: step === "account" ? "agent" : step,
-					...(step === "account" ? { agent: open.agentId } : {}),
-					...groups,
-					$set: { pro_onboarding_used: false },
-				});
-			}
-			setOpen(null);
-		},
-		[open, groups],
-	);
+	const cancel = useCallback(() => setOpen(null), []);
 
 	return {
 		check,

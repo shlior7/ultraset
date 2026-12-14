@@ -1454,9 +1454,6 @@ msgstr "你自己的 Dev，带有 1:1 聊天"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "{where}中已存在名为「{firstName}」的文件。是否要替换它？"
 
-msgid "A friend or colleague"
-msgstr "朋友或同事"
-
 msgid "A gateway is signed in with an API key."
 msgstr "网关使用 API 密钥登录。"
 
@@ -1474,9 +1471,6 @@ msgstr "需要新版本的Ultraset才能继续。请更新到最新版本。"
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "基于该分支创建新工作区，并将对话交给新的智能体"
-
-msgid "A newsletter or blog"
-msgstr "新闻通讯或博客"
 
 msgid "A process is still running in this terminal"
 msgstr "此终端中仍有进程在运行"
@@ -2005,9 +1999,6 @@ msgstr "AI · 对话"
 msgid "AI · Status"
 msgstr "AI · 状态"
 
-msgid "AI assistants"
-msgstr "AI 助手"
-
 msgid "Alert"
 msgstr "警告"
 
@@ -2285,9 +2276,6 @@ msgstr "每年{date}{time}"
 
 msgid "Anonymous Assembler"
 msgstr "匿名装配工"
-
-msgid "Another AI assistant"
-msgstr "其他 AI 助手"
 
 msgid "another Dev"
 msgstr "另一个 Dev"
@@ -3700,9 +3688,6 @@ msgstr "选择从顶栏打开更改视图的方式"
 msgid "Choose MCP servers for this message"
 msgstr "为这条消息选择MCP服务器"
 
-msgid "Choose one"
-msgstr "请选择"
-
 msgid "Choose the model"
 msgstr "选择模型"
 
@@ -3751,9 +3736,6 @@ msgstr "透明"
 
 msgid "Clear all"
 msgstr "全部清除"
-
-msgid "Clear answer"
-msgstr "清除答案"
 
 msgid "Clear browsing data"
 msgstr "清除浏览数据"
@@ -8248,9 +8230,6 @@ msgstr "前往工作区"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google没有授予持久访问权限。请在你的Google账户的第三方访问中移除Ultraset，然后重试。"
 
-msgid "Google or another search engine"
-msgstr "Google 或其他搜索引擎"
-
 msgid "Got it"
 msgstr "知道了"
 
@@ -8534,9 +8513,6 @@ msgstr "悬浮卡片"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "此项目如何创建分支和工作区名称。"
-
-msgid "How did you hear about Ultraset?"
-msgstr "你是如何了解到 Ultraset 的？"
 
 msgid "How do you want to work?"
 msgstr "你想如何工作？"
@@ -12267,9 +12243,6 @@ msgstr "可选"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "可选说明，显示在终端脚本列表中。"
-
-msgid "Optional. Helps us learn what works."
-msgstr "可选。帮助我们了解哪些渠道有效。"
 
 msgid "Options"
 msgstr "选项"
@@ -19383,9 +19356,6 @@ msgstr "当总余额低于"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "点击侧边栏中检测到的端口标记时打开的位置。"
 
-msgid "Where did you hear about Ultraset?"
-msgstr "你是在哪里了解到 Ultraset 的？"
-
 msgid "Where do you rank?"
 msgstr "你排第几？"
 
@@ -19397,9 +19367,6 @@ msgstr "仓库和新建worktree在此主机上的位置。"
 
 msgid "Where this terminal script is available."
 msgstr "此终端脚本在哪些地方可用。"
-
-msgid "Where? (optional)"
-msgstr "在哪里？（可选）"
 
 msgid "Which agents are supported?"
 msgstr "支持哪些智能体？"
