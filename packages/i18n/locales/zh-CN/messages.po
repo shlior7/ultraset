@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# 个终端已停止，无法重新启动。} other {# 个终端已停止，无法重新启动。}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, other {# 个执行者}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#个工作区} other {#个工作区}}"
@@ -10304,6 +10304,9 @@ msgstr "给密钥起一个描述性的名称，方便记住它用在哪里。"
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "从 GitHub 仓库为你的组织添加专属插件。由你决定每个插件提供给谁。"
 
+msgid "Glass"
+msgstr "玻璃"
+
 msgid "Globe"
 msgstr "地球"
 
@@ -10954,6 +10957,9 @@ msgstr "从文件导入"
 
 msgid "Import from v1"
 msgstr "从v1导入"
+
+msgid "Import JSON"
+msgstr "导入 JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "导入会在当前提交上为工作树创建一个新分支，使其可以迁移。你的文件不会改变。"
@@ -12762,6 +12768,12 @@ msgstr "沿用现有模式"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "让快捷键匹配键盘上的标签（例如⌘Z始终触发标有“Z”的按键——在QWERTZ上是物理KeyY）。关闭后，快捷键锚定在物理按键位置，忽略当前输入源。"
 
+msgid "Material"
+msgstr "材质"
+
+msgid "Matte"
+msgstr "哑光"
+
 msgid "Max"
 msgstr "最大"
 
@@ -13162,6 +13174,9 @@ msgstr "{name} 的更多选项"
 
 msgid "More pages"
 msgstr "更多页面"
+
+msgid "More shapes"
+msgstr "更多形状"
 
 msgid "More than 25 named agents"
 msgstr "超过 25 个具名智能体"
@@ -15997,6 +16012,9 @@ msgstr "粘贴设置令牌"
 
 msgid "Paste an API key instead"
 msgstr "改为粘贴 API 密钥"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "粘贴 open-bot-avatar 定义"
 
 msgid "Paste attachment"
 msgstr "粘贴附件"
@@ -19777,6 +19795,9 @@ msgstr "shadcn/ui的tooltip方案"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "深浅以该开发者最忙的一天为基准"
 
+msgid "Shape"
+msgstr "形状"
+
 msgid "Share"
 msgstr "分享"
 
@@ -20446,6 +20467,9 @@ msgstr "已通过SOC 2 Type II合规。可索取报告。"
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II报告"
+
+msgid "Soft"
+msgstr "柔软"
 
 msgid "Some chat history could not be loaded."
 msgstr "部分聊天历史无法加载。"
@@ -22453,6 +22477,9 @@ msgstr "这个邀请已被接受。"
 msgid "This invitation link is invalid or has expired."
 msgstr "这个邀请链接无效或已过期。"
 
+msgid "This is not a valid avatar definition."
+msgstr "这不是有效的头像定义。"
+
 msgid "This is taking longer than expected."
 msgstr "所需时间比预期更长。"
 
@@ -23898,6 +23925,9 @@ msgstr "使用此文件夹"
 
 msgid "Use this repo"
 msgstr "使用此仓库"
+
+msgid "Use this shape"
+msgstr "使用此形状"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "调用Ultraset API时使用。"

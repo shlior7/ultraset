@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {#件のターミナルが停止し、再起動できませんでした。} other {#件のターミナルが停止し、再起動できませんでした。}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, other {ワーカー #}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#件のワークスペース} other {#件のワークスペース}}"
@@ -10304,6 +10304,9 @@ msgstr "どこで使うキーか分かる名前を付けてください。"
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "GitHub リポジトリから組織独自のプラグインを追加できます。各プラグインを誰に提供するかを選べます。"
 
+msgid "Glass"
+msgstr "ガラス"
+
 msgid "Globe"
 msgstr "地球"
 
@@ -10954,6 +10957,9 @@ msgstr "ファイルからインポート"
 
 msgid "Import from v1"
 msgstr "v1からインポート"
+
+msgid "Import JSON"
+msgstr "JSON をインポート"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "インポートすると、ワークツリーを現在のコミットで新しいブランチに切り替え、移行できるようにします。ファイルは変更されません。"
@@ -12762,6 +12768,12 @@ msgstr "既存のパターンに合わせて"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "ショートカットをキーボードの刻印に合わせます(例: ⌘Zは常に「Z」と刻印されたキーで発火 — QWERTZでは物理KeyY)。オフの場合、ショートカットは物理キー位置に固定され、現在の入力ソースを無視します。"
 
+msgid "Material"
+msgstr "質感"
+
+msgid "Matte"
+msgstr "マット"
+
 msgid "Max"
 msgstr "最大"
 
@@ -13162,6 +13174,9 @@ msgstr "{name} のその他のオプション"
 
 msgid "More pages"
 msgstr "その他のページ"
+
+msgid "More shapes"
+msgstr "他の形"
 
 msgid "More than 25 named agents"
 msgstr "名前が挙げられたエージェントは 25 以上"
@@ -15997,6 +16012,9 @@ msgstr "セットアップトークンを貼り付ける"
 
 msgid "Paste an API key instead"
 msgstr "代わりにAPIキーを貼り付ける"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "open-bot-avatar の定義を貼り付け"
 
 msgid "Paste attachment"
 msgstr "添付ファイルをペースト"
@@ -19777,6 +19795,9 @@ msgstr "shadcn/uiのtooltipレシピ"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "濃さはこの開発者の最も活動量が多い日を基準にしています"
 
+msgid "Shape"
+msgstr "形"
+
 msgid "Share"
 msgstr "共有"
 
@@ -20446,6 +20467,9 @@ msgstr "SOC 2 Type II準拠。レポートをご請求ください。"
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type IIレポート"
+
+msgid "Soft"
+msgstr "ソフト"
 
 msgid "Some chat history could not be loaded."
 msgstr "一部のチャット履歴を読み込めませんでした。"
@@ -22453,6 +22477,9 @@ msgstr "この招待はすでに承諾されています。"
 msgid "This invitation link is invalid or has expired."
 msgstr "この招待リンクは無効か、期限切れです。"
 
+msgid "This is not a valid avatar definition."
+msgstr "有効なアバター定義ではありません。"
+
 msgid "This is taking longer than expected."
 msgstr "想定より時間がかかっています。"
 
@@ -23898,6 +23925,9 @@ msgstr "このフォルダを使用"
 
 msgid "Use this repo"
 msgstr "このリポジトリを使用"
+
+msgid "Use this shape"
+msgstr "この形を使う"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Ultraset APIを呼び出すときに使用します。"

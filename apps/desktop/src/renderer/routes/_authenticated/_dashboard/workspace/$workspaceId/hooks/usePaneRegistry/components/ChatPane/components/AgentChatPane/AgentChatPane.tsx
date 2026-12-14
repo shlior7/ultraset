@@ -1,6 +1,6 @@
 import { createAgentSessionClient } from "@superset/chat/client";
 import type { UserContent } from "@superset/chat/protocol";
-import { useEffect, useMemo } from "react";
+import { type ReactNode, useEffect, useMemo } from "react";
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import type { OpenFile } from "../../../../../../types";
 import { SessionView } from "../../../ChatSession/components/SessionView";
@@ -13,6 +13,7 @@ import type {
 export function AgentChatPane({
 	agentSessionId,
 	agentName,
+	emptyState,
 	workspaceId,
 	isActive,
 	pendingPrompts,
@@ -25,6 +26,7 @@ export function AgentChatPane({
 }: {
 	agentSessionId: string;
 	agentName?: string;
+	emptyState?: ReactNode;
 	workspaceId: string;
 	isActive: boolean;
 	pendingPrompts: UserContent[][];
@@ -63,6 +65,7 @@ export function AgentChatPane({
 			pendingPrompts={pendingPrompts}
 			onPendingPromptsSent={onPendingPromptsSent}
 			agentLabel={agentName}
+			emptyState={emptyState}
 			openFile={onOpenFile}
 			openPage={onOpenPage}
 			openLink={onOpenLink}

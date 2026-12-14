@@ -119,6 +119,7 @@ export function SessionView({
 	client,
 	draftKey,
 	headerLeft,
+	emptyState,
 	held,
 	storedSnapshot,
 	isActive,
@@ -154,6 +155,8 @@ export function SessionView({
 	workspaceId: string;
 	terminalId?: string;
 	headerLeft?: ReactNode;
+	/** Shown over an empty, loaded transcript. */
+	emptyState?: ReactNode;
 	held?: {
 		queued: UserContent[][];
 		onQueue: (content: UserContent[]) => void;
@@ -868,6 +871,15 @@ export function SessionView({
 								</NestedItemsProvider>
 							</TranscriptPluginsProvider>
 						</SessionModeProvider>
+						{emptyState &&
+							!focusedSubagentId &&
+							loaded &&
+							timeline.length === 0 &&
+							transcriptOutbox.length === 0 && (
+								<div className="pointer-events-none absolute inset-0 grid place-items-center p-6">
+									{emptyState}
+								</div>
+							)}
 						{!focusedSubagentId && (
 							<TranscriptLoadState
 								empty={timeline.length === 0 && transcriptOutbox.length === 0}

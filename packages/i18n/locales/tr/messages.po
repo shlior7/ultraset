@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal durdu ve yeniden başlatılamadı.} other {# terminal durdu ve yeniden başlatılamadı.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, one {# worker} other {# worker}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# çalışma alanı} other {# çalışma alanı}}"
@@ -10304,6 +10304,9 @@ msgstr "Nerede kullanıldığını hatırlamak için anahtarınıza açıklayıc
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Kuruluşunuza bir GitHub deposundan kendi eklentilerini verin. Her birini kimin alacağını siz seçersiniz."
 
+msgid "Glass"
+msgstr "Cam"
+
 msgid "Globe"
 msgstr "Küre"
 
@@ -10954,6 +10957,9 @@ msgstr "Dosyadan içe aktar"
 
 msgid "Import from v1"
 msgstr "v1'den içe aktar"
+
+msgid "Import JSON"
+msgstr "JSON içe aktar"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "İçe aktar, worktree'yi mevcut commit'inde yeni bir dala alır, böylece taşınabilir. Dosyalarınız değişmez."
@@ -12762,6 +12768,12 @@ msgstr "Mevcut desenlere uy"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Kısayolları klavyenizdeki etiketlerle eşleştirin (örn. ⌘Z her zaman \"Z\" etiketli tuşta çalışır — QWERTZ'de fiziksel KeyY). Kapalıyken kısayollar fiziksel tuş konumlarına sabitlenir ve geçerli giriş kaynağını yok sayar."
 
+msgid "Material"
+msgstr "Malzeme"
+
+msgid "Matte"
+msgstr "Mat"
+
 msgid "Max"
 msgstr "En yüksek"
 
@@ -13162,6 +13174,9 @@ msgstr "{name} için diğer seçenekler"
 
 msgid "More pages"
 msgstr "Daha fazla sayfa"
+
+msgid "More shapes"
+msgstr "Daha fazla şekil"
 
 msgid "More than 25 named agents"
 msgstr "Adı belirtilen 25'ten fazla ajan"
@@ -15997,6 +16012,9 @@ msgstr "Kurulum belirtecini yapıştır"
 
 msgid "Paste an API key instead"
 msgstr "Bunun yerine bir API anahtarı yapıştır"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Bir open-bot-avatar tanımı yapıştır"
 
 msgid "Paste attachment"
 msgstr "Eki yapıştır"
@@ -19777,6 +19795,9 @@ msgstr "shadcn/ui tooltip tarifi"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "Renk koyuluğu bu geliştiricinin en yoğun gününe göredir"
 
+msgid "Shape"
+msgstr "Şekil"
+
 msgid "Share"
 msgstr "Paylaş"
 
@@ -20446,6 +20467,9 @@ msgstr "SOC 2 Type II uyumlu. Raporumuzu talep edin."
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II raporu"
+
+msgid "Soft"
+msgstr "Yumuşak"
 
 msgid "Some chat history could not be loaded."
 msgstr "Sohbet geçmişinin bir kısmı yüklenemedi."
@@ -22453,6 +22477,9 @@ msgstr "Bu davet zaten kabul edilmiş."
 msgid "This invitation link is invalid or has expired."
 msgstr "Bu davet bağlantısı geçersiz veya süresi dolmuş."
 
+msgid "This is not a valid avatar definition."
+msgstr "Bu geçerli bir avatar tanımı değil."
+
 msgid "This is taking longer than expected."
 msgstr "Bu, beklenenden uzun sürüyor."
 
@@ -23898,6 +23925,9 @@ msgstr "Bu klasörü kullan"
 
 msgid "Use this repo"
 msgstr "Bu depoyu kullan"
+
+msgid "Use this shape"
+msgstr "Bu şekli kullan"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Ultraset API'yi çağırırken bunu kullanın."

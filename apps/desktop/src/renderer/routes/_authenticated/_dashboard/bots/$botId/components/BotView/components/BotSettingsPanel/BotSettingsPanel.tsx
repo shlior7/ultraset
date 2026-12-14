@@ -24,15 +24,13 @@ import {
 	LuShield,
 } from "react-icons/lu";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import {
-	BotAvatar,
-	DEFAULT_BOT_COLOR,
-} from "../../../../../../components/BotAvatar";
+import { DEFAULT_BOT_COLOR } from "../../../../../../components/BotAvatar";
 import {
 	BOT_DESCRIPTION_MAX,
 	BOT_TITLE_MAX,
 } from "../../../../../../utils/botLimits";
 import type { Bot } from "../../types";
+import { AvatarEditor } from "./components/AvatarEditor";
 import { InstructionsEditor } from "./components/InstructionsEditor";
 import { SettingsGroup } from "./components/SettingsGroup";
 import { SettingsRow } from "./components/SettingsRow";
@@ -80,15 +78,10 @@ export function BotSettingsPanel({ bot }: { bot: Bot }) {
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-			<div className="flex items-center gap-3 p-4">
-				<BotAvatar name={name || bot.name} color={bot.chatColor} size="lg" />
-				<div className="min-w-0">
-					<p className="truncate text-sm font-medium">{bot.name}</p>
-					<p className="text-xs text-muted-foreground">
-						<Trans>Every change saves on its own.</Trans>
-					</p>
-				</div>
-			</div>
+			<AvatarEditor
+				bot={bot}
+				onSave={(botAvatar) => void save({ botAvatar })}
+			/>
 
 			<div className="flex flex-col gap-3 px-4 pb-4">
 				<div className="flex flex-col gap-1.5">

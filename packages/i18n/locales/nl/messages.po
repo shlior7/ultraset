@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal is gestopt en kon niet opnieuw starten.} other {# terminals zijn gestopt en konden niet opnieuw starten.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, one {# worker} other {# workers}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# werkruimte} other {# werkruimtes}}"
@@ -10304,6 +10304,9 @@ msgstr "Geef je sleutel een duidelijke naam zodat je weet waar hij wordt gebruik
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Geef je organisatie eigen plugins uit een GitHub-repository. Jij kiest wie elke plugin krijgt."
 
+msgid "Glass"
+msgstr "Glas"
+
 msgid "Globe"
 msgstr "Wereldbol"
 
@@ -10954,6 +10957,9 @@ msgstr "Importeren uit bestand"
 
 msgid "Import from v1"
 msgstr "Importeren uit v1"
+
+msgid "Import JSON"
+msgstr "JSON importeren"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Importeren zet een worktree op een nieuwe branch op zijn huidige commit, zodat hij kan worden overgezet. Je bestanden veranderen niet."
@@ -12762,6 +12768,12 @@ msgstr "Volg bestaande patronen"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Koppel sneltoetsen aan de opschriften op je toetsenbord (bijv. ⌘Z werkt altijd op de toets met \"Z\" — fysiek KeyY op QWERTZ). Staat dit uit, dan zijn sneltoetsen aan fysieke toetsposities gekoppeld en negeren ze de huidige invoerbron."
 
+msgid "Material"
+msgstr "Materiaal"
+
+msgid "Matte"
+msgstr "Mat"
+
 msgid "Max"
 msgstr "Max"
 
@@ -13162,6 +13174,9 @@ msgstr "Meer opties voor {name}"
 
 msgid "More pages"
 msgstr "Meer pagina's"
+
+msgid "More shapes"
+msgstr "Meer vormen"
 
 msgid "More than 25 named agents"
 msgstr "Meer dan 25 bij naam genoemde agents"
@@ -15997,6 +16012,9 @@ msgstr "Een setup-token plakken"
 
 msgid "Paste an API key instead"
 msgstr "In plaats daarvan een API-sleutel plakken"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Plak een open-bot-avatar-definitie"
 
 msgid "Paste attachment"
 msgstr "Bijlage plakken"
@@ -19777,6 +19795,9 @@ msgstr "shadcn/ui tooltip-recept"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "De kleurintensiteit is relatief aan de drukste dag van deze ontwikkelaar"
 
+msgid "Shape"
+msgstr "Vorm"
+
 msgid "Share"
 msgstr "Delen"
 
@@ -20446,6 +20467,9 @@ msgstr "SOC 2 Type II-compliant. Vraag ons rapport aan."
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II-rapport"
+
+msgid "Soft"
+msgstr "Zacht"
 
 msgid "Some chat history could not be loaded."
 msgstr "Een deel van de chatgeschiedenis kon niet worden geladen."
@@ -22453,6 +22477,9 @@ msgstr "Deze uitnodiging is al geaccepteerd."
 msgid "This invitation link is invalid or has expired."
 msgstr "Deze uitnodigingslink is ongeldig of verlopen."
 
+msgid "This is not a valid avatar definition."
+msgstr "Dit is geen geldige avatardefinitie."
+
 msgid "This is taking longer than expected."
 msgstr "Dit duurt langer dan verwacht."
 
@@ -23898,6 +23925,9 @@ msgstr "Deze map gebruiken"
 
 msgid "Use this repo"
 msgstr "Deze repo gebruiken"
+
+msgid "Use this shape"
+msgstr "Deze vorm gebruiken"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Gebruik dit bij het aanroepen van de Ultraset-API."

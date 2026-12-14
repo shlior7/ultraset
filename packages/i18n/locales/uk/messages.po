@@ -912,7 +912,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# термінал зупинено, і його не вдалося запустити знову.} few {# термінали зупинено, і їх не вдалося запустити знову.} many {# терміналів зупинено, і їх не вдалося запустити знову.} other {# терміналу зупинено, і його не вдалося запустити знову.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, one {# воркер} few {# воркери} many {# воркерів} other {# воркера}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
@@ -10298,6 +10298,9 @@ msgstr "Дайте ключу зрозумілу назву, щоб пам'ят�
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Додайте своїй організації власні плагіни з репозиторію GitHub. Ви вибираєте, хто отримає кожен із них."
 
+msgid "Glass"
+msgstr "Скло"
+
 msgid "Globe"
 msgstr "Глобус"
 
@@ -10948,6 +10951,9 @@ msgstr "Імпортувати з файлу"
 
 msgid "Import from v1"
 msgstr "Імпортувати з v1"
+
+msgid "Import JSON"
+msgstr "Імпорт JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Під час імпорту worktree отримує нову гілку на своєму поточному коміті, щоб його можна було перенести. Ваші файли не зміняться."
@@ -12756,6 +12762,12 @@ msgstr "Дотримуватися наявних патернів"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Зіставляти комбінації клавіш із позначками на клавіатурі (наприклад, ⌘Z завжди спрацьовує на клавіші з позначкою «Z» — фізична KeyY на QWERTZ). Якщо вимкнено, комбінації прив'язані до фізичного розташування клавіш і не враховують поточне джерело введення."
 
+msgid "Material"
+msgstr "Матеріал"
+
+msgid "Matte"
+msgstr "Матовий"
+
 msgid "Max"
 msgstr "Макс."
 
@@ -13156,6 +13168,9 @@ msgstr "Інші параметри для {name}"
 
 msgid "More pages"
 msgstr "Інші сторінки"
+
+msgid "More shapes"
+msgstr "Інші форми"
 
 msgid "More than 25 named agents"
 msgstr "Понад 25 названих агентів"
@@ -15991,6 +16006,9 @@ msgstr "Вставити токен налаштування"
 
 msgid "Paste an API key instead"
 msgstr "Натомість вставити ключ API"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Вставте визначення open-bot-avatar"
 
 msgid "Paste attachment"
 msgstr "Вставити вкладення"
@@ -19771,6 +19789,9 @@ msgstr "Рецепт підказки із shadcn/ui"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "Насиченість кольору відраховується від найактивнішого дня цього розробника"
 
+msgid "Shape"
+msgstr "Форма"
+
 msgid "Share"
 msgstr "Поділитися"
 
@@ -20440,6 +20461,9 @@ msgstr "Відповідність SOC 2 Type II. Запросіть наш зв
 
 msgid "SOC 2 Type II report"
 msgstr "Звіт SOC 2 Type II"
+
+msgid "Soft"
+msgstr "М'який"
 
 msgid "Some chat history could not be loaded."
 msgstr "Не вдалося завантажити частину історії чату."
@@ -22447,6 +22471,9 @@ msgstr "Це запрошення вже прийнято."
 msgid "This invitation link is invalid or has expired."
 msgstr "Це посилання-запрошення недійсне, або термін його дії минув."
 
+msgid "This is not a valid avatar definition."
+msgstr "Це неправильне визначення аватара."
+
 msgid "This is taking longer than expected."
 msgstr "Це триває довше, ніж очікувалося."
 
@@ -23892,6 +23919,9 @@ msgstr "Використати цю папку"
 
 msgid "Use this repo"
 msgstr "Використати цей репозиторій"
+
+msgid "Use this shape"
+msgstr "Використати цю форму"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Використовуйте це під час викликів API Ultraset."

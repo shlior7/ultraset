@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {터미널 #개가 중지되었고 다시 시작할 수 없었습니다.} other {터미널 #개가 중지되었고 다시 시작할 수 없었습니다.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, other {워커 #명}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
@@ -10304,6 +10304,9 @@ msgstr "어디에 사용하는 키인지 알 수 있도록 설명이 담긴 이�
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "GitHub 저장소에서 조직만의 플러그인을 추가하세요. 각 플러그인을 누가 받을지 선택할 수 있습니다."
 
+msgid "Glass"
+msgstr "유리"
+
 msgid "Globe"
 msgstr "지구본"
 
@@ -10954,6 +10957,9 @@ msgstr "파일에서 가져오기"
 
 msgid "Import from v1"
 msgstr "v1에서 가져오기"
+
+msgid "Import JSON"
+msgstr "JSON 가져오기"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "가져오기는 worktree를 현재 커밋의 새 브랜치로 전환해 옮길 수 있게 합니다. 파일은 바뀌지 않습니다."
@@ -12762,6 +12768,12 @@ msgstr "기존 패턴을 따라 주세요"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "키보드에 인쇄된 문자에 맞춰 단축키를 매핑합니다(예: ⌘Z는 항상 \"Z\"라고 적힌 키에서 동작하며, QWERTZ에서는 물리 키 KeyY입니다). 끄면 단축키가 물리적 키 위치에 고정되며 현재 입력 소스를 무시합니다."
 
+msgid "Material"
+msgstr "재질"
+
+msgid "Matte"
+msgstr "무광"
+
 msgid "Max"
 msgstr "최대"
 
@@ -13162,6 +13174,9 @@ msgstr "{name}에 대한 추가 옵션"
 
 msgid "More pages"
 msgstr "더 많은 페이지"
+
+msgid "More shapes"
+msgstr "다른 모양"
 
 msgid "More than 25 named agents"
 msgstr "이름이 명시된 에이전트 25개 이상"
@@ -15997,6 +16012,9 @@ msgstr "설정 토큰 붙여넣기"
 
 msgid "Paste an API key instead"
 msgstr "대신 API 키 붙여 넣기"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "open-bot-avatar 정의 붙여넣기"
 
 msgid "Paste attachment"
 msgstr "첨부 파일 붙여넣기"
@@ -19777,6 +19795,9 @@ msgstr "shadcn/ui 툴팁 레시피"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "색의 진하기는 이 개발자의 가장 바빴던 날을 기준으로 합니다"
 
+msgid "Shape"
+msgstr "모양"
+
 msgid "Share"
 msgstr "공유"
 
@@ -20446,6 +20467,9 @@ msgstr "SOC 2 Type II 준수. 보고서를 요청하세요."
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II 보고서"
+
+msgid "Soft"
+msgstr "부드러움"
 
 msgid "Some chat history could not be loaded."
 msgstr "일부 채팅 기록을 불러오지 못했습니다."
@@ -22453,6 +22477,9 @@ msgstr "이 초대는 이미 수락되었습니다."
 msgid "This invitation link is invalid or has expired."
 msgstr "이 초대 링크가 유효하지 않거나 만료되었습니다."
 
+msgid "This is not a valid avatar definition."
+msgstr "올바른 아바타 정의가 아닙니다."
+
 msgid "This is taking longer than expected."
 msgstr "예상보다 오래 걸리고 있습니다."
 
@@ -23898,6 +23925,9 @@ msgstr "이 폴더 사용"
 
 msgid "Use this repo"
 msgstr "이 리포지토리 사용"
+
+msgid "Use this shape"
+msgstr "이 모양 사용"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Ultraset API를 호출할 때 사용하세요."

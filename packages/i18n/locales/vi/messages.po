@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal đã dừng và không thể khởi động lại.} other {# terminal đã dừng và không thể khởi động lại.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, other {# worker}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# workspace} other {# workspace}}"
@@ -10304,6 +10304,9 @@ msgstr "Đặt tên gợi nhớ để biết khóa này dùng ở đâu."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Cung cấp cho tổ chức của bạn các plugin riêng từ một kho GitHub. Bạn chọn ai nhận từng plugin."
 
+msgid "Glass"
+msgstr "Kính"
+
 msgid "Globe"
 msgstr "Quả địa cầu"
 
@@ -10954,6 +10957,9 @@ msgstr "Nhập từ tệp"
 
 msgid "Import from v1"
 msgstr "Nhập từ v1"
+
+msgid "Import JSON"
+msgstr "Nhập JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Nhập sẽ đưa worktree sang một nhánh mới tại commit hiện tại để có thể chuyển sang. Tệp của bạn không thay đổi."
@@ -12762,6 +12768,12 @@ msgstr "Bám theo mẫu hiện có"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Khớp phím tắt với ký tự in trên bàn phím của bạn (ví dụ ⌘Z luôn kích hoạt ở phím có nhãn \"Z\" — tức phím vật lý KeyY trên QWERTZ). Khi tắt, phím tắt gắn với vị trí phím vật lý và bỏ qua nguồn nhập hiện tại."
 
+msgid "Material"
+msgstr "Chất liệu"
+
+msgid "Matte"
+msgstr "Mờ"
+
 msgid "Max"
 msgstr "Tối đa"
 
@@ -13162,6 +13174,9 @@ msgstr "Tùy chọn khác cho {name}"
 
 msgid "More pages"
 msgstr "Thêm trang"
+
+msgid "More shapes"
+msgstr "Thêm hình dạng"
 
 msgid "More than 25 named agents"
 msgstr "Hơn 25 agent được nêu tên"
@@ -15997,6 +16012,9 @@ msgstr "Dán token thiết lập"
 
 msgid "Paste an API key instead"
 msgstr "Dán khóa API thay thế"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Dán định nghĩa open-bot-avatar"
 
 msgid "Paste attachment"
 msgstr "Dán tệp đính kèm"
@@ -19777,6 +19795,9 @@ msgstr "Công thức tooltip của shadcn/ui"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "Độ đậm được tính theo ngày bận rộn nhất của nhà phát triển này"
 
+msgid "Shape"
+msgstr "Hình dạng"
+
 msgid "Share"
 msgstr "Chia sẻ"
 
@@ -20446,6 +20467,9 @@ msgstr "Tuân thủ SOC 2 Type II. Yêu cầu báo cáo của chúng tôi."
 
 msgid "SOC 2 Type II report"
 msgstr "Báo cáo SOC 2 Type II"
+
+msgid "Soft"
+msgstr "Mềm"
 
 msgid "Some chat history could not be loaded."
 msgstr "Không thể tải một phần lịch sử trò chuyện."
@@ -22453,6 +22477,9 @@ msgstr "Lời mời này đã được chấp nhận."
 msgid "This invitation link is invalid or has expired."
 msgstr "Liên kết mời này không hợp lệ hoặc đã hết hạn."
 
+msgid "This is not a valid avatar definition."
+msgstr "Đây không phải định nghĩa avatar hợp lệ."
+
 msgid "This is taking longer than expected."
 msgstr "Việc này mất nhiều thời gian hơn dự kiến."
 
@@ -23898,6 +23925,9 @@ msgstr "Dùng thư mục này"
 
 msgid "Use this repo"
 msgstr "Dùng repo này"
+
+msgid "Use this shape"
+msgstr "Dùng hình dạng này"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Dùng ID này khi gọi API của Ultraset."

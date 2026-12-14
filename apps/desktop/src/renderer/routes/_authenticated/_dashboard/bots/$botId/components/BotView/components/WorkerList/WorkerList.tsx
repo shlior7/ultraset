@@ -1,7 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatClockTime } from "@superset/i18n/format";
 import { cn } from "@superset/ui/utils";
-import type { BotSession } from "../../types";
+import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
+import type { Bot, BotSession } from "../../types";
 import { type WorkerStage, workerStage } from "./utils/workerStage";
 
 const STAGE_DOT: Record<WorkerStage, string> = {
@@ -14,7 +15,13 @@ const STAGE_DOT: Record<WorkerStage, string> = {
 };
 
 /** One plain row per worker, newest first: status dot, name, stage, time. */
-export function WorkerList({ workers }: { workers: BotSession[] }) {
+export function WorkerList({
+	bot,
+	workers,
+}: {
+	bot: Bot;
+	workers: BotSession[];
+}) {
 	const { t } = useLingui();
 	const stageLabel: Record<WorkerStage, string> = {
 		starting: t({ message: "Starting" }),
@@ -49,6 +56,7 @@ export function WorkerList({ workers }: { workers: BotSession[] }) {
 							aria-hidden
 							className={cn("size-1.5 shrink-0 rounded-full", STAGE_DOT[stage])}
 						/>
+						<BotAvatar bot={bot} size="xs" />
 						<span className="min-w-0 flex-1 truncate">
 							{worker.title ?? t({ message: "Untitled task" })}
 						</span>

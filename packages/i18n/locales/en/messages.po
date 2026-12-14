@@ -10304,6 +10304,9 @@ msgstr "Give your key a descriptive name to remember where it's used."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 
+msgid "Glass"
+msgstr "Glass"
+
 msgid "Globe"
 msgstr "Globe"
 
@@ -10954,6 +10957,9 @@ msgstr "Import from file"
 
 msgid "Import from v1"
 msgstr "Import from v1"
+
+msgid "Import JSON"
+msgstr "Import JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
@@ -12762,6 +12768,12 @@ msgstr "Match existing patterns"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 
+msgid "Material"
+msgstr "Material"
+
+msgid "Matte"
+msgstr "Matte"
+
 msgid "Max"
 msgstr "Max"
 
@@ -13162,6 +13174,9 @@ msgstr "More options for {name}"
 
 msgid "More pages"
 msgstr "More pages"
+
+msgid "More shapes"
+msgstr "More shapes"
 
 msgid "More than 25 named agents"
 msgstr "More than 25 named agents"
@@ -15997,6 +16012,9 @@ msgstr "Paste a setup token"
 
 msgid "Paste an API key instead"
 msgstr "Paste an API key instead"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Paste an open-bot-avatar definition"
 
 msgid "Paste attachment"
 msgstr "Paste attachment"
@@ -19777,6 +19795,9 @@ msgstr "shadcn/ui tooltip recipe"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "Shade is relative to this developer's busiest day"
 
+msgid "Shape"
+msgstr "Shape"
+
 msgid "Share"
 msgstr "Share"
 
@@ -20446,6 +20467,9 @@ msgstr "SOC 2 Type II compliant. Request our report."
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II report"
+
+msgid "Soft"
+msgstr "Soft"
 
 msgid "Some chat history could not be loaded."
 msgstr "Some chat history could not be loaded."
@@ -22453,6 +22477,9 @@ msgstr "This invitation has already been accepted."
 msgid "This invitation link is invalid or has expired."
 msgstr "This invitation link is invalid or has expired."
 
+msgid "This is not a valid avatar definition."
+msgstr "This is not a valid avatar definition."
+
 msgid "This is taking longer than expected."
 msgstr "This is taking longer than expected."
 
@@ -23898,6 +23925,9 @@ msgstr "Use this folder"
 
 msgid "Use this repo"
 msgstr "Use this repo"
+
+msgid "Use this shape"
+msgstr "Use this shape"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Use this when calling the Ultraset API."

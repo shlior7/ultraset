@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminál se zastavil a nešel znovu spustit.} few {# terminály se zastavily a nešly znovu spustit.} many {# terminálu se zastavilo a nešlo znovu spustit.} other {# terminálů se zastavilo a nešlo znovu spustit.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, one {# worker} few {# workeři} many {# workeru} other {# workerů}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
@@ -10304,6 +10304,9 @@ msgstr "Pojmenujte klíč popisně, ať víte, kde se používá."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Dejte své organizaci vlastní pluginy z repozitáře na GitHubu. U každého určíte, kdo ho dostane."
 
+msgid "Glass"
+msgstr "Sklo"
+
 msgid "Globe"
 msgstr "Zeměkoule"
 
@@ -10954,6 +10957,9 @@ msgstr "Importovat ze souboru"
 
 msgid "Import from v1"
 msgstr "Import z v1"
+
+msgid "Import JSON"
+msgstr "Importovat JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Import přepne worktree na novou větev na jeho aktuálním commitu, aby mohl být přenesen. Vaše soubory se nezmění."
@@ -12762,6 +12768,12 @@ msgstr "Dodrž stávající vzory"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Přiřadit zkratky k popiskům na vaší klávesnici (např. ⌘Z se vždy spustí na klávese označené „Z“ — fyzicky KeyY na QWERTZ). Když je vypnuto, zkratky se vážou k fyzickým pozicím kláves a ignorují aktuální vstupní zdroj."
 
+msgid "Material"
+msgstr "Materiál"
+
+msgid "Matte"
+msgstr "Matný"
+
 msgid "Max"
 msgstr "Max"
 
@@ -13162,6 +13174,9 @@ msgstr "Další možnosti pro {name}"
 
 msgid "More pages"
 msgstr "Další stránky"
+
+msgid "More shapes"
+msgstr "Další tvary"
 
 msgid "More than 25 named agents"
 msgstr "Více než 25 jmenovaných agentů"
@@ -15997,6 +16012,9 @@ msgstr "Vložit token nastavení"
 
 msgid "Paste an API key instead"
 msgstr "Místo toho vložit klíč API"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Vložte definici open-bot-avatar"
 
 msgid "Paste attachment"
 msgstr "Vložit přílohu"
@@ -19777,6 +19795,9 @@ msgstr "recept na tooltip v shadcn/ui"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "Sytost barvy se vztahuje k nejrušnějšímu dni tohoto vývojáře"
 
+msgid "Shape"
+msgstr "Tvar"
+
 msgid "Share"
 msgstr "Sdílet"
 
@@ -20446,6 +20467,9 @@ msgstr "V souladu se SOC 2 Type II. Vyžádejte si naši zprávu."
 
 msgid "SOC 2 Type II report"
 msgstr "Zpráva SOC 2 Type II"
+
+msgid "Soft"
+msgstr "Měkký"
 
 msgid "Some chat history could not be loaded."
 msgstr "Část historie chatů se nepodařilo načíst."
@@ -22453,6 +22477,9 @@ msgstr "Tato pozvánka už byla přijata."
 msgid "This invitation link is invalid or has expired."
 msgstr "Tento odkaz s pozvánkou je neplatný nebo vypršel."
 
+msgid "This is not a valid avatar definition."
+msgstr "Toto není platná definice avataru."
+
 msgid "This is taking longer than expected."
 msgstr "Trvá to déle, než se čekalo."
 
@@ -23898,6 +23925,9 @@ msgstr "Použít tuto složku"
 
 msgid "Use this repo"
 msgstr "Použít tento repozitář"
+
+msgid "Use this shape"
+msgstr "Použít tento tvar"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Použijte při volání Ultraset API."

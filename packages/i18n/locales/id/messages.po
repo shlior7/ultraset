@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal berhenti dan tidak bisa dijalankan lagi.} other {# terminal berhenti dan tidak bisa dijalankan lagi.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, other {# worker}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# workspace} other {# workspace}}"
@@ -10304,6 +10304,9 @@ msgstr "Beri nama deskriptif agar Anda ingat kunci ini dipakai di mana."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Berikan organisasi Anda plugin sendiri dari repositori GitHub. Anda memilih siapa yang mendapatkan masing-masing."
 
+msgid "Glass"
+msgstr "Kaca"
+
 msgid "Globe"
 msgstr "Globe"
 
@@ -10954,6 +10957,9 @@ msgstr "Impor dari file"
 
 msgid "Import from v1"
 msgstr "Impor dari v1"
+
+msgid "Import JSON"
+msgstr "Impor JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Impor menempatkan worktree pada branch baru di commit saat ini agar dapat dipindahkan. File Anda tidak berubah."
@@ -12762,6 +12768,12 @@ msgstr "Ikuti pola yang ada"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Cocokkan pintasan dengan label pada keyboard Anda (mis. ⌘Z selalu aktif pada tombol berlabel \"Z\" — KeyY fisik di QWERTZ). Saat mati, pintasan terikat pada posisi tombol fisik dan mengabaikan sumber input saat ini."
 
+msgid "Material"
+msgstr "Material"
+
+msgid "Matte"
+msgstr "Doff"
+
 msgid "Max"
 msgstr "Maks"
 
@@ -13162,6 +13174,9 @@ msgstr "Opsi lainnya untuk {name}"
 
 msgid "More pages"
 msgstr "Halaman lainnya"
+
+msgid "More shapes"
+msgstr "Bentuk lain"
 
 msgid "More than 25 named agents"
 msgstr "Lebih dari 25 agen yang disebutkan namanya"
@@ -15997,6 +16012,9 @@ msgstr "Tempel token penyiapan"
 
 msgid "Paste an API key instead"
 msgstr "Tempel kunci API saja"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Tempel definisi open-bot-avatar"
 
 msgid "Paste attachment"
 msgstr "Tempel lampiran"
@@ -19777,6 +19795,9 @@ msgstr "Resep tooltip shadcn/ui"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "Kepekatan warna relatif terhadap hari tersibuk pengembang ini"
 
+msgid "Shape"
+msgstr "Bentuk"
+
 msgid "Share"
 msgstr "Bagikan"
 
@@ -20446,6 +20467,9 @@ msgstr "Patuh SOC 2 Type II. Minta laporan kami."
 
 msgid "SOC 2 Type II report"
 msgstr "Laporan SOC 2 Type II"
+
+msgid "Soft"
+msgstr "Lembut"
 
 msgid "Some chat history could not be loaded."
 msgstr "Sebagian riwayat obrolan tidak dapat dimuat."
@@ -22453,6 +22477,9 @@ msgstr "Undangan ini sudah diterima."
 msgid "This invitation link is invalid or has expired."
 msgstr "Tautan undangan ini tidak valid atau sudah kedaluwarsa."
 
+msgid "This is not a valid avatar definition."
+msgstr "Ini bukan definisi avatar yang valid."
+
 msgid "This is taking longer than expected."
 msgstr "Ini memakan waktu lebih lama dari yang diperkirakan."
 
@@ -23898,6 +23925,9 @@ msgstr "Pakai folder ini"
 
 msgid "Use this repo"
 msgstr "Pakai repo ini"
+
+msgid "Use this shape"
+msgstr "Pakai bentuk ini"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Pakai ini saat memanggil API Ultraset."

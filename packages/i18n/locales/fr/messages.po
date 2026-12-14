@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal s'est arrêté et n'a pas pu redémarrer.} other {# terminaux se sont arrêtés et n'ont pas pu redémarrer.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr ""
+msgstr "{count, plural, one {# worker} other {# workers}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# espace de travail} other {# espaces de travail}}"
@@ -10304,6 +10304,9 @@ msgstr "Donnez à votre clé un nom explicite pour vous rappeler où elle est ut
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Donnez à votre organisation ses propres plugins depuis un dépôt GitHub. Vous choisissez qui reçoit chacun."
 
+msgid "Glass"
+msgstr "Verre"
+
 msgid "Globe"
 msgstr "Globe"
 
@@ -10954,6 +10957,9 @@ msgstr "Importer depuis un fichier"
 
 msgid "Import from v1"
 msgstr "Importer depuis la v1"
+
+msgid "Import JSON"
+msgstr "Importer du JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Importer place un worktree sur une nouvelle branche à son commit actuel, pour qu'il puisse être transféré. Vos fichiers ne changent pas."
@@ -12762,6 +12768,12 @@ msgstr "Suivre les modèles existants"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Faire correspondre les raccourcis aux libellés de votre clavier (par ex. ⌘Z se déclenche toujours sur la touche marquée « Z » — physiquement KeyY sur un clavier QWERTZ). Lorsque cette option est désactivée, les raccourcis sont liés aux positions physiques des touches et ignorent la source de saisie actuelle."
 
+msgid "Material"
+msgstr "Matière"
+
+msgid "Matte"
+msgstr "Mat"
+
 msgid "Max"
 msgstr "Max"
 
@@ -13162,6 +13174,9 @@ msgstr "Plus d'options pour {name}"
 
 msgid "More pages"
 msgstr "Plus de pages"
+
+msgid "More shapes"
+msgstr "Plus de formes"
 
 msgid "More than 25 named agents"
 msgstr "Plus de 25 agents nommés"
@@ -15997,6 +16012,9 @@ msgstr "Coller un jeton de configuration"
 
 msgid "Paste an API key instead"
 msgstr "Coller plutôt une clé API"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Collez une définition open-bot-avatar"
 
 msgid "Paste attachment"
 msgstr "Coller la pièce jointe"
@@ -19777,6 +19795,9 @@ msgstr "Recette de tooltip shadcn/ui"
 msgid "Shade is relative to this developer's busiest day"
 msgstr "L'intensité est relative au jour le plus chargé de ce développeur"
 
+msgid "Shape"
+msgstr "Forme"
+
 msgid "Share"
 msgstr "Partager"
 
@@ -20446,6 +20467,9 @@ msgstr "Conforme SOC 2 Type II. Demandez notre rapport."
 
 msgid "SOC 2 Type II report"
 msgstr "Rapport SOC 2 Type II"
+
+msgid "Soft"
+msgstr "Doux"
 
 msgid "Some chat history could not be loaded."
 msgstr "Une partie de l’historique des discussions n’a pas pu être chargée."
@@ -22453,6 +22477,9 @@ msgstr "Cette invitation a déjà été acceptée."
 msgid "This invitation link is invalid or has expired."
 msgstr "Ce lien d'invitation est invalide ou a expiré."
 
+msgid "This is not a valid avatar definition."
+msgstr "Ce n'est pas une définition d'avatar valide."
+
 msgid "This is taking longer than expected."
 msgstr "Cela prend plus de temps que prévu."
 
@@ -23898,6 +23925,9 @@ msgstr "Utiliser ce dossier"
 
 msgid "Use this repo"
 msgstr "Utiliser ce dépôt"
+
+msgid "Use this shape"
+msgstr "Utiliser cette forme"
 
 msgid "Use this when calling the Ultraset API."
 msgstr "Utilisez cet identifiant lors des appels à l'API Ultraset."
