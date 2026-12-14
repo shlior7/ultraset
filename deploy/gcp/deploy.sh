@@ -157,4 +157,5 @@ gcloud run deploy "ultraset-$APP" \
 	--min-instances 0 --max-instances 3 \
 	--timeout 300 \
 	"$CPU_BILLING" \
+	--cpu-boost \
 	--no-invoker-iam-check
