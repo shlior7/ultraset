@@ -19,6 +19,7 @@ import {
 } from "../../runtime/git/identity.ts";
 import { resolveRef, resolveUpstream } from "../../runtime/git/refs.ts";
 import { createUserSimpleGit } from "../../runtime/git/simple-git.ts";
+import { refreshUntrackedCache } from "../../runtime/git/untracked-cache.ts";
 import { isMissingPath } from "../../runtime/path-state/index.ts";
 import {
 	readWorkspaceRefs,
@@ -68,6 +69,7 @@ export const gitStatusSnapshotTask = defineWorkerTask<
 >({
 	type: "git/getStatusSnapshot",
 	handler: async ({ worktreePath, baseBranch, gitEnv }) => {
+		await refreshUntrackedCache(worktreePath, gitEnv);
 		const git = createUserSimpleGit(worktreePath, { env: gitEnv });
 		return getGitStatusSnapshot({ git, worktreePath, baseBranch });
 	},
