@@ -23,5 +23,6 @@ echo "🧹 Tearing down local DB stack ($project)..."
 if docker compose -p "$project" -f "$ROOT_DIR/docker-compose.yml" down -v; then
   success "Local DB stack removed ($project)"
 else
-  warn "docker compose down reported an issue — stack may already be gone"
+  error "docker compose down failed ($project)"
+  exit 1
 fi
