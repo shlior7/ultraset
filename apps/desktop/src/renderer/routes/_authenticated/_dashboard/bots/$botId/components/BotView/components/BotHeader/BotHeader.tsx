@@ -32,11 +32,11 @@ export function BotHeader({
 		t({ message: "Default model" });
 	const count = workers.length;
 	return (
-		<header className="flex h-10 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
+		<header className="@container flex h-10 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
 			<BotAvatar bot={bot} size="md" live state={state} />
-			<h1 className="truncate text-sm font-medium">{bot.name}</h1>
+			<h1 className="min-w-0 truncate text-sm font-medium">{bot.name}</h1>
 			{bot.title && (
-				<span className="truncate text-sm text-muted-foreground">
+				<span className="hidden truncate text-sm text-muted-foreground @md:inline">
 					{bot.title}
 				</span>
 			)}
@@ -56,7 +56,9 @@ export function BotHeader({
 						<WorkerList bot={bot} workers={workers} />
 					</HoverCardContent>
 				</HoverCard>
-				<span className="text-xs text-muted-foreground">{modelLabel}</span>
+				<span className="hidden text-xs text-muted-foreground @md:inline">
+					{modelLabel}
+				</span>
 				<Badge variant="secondary">
 					{bot.localHostId ? <LuLaptop /> : <LuCloud />}
 					{bot.localHostId

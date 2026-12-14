@@ -1,6 +1,6 @@
 import {
 	type BotAvatar as BotAvatarSpec,
-	botAvatarFromSeed,
+	resolveBotAvatar,
 } from "@superset/shared/bot-avatar";
 import { cn } from "@superset/ui/utils";
 import { type AvatarState, renderAvatarSvg } from "open-bot-avatar";
@@ -32,7 +32,7 @@ export function BotAvatar({
 	state?: AvatarState;
 	className?: string;
 }) {
-	const avatar = bot.botAvatar ?? botAvatarFromSeed(bot.id);
+	const avatar = resolveBotAvatar(bot.botAvatar, bot.id);
 	const px = SIZES[size];
 	const svg = useMemo(
 		() =>

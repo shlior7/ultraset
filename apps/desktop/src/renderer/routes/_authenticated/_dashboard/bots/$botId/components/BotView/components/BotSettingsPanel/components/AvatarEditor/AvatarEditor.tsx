@@ -7,6 +7,7 @@ import {
 	botAvatarFromSeed,
 	botDefinitionFromSeed,
 	parseBotAvatar,
+	resolveBotAvatar,
 } from "@superset/shared/bot-avatar";
 import { Button } from "@superset/ui/button";
 import { Textarea } from "@superset/ui/textarea";
@@ -54,7 +55,7 @@ export function AvatarEditor({
 	onSave: (avatar: BotAvatarSpec) => void;
 }) {
 	const { t } = useLingui();
-	const avatar = bot.botAvatar ?? botAvatarFromSeed(bot.id);
+	const avatar = resolveBotAvatar(bot.botAvatar, bot.id);
 	const [editing, setEditing] = useState(false);
 	const [preview, setPreview] = useState<AvatarState>("idle");
 	const [shapeRound, setShapeRound] = useState(0);
