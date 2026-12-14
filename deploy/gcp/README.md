@@ -54,6 +54,11 @@ gcloud beta run domain-mappings describe --domain NAME \
 The site fails TLS from the DNS change until the certificate is issued:
 usually 15–60 minutes, at most 24 hours.
 
+A new web name also needs the API to accept it. Add it to `MOBILE_WEB_ORIGINS` in
+`deploy.sh` (or change `WEB_URL`), or the API answers its tRPC writes with 403.
+Sign-in cookies are set for `NEXT_PUBLIC_COOKIE_DOMAIN` (`ultraset.epox.ai`), so
+only `ultraset.epox.ai` and names under it keep the session.
+
 ## Migrate the database
 
 ```bash
