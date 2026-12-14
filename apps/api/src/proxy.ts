@@ -32,9 +32,9 @@ function getAllowedOrigins(deploymentOrigin: string) {
 	];
 }
 
-function getCorsHeaders(origin: string | null, deploymentOrigin: string) {
-	const allowedOrigins = getAllowedOrigins(deploymentOrigin);
-	const isAllowed = origin && allowedOrigins.includes(origin);
+const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+function getCorsHeaders(isAllowed: boolean, origin: string | null) {
 	return {
 		"Access-Control-Allow-Origin": isAllowed ? origin : "",
 		"Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
@@ -48,7 +48,23 @@ function getCorsHeaders(origin: string | null, deploymentOrigin: string) {
 
 export default function proxy(req: NextRequest) {
 	const origin = req.headers.get("origin");
-	const corsHeaders = getCorsHeaders(origin, req.nextUrl.origin);
+	const isAllowed =
+		!!origin && getAllowedOrigins(req.nextUrl.origin).includes(origin);
+	const corsHeaders = getCorsHeaders(isAllowed, origin);
+
+	// CORS only hides the response; the write itself still runs. Session cookies
+	// are shared across subdomains, so a page on any of them could post with
+	// them. The packaged desktop loads from file:// and sends "null"; the CLI
+	// and host-service send no Origin.
+	if (
+		origin &&
+		origin !== "null" &&
+		!isAllowed &&
+		STATE_CHANGING_METHODS.has(req.method) &&
+		req.nextUrl.pathname.startsWith("/api/trpc/")
+	) {
+		return new NextResponse(null, { status: 403, headers: corsHeaders });
+	}
 
 	// Handle preflight
 	if (req.method === "OPTIONS") {
