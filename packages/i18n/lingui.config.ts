@@ -19,8 +19,6 @@ export default defineConfig({
 			include: [
 				"<rootDir>/../../apps/desktop/src",
 				"<rootDir>/../../apps/web/src",
-				"<rootDir>/../../apps/marketing/src",
-				"<rootDir>/../../apps/docs/src",
 				"<rootDir>/../../apps/mobile/app",
 				"<rootDir>/../../apps/mobile/screens",
 				"<rootDir>/../../apps/mobile/components",

@@ -1,1 +1,0 @@
-export { CookielessWebVitals } from "./CookielessWebVitals";

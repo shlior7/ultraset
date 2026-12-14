@@ -1,6 +1,0 @@
-extends: existence
-message: "No em dashes in marketing copy; rewrite with a colon, comma, period, or parentheses."
-level: error
-nonword: true
-tokens:
-  - '—'

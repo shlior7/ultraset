@@ -1,1 +1,0 @@
-export { BlackFridayCTA } from "./BlackFridayCTA";
