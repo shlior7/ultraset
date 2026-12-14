@@ -1,11 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
+import { useUserPreferences } from "renderer/hooks/useUserPreferences";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import {
+	type PaneArea,
+	WorkspaceSplitLayout,
+} from "renderer/routes/_authenticated/_dashboard/components/WorkspaceSplitLayout";
 import { BotChat } from "./components/BotChat";
 import { BotHeader } from "./components/BotHeader";
-import { BotSettingsPanel } from "./components/BotSettingsPanel";
-import { BotSidePanel } from "./components/BotSidePanel";
+import { type BotPanelTab, BotSidePanel } from "./components/BotSidePanel";
 import { NextMoveStrip } from "./components/NextMoveStrip";
 
 const REFRESH_MS = 5_000;
@@ -13,7 +17,9 @@ const REFRESH_MS = 5_000;
 export function BotView({ botId }: { botId: string }) {
 	const { t } = useLingui();
 	const organizationId = useActiveOrganizationId();
-	const [settingsOpen, setSettingsOpen] = useState(false);
+	const [panelTab, setPanelTab] = useState<BotPanelTab>("ledger");
+	const activeAreaRef = useRef<PaneArea>("center");
+	const { preferences, setRightSidebarWidth } = useUserPreferences();
 	const bot = cloudTrpc.agent.get.useQuery(
 		{ agentId: botId },
 		{ refetchInterval: REFRESH_MS },
@@ -44,26 +50,39 @@ export function BotView({ botId }: { botId: string }) {
 	);
 
 	return (
-		<div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col">
-			<BotHeader
-				bot={bot.data}
-				workers={workers}
-				onOpenSettings={() => setSettingsOpen(true)}
-			/>
-			<NextMoveStrip
-				move={bot.data.nextMove}
-				reason={bot.data.nextMoveReason}
-				at={bot.data.nextMoveAt}
-			/>
-			<div className="flex min-h-0 flex-1">
+		<WorkspaceSplitLayout
+			mode="open"
+			activeAreaRef={activeAreaRef}
+			width={preferences.rightSidebarWidth}
+			minWidth={240}
+			maxWidth={640}
+			defaultWidth={() => 340}
+			onWidthChange={setRightSidebarWidth}
+			onResizingChange={() => {}}
+			keepMounted={false}
+			side={
+				<BotSidePanel
+					bot={bot.data}
+					workers={workers}
+					activeTab={panelTab}
+					onTabChange={setPanelTab}
+				/>
+			}
+		>
+			<div className="flex min-h-0 min-w-0 flex-1 flex-col">
+				<BotHeader
+					bot={bot.data}
+					workers={workers}
+					onOpenLedger={() => setPanelTab("ledger")}
+					onOpenSettings={() => setPanelTab("settings")}
+				/>
+				<NextMoveStrip
+					move={bot.data.nextMove}
+					reason={bot.data.nextMoveReason}
+					at={bot.data.nextMoveAt}
+				/>
 				<BotChat bot={bot.data} />
-				<BotSidePanel workers={workers} />
 			</div>
-			<BotSettingsPanel
-				bot={bot.data}
-				open={settingsOpen}
-				onOpenChange={setSettingsOpen}
-			/>
-		</div>
+		</WorkspaceSplitLayout>
 	);
 }
