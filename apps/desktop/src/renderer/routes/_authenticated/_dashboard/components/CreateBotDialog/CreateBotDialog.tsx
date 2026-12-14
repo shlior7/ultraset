@@ -51,7 +51,14 @@ export function CreateBotDialog({
 	const [name, setName] = useState("");
 	const [description, setDescription] = useState("");
 	const [model, setModel] = useState(DEFAULT_BOT_MODEL);
-	const [runsOn, setRunsOn] = useState<RunsOn>("local");
+	const [preferredRunsOn, setRunsOn] = useState<RunsOn>("local");
+	const roster = cloudTrpc.host.roster.useQuery(
+		{ organizationId: organizationId ?? "" },
+		{ enabled: !!organizationId },
+	);
+	const canRunLocally =
+		roster.data?.some((host) => host.machineId === machineId) ?? false;
+	const runsOn: RunsOn = canRunLocally ? preferredRunsOn : "cloud";
 	const [creating, setCreating] = useState(false);
 	const tooLong = description.length > BOT_DESCRIPTION_MAX;
 	const canCreate = !!organizationId && name.trim() !== "" && !tooLong;
@@ -88,14 +95,16 @@ export function CreateBotDialog({
 		icon: typeof LuLaptop;
 		label: string;
 		hint: string;
+		disabled?: boolean;
 	}> = [
 		{
 			value: "local",
 			icon: LuLaptop,
 			label: t({ message: "This machine" }),
-			hint: t({
-				message: "Uses your repos and tools here. Needs the app open.",
-			}),
+			hint: canRunLocally
+				? t({ message: "Uses your repos and tools here. Needs the app open." })
+				: t({ message: "This machine is not connected to your organization." }),
+			disabled: !canRunLocally,
 		},
 		{
 			value: "cloud",
@@ -191,6 +200,7 @@ export function CreateBotDialog({
 										"flex cursor-pointer flex-col gap-0.5 rounded-lg border border-border p-3 text-xs text-muted-foreground transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
 										runsOn === option.value &&
 											"border-sidebar-primary bg-sidebar-primary/10",
+										option.disabled && "cursor-not-allowed opacity-60",
 									)}
 								>
 									<input
@@ -198,6 +208,7 @@ export function CreateBotDialog({
 										name="bot-runs-on"
 										value={option.value}
 										checked={runsOn === option.value}
+										disabled={option.disabled}
 										onChange={() => setRunsOn(option.value)}
 										className="sr-only"
 									/>

@@ -1,1 +1,5 @@
-export { useWorkspace, WorkspaceProvider } from "./WorkspaceProvider";
+export {
+	useOptionalWorkspace,
+	useWorkspace,
+	WorkspaceProvider,
+} from "./WorkspaceProvider";
