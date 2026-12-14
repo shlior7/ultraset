@@ -917,6 +917,9 @@ msgstr "{count, plural, one {터미널 #개가 이전 워크스페이스에 남�
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {터미널 #개가 중지되었고 다시 시작할 수 없었습니다.} other {터미널 #개가 중지되었고 다시 시작할 수 없었습니다.}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, other {워커 #명}}"
+
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
 
@@ -3925,6 +3928,9 @@ msgstr "보스 규칙 + {length}자"
 
 msgid "Boss rules only"
 msgstr "보스 규칙만"
+
+msgid "Bot details"
+msgstr "봇 세부 정보"
 
 msgid "Bot memory"
 msgstr "봇 메모리"
@@ -14340,8 +14346,8 @@ msgstr "아직 버전이 없습니다"
 msgid "No versions yet."
 msgstr "아직 버전이 없습니다."
 
-msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
-msgstr "아직 워커가 없습니다. 코드가 필요한 일을 봇에게 요청하면 워커를 시작합니다. 각 워커는 단계와 함께 여기에 표시됩니다."
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "아직 워커가 없습니다. 코드가 필요한 작업이 생기면 봇이 워커를 시작합니다."
 
 msgid "No workspace run command configured"
 msgstr "설정된 워크스페이스 실행 명령이 없습니다"
@@ -14558,6 +14564,9 @@ msgstr "실행 중인 것이 없습니다. 보관하고 새로 만드세요."
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}에는 아무것도 없습니다."
 
+msgid "Nothing needed from you yet."
+msgstr "지금은 할 일이 없습니다."
+
 msgid "Nothing needs a retry"
 msgstr "재시도가 필요한 항목이 없습니다"
 
@@ -14584,9 +14593,6 @@ msgstr "놓친 실행이 없습니다"
 
 msgid "Nothing yet."
 msgstr "아직 없습니다."
-
-msgid "Nothing yet. The bot sets one at the end of each report."
-msgstr "아직 없습니다. 봇이 보고할 때마다 마지막에 정합니다."
 
 msgid "Notice"
 msgstr "알림"
@@ -18450,9 +18456,6 @@ msgstr "리뷰함"
 msgid "Reviewed by you"
 msgstr "내가 리뷰함"
 
-msgid "reviewer"
-msgstr "리뷰어"
-
 msgid "Reviewer"
 msgstr "리뷰어"
 
@@ -18731,12 +18734,6 @@ msgstr "해당 기기의 Ultraset 앱 안에서 실행되므로, 업데이트하
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "실행 결과는 워크스페이스에 도착합니다. 차이를 검토하고 괜찮은 것만 머지하세요."
-
-msgid "Runs on a cloud box"
-msgstr "클라우드 머신에서 실행"
-
-msgid "Runs on this machine"
-msgstr "이 기기에서 실행"
 
 msgid "Runs that found no host online"
 msgstr "온라인 호스트를 찾지 못한 실행"
@@ -22495,6 +22492,9 @@ msgstr "이 Mac"
 msgid "This machine"
 msgstr "이 컴퓨터"
 
+msgid "This machine is not connected to your organization."
+msgstr "이 기기는 조직에 연결되어 있지 않습니다."
+
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "이 머신 크기는 조직에서 사용할 수 없습니다. 다른 크기를 선택하세요"
 
@@ -24666,12 +24666,6 @@ msgstr "{seconds}초 동안 작업함"
 msgid "Workers"
 msgstr "워커"
 
-msgid "Workers in the cloud"
-msgstr "클라우드 워커"
-
-msgid "Workers on this machine"
-msgstr "이 기기의 워커"
-
 msgid "Workers run on"
 msgstr "워커 실행 위치"
 
@@ -24860,9 +24854,6 @@ msgstr "모두가 궁금해하는 부분에 문서 작성…"
 
 msgid "Write once. Runs in every agent."
 msgstr "한 번 작성하면 모든 에이전트에서 실행됩니다."
-
-msgid "writer"
-msgstr "작성자"
 
 msgctxt "shell intent"
 msgid "Writing"

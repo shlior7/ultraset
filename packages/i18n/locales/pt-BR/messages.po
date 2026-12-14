@@ -917,6 +917,9 @@ msgstr "{count, plural, one {# terminal ficou na área de trabalho antiga.} othe
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {# terminal foi parado e não pôde ser iniciado de novo.} other {# terminais foram parados e não puderam ser iniciados de novo.}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, one {# worker} other {# workers}}"
+
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# área de trabalho} other {# áreas de trabalho}}"
 
@@ -3925,6 +3928,9 @@ msgstr "Regras de chefe + {length} caracteres"
 
 msgid "Boss rules only"
 msgstr "Só regras de chefe"
+
+msgid "Bot details"
+msgstr "Detalhes do bot"
 
 msgid "Bot memory"
 msgstr "Memória do bot"
@@ -14340,8 +14346,8 @@ msgstr "Nenhuma versão ainda"
 msgid "No versions yet."
 msgstr "Nenhuma versão ainda."
 
-msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
-msgstr "Nenhum worker ainda. Peça ao bot algo que precise de código e ele inicia um. Cada worker aparece aqui com sua etapa."
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "Nenhum worker ainda. O bot inicia um quando uma tarefa precisa de código."
 
 msgid "No workspace run command configured"
 msgstr "Nenhum comando de execução configurado para a área de trabalho"
@@ -14558,6 +14564,9 @@ msgstr "Nada está rodando. Arquive e crie outra."
 msgid "Nothing lives at {pathname}."
 msgstr "Não há nada em {pathname}."
 
+msgid "Nothing needed from you yet."
+msgstr "Nada necessário de você por enquanto."
+
 msgid "Nothing needs a retry"
 msgstr "Nada precisa de nova tentativa"
 
@@ -14584,9 +14593,6 @@ msgstr "Nada foi perdido"
 
 msgid "Nothing yet."
 msgstr "Nada ainda."
-
-msgid "Nothing yet. The bot sets one at the end of each report."
-msgstr "Nada ainda. O bot define um no fim de cada relatório."
 
 msgid "Notice"
 msgstr "Aviso"
@@ -18450,9 +18456,6 @@ msgstr "revisou"
 msgid "Reviewed by you"
 msgstr "Revisados por você"
 
-msgid "reviewer"
-msgstr "revisor"
-
 msgid "Reviewer"
 msgstr "Revisor"
 
@@ -18731,12 +18734,6 @@ msgstr "Executa dentro do app Ultraset naquele dispositivo, então atualizá-lo 
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "As execuções chegam em uma área de trabalho. Revise o diff e mescle o que estiver bom."
-
-msgid "Runs on a cloud box"
-msgstr "Roda em uma máquina na nuvem"
-
-msgid "Runs on this machine"
-msgstr "Roda nesta máquina"
 
 msgid "Runs that found no host online"
 msgstr "Execuções que não encontraram host online"
@@ -22495,6 +22492,9 @@ msgstr "Este Mac"
 msgid "This machine"
 msgstr "Esta máquina"
 
+msgid "This machine is not connected to your organization."
+msgstr "Esta máquina não está conectada à sua organização."
+
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "Este tamanho de máquina não está disponível para sua organização. Escolha outro tamanho"
 
@@ -24666,12 +24666,6 @@ msgstr "Trabalhou {seconds} s"
 msgid "Workers"
 msgstr "Workers"
 
-msgid "Workers in the cloud"
-msgstr "Workers na nuvem"
-
-msgid "Workers on this machine"
-msgstr "Workers nesta máquina"
-
 msgid "Workers run on"
 msgstr "Workers rodam em"
 
@@ -24860,9 +24854,6 @@ msgstr "Escreva a documentação da parte que todo mundo pergunta…"
 
 msgid "Write once. Runs in every agent."
 msgstr "Escreva uma vez. Funciona em todos os agentes."
-
-msgid "writer"
-msgstr "redator"
 
 msgctxt "shell intent"
 msgid "Writing"

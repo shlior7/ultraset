@@ -917,6 +917,9 @@ msgstr "{count, plural, one {#件のターミナルが元のワークスペー�
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {#件のターミナルが停止し、再起動できませんでした。} other {#件のターミナルが停止し、再起動できませんでした。}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, other {ワーカー #}}"
+
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#件のワークスペース} other {#件のワークスペース}}"
 
@@ -3925,6 +3928,9 @@ msgstr "ボスのルール + {length} 文字"
 
 msgid "Boss rules only"
 msgstr "ボスのルールのみ"
+
+msgid "Bot details"
+msgstr "ボットの詳細"
 
 msgid "Bot memory"
 msgstr "ボットのメモリ"
@@ -14340,8 +14346,8 @@ msgstr "バージョンはまだありません"
 msgid "No versions yet."
 msgstr "バージョンはまだありません。"
 
-msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
-msgstr "ワーカーはまだいません。コードが必要なことをボットに頼むと、ワーカーを起動します。各ワーカーは段階とともにここに表示されます。"
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "ワーカーはまだいません。コードが必要なタスクがあるとボットが起動します。"
 
 msgid "No workspace run command configured"
 msgstr "ワークスペース実行コマンドが設定されていません"
@@ -14558,6 +14564,9 @@ msgstr "何も実行されていません。アーカイブして新しく作成
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}には何もありません。"
 
+msgid "Nothing needed from you yet."
+msgstr "今のところ、あなたの対応は不要です。"
+
 msgid "Nothing needs a retry"
 msgstr "再実行が必要なものはありません"
 
@@ -14584,9 +14593,6 @@ msgstr "未実行はありません"
 
 msgid "Nothing yet."
 msgstr "まだ何もありません。"
-
-msgid "Nothing yet. The bot sets one at the end of each report."
-msgstr "まだありません。ボットは各報告の最後に設定します。"
 
 msgid "Notice"
 msgstr "お知らせ"
@@ -18450,9 +18456,6 @@ msgstr "がレビューしました"
 msgid "Reviewed by you"
 msgstr "自分がレビュー済み"
 
-msgid "reviewer"
-msgstr "レビュー担当"
-
 msgid "Reviewer"
 msgstr "レビュアー"
 
@@ -18731,12 +18734,6 @@ msgstr "そのデバイスのUltrasetアプリ内で動作しているため、�
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "実行結果はワークスペースに入ります。差分を確認し、良いものをマージしてください。"
-
-msgid "Runs on a cloud box"
-msgstr "クラウドマシンで実行"
-
-msgid "Runs on this machine"
-msgstr "このマシンで実行"
 
 msgid "Runs that found no host online"
 msgstr "オンラインのホストが見つからなかった実行"
@@ -22495,6 +22492,9 @@ msgstr "このMac"
 msgid "This machine"
 msgstr "このマシン"
 
+msgid "This machine is not connected to your organization."
+msgstr "このマシンは組織に接続されていません。"
+
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "このマシンサイズは組織で利用できません。別のサイズを選んでください"
 
@@ -24666,12 +24666,6 @@ msgstr "作業時間 {seconds}秒"
 msgid "Workers"
 msgstr "ワーカー"
 
-msgid "Workers in the cloud"
-msgstr "クラウドのワーカー"
-
-msgid "Workers on this machine"
-msgstr "このマシンのワーカー"
-
 msgid "Workers run on"
 msgstr "ワーカーの実行場所"
 
@@ -24860,9 +24854,6 @@ msgstr "よく質問される部分のドキュメントを書く…"
 
 msgid "Write once. Runs in every agent."
 msgstr "一度書けば、すべてのエージェントで動きます。"
-
-msgid "writer"
-msgstr "作成担当"
 
 msgctxt "shell intent"
 msgid "Writing"

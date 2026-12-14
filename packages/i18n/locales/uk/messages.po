@@ -911,6 +911,9 @@ msgstr "{count, plural, one {# термінал залишився в старо
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {# термінал зупинено, і його не вдалося запустити знову.} few {# термінали зупинено, і їх не вдалося запустити знову.} many {# терміналів зупинено, і їх не вдалося запустити знову.} other {# терміналу зупинено, і його не вдалося запустити знову.}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, one {# воркер} few {# воркери} many {# воркерів} other {# воркера}}"
+
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
 
@@ -3919,6 +3922,9 @@ msgstr "Правила боса + {length} символів"
 
 msgid "Boss rules only"
 msgstr "Лише правила боса"
+
+msgid "Bot details"
+msgstr "Відомості про бота"
 
 msgid "Bot memory"
 msgstr "Пам'ять бота"
@@ -14334,8 +14340,8 @@ msgstr "Версій ще немає"
 msgid "No versions yet."
 msgstr "Версій ще немає."
 
-msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
-msgstr "Воркерів ще немає. Попросіть бота про щось, де потрібен код, і він запустить воркера. Кожен воркер з'явиться тут зі своїм етапом."
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "Воркерів ще немає. Бот запускає воркера, коли задачі потрібен код."
 
 msgid "No workspace run command configured"
 msgstr "Не налаштовано команду запуску робочого простору"
@@ -14552,6 +14558,9 @@ msgstr "Нічого не запущено. Заархівуйте його й �
 msgid "Nothing lives at {pathname}."
 msgstr "За адресою {pathname} нічого немає."
 
+msgid "Nothing needed from you yet."
+msgstr "Поки від вас нічого не потрібно."
+
 msgid "Nothing needs a retry"
 msgstr "Нічого не потребує повторної спроби"
 
@@ -14578,9 +14587,6 @@ msgstr "Нічого не пропущено"
 
 msgid "Nothing yet."
 msgstr "Поки що нічого."
-
-msgid "Nothing yet. The bot sets one at the end of each report."
-msgstr "Поки нічого. Бот задає крок наприкінці кожного звіту."
 
 msgid "Notice"
 msgstr "Повідомлення"
@@ -18444,9 +18450,6 @@ msgstr "провів(-ла) рев'ю"
 msgid "Reviewed by you"
 msgstr "Перевірено вами"
 
-msgid "reviewer"
-msgstr "рев'юер"
-
 msgid "Reviewer"
 msgstr "Рецензент"
 
@@ -18725,12 +18728,6 @@ msgstr "Працює всередині застосунку Ultraset на то�
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Запуски потрапляють у робочий простір. Перегляньте diff і злийте те, що підходить."
-
-msgid "Runs on a cloud box"
-msgstr "Працює на хмарній машині"
-
-msgid "Runs on this machine"
-msgstr "Працює на цій машині"
 
 msgid "Runs that found no host online"
 msgstr "Запуски, які не знайшли хоста в мережі"
@@ -22489,6 +22486,9 @@ msgstr "Цей Mac"
 msgid "This machine"
 msgstr "Ця машина"
 
+msgid "This machine is not connected to your organization."
+msgstr "Ця машина не підключена до вашої організації."
+
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "Цей розмір машини недоступний для вашої організації. Виберіть інший розмір"
 
@@ -24660,12 +24660,6 @@ msgstr "Працював {seconds} с"
 msgid "Workers"
 msgstr "Воркери"
 
-msgid "Workers in the cloud"
-msgstr "Воркери в хмарі"
-
-msgid "Workers on this machine"
-msgstr "Воркери на цій машині"
-
 msgid "Workers run on"
 msgstr "Воркери працюють на"
 
@@ -24854,9 +24848,6 @@ msgstr "Напиши документацію для тієї частини, п
 
 msgid "Write once. Runs in every agent."
 msgstr "Напишіть один раз. Працює в кожному агенті."
-
-msgid "writer"
-msgstr "автор"
 
 msgctxt "shell intent"
 msgid "Writing"

@@ -917,6 +917,9 @@ msgstr "{count, plural, one {# terminál zůstal v původním pracovním prostor
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {# terminál se zastavil a nešel znovu spustit.} few {# terminály se zastavily a nešly znovu spustit.} many {# terminálu se zastavilo a nešlo znovu spustit.} other {# terminálů se zastavilo a nešlo znovu spustit.}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, one {# worker} few {# workeři} many {# workeru} other {# workerů}}"
+
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
 
@@ -3925,6 +3928,9 @@ msgstr "Pravidla šéfa + {length} znaků"
 
 msgid "Boss rules only"
 msgstr "Jen pravidla šéfa"
+
+msgid "Bot details"
+msgstr "Podrobnosti bota"
 
 msgid "Bot memory"
 msgstr "Paměť bota"
@@ -14340,8 +14346,8 @@ msgstr "Zatím žádné verze"
 msgid "No versions yet."
 msgstr "Zatím žádné verze."
 
-msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
-msgstr "Zatím žádní workeři. Požádejte bota o něco, co potřebuje kód, a on jednoho spustí. Každý worker se tu zobrazí se svou fází."
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "Zatím žádní workeři. Bot spustí jednoho, když úkol potřebuje kód."
 
 msgid "No workspace run command configured"
 msgstr "Není nastavený žádný spouštěcí příkaz pracovního prostoru"
@@ -14558,6 +14564,9 @@ msgstr "Nic neběží. Archivujte ho a vytvořte nový."
 msgid "Nothing lives at {pathname}."
 msgstr "Na {pathname} nic není."
 
+msgid "Nothing needed from you yet."
+msgstr "Zatím od vás nic není potřeba."
+
 msgid "Nothing needs a retry"
 msgstr "Není co opakovat"
 
@@ -14584,9 +14593,6 @@ msgstr "Nic nebylo zmeškáno"
 
 msgid "Nothing yet."
 msgstr "Zatím nic."
-
-msgid "Nothing yet. The bot sets one at the end of each report."
-msgstr "Zatím nic. Bot ho nastaví na konci každé zprávy."
 
 msgid "Notice"
 msgstr "Upozornění"
@@ -18450,9 +18456,6 @@ msgstr "zrevidoval(a)"
 msgid "Reviewed by you"
 msgstr "S vaší revizí"
 
-msgid "reviewer"
-msgstr "kontrolor"
-
 msgid "Reviewer"
 msgstr "Recenzent"
 
@@ -18731,12 +18734,6 @@ msgstr "Běží uvnitř aplikace Ultraset na tom zařízení, takže aktualizace
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Běhy skončí v pracovním prostoru. Projděte rozdíly a slučte, co je dobré."
-
-msgid "Runs on a cloud box"
-msgstr "Běží na cloudovém stroji"
-
-msgid "Runs on this machine"
-msgstr "Běží na tomto počítači"
 
 msgid "Runs that found no host online"
 msgstr "Běhy, které nenašly hostitele online"
@@ -22495,6 +22492,9 @@ msgstr "Tento Mac"
 msgid "This machine"
 msgstr "Tento počítač"
 
+msgid "This machine is not connected to your organization."
+msgstr "Tento počítač není připojen k vaší organizaci."
+
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "Tato velikost stroje není pro vaši organizaci dostupná. Vyberte jinou velikost"
 
@@ -24666,12 +24666,6 @@ msgstr "Pracoval {seconds} s"
 msgid "Workers"
 msgstr "Workeři"
 
-msgid "Workers in the cloud"
-msgstr "Workeři v cloudu"
-
-msgid "Workers on this machine"
-msgstr "Workeři na tomto počítači"
-
 msgid "Workers run on"
 msgstr "Workeři běží na"
 
@@ -24860,9 +24854,6 @@ msgstr "Napiš dokumentaci k části, na kterou se všichni ptají…"
 
 msgid "Write once. Runs in every agent."
 msgstr "Napište jednou. Běží v každém agentovi."
-
-msgid "writer"
-msgstr "autor"
 
 msgctxt "shell intent"
 msgid "Writing"
