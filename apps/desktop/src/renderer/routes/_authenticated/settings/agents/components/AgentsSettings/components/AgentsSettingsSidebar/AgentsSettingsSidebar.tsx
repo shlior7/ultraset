@@ -29,10 +29,10 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { cn } from "@superset/ui/utils";
 import { Cloud, Plus, Wrench } from "lucide-react";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useMemo } from "react";
 import { LuGripVertical } from "react-icons/lu";
 import { AgentIcon } from "renderer/components/AgentIcon";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import {
 	SettingsListSidebar,
 	settingsListItemClass,

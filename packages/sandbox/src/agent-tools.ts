@@ -132,8 +132,11 @@ export function renderBuilderScript(args: {
 	previous?: AgentToolsManifest;
 	tools?: readonly AgentTool[];
 	checkTimeoutSeconds?: number;
+	/** Flushes writes to the drive. A bare `sync` waits for every disk on the machine. */
+	syncCommand?: string;
 }): string {
 	const tools = args.tools ?? AGENT_TOOLS;
+	const sync = args.syncCommand ?? "sync";
 	const agents = args.manifest.map(({ name, sha, bin }) => {
 		const asset = args.assets[name];
 		if (!asset || asset.sha256 !== sha) {
@@ -164,7 +167,7 @@ declare -A keep_sha=()
 entries=()
 
 rm -f "\${root}/${AGENT_TOOLS_MANIFEST}" "\${root}/.${AGENT_TOOLS_MANIFEST}.partial"
-sync
+${sync}
 
 fetch() {
 	local name="$1" sha="$2" bin="$3" key="$4" kind="$5"
@@ -234,9 +237,9 @@ done
 
 [ "\${#entries[@]}" -gt 0 ] || { echo "no agent could be published" >&2; exit 1; }
 printf '[%s]\\n' "$(IFS=,; echo "\${entries[*]}")" > "\${root}/.${AGENT_TOOLS_MANIFEST}.partial"
-sync
+${sync}
 mv -T "\${root}/.${AGENT_TOOLS_MANIFEST}.partial" "\${root}/${AGENT_TOOLS_MANIFEST}"
-sync
+${sync}
 `;
 }
 

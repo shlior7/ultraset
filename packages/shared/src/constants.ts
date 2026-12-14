@@ -259,6 +259,15 @@ export const FEATURE_FLAGS = {
 } as const;
 
 /**
+ * Ultraset has no flag service, so a flag is on only when listed here. The
+ * list matches what the PostHog lookups answered with the placeholder key:
+ * every flag off, except stacked pull requests, which treat "unloaded" as on.
+ */
+export const ENABLED_FEATURE_FLAGS: ReadonlySet<string> = new Set([
+	FEATURE_FLAGS.STACKED_PULL_REQUESTS,
+]);
+
+/**
  * The trigger kinds the server accepts on save. The AUTOMATION_EVENT_TRIGGERS
  * flag payload gates which of these each user's Add Trigger menu offers;
  * flipping a provider off for everyone is deleting its line here.

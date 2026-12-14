@@ -24,7 +24,6 @@ import { useBuiltinPresets } from "renderer/hooks/useBuiltinPresets";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
 import type { HotkeyId } from "renderer/hotkeys";
-import { posthog } from "renderer/lib/posthog";
 import { resolvePresetIcon } from "renderer/lib/preset-icon";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import type { TerminalPresetRow } from "renderer/routes/_authenticated/providers/CollectionsProvider/dashboardSidebarLocal";
@@ -211,21 +210,16 @@ export function PresetsBar({
 	);
 
 	// Built-in presets have no collection row: visibility lives in user
-	// preferences, and launches are worth tracking to measure discovery.
+	// preferences.
 	const handleToggleBuiltinVisibility = useCallback(
 		(presetId: string, nextVisible: boolean) => {
 			setBuiltinPresetHidden(presetId, !nextVisible);
-			posthog.capture(
-				nextVisible ? "builtin_preset_unhidden" : "builtin_preset_hidden",
-				{ presetId },
-			);
 		},
 		[setBuiltinPresetHidden],
 	);
 
 	const handleExecuteBuiltinPreset = useCallback(
 		(preset: TerminalPresetRow) => {
-			posthog.capture("builtin_preset_launched", { presetId: preset.id });
 			void executePreset(preset);
 		},
 		[executePreset],

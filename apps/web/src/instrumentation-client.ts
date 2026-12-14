@@ -16,29 +16,33 @@ import { env } from "@/env";
 import { registerBaseProperties } from "@/lib/posthog-client";
 import { sanitizePosthogEvent } from "@/lib/sanitize-posthog-event";
 
-posthog.init(env.NEXT_PUBLIC_POSTHOG_KEY, {
-	api_host: "/ingest",
-	ui_host: "https://us.posthog.com",
-	defaults: "2025-11-30",
-	capture_pageview: "history_change",
-	capture_pageleave: true,
-	capture_exceptions: true,
-	debug: false,
-	cross_subdomain_cookie: true,
-	person_profiles: "always",
-	custom_campaign_params: ["utm_id", "matchtype"],
-	persistence: "cookie",
-	persistence_name: POSTHOG_COOKIE_NAME,
-	...POSTHOG_PRIVACY_CONFIG,
-	before_send: [
-		sanitizePosthogEvent,
-		maskRecordingEvents,
-		stripLinkTargets,
-		scrubExceptionPaths,
-	],
-});
+// Ultraset builds with a placeholder key; init would send every page load
+// to a flags request that fails with 401.
+if (!env.NEXT_PUBLIC_POSTHOG_KEY.includes("disabled")) {
+	posthog.init(env.NEXT_PUBLIC_POSTHOG_KEY, {
+		api_host: "/ingest",
+		ui_host: "https://us.posthog.com",
+		defaults: "2025-11-30",
+		capture_pageview: "history_change",
+		capture_pageleave: true,
+		capture_exceptions: true,
+		debug: false,
+		cross_subdomain_cookie: true,
+		person_profiles: "always",
+		custom_campaign_params: ["utm_id", "matchtype"],
+		persistence: "cookie",
+		persistence_name: POSTHOG_COOKIE_NAME,
+		...POSTHOG_PRIVACY_CONFIG,
+		before_send: [
+			sanitizePosthogEvent,
+			maskRecordingEvents,
+			stripLinkTargets,
+			scrubExceptionPaths,
+		],
+	});
 
-registerBaseProperties();
+	registerBaseProperties();
+}
 
 Sentry.init({
 	dsn: env.NEXT_PUBLIC_SENTRY_DSN_WEB,

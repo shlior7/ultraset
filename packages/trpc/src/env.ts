@@ -36,6 +36,12 @@ export const env = createEnv({
 		AGENT_WORKER_SECRET: z.string().min(32),
 		AGENT_TURN_SIGNING_SECRET: z.string().min(32),
 		AGENT_SESSION_SECRET: z.string().min(32),
+		// The organization's always-on host VM (`deploy/gcp/host-vm.sh`): the
+		// instance path, the service account that may start and resize it, and
+		// the organization it serves. Unset everywhere else, which hides it.
+		CLOUD_HOST_INSTANCE: z.string().min(1).optional(),
+		CLOUD_HOST_WAKER: z.string().min(1).optional(),
+		CLOUD_HOST_ORGANIZATION_ID: z.string().min(1).optional(),
 		TEMPORAL_ADDRESS: z.string().min(1).optional(),
 		TEMPORAL_NAMESPACE: z.string().min(1).default("default"),
 		TEMPORAL_API_KEY: z.string().min(1).optional(),

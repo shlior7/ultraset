@@ -1,1 +1,0 @@
-export { menuTitle } from "./menuTitle";

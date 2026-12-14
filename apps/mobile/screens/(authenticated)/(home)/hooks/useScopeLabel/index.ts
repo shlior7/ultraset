@@ -1,1 +1,0 @@
-export { useScopeLabel } from "./useScopeLabel";

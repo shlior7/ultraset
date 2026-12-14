@@ -123,7 +123,6 @@ export function BillingOverview({ visibleItems }: BillingOverviewProps) {
 			planName: offer.family.name,
 			annual: offer.plan.interval === "year",
 			seats: members.length,
-			source: "billing_overview",
 			returnUrl: env.NEXT_PUBLIC_WEB_URL,
 		});
 	};

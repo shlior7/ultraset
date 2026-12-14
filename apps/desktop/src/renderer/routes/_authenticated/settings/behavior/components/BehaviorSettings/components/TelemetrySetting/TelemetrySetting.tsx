@@ -5,7 +5,7 @@ import { toast } from "@superset/ui/sonner";
 import { Switch } from "@superset/ui/switch";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { electronTrpc } from "renderer/lib/electron-trpc";
-import { applyTelemetrySetting } from "renderer/lib/posthog-identity";
+import { setTelemetryEnabled as setLocalTelemetryEnabled } from "renderer/lib/telemetry";
 import { HighlightText } from "renderer/routes/_authenticated/settings/components/HighlightText";
 import { useSettingsSearchQuery } from "renderer/stores/settings-state";
 
@@ -33,7 +33,7 @@ export function TelemetrySetting() {
 			onError: (_error, _input, context) => {
 				if (context?.previous) {
 					utils.settings.getTelemetryState.setData(undefined, context.previous);
-					applyTelemetrySetting(
+					setLocalTelemetryEnabled(
 						context.previous.enabled && !context.previous.doNotTrack,
 					);
 				}
@@ -84,7 +84,7 @@ export function TelemetrySetting() {
 				id="telemetry"
 				checked={enabled}
 				onCheckedChange={(enabled) => {
-					applyTelemetrySetting(enabled);
+					setLocalTelemetryEnabled(enabled);
 					setTelemetryEnabled.mutate({ enabled });
 				}}
 				disabled={isLoading || doNotTrack || setTelemetryEnabled.isPending}

@@ -36,6 +36,11 @@ export const env = createEnv({
 		 */
 		SUPERSET_HOST_RUN_MODE: z.enum(["local", "sandbox"]).default("local"),
 		/**
+		 * Local mode only: a file the host touches every few minutes while it
+		 * is in use. An always-on VM stops itself once the file goes stale.
+		 */
+		SUPERSET_HOST_BUSY_STAMP: z.string().min(1).optional(),
+		/**
 		 * Sandbox mode only: the workspace this sandbox serves, and the public
 		 * key that verifies the access tokens the API signs for it. There is
 		 * no edge in front of a sandbox, so these are its whole access control.

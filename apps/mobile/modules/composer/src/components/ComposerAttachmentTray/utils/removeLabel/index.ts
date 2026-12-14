@@ -1,1 +1,0 @@
-export { removeLabel } from "./removeLabel";

@@ -1,4 +1,3 @@
-import { interruptTurn } from "@superset/agent-harness/session";
 import { db } from "@superset/db/client";
 import {
 	agentMemories,
@@ -13,7 +12,7 @@ import {
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import { and, asc, desc, eq, ilike, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
-import { agentTemporal } from "../../lib/agent-runtime";
+import { agentSession, agentTemporal } from "../../lib/agent-runtime";
 import { devProcedure } from "../../trpc";
 import { channelNotFound } from "../channel/access";
 import { sendChannelMessage } from "../channel/channel-message";
@@ -248,6 +247,7 @@ export const devToolsRouter = {
 					.set({ taskStatus: "stopped" })
 					.where(eq(agentSessions.id, session.sessionId));
 				if (session.status === "running") {
+					const { interruptTurn } = await agentSession();
 					await interruptTurn(await agentTemporal(), session.sessionId).catch(
 						() => {},
 					);

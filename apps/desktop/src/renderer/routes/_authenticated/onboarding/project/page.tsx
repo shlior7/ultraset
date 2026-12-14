@@ -13,7 +13,6 @@ import {
 } from "react-icons/lu";
 import { showStarNagOnboardingToast } from "renderer/components/StarNagToast";
 import { useOpenNewWorkspaceForLocalProject } from "renderer/hooks/useOpenNewWorkspace";
-import { track } from "renderer/lib/analytics";
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { authClient } from "renderer/lib/auth-client";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -34,18 +33,11 @@ import {
 } from "renderer/routes/_authenticated/utils/projectCreateError";
 import { OnboardingTile } from "../components/OnboardingTile";
 import { gitDetectionPolling } from "../utils/gitDetectionPolling";
-import { AcquisitionSourceRow } from "./components/AcquisitionSourceRow";
 import { GitMissingNotice } from "./components/GitMissingNotice";
 import {
 	ImportOfferLine,
 	useImportFromOtherTools,
 } from "./components/ImportFromOtherTools";
-import {
-	ACQUISITION_SOURCE_EVENT,
-	type AcquisitionSourceAnswer,
-	buildAcquisitionSourceProperties,
-	EMPTY_ACQUISITION_SOURCE_ANSWER,
-} from "./utils/acquisitionSource";
 import { isGitToolsMissingError } from "./utils/isGitToolsMissingError";
 
 export const Route = createFileRoute("/_authenticated/onboarding/project/")({
@@ -108,8 +100,6 @@ function OnboardingProjectPage() {
 	const [emptyProjectOpen, setEmptyProjectOpen] = useState(false);
 	const [templateOpen, setTemplateOpen] = useState(false);
 	const [cloneOpen, setCloneOpen] = useState(false);
-	const [acquisitionSource, setAcquisitionSource] =
-		useState<AcquisitionSourceAnswer>(EMPTY_ACQUISITION_SOURCE_ANSWER);
 
 	// Set when a create or clone fails because git can't run, so the notice
 	// shows even before detection catches up.
@@ -163,18 +153,9 @@ function OnboardingProjectPage() {
 	// Adding a project finishes onboarding: mark onboarded, then hand off to the
 	// new-workspace screen with the project just added selected.
 	const finish = async (projectId: string) => {
-		track("onboarding_finished", {
-			outcome: "completed",
-			restarted: restarting,
-		});
 		if (restarting) {
 			openNewWorkspace(projectId);
 			return;
-		}
-		const acquisitionProperties =
-			buildAcquisitionSourceProperties(acquisitionSource);
-		if (acquisitionProperties) {
-			track(ACQUISITION_SOURCE_EVENT, acquisitionProperties);
 		}
 		try {
 			await apiTrpcClient.user.completeOnboarding.mutate();
@@ -350,16 +331,6 @@ function OnboardingProjectPage() {
 							)}
 						</div>
 					)}
-				</div>
-			)}
-
-			{!restarting && (
-				<div className="mt-6">
-					<AcquisitionSourceRow
-						value={acquisitionSource}
-						onChange={setAcquisitionSource}
-						disabled={busy}
-					/>
 				</div>
 			)}
 

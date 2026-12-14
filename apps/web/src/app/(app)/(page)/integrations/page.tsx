@@ -1,13 +1,11 @@
 "use client";
 
 import { Trans } from "@lingui/react/macro";
-import { FEATURE_FLAGS } from "@superset/shared/constants";
 import {
 	type IntegrationProvider,
 	offeredIntegrations,
 } from "@superset/shared/integrations";
 import { useQuery } from "@tanstack/react-query";
-import { useFeatureFlagPayload } from "posthog-js/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { BsMicrosoftTeams } from "react-icons/bs";
 import { FaGithub, FaGoogle, FaSlack } from "react-icons/fa";
@@ -66,13 +64,7 @@ export default function IntegrationsPage() {
 		window.history.replaceState({}, "", "/integrations");
 	}, [syncAllowed]);
 
-	// Before the flag resolves this is the standalone set, which is what
-	// everyone outside the flag sees anyway; the trigger-only providers join
-	// once the payload arrives.
-	const enabledTriggerKinds = useFeatureFlagPayload(
-		FEATURE_FLAGS.AUTOMATION_EVENT_TRIGGERS,
-	);
-	const integrations = offeredIntegrations(enabledTriggerKinds);
+	const integrations = offeredIntegrations(undefined);
 
 	return (
 		<div className="space-y-8">

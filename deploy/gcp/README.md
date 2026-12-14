@@ -71,3 +71,69 @@ JSON key. `deploy/gcp/github-oidc.sh` sets it up and can run again:
 It cannot create secrets, so a secret that `deploy.sh` adds to `SECRETS` must
 exist before the push: create it by hand first. Database migrations are not
 part of the deploy.
+
+## Always-on host VM
+
+`deploy/gcp/host-vm.sh` runs a host on a Compute Engine VM (`ultraset-host`,
+`europe-west1-b`, 50 GB pd-balanced) next to the Macs of the org, so a
+workspace or a moved chat keeps running while the Mac sleeps. The VM stops
+itself when idle. Until the API's wake call ships, start it by hand:
+`gcloud compute instances start ultraset-host --project epox-ultraset --zone europe-west1-b`.
+
+```bash
+# once; a Paradev terminal's own org and CLI home would override these
+env -u PARADEV_ORGANIZATION_ID -u SUPERSET_ORGANIZATION_ID \
+  SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_HOME_DIR=~/.paradev-ultraset-cli \
+  PARADEV_API_URL=https://api.ultraset.epox.ai SUPERSET_WEB_URL=https://ultraset.epox.ai \
+  paradev auth login
+deploy/gcp/host-vm.sh create   # or update; delete removes the VM and revokes its key
+```
+
+It registers the VM with `paradev hosts add` over an IAP tunnel, as for any SSH
+host. The VM has no public IP and no service account: SSH comes in through IAP
+(firewall rule `ultraset-host-iap-ssh`), traffic goes out through Cloud NAT
+(`ultraset-host-router`).
+
+- The released CLI defaults to Paradev's API. The startup script writes
+  Ultraset's URLs to `/etc/environment` (SSH sessions) and
+  `/etc/systemd/user.conf.d/ultraset.conf` (the `superset-host` user service).
+- `paradev auth login` needs the `superset-cli` row in `auth.oauth_clients`
+  (redirect URIs `http://127.0.0.1:51789-51793/callback` and
+  `https://ultraset.epox.ai/cli/auth/code`). Only the dev seed creates it;
+  without it the authorize step fails with `invalid_client` and the browser
+  lands on the home page.
+- Idle stop: `host-vm/watch.sh` runs every minute as root (timer
+  `ultraset-host-watch`). The host-service touches
+  `/var/lib/ultraset-host/stamp/busy` when it starts and while an agent turn or
+  job runs, a watched terminal prints, or the CLI calls it
+  (`SUPERSET_HOST_BUSY_STAMP`); an SSH login also counts. After 30 minutes with
+  none, the VM powers off. The disk stays. Only a fork build of the CLI writes
+  the stamp: pass `CLI_TARBALL=…/superset-linux-x64.tar.gz` (artifact of the
+  CI job "Build CLI"). With no stamp since boot the VM stays on, and guest
+  attribute `ultraset/idle-stop` says so.
+- Memory: the same script samples memory while the host is busy and writes
+  guest attributes `ultraset/peak-mb` (last 24 busy hours) and
+  `ultraset/needs-bigger` (an OOM kill, or 10 minutes of memory pressure or
+  swap over half full). Guest attributes outlive a stop, so the VM needs no
+  credentials to report.
+- Wake and size (planned, in the API's `cloudHost.wake`): it picks the size at start, from
+  e2-standard-2 (8 GB) to e2-standard-4 (16 GB) to e2-standard-8 (32 GB): one
+  step up when the VM asked, one step down when the peak fits the smaller size
+  with 40% headroom. It never resizes a running VM. It acts as
+  `ultraset-host-waker`, whose custom role `ultrasetHostWaker` (get, start,
+  setMachineType, setLabels, getGuestAttributes) is bound on this instance
+  only, and only `ultraset-run` may mint its tokens. No setMetadata: a startup
+  script is root on the VM.
+- Not spot: a preemption would kill running sessions.
+- Cost: e2-standard-2 $0.074/hour while running, disk $5.5/month, Cloud NAT
+  $1.0/month plus $0.045/GB. At 4 hours a working day, about $13/month.
+- `delete` starts a stopped VM so `hosts remove` can stop its service and
+  revoke its API key over SSH. If that fails it keeps the VM; `FORCE=1`
+  deletes it anyway, and then revoke the key in the web app. The host stays
+  listed, offline, until you delete it in Settings → Hosts.
+- One host per project and region: a second host uses the first one's NAT, so
+  delete the first one last.
+- A host needs its own credentials for what runs on it. Sign in `gh` (private
+  repos) and the agent CLI (`claude`) there:
+  `gcloud compute ssh ultraset-host --project epox-ultraset --zone europe-west1-b --tunnel-through-iap -- -t gh auth login`
+  (use your `NAME` and `ZONE` if you changed them).
