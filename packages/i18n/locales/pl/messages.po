@@ -17775,6 +17775,9 @@ msgstr "Ta organizacja już płaci kartą. Najpierw anuluj ten plan albo wybierz
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Ta organizacja nie ma okresów rozliczeniowych. Wybierz zamiast tego zakres czasu."
 
+msgid "This organization has no cloud host"
+msgstr "Ta organizacja nie ma hosta w chmurze"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Ta organizacja jest już połączona z inną subskrypcją AWS Marketplace."
 

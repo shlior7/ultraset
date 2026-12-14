@@ -17775,6 +17775,9 @@ msgstr "הארגון הזה כבר משלם בכרטיס אשראי. יש לבט
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "לארגון הזה אין תקופות חיוב. אפשר לבחור טווח זמן במקום."
 
+msgid "This organization has no cloud host"
+msgstr "לארגון הזה אין מארח ענן"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "הארגון הזה כבר מקושר למנוי אחר ב-AWS Marketplace."
 
