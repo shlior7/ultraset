@@ -85,7 +85,7 @@ env -u PARADEV_ORGANIZATION_ID -u SUPERSET_ORGANIZATION_ID \
   SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_HOME_DIR=~/.paradev-ultraset-cli \
   PARADEV_API_URL=https://api.ultraset.epox.ai SUPERSET_WEB_URL=https://ultraset.epox.ai \
   paradev auth login
-deploy/gcp/host-vm.sh create   # or update; delete removes the host and the VM
+deploy/gcp/host-vm.sh create   # or update; delete removes the VM and revokes its key
 ```
 
 It registers the VM with `paradev hosts add` over an IAP tunnel, as for any SSH
@@ -123,5 +123,13 @@ host. The VM has no public IP and no service account: SSH comes in through IAP
 - Not spot: a preemption would kill running sessions.
 - Cost: e2-standard-2 $0.074/hour while running, disk $5.5/month, Cloud NAT
   $1.0/month plus $0.045/GB. At 4 hours a working day, about $13/month.
-- A host needs its own credentials for what runs on it: `ssh -t` to it and run
-  `gh auth login` for private repos, and sign in the agent CLI (`claude`) there.
+- `delete` starts a stopped VM so `hosts remove` can stop its service and
+  revoke its API key over SSH. If that fails it keeps the VM; `FORCE=1`
+  deletes it anyway, and then revoke the key in the web app. The host stays
+  listed, offline, until you delete it in Settings → Hosts.
+- One host per project and region: a second host uses the first one's NAT, so
+  delete the first one last.
+- A host needs its own credentials for what runs on it. Sign in `gh` (private
+  repos) and the agent CLI (`claude`) there:
+  `gcloud compute ssh ultraset-host --project epox-ultraset --zone europe-west1-b --tunnel-through-iap -- -t gh auth login`
+  (use your `NAME` and `ZONE` if you changed them).

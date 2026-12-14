@@ -64,16 +64,67 @@ EOF
 	export PATH="$dir:$PATH"
 }
 
+exists() { "$@" >/dev/null 2>&1; }
+instance_exists() { exists gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE"; }
+status() { gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" --format='value(status)'; }
+role_active() {
+	exists gcloud iam roles describe "$WAKER_ROLE" --project "$PROJECT" &&
+		[[ "$(gcloud iam roles describe "$WAKER_ROLE" --project "$PROJECT" --format='value(deleted)')" != True ]]
+}
+
+# Polls until the command succeeds on the VM, for at most 10 minutes.
+wait_for_vm() {
+	local deadline=$((SECONDS + 600))
+	until gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap \
+		--ssh-flag=-oConnectTimeout=10 --command "$1" >/dev/null 2>&1; do
+		if ((SECONDS > deadline)); then
+			echo "Timed out waiting for '$1' on $NAME. Startup log:"
+			echo "  gcloud compute instances get-serial-port-output $NAME --project $PROJECT --zone $ZONE"
+			exit 1
+		fi
+		sleep 10
+	done
+}
+
+# The NAT of another host on this network serves this one too; only one may
+# translate every subnet.
+nat_router() {
+	gcloud compute routers list "${G[@]}" --regions "$REGION" --format=json | python3 -Ic '
+import json, sys
+for r in json.load(sys.stdin):
+    if r["network"].endswith("/networks/default") and any(
+        n.get("sourceSubnetworkIpRangesToNat") == "ALL_SUBNETWORKS_ALL_IP_RANGES" for n in r.get("nats", [])
+    ):
+        print(r["name"])
+        break'
+}
+
 if [[ "$ACTION" == delete ]]; then
-	if gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" >/dev/null 2>&1; then
+	if instance_exists; then
+		paradev auth whoami >/dev/null || { echo "Sign the CLI in to Ultraset first; see the top of $0"; exit 1; }
+		[[ "$(status)" == RUNNING ]] || gcloud compute instances start "$NAME" "${G[@]}" --zone "$ZONE"
+		wait_for_vm true
 		ssh_via_iap
-		paradev hosts remove "$NAME" --org "$ORG" --yes || echo "hosts remove failed; revoke the host's API key in the web app"
+		if ! paradev hosts remove "$NAME" --org "$ORG" --yes; then
+			[[ "${FORCE:-}" == 1 ]] || {
+				echo "hosts remove failed, so the VM and its API key are kept. Fix it and run delete again,"
+				echo "or FORCE=1 to delete anyway and revoke the key named \"Host … $NAME\" in the web app."
+				exit 1
+			}
+		fi
 		gcloud compute instances delete "$NAME" "${G[@]}" --zone "$ZONE"
 	fi
-	gcloud iam service-accounts delete "$WAKER_SA" "${G[@]}" 2>/dev/null || true
-	gcloud iam roles delete "$WAKER_ROLE" "${G[@]}" 2>/dev/null || true
-	gcloud compute routers delete "$NAME-router" "${G[@]}" --region "$REGION" 2>/dev/null || true
-	gcloud compute firewall-rules delete "$NAME-iap-ssh" "${G[@]}" 2>/dev/null || true
+	if exists gcloud iam service-accounts describe "$WAKER_SA" "${G[@]}"; then
+		gcloud iam service-accounts delete "$WAKER_SA" "${G[@]}"
+	fi
+	if role_active; then gcloud iam roles delete "$WAKER_ROLE" "${G[@]}" >/dev/null; fi
+	if exists gcloud compute routers describe "$NAME-router" "${G[@]}" --region "$REGION"; then
+		gcloud compute routers delete "$NAME-router" "${G[@]}" --region "$REGION"
+	fi
+	if exists gcloud compute firewall-rules describe "$NAME-iap-ssh" "${G[@]}"; then
+		gcloud compute firewall-rules delete "$NAME-iap-ssh" "${G[@]}"
+	fi
+	echo "The host stays listed, offline, until you delete it in Settings → Hosts."
 	exit 0
 fi
 
@@ -83,11 +134,12 @@ gcloud compute firewall-rules describe "$NAME-iap-ssh" "${G[@]}" >/dev/null 2>&1
 	gcloud compute firewall-rules create "$NAME-iap-ssh" "${G[@]}" --network default \
 		--direction INGRESS --allow tcp:22 --source-ranges "$IAP_RANGE" --target-tags "$NAME"
 
-gcloud compute routers describe "$NAME-router" "${G[@]}" --region "$REGION" >/dev/null 2>&1 ||
-	gcloud compute routers create "$NAME-router" "${G[@]}" --region "$REGION" --network default
-gcloud compute routers nats describe "$NAME-nat" --router "$NAME-router" "${G[@]}" --region "$REGION" >/dev/null 2>&1 ||
+if [[ -z "$(nat_router)" ]]; then
+	exists gcloud compute routers describe "$NAME-router" "${G[@]}" --region "$REGION" ||
+		gcloud compute routers create "$NAME-router" "${G[@]}" --region "$REGION" --network default
 	gcloud compute routers nats create "$NAME-nat" --router "$NAME-router" "${G[@]}" --region "$REGION" \
 		--auto-allocate-nat-external-ips --nat-all-subnet-ip-ranges
+fi
 
 # Runs as root on every boot. The released CLI defaults to Paradev's API, so
 # both SSH sessions (pam_env) and the systemd user service get Ultraset's URLs.
@@ -132,11 +184,12 @@ if gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" >/dev/null
 	disk_gb="$(gcloud compute disks describe "$NAME" "${G[@]}" --zone "$ZONE" --format='value(sizeGb)')"
 	[ "$disk_gb" -ge "$DISK_GB" ] || gcloud compute disks resize "$NAME" "${G[@]}" --zone "$ZONE" --size "${DISK_GB}GB"
 	# A boot runs the new startup script; a running VM runs it now.
-	if [ "$(gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" --format='value(status)')" = RUNNING ]; then
+	if [[ "$(status)" == RUNNING ]]; then
 		gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap \
 			--command 'sudo google_metadata_script_runner startup'
 	else
 		gcloud compute instances start "$NAME" "${G[@]}" --zone "$ZONE"
+		wait_for_vm true
 	fi
 else
 	gcloud compute instances create "$NAME" "${G[@]}" --zone "$ZONE" \
@@ -148,8 +201,7 @@ else
 		--metadata enable-guest-attributes=TRUE \
 		--metadata-from-file "startup-script=$STARTUP,ultraset-watch=$HERE/host-vm/watch.sh"
 	echo "Waiting for the startup script"
-	until gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap \
-		--command 'command -v gh' >/dev/null 2>&1; do sleep 10; done
+	wait_for_vm 'command -v gh'
 fi
 
 # The API starts and resizes the VM as this account and nothing else: its role
