@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import { LiveBotAvatar } from "./components/LiveBotAvatar";
 
 export const DEFAULT_BOT_COLOR = "#e07850";
+const BACKDROP = "#e0e4ec";
 
 const SIZES = { xs: 16, sm: 20, md: 24, lg: 56, xl: 112 } as const;
 
@@ -51,10 +52,14 @@ export function BotAvatar({
 			role="img"
 			aria-label={bot.name}
 			className={cn(
-				"relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-muted/70 shadow-[0_1px_2px_rgb(0_0_0/0.12)] ring-1 ring-black/5 dark:bg-white/[0.06] dark:ring-white/10",
+				"relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.12)] ring-1 ring-black/5 dark:ring-white/10",
 				className,
 			)}
-			style={{ width: px, height: px }}
+			style={{
+				width: px,
+				height: px,
+				background: `radial-gradient(circle at 30% 25%, color-mix(in oklab, ${avatar.backdrop ?? BACKDROP} 80%, white), ${avatar.backdrop ?? BACKDROP})`,
+			}}
 		>
 			{live ? (
 				<LiveBotAvatar

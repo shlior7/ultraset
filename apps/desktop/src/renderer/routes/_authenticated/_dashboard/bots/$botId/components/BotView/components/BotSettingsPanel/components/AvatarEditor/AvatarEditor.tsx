@@ -1,18 +1,22 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
-	BOT_AVATAR_COLORS,
 	BOT_AVATAR_MATERIALS,
+	BOT_AVATAR_PALETTES,
 	type BotAvatarMaterial,
 	type BotAvatar as BotAvatarSpec,
-	blobPath,
 	botAvatarFromSeed,
+	botDefinitionFromSeed,
 	parseBotAvatar,
 } from "@superset/shared/bot-avatar";
 import { Button } from "@superset/ui/button";
 import { Textarea } from "@superset/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
 import { cn } from "@superset/ui/utils";
-import { type AvatarState, validateAvatar } from "open-bot-avatar";
+import {
+	type AvatarDefinition,
+	type AvatarState,
+	validateAvatar,
+} from "open-bot-avatar";
 import { useMemo, useState } from "react";
 import { LuPencil, LuShuffle } from "react-icons/lu";
 import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
@@ -59,7 +63,7 @@ export function AvatarEditor({
 	const shapes = useMemo(
 		() =>
 			Array.from({ length: SHAPE_COUNT }, (_, i) =>
-				blobPath(`${bot.id}:shape:${shapeRound}:${i}`),
+				botDefinitionFromSeed(`${bot.id}:shape:${shapeRound}:${i}`),
 			),
 		[bot.id, shapeRound],
 	);
@@ -75,9 +79,9 @@ export function AvatarEditor({
 		glass: t({ message: "Glass" }),
 		fluffy: t({ message: "Soft" }),
 	};
-	const withShape = (path: string): BotAvatarSpec => ({
+	const withShape = (definition: AvatarDefinition): BotAvatarSpec => ({
 		...avatar,
-		definition: { ...avatar.definition, body: { path } },
+		definition,
 	});
 
 	return (
@@ -139,16 +143,20 @@ export function AvatarEditor({
 
 					<EditorRow label={t({ message: "Shape" })}>
 						<div className="flex flex-wrap items-center gap-1.5">
-							{shapes.map((path) => (
+							{shapes.map((definition) => (
 								<button
-									key={path}
+									key={definition.body.path}
 									type="button"
 									aria-label={t({ message: "Use this shape" })}
-									onClick={() => onSave(withShape(path))}
+									onClick={() => onSave(withShape(definition))}
 									className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 								>
 									<BotAvatar
-										bot={{ id: bot.id, name: "", botAvatar: withShape(path) }}
+										bot={{
+											id: bot.id,
+											name: "",
+											botAvatar: withShape(definition),
+										}}
 										size="md"
 									/>
 								</button>
@@ -166,11 +174,11 @@ export function AvatarEditor({
 					</EditorRow>
 
 					<EditorRow label={t({ message: "Color" })}>
-						<fieldset className="flex gap-1.5">
+						<fieldset className="flex flex-wrap gap-1.5">
 							<legend className="sr-only">
 								<Trans>Color</Trans>
 							</legend>
-							{BOT_AVATAR_COLORS.map((color) => (
+							{BOT_AVATAR_PALETTES.map(({ color, backdrop }) => (
 								<label
 									key={color}
 									className={cn(
@@ -185,7 +193,7 @@ export function AvatarEditor({
 										value={color}
 										checked={avatar.color === color}
 										aria-label={color}
-										onChange={() => onSave({ ...avatar, color })}
+										onChange={() => onSave({ ...avatar, color, backdrop })}
 										className="sr-only"
 									/>
 								</label>
