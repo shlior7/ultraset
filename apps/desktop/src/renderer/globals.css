@@ -454,3 +454,27 @@ html[data-pointer-passthrough] iframe,
 html[data-pointer-passthrough] [data-pointer-passthrough-target] {
 	pointer-events: none;
 }
+
+/* BotAvatar: one quick double blink per hover (BotAvatar sets data-blinking on pointer enter).
+   The eyes are the avatar's only <rect>s; it runs once, never loops, and only when motion is
+   allowed. */
+@keyframes bot-blink {
+	0%,
+	36%,
+	72%,
+	100% {
+		transform: scaleY(1);
+	}
+	18%,
+	54% {
+		transform: scaleY(0.1);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-bot-avatar][data-blinking] rect {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: bot-blink 520ms ease-in-out 1;
+	}
+}

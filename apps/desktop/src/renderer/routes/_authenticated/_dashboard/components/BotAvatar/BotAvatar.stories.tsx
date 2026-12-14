@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { botAvatarFromSeed } from "@superset/shared/bot-avatar";
-import { expect } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import { BotAvatar } from "./BotAvatar";
 
 const SEEDS = Array.from({ length: 48 }, (_, i) => `bot-${i}`);
@@ -42,4 +42,21 @@ export const Sizes: Story = {
 			))}
 		</div>
 	),
+};
+
+export const BlinkOnHover: Story = {
+	args: { size: "lg" },
+	play: async ({ canvas }) => {
+		const avatar = canvas.getByRole("img", { name: "Scout" });
+		const eye = avatar.querySelector("rect");
+		if (!eye) throw new Error("expected the avatar's eyes");
+		await expect(getComputedStyle(eye).animationName).toBe("none");
+		await userEvent.hover(avatar);
+		await waitFor(() =>
+			expect(getComputedStyle(eye).animationName).toBe("bot-blink"),
+		);
+		await expect(getComputedStyle(eye).animationIterationCount).toBe("1");
+		eye.dispatchEvent(new AnimationEvent("animationend", { bubbles: true }));
+		await expect(avatar.hasAttribute("data-blinking")).toBe(false);
+	},
 };
