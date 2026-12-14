@@ -69,7 +69,7 @@ describe("recordUpgradeIntent", () => {
 		expect(sent).toEqual([
 			{
 				to: "ada@example.com",
-				featureName: "Paradev Mobile",
+				featureName: "Ultraset Mobile",
 				organizationId: "org-1",
 			},
 		]);

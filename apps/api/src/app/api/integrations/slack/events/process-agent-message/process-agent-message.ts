@@ -1,12 +1,12 @@
 import { billingUsesAutumn } from "@superset/auth/autumn";
 import { organizationPlanFromAutumn } from "@superset/auth/billing";
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import { subscriptions } from "@superset/db/schema";
 import {
 	accountConnection,
 	connectionBotToken,
 } from "@superset/trpc/connectors";
-import { createQueueClient } from "@superset/auth/queue";
 import { and, eq } from "drizzle-orm";
 import { env } from "@/env";
 import { posthog } from "@/lib/analytics";
@@ -657,7 +657,7 @@ async function publishHandBack({
 	handoffId,
 	files,
 }: {
-	qstash: QStash;
+	qstash: ReturnType<typeof createQueueClient>;
 	isDm: boolean;
 	event: SlackAgentMessageEvent;
 	teamId: string;

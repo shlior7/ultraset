@@ -1,5 +1,9 @@
+import { resolve } from "node:path";
 import { defineConfig } from "@lingui/cli";
 import { formatter } from "@lingui/format-po";
+
+// Bun < 1.4 does not match an exclude glob that contains "..".
+const repoRoot = resolve(import.meta.dirname, "../..");
 
 export default defineConfig({
 	sourceLocale: "en",
@@ -49,9 +53,9 @@ export default defineConfig({
 				"<rootDir>/src",
 			],
 			exclude: [
-				"<rootDir>/../../**/node_modules/**",
-				"<rootDir>/../../**/*.test.*",
-				"<rootDir>/../../**/*.stories.*",
+				`${repoRoot}/**/node_modules/**`,
+				`${repoRoot}/**/*.test.*`,
+				`${repoRoot}/**/*.stories.*`,
 			],
 		},
 	],

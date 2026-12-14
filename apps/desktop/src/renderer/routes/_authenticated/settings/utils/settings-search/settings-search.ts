@@ -895,7 +895,8 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		id: SETTING_ITEM_ID.BEHAVIOR_TELEMETRY,
 		section: "behavior",
 		title: "Share usage data",
-		description: "Help improve Ultraset by sending usage data and crash reports",
+		description:
+			"Help improve Ultraset by sending usage data and crash reports",
 		keywords: [
 			"telemetry",
 			"analytics",
