@@ -189,11 +189,15 @@ export ${depthVar}=$((10#$_superset_depth + 1))
  * only, and a value the user exported by hand — one that differs from what
  * Superset injected at spawn — always wins. A missing pointer file (older
  * host build) changes nothing; an empty one means the system default.
+ * With `onlyWhenUnset`, any value already set wins, even one equal to the
+ * injected value: a user's own `CLAUDE_CONFIG_DIR=… claude` cannot be told
+ * apart from it.
  */
 export function buildDefaultAccountResolver(
 	envVar: string,
 	pointerName: string,
 	ambientEnvVar?: string,
+	onlyWhenUnset = false,
 ): string {
 	const pointer = `"$SUPERSET_HOME_DIR/state/${pointerName}"`;
 	const restoreSystemDefault = ambientEnvVar
@@ -207,7 +211,11 @@ export function buildDefaultAccountResolver(
 		: `unset ${envVar}
   unset SUPERSET_DEFAULT_${envVar}`;
 	return `if [ -n "$SUPERSET_TERMINAL_ID" ] && [ -n "$SUPERSET_HOME_DIR" ] \\
-  && { [ -z "\${${envVar}}" ] || [ "\${${envVar}}" = "\${SUPERSET_DEFAULT_${envVar}}" ]; } \\
+  && ${
+		onlyWhenUnset
+			? `[ -z "\${${envVar}}" ]`
+			: `{ [ -z "\${${envVar}}" ] || [ "\${${envVar}}" = "\${SUPERSET_DEFAULT_${envVar}}" ]; }`
+	} \\
   && [ -f ${pointer} ]; then
   superset_default_account="$(cat ${pointer} 2>/dev/null)"
   if [ -n "$superset_default_account" ] && [ -d "$superset_default_account" ]; then
