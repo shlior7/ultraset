@@ -3592,6 +3592,13 @@ msgstr "Chats"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 
+msgid "Check"
+msgstr "Check"
+
+#. placeholder {0}: secret.name
+msgid "Check {0}"
+msgstr "Check {0}"
+
 msgid "Check again"
 msgstr "Check again"
 
@@ -5040,6 +5047,10 @@ msgstr "Could not reach the provider. Try again."
 
 msgid "Could not reach the workspace host"
 msgstr "Could not reach the workspace host"
+
+#. placeholder {0}: READER[secret.provider]
+msgid "Could not read it. Check that {0} is installed and signed in."
+msgstr "Could not read it. Check that {0} is installed and signed in."
 
 msgid "Could not read MCP servers."
 msgstr "Could not read MCP servers."
@@ -9560,12 +9571,12 @@ msgstr "Left team"
 msgid "less than a minute ago"
 msgstr "less than a minute ago"
 
+#. placeholder {0}: secret.name
+msgid "Let {botName} sign in to {origin} with \"{0}\"?"
+msgstr "Let {botName} sign in to {origin} with \"{0}\"?"
+
 msgid "Let a bot {action}?"
 msgstr "Let a bot {action}?"
-
-#. placeholder {0}: secret.name
-msgid "Let a bot sign in to {origin} with \"{0}\"?"
-msgstr "Let a bot sign in to {origin} with \"{0}\"?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Let an agent use your {browserName} logins?"
@@ -13634,6 +13645,9 @@ msgstr "Read workspace activity"
 
 msgid "Read your browsing history"
 msgstr "Read your browsing history"
+
+msgid "Readable on this computer."
+msgstr "Readable on this computer."
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -18070,6 +18084,9 @@ msgstr "This pull request link is invalid."
 
 msgid "This recording is too long to transcribe"
 msgstr "This recording is too long to transcribe"
+
+msgid "This reference is not valid."
+msgstr "This reference is not valid."
 
 msgid "This removes every selected worktree from disk and deletes its workspace record."
 msgstr "This removes every selected worktree from disk and deletes its workspace record."

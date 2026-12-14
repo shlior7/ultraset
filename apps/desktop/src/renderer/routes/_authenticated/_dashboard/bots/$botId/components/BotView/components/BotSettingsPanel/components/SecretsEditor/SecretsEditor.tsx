@@ -17,6 +17,14 @@ import {
 } from "@superset/ui/select";
 import { useId, useState } from "react";
 import { LuKeyRound, LuPlus, LuX } from "react-icons/lu";
+import { electronTrpc } from "renderer/lib/electron-trpc";
+
+type CheckState = "checking" | "ok" | "invalid" | "unreadable";
+
+const READER: Record<BotSecretProvider, string> = {
+	"1password": "op",
+	gcp: "gcloud",
+};
 
 const EMPTY = {
 	name: "",
@@ -37,6 +45,18 @@ export function SecretsEditor({
 	const id = useId();
 	const [draft, setDraft] = useState<typeof EMPTY | null>(null);
 	const [invalid, setInvalid] = useState(false);
+	const [checks, setChecks] = useState<Record<string, CheckState>>({});
+	const checkSecret = electronTrpc.browser.checkSecret.useMutation();
+	const check = async (secret: BotSecret) => {
+		setChecks((prev) => ({ ...prev, [secret.name]: "checking" }));
+		const result = await checkSecret
+			.mutateAsync({ secret })
+			.catch(() => ({ ok: false as const, reason: "unreadable" as const }));
+		setChecks((prev) => ({
+			...prev,
+			[secret.name]: result.ok ? "ok" : result.reason,
+		}));
+	};
 	const providerLabel: Record<BotSecretProvider, string> = {
 		"1password": t({ message: "1Password" }),
 		gcp: t({ message: "Google Secret Manager" }),
@@ -91,7 +111,35 @@ export function SecretsEditor({
 						<span className="truncate text-xs text-muted-foreground">
 							{secret.origins.join(", ")}
 						</span>
+						{checks[secret.name] === "ok" && (
+							<span className="text-xs text-muted-foreground">
+								<Trans>Readable on this computer.</Trans>
+							</span>
+						)}
+						{checks[secret.name] === "unreadable" && (
+							<span className="text-xs text-destructive">
+								<Trans>
+									Could not read it. Check that {READER[secret.provider]} is
+									installed and signed in.
+								</Trans>
+							</span>
+						)}
+						{checks[secret.name] === "invalid" && (
+							<span className="text-xs text-destructive">
+								<Trans>This reference is not valid.</Trans>
+							</span>
+						)}
 					</div>
+					<Button
+						variant="ghost"
+						size="sm"
+						className="h-6 shrink-0 px-2 text-xs"
+						aria-label={t({ message: `Check ${secret.name}` })}
+						disabled={checks[secret.name] === "checking"}
+						onClick={() => void check(secret)}
+					>
+						<Trans>Check</Trans>
+					</Button>
 					<Button
 						variant="ghost"
 						size="icon"
