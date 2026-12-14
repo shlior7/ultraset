@@ -1,5 +1,4 @@
 import { Plural, useLingui } from "@lingui/react/macro";
-import { SUPERSET_CHAT_MODELS } from "@superset/shared/agent-models";
 import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
 import {
@@ -12,6 +11,7 @@ import { LuCloud, LuLaptop, LuSettings2 } from "react-icons/lu";
 import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
 import type { Bot, BotSession } from "../../types";
 import { WorkerList } from "../WorkerList";
+import { BotModelPicker } from "./components/BotModelPicker";
 
 export function BotHeader({
 	bot,
@@ -27,9 +27,6 @@ export function BotHeader({
 	onOpenSettings: () => void;
 }) {
 	const { t } = useLingui();
-	const modelLabel =
-		SUPERSET_CHAT_MODELS.find((option) => option.id === bot.model)?.label ??
-		t({ message: "Default model" });
 	const count = workers.length;
 	return (
 		<header className="@container flex h-10 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
@@ -56,9 +53,7 @@ export function BotHeader({
 						<WorkerList bot={bot} workers={workers} />
 					</HoverCardContent>
 				</HoverCard>
-				<span className="hidden text-xs text-muted-foreground @md:inline">
-					{modelLabel}
-				</span>
+				<BotModelPicker bot={bot} />
 				<Badge variant="secondary">
 					{bot.localHostId ? <LuLaptop /> : <LuCloud />}
 					{bot.localHostId
