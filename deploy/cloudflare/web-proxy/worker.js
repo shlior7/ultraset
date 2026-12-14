@@ -8,11 +8,13 @@ export default {
 		const headers = new Headers(request.headers);
 		headers.set("x-forwarded-host", url.host);
 		headers.set("x-forwarded-proto", "https");
-		return fetch(new Request(ORIGIN + url.pathname + url.search, {
-			method: request.method,
-			headers,
-			body: request.body,
-			redirect: "manual",
-		}));
+		return fetch(
+			new Request(ORIGIN + url.pathname + url.search, {
+				method: request.method,
+				headers,
+				body: request.body,
+				redirect: "manual",
+			}),
+		);
 	},
 };

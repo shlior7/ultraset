@@ -77,9 +77,9 @@ export function HostOfflineRunDialog({
 													message: "the target host",
 												})}
 										</span>{" "}
-										isn't connected to the Ultraset relay. Make sure relay access
-										is on in Settings &gt; Remote Access on that device, then
-										run it again.
+										isn't connected to the Ultraset relay. Make sure relay
+										access is on in Settings &gt; Remote Access on that device,
+										then run it again.
 									</Trans>
 								</p>
 							)}
