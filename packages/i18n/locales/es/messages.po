@@ -10597,6 +10597,9 @@ msgstr "Ocultar terminal"
 msgid "Hide text"
 msgstr "Ocultar texto"
 
+msgid "Hide worker threads"
+msgstr "Ocultar hilos de los workers"
+
 msgid "Hide workspace activity"
 msgstr "Ocultar actividad del espacio de trabajo"
 
@@ -20110,6 +20113,9 @@ msgstr "Mostrar la carga útil desencadenante"
 msgid "Show translation"
 msgstr "Ver la traducción"
 
+msgid "Show worker threads"
+msgstr "Mostrar hilos de los workers"
+
 msgid "Show workspace activity"
 msgstr "Mostrar actividad del espacio de trabajo"
 
@@ -22803,6 +22809,9 @@ msgstr "Esto quitará de preparados y revertirá todos los cambios preparados. L
 
 msgid "This window updates when you approve."
 msgstr "Esta ventana se actualiza cuando apruebes."
+
+msgid "This worker has not written anything yet."
+msgstr "Este worker aún no ha escrito nada."
 
 msgid "This workspace"
 msgstr "Este espacio de trabajo"

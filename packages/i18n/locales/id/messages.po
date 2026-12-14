@@ -10597,6 +10597,9 @@ msgstr "Sembunyikan terminal"
 msgid "Hide text"
 msgstr "Sembunyikan teks"
 
+msgid "Hide worker threads"
+msgstr "Sembunyikan thread worker"
+
 msgid "Hide workspace activity"
 msgstr "Sembunyikan aktivitas workspace"
 
@@ -20110,6 +20113,9 @@ msgstr "Tampilkan payload pemicu"
 msgid "Show translation"
 msgstr "Tampilkan terjemahan"
 
+msgid "Show worker threads"
+msgstr "Tampilkan thread worker"
+
 msgid "Show workspace activity"
 msgstr "Tampilkan aktivitas workspace"
 
@@ -22803,6 +22809,9 @@ msgstr "Ini akan meng-unstage dan mengembalikan semua perubahan yang di-stage. F
 
 msgid "This window updates when you approve."
 msgstr "Jendela ini diperbarui saat Anda menyetujui."
+
+msgid "This worker has not written anything yet."
+msgstr "Worker ini belum menulis apa pun."
 
 msgid "This workspace"
 msgstr "Workspace ini"

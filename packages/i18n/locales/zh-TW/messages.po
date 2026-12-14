@@ -10597,6 +10597,9 @@ msgstr "隱藏終端"
 msgid "Hide text"
 msgstr "隱藏文字"
 
+msgid "Hide worker threads"
+msgstr "隱藏 worker 對話串"
+
 msgid "Hide workspace activity"
 msgstr "隱藏工作區動態"
 
@@ -20110,6 +20113,9 @@ msgstr "顯示觸發酬載"
 msgid "Show translation"
 msgstr "顯示譯文"
 
+msgid "Show worker threads"
+msgstr "顯示 worker 對話串"
+
 msgid "Show workspace activity"
 msgstr "顯示工作區動態"
 
@@ -22803,6 +22809,9 @@ msgstr "這將取消暫存並還原所有已暫存的更改。已暫存的新檔
 
 msgid "This window updates when you approve."
 msgstr "你核准後，此視窗會自動更新。"
+
+msgid "This worker has not written anything yet."
+msgstr "這個 worker 還沒有寫任何內容。"
 
 msgid "This workspace"
 msgstr "此工作區"

@@ -10597,6 +10597,9 @@ msgstr "Nascondi terminale"
 msgid "Hide text"
 msgstr "Nascondi testo"
 
+msgid "Hide worker threads"
+msgstr "Nascondi i thread dei worker"
+
 msgid "Hide workspace activity"
 msgstr "Nascondi attività del workspace"
 
@@ -20110,6 +20113,9 @@ msgstr "Mostra il payload che ha attivato questa esecuzione"
 msgid "Show translation"
 msgstr "Mostra la traduzione"
 
+msgid "Show worker threads"
+msgstr "Mostra i thread dei worker"
+
 msgid "Show workspace activity"
 msgstr "Mostra attività del workspace"
 
@@ -22803,6 +22809,9 @@ msgstr "Questo toglierà dallo stage e annullerà tutte le modifiche in stage. I
 
 msgid "This window updates when you approve."
 msgstr "Questa finestra si aggiorna quando approvi."
+
+msgid "This worker has not written anything yet."
+msgstr "Questo worker non ha ancora scritto nulla."
 
 msgid "This workspace"
 msgstr "Questo workspace"

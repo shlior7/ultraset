@@ -10597,6 +10597,9 @@ msgstr "Terminal ausblenden"
 msgid "Hide text"
 msgstr "Text ausblenden"
 
+msgid "Hide worker threads"
+msgstr "Worker-Threads ausblenden"
+
 msgid "Hide workspace activity"
 msgstr "Arbeitsbereichsaktivität ausblenden"
 
@@ -20110,6 +20113,9 @@ msgstr "Auslösende Nutzlast anzeigen"
 msgid "Show translation"
 msgstr "Übersetzung anzeigen"
 
+msgid "Show worker threads"
+msgstr "Worker-Threads anzeigen"
+
 msgid "Show workspace activity"
 msgstr "Arbeitsbereichsaktivität anzeigen"
 
@@ -22803,6 +22809,9 @@ msgstr "Damit werden alle gestageden Änderungen aus dem Index genommen und zur�
 
 msgid "This window updates when you approve."
 msgstr "Dieses Fenster aktualisiert sich, sobald du zustimmst."
+
+msgid "This worker has not written anything yet."
+msgstr "Dieser Worker hat noch nichts geschrieben."
 
 msgid "This workspace"
 msgstr "Dieser Arbeitsbereich"

@@ -10597,6 +10597,9 @@ msgstr "Ocultar terminal"
 msgid "Hide text"
 msgstr "Ocultar texto"
 
+msgid "Hide worker threads"
+msgstr "Ocultar threads dos workers"
+
 msgid "Hide workspace activity"
 msgstr "Ocultar atividade da área de trabalho"
 
@@ -20110,6 +20113,9 @@ msgstr "Mostrar a carga útil que disparou"
 msgid "Show translation"
 msgstr "Mostrar a tradução"
 
+msgid "Show worker threads"
+msgstr "Mostrar threads dos workers"
+
 msgid "Show workspace activity"
 msgstr "Mostrar atividade da área de trabalho"
 
@@ -22803,6 +22809,9 @@ msgstr "Isso remove do stage e reverte todas as alterações no stage. Arquivos 
 
 msgid "This window updates when you approve."
 msgstr "Esta janela é atualizada quando você aprovar."
+
+msgid "This worker has not written anything yet."
+msgstr "Este worker ainda não escreveu nada."
 
 msgid "This workspace"
 msgstr "Esta área de trabalho"

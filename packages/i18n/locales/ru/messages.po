@@ -10597,6 +10597,9 @@ msgstr "Скрыть терминал"
 msgid "Hide text"
 msgstr "Скрыть текст"
 
+msgid "Hide worker threads"
+msgstr "Скрыть ветки воркеров"
+
 msgid "Hide workspace activity"
 msgstr "Скрыть активность рабочего пространства"
 
@@ -20110,6 +20113,9 @@ msgstr "Показать полезную нагрузку триггера"
 msgid "Show translation"
 msgstr "Показать перевод"
 
+msgid "Show worker threads"
+msgstr "Показать ветки воркеров"
+
 msgid "Show workspace activity"
 msgstr "Показать активность рабочего пространства"
 
@@ -22803,6 +22809,9 @@ msgstr "Это снимет индексацию и откатит все про
 
 msgid "This window updates when you approve."
 msgstr "Это окно обновится, когда вы подтвердите."
+
+msgid "This worker has not written anything yet."
+msgstr "Этот воркер пока ничего не написал."
 
 msgid "This workspace"
 msgstr "Эта рабочая область"

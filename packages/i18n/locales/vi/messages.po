@@ -10597,6 +10597,9 @@ msgstr "Ẩn terminal"
 msgid "Hide text"
 msgstr "Ẩn văn bản"
 
+msgid "Hide worker threads"
+msgstr "Ẩn luồng của worker"
+
 msgid "Hide workspace activity"
 msgstr "Ẩn hoạt động của workspace"
 
@@ -20110,6 +20113,9 @@ msgstr "Hiển thị payload kích hoạt"
 msgid "Show translation"
 msgstr "Xem bản dịch"
 
+msgid "Show worker threads"
+msgstr "Hiện luồng của worker"
+
 msgid "Show workspace activity"
 msgstr "Hiện hoạt động của workspace"
 
@@ -22803,6 +22809,9 @@ msgstr "Thao tác này sẽ bỏ stage và hoàn nguyên toàn bộ thay đổi 
 
 msgid "This window updates when you approve."
 msgstr "Cửa sổ này sẽ cập nhật khi bạn phê duyệt."
+
+msgid "This worker has not written anything yet."
+msgstr "Worker này chưa viết gì."
 
 msgid "This workspace"
 msgstr "Workspace này"

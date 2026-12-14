@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
@@ -11,14 +11,29 @@ import { BotChat } from "./components/BotChat";
 import { BotHeader } from "./components/BotHeader";
 import { type BotPanelTab, BotSidePanel } from "./components/BotSidePanel";
 import { NextMoveStrip } from "./components/NextMoveStrip";
+import { WorkersInline } from "./components/WorkersInline";
 import { botAvatarState } from "./utils/botAvatarState";
 
 const REFRESH_MS = 5_000;
 
-export function BotView({ botId }: { botId: string }) {
+export function BotView({
+	botId,
+	requestedWorkerId,
+}: {
+	botId: string;
+	requestedWorkerId: string | null;
+}) {
 	const { t } = useLingui();
 	const organizationId = useActiveOrganizationId();
 	const [panelTab, setPanelTab] = useState<BotPanelTab>("ledger");
+	const [openWorkerId, setOpenWorkerId] = useState(requestedWorkerId);
+	useEffect(() => {
+		if (!requestedWorkerId) return;
+		setOpenWorkerId(requestedWorkerId);
+		setPanelTab("ledger");
+	}, [requestedWorkerId]);
+	const toggleWorker = (sessionId: string) =>
+		setOpenWorkerId((current) => (current === sessionId ? null : sessionId));
 	const activeAreaRef = useRef<PaneArea>("center");
 	const { preferences, setRightSidebarWidth } = useUserPreferences();
 	const bot = cloudTrpc.agent.get.useQuery(
@@ -67,6 +82,8 @@ export function BotView({ botId }: { botId: string }) {
 					workers={workers}
 					activeTab={panelTab}
 					onTabChange={setPanelTab}
+					openWorkerId={openWorkerId}
+					onToggleWorker={toggleWorker}
 				/>
 			}
 		>
@@ -82,6 +99,14 @@ export function BotView({ botId }: { botId: string }) {
 					move={bot.data.nextMove}
 					reason={bot.data.nextMoveReason}
 					at={bot.data.nextMoveAt}
+				/>
+				<WorkersInline
+					bot={bot.data}
+					workers={workers}
+					onOpenWorker={(sessionId) => {
+						setOpenWorkerId(sessionId);
+						setPanelTab("ledger");
+					}}
 				/>
 				<BotChat bot={bot.data} />
 			</div>

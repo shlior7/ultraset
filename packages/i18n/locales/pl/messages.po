@@ -10597,6 +10597,9 @@ msgstr "Ukryj terminal"
 msgid "Hide text"
 msgstr "Ukryj tekst"
 
+msgid "Hide worker threads"
+msgstr "Ukryj wątki workerów"
+
 msgid "Hide workspace activity"
 msgstr "Ukryj aktywność obszaru roboczego"
 
@@ -20110,6 +20113,9 @@ msgstr "Pokaż ładunek wyzwalający"
 msgid "Show translation"
 msgstr "Pokaż tłumaczenie"
 
+msgid "Show worker threads"
+msgstr "Pokaż wątki workerów"
+
 msgid "Show workspace activity"
 msgstr "Pokaż aktywność obszaru roboczego"
 
@@ -22803,6 +22809,9 @@ msgstr "Usunie to z indeksu i cofnie wszystkie zaindeksowane zmiany. Zaindeksowa
 
 msgid "This window updates when you approve."
 msgstr "To okno zaktualizuje się, gdy zatwierdzisz."
+
+msgid "This worker has not written anything yet."
+msgstr "Ten worker jeszcze nic nie napisał."
 
 msgid "This workspace"
 msgstr "Ten obszar roboczy"

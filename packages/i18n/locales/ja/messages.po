@@ -10597,6 +10597,9 @@ msgstr "ターミナルを隠す"
 msgid "Hide text"
 msgstr "テキストを隠す"
 
+msgid "Hide worker threads"
+msgstr "ワーカーのスレッドを隠す"
+
 msgid "Hide workspace activity"
 msgstr "ワークスペースのアクティビティを隠す"
 
@@ -20110,6 +20113,9 @@ msgstr "トリガーのペイロードを表示"
 msgid "Show translation"
 msgstr "翻訳を表示"
 
+msgid "Show worker threads"
+msgstr "ワーカーのスレッドを表示"
+
 msgid "Show workspace activity"
 msgstr "ワークスペースのアクティビティを表示"
 
@@ -22803,6 +22809,9 @@ msgstr "ステージ済みの変更をすべてステージ解除して元に戻
 
 msgid "This window updates when you approve."
 msgstr "承認すると、このウィンドウが更新されます。"
+
+msgid "This worker has not written anything yet."
+msgstr "このワーカーはまだ何も書いていません。"
 
 msgid "This workspace"
 msgstr "このワークスペース"

@@ -15,9 +15,13 @@ export function BotSidePanel({
 	workers,
 	activeTab,
 	onTabChange,
+	openWorkerId,
+	onToggleWorker,
 }: {
 	bot: Bot;
 	workers: BotSession[];
+	openWorkerId: string | null;
+	onToggleWorker: (sessionId: string) => void;
 	activeTab: BotPanelTab;
 	onTabChange: (tab: BotPanelTab) => void;
 }) {
@@ -30,7 +34,12 @@ export function BotSidePanel({
 			badge: workers.length,
 			content: (
 				<div className="min-h-0 flex-1 overflow-y-auto py-1">
-					<WorkerList bot={bot} workers={workers} />
+					<WorkerList
+						bot={bot}
+						workers={workers}
+						openId={openWorkerId}
+						onToggle={onToggleWorker}
+					/>
 				</div>
 			),
 		},

@@ -10591,6 +10591,9 @@ msgstr "Приховати термінал"
 msgid "Hide text"
 msgstr "Приховати текст"
 
+msgid "Hide worker threads"
+msgstr "Сховати гілки воркерів"
+
 msgid "Hide workspace activity"
 msgstr "Приховати активність робочого простору"
 
@@ -20104,6 +20107,9 @@ msgstr "Показати payload тригера"
 msgid "Show translation"
 msgstr "Показати переклад"
 
+msgid "Show worker threads"
+msgstr "Показати гілки воркерів"
+
 msgid "Show workspace activity"
 msgstr "Показати активність робочого простору"
 
@@ -22797,6 +22803,9 @@ msgstr "Це зніме з індексу та відкотить усі про�
 
 msgid "This window updates when you approve."
 msgstr "Це вікно оновиться, коли ви підтвердите."
+
+msgid "This worker has not written anything yet."
+msgstr "Цей воркер ще нічого не написав."
 
 msgid "This workspace"
 msgstr "Цей робочий простір"

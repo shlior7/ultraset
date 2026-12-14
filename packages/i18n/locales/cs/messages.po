@@ -10597,6 +10597,9 @@ msgstr "Skrýt terminál"
 msgid "Hide text"
 msgstr "Skrýt text"
 
+msgid "Hide worker threads"
+msgstr "Skrýt vlákna pracovníků"
+
 msgid "Hide workspace activity"
 msgstr "Skrýt aktivitu pracovního prostoru"
 
@@ -20110,6 +20113,9 @@ msgstr "Zobrazit spouštěcí data"
 msgid "Show translation"
 msgstr "Zobrazit překlad"
 
+msgid "Show worker threads"
+msgstr "Zobrazit vlákna pracovníků"
+
 msgid "Show workspace activity"
 msgstr "Zobrazit aktivitu pracovního prostoru"
 
@@ -22803,6 +22809,9 @@ msgstr "Tímto zrušíte přípravu a vrátíte všechny připravené změny. P�
 
 msgid "This window updates when you approve."
 msgstr "Toto okno se aktualizuje, jakmile schválíte."
+
+msgid "This worker has not written anything yet."
+msgstr "Tento pracovník zatím nic nenapsal."
 
 msgid "This workspace"
 msgstr "Tento pracovní prostor"

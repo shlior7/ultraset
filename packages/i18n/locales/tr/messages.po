@@ -10597,6 +10597,9 @@ msgstr "Terminali gizle"
 msgid "Hide text"
 msgstr "Metni gizle"
 
+msgid "Hide worker threads"
+msgstr "Worker dizilerini gizle"
+
 msgid "Hide workspace activity"
 msgstr "Çalışma alanı etkinliğini gizle"
 
@@ -20110,6 +20113,9 @@ msgstr "Tetikleyen yükü göster"
 msgid "Show translation"
 msgstr "Çeviriyi göster"
 
+msgid "Show worker threads"
+msgstr "Worker dizilerini göster"
+
 msgid "Show workspace activity"
 msgstr "Çalışma alanı etkinliğini göster"
 
@@ -22803,6 +22809,9 @@ msgstr "Bu işlem, hazırlanmış tüm değişiklikleri hazırlıktan çıkarır
 
 msgid "This window updates when you approve."
 msgstr "Onayladığınızda bu pencere güncellenir."
+
+msgid "This worker has not written anything yet."
+msgstr "Bu worker henüz bir şey yazmadı."
 
 msgid "This workspace"
 msgstr "Bu çalışma alanı"

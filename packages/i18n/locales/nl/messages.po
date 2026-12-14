@@ -10597,6 +10597,9 @@ msgstr "Terminal verbergen"
 msgid "Hide text"
 msgstr "Tekst verbergen"
 
+msgid "Hide worker threads"
+msgstr "Worker-threads verbergen"
+
 msgid "Hide workspace activity"
 msgstr "Werkruimteactiviteit verbergen"
 
@@ -20110,6 +20113,9 @@ msgstr "Activerende payload tonen"
 msgid "Show translation"
 msgstr "Vertaling tonen"
 
+msgid "Show worker threads"
+msgstr "Worker-threads tonen"
+
 msgid "Show workspace activity"
 msgstr "Werkruimteactiviteit tonen"
 
@@ -22803,6 +22809,9 @@ msgstr "Hiermee worden alle gestagede wijzigingen ge-unstaged en teruggedraaid. 
 
 msgid "This window updates when you approve."
 msgstr "Dit venster wordt bijgewerkt zodra je goedkeurt."
+
+msgid "This worker has not written anything yet."
+msgstr "Deze worker heeft nog niets geschreven."
 
 msgid "This workspace"
 msgstr "Deze werkruimte"

@@ -10597,6 +10597,9 @@ msgstr "Hide terminal"
 msgid "Hide text"
 msgstr "Hide text"
 
+msgid "Hide worker threads"
+msgstr "Hide worker threads"
+
 msgid "Hide workspace activity"
 msgstr "Hide workspace activity"
 
@@ -20110,6 +20113,9 @@ msgstr "Show the triggering payload"
 msgid "Show translation"
 msgstr "Show translation"
 
+msgid "Show worker threads"
+msgstr "Show worker threads"
+
 msgid "Show workspace activity"
 msgstr "Show workspace activity"
 
@@ -22803,6 +22809,9 @@ msgstr "This will unstage and revert all staged changes. Staged new files will b
 
 msgid "This window updates when you approve."
 msgstr "This window updates when you approve."
+
+msgid "This worker has not written anything yet."
+msgstr "This worker has not written anything yet."
 
 msgid "This workspace"
 msgstr "This workspace"
