@@ -1,35 +1,58 @@
 import { useLingui } from "@lingui/react/macro";
-import { headerTabClassName } from "@superset/ui/lib/header-controls";
-import type { BotSession } from "../../types";
+import { LuListChecks, LuSettings2 } from "react-icons/lu";
+import {
+	SidebarHeader,
+	type SidebarTabDefinition,
+} from "renderer/routes/_authenticated/_dashboard/components/SidebarHeader";
+import type { Bot, BotSession } from "../../types";
+import { BotSettingsPanel } from "../BotSettingsPanel";
 import { WorkerList } from "../WorkerList";
 
-/** The bot's right panel. Ledger is its only tab for now; lessons, mail and memory join it later. */
-export function BotSidePanel({ workers }: { workers: BotSession[] }) {
+export type BotPanelTab = "ledger" | "settings";
+
+export function BotSidePanel({
+	bot,
+	workers,
+	activeTab,
+	onTabChange,
+}: {
+	bot: Bot;
+	workers: BotSession[];
+	activeTab: BotPanelTab;
+	onTabChange: (tab: BotPanelTab) => void;
+}) {
 	const { t } = useLingui();
+	const tabs: SidebarTabDefinition[] = [
+		{
+			id: "ledger",
+			label: t({ message: "Ledger" }),
+			icon: LuListChecks,
+			badge: workers.length,
+			content: (
+				<div className="min-h-0 flex-1 overflow-y-auto py-1">
+					<WorkerList workers={workers} />
+				</div>
+			),
+		},
+		{
+			id: "settings",
+			label: t({ message: "Settings" }),
+			icon: LuSettings2,
+			content: <BotSettingsPanel bot={bot} />,
+		},
+	];
+	const active = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
 	return (
-		<aside
-			aria-label={t({ message: "Bot details" })}
-			className="flex w-80 shrink-0 flex-col border-l border-border/60"
-		>
-			<div
-				role="tablist"
-				className="flex h-10 shrink-0 items-center gap-1 px-1.5"
-			>
-				<button
-					type="button"
-					role="tab"
-					aria-selected
-					className={`${headerTabClassName(true)} gap-1.5 px-2.5`}
-				>
-					{t({ message: "Ledger" })}
-					<span className="tabular-nums text-muted-foreground">
-						{workers.length}
-					</span>
-				</button>
+		<div className="isolate flex h-full w-full min-h-0 flex-col overflow-hidden bg-background">
+			<SidebarHeader
+				tabs={tabs}
+				activeTab={active.id}
+				onTabChange={(id) => onTabChange(id as BotPanelTab)}
+				compact={false}
+			/>
+			<div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+				{active.content}
 			</div>
-			<div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto">
-				<WorkerList workers={workers} />
-			</div>
-		</aside>
+		</div>
 	);
 }

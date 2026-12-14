@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# терминал остановлен, и его не удалось запустить снова.} few {# терминала остановлены, и их не удалось запустить снова.} many {# терминалов остановлены, и их не удалось запустить снова.} other {# терминала остановлены, и их не удалось запустить снова.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, one {# воркер} few {# воркера} many {# воркеров} other {# воркера}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# рабочая область} few {# рабочие области} many {# рабочих областей} other {# рабочей области}}"
@@ -3928,9 +3928,6 @@ msgstr "Правила босса + {length} символов"
 
 msgid "Boss rules only"
 msgstr "Только правила босса"
-
-msgid "Bot details"
-msgstr "Сведения о боте"
 
 msgid "Bot memory"
 msgstr "Память бота"

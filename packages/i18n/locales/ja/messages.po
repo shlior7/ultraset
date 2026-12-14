@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {#件のターミナルが停止し、再起動できませんでした。} other {#件のターミナルが停止し、再起動できませんでした。}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, other {ワーカー #}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#件のワークスペース} other {#件のワークスペース}}"
@@ -3928,9 +3928,6 @@ msgstr "ボスのルール + {length} 文字"
 
 msgid "Boss rules only"
 msgstr "ボスのルールのみ"
-
-msgid "Bot details"
-msgstr "ボットの詳細"
 
 msgid "Bot memory"
 msgstr "ボットのメモリ"

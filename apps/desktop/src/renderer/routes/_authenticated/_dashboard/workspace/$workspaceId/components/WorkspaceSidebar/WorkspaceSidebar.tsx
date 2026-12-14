@@ -4,6 +4,7 @@ import { useLiveQuery } from "@tanstack/react-db";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { LuFile } from "react-icons/lu";
 import type { OpenPullRequestPane } from "renderer/lib/github/openPullRequestLink";
+import { SidebarHeader } from "renderer/routes/_authenticated/_dashboard/components/SidebarHeader";
 import { useWorkspaceGitStatus } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/providers/WorkspaceGitStatusProvider";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import {
@@ -19,7 +20,6 @@ import {
 } from "../../utils/setWorkspaceSidebarTab";
 import { FilesTab } from "./components/FilesTab";
 import { PRActionHeader } from "./components/PRActionHeader";
-import { SidebarHeader } from "./components/SidebarHeader";
 import { type SelectedDiffTarget, useChangesTab } from "./hooks/useChangesTab";
 import { useReviewTab } from "./hooks/useReviewTab";
 import type { SidebarTabDefinition } from "./types";

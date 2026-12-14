@@ -1,1 +1,1 @@
-export { BotSidePanel } from "./BotSidePanel";
+export { type BotPanelTab, BotSidePanel } from "./BotSidePanel";

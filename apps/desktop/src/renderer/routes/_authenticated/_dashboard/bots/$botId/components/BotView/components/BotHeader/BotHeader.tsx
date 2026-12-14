@@ -1,23 +1,20 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { Plural, useLingui } from "@lingui/react/macro";
 import { SUPERSET_CHAT_MODELS } from "@superset/shared/agent-models";
+import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
-import {
-	HoverCard,
-	HoverCardContent,
-	HoverCardTrigger,
-} from "@superset/ui/hover-card";
-import { LuSettings2 } from "react-icons/lu";
+import { LuCloud, LuLaptop, LuSettings2 } from "react-icons/lu";
 import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
 import type { Bot, BotSession } from "../../types";
-import { WorkerList } from "../WorkerList";
 
 export function BotHeader({
 	bot,
 	workers,
+	onOpenLedger,
 	onOpenSettings,
 }: {
 	bot: Bot;
 	workers: BotSession[];
+	onOpenLedger: () => void;
 	onOpenSettings: () => void;
 }) {
 	const { t } = useLingui();
@@ -26,32 +23,30 @@ export function BotHeader({
 		t({ message: "Default model" });
 	const count = workers.length;
 	return (
-		<header className="flex h-11 shrink-0 items-center gap-2.5 px-4">
-			<BotAvatar name={bot.name} color={bot.chatColor} size="md" />
+		<header className="flex h-10 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
+			<BotAvatar name={bot.name} color={bot.chatColor} size="sm" />
 			<h1 className="truncate text-sm font-medium">{bot.name}</h1>
 			{bot.title && (
 				<span className="truncate text-sm text-muted-foreground">
 					{bot.title}
 				</span>
 			)}
-			<span className="ml-auto flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
-				<HoverCard openDelay={150}>
-					<HoverCardTrigger asChild>
-						<button
-							type="button"
-							className="rounded px-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						>
-							<Plural value={count} one="# worker" other="# workers" />
-						</button>
-					</HoverCardTrigger>
-					<HoverCardContent align="end" className="w-80 p-0 py-1">
-						<WorkerList workers={workers} />
-					</HoverCardContent>
-				</HoverCard>
-				<span>
-					{bot.localHostId ? <Trans>This machine</Trans> : <Trans>Cloud</Trans>}
-				</span>
-				<span>{modelLabel}</span>
+			<div className="ml-auto flex shrink-0 items-center gap-1.5">
+				<Button
+					variant="ghost"
+					size="sm"
+					className="h-7 px-2 text-xs font-normal text-muted-foreground"
+					onClick={onOpenLedger}
+				>
+					<Plural value={count} one="# worker" other="# workers" />
+				</Button>
+				<span className="text-xs text-muted-foreground">{modelLabel}</span>
+				<Badge variant="secondary">
+					{bot.localHostId ? <LuLaptop /> : <LuCloud />}
+					{bot.localHostId
+						? t({ message: "This machine" })
+						: t({ message: "Cloud" })}
+				</Badge>
 				<Button
 					variant="ghost"
 					size="icon"
@@ -61,7 +56,7 @@ export function BotHeader({
 				>
 					<LuSettings2 className="size-4" />
 				</Button>
-			</span>
+			</div>
 		</header>
 	);
 }

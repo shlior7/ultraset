@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {터미널 #개가 중지되었고 다시 시작할 수 없었습니다.} other {터미널 #개가 중지되었고 다시 시작할 수 없었습니다.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, other {워커 #명}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
@@ -3928,9 +3928,6 @@ msgstr "보스 규칙 + {length}자"
 
 msgid "Boss rules only"
 msgstr "보스 규칙만"
-
-msgid "Bot details"
-msgstr "봇 세부 정보"
 
 msgid "Bot memory"
 msgstr "봇 메모리"

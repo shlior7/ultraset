@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal is gestopt en kon niet opnieuw starten.} other {# terminals zijn gestopt en konden niet opnieuw starten.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, one {# worker} other {# workers}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# werkruimte} other {# werkruimtes}}"
@@ -3928,9 +3928,6 @@ msgstr "Baasregels + {length} tekens"
 
 msgid "Boss rules only"
 msgstr "Alleen baasregels"
-
-msgid "Bot details"
-msgstr "Botdetails"
 
 msgid "Bot memory"
 msgstr "Botgeheugen"

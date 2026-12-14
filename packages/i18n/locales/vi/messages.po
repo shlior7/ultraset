@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal đã dừng và không thể khởi động lại.} other {# terminal đã dừng và không thể khởi động lại.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, other {# worker}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# workspace} other {# workspace}}"
@@ -3928,9 +3928,6 @@ msgstr "Quy tắc sếp + {length} ký tự"
 
 msgid "Boss rules only"
 msgstr "Chỉ quy tắc sếp"
-
-msgid "Bot details"
-msgstr "Chi tiết bot"
 
 msgid "Bot memory"
 msgstr "Bộ nhớ bot"

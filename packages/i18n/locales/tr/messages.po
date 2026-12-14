@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminal durdu ve yeniden başlatılamadı.} other {# terminal durdu ve yeniden başlatılamadı.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, one {# worker} other {# worker}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# çalışma alanı} other {# çalışma alanı}}"
@@ -3928,9 +3928,6 @@ msgstr "Patron kuralları + {length} karakter"
 
 msgid "Boss rules only"
 msgstr "Yalnızca patron kuralları"
-
-msgid "Bot details"
-msgstr "Bot ayrıntıları"
 
 msgid "Bot memory"
 msgstr "Bot belleği"

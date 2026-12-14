@@ -3929,9 +3929,6 @@ msgstr "Boss rules + {length} characters"
 msgid "Boss rules only"
 msgstr "Boss rules only"
 
-msgid "Bot details"
-msgstr "Bot details"
-
 msgid "Bot memory"
 msgstr "Bot memory"
 

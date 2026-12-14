@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# 个终端已停止，无法重新启动。} other {# 个终端已停止，无法重新启动。}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, other {# 个执行者}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#个工作区} other {#个工作区}}"
@@ -3928,9 +3928,6 @@ msgstr "老板规则 + {length} 个字符"
 
 msgid "Boss rules only"
 msgstr "仅老板规则"
-
-msgid "Bot details"
-msgstr "机器人详情"
 
 msgid "Bot memory"
 msgstr "机器人记忆"

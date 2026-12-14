@@ -918,7 +918,7 @@ msgid "{count, plural, one {# terminal stopped and could not start again.} other
 msgstr "{count, plural, one {# terminál se zastavil a nešel znovu spustit.} few {# terminály se zastavily a nešly znovu spustit.} many {# terminálu se zastavilo a nešlo znovu spustit.} other {# terminálů se zastavilo a nešlo znovu spustit.}}"
 
 msgid "{count, plural, one {# worker} other {# workers}}"
-msgstr "{count, plural, one {# worker} few {# workeři} many {# workeru} other {# workerů}}"
+msgstr ""
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
@@ -3928,9 +3928,6 @@ msgstr "Pravidla šéfa + {length} znaků"
 
 msgid "Boss rules only"
 msgstr "Jen pravidla šéfa"
-
-msgid "Bot details"
-msgstr "Podrobnosti bota"
 
 msgid "Bot memory"
 msgstr "Paměť bota"
