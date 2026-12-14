@@ -70,6 +70,23 @@ function resolveClaudeWithAmbient(
 	});
 }
 
+function resolveClaudeWrapper(env: Record<string, string | undefined>): string {
+	const script = `${buildDefaultAccountResolver(
+		"CLAUDE_CONFIG_DIR",
+		"default-claude-config-dir",
+		"SUPERSET_AMBIENT_CLAUDE_CONFIG_DIR",
+		true,
+	)}printf "%s" "\${CLAUDE_CONFIG_DIR:-<unset>}"`;
+	const cleanEnv: Record<string, string> = { PATH: process.env.PATH ?? "" };
+	for (const [key, value] of Object.entries(env)) {
+		if (value !== undefined) cleanEnv[key] = value;
+	}
+	return execFileSync("bash", ["-c", script], {
+		env: cleanEnv,
+		encoding: "utf-8",
+	});
+}
+
 function makeHome(pointer: string | null): {
 	home: string;
 	profile: string;
@@ -224,5 +241,33 @@ describe("buildDefaultAccountResolver", () => {
 		expect(
 			resolve({ SUPERSET_TERMINAL_ID: "t1", SUPERSET_HOME_DIR: home }),
 		).toBe("<unset>");
+	});
+
+	it("keeps a Claude config dir the user set, even one equal to the injected value", () => {
+		const { home, profile } = makeHome("");
+		const epox = join(home, "claude-epox");
+		mkdirSync(epox);
+		for (const pointer of ["", profile]) {
+			writeFileSync(join(home, "state", "default-claude-config-dir"), pointer);
+			expect(
+				resolveClaudeWrapper({
+					SUPERSET_TERMINAL_ID: "t1",
+					SUPERSET_HOME_DIR: home,
+					CLAUDE_CONFIG_DIR: epox,
+					SUPERSET_DEFAULT_CLAUDE_CONFIG_DIR: epox,
+				}),
+			).toBe(epox);
+		}
+	});
+
+	it("adopts the pointer for plain claude when no Claude config dir is set", () => {
+		const { home, profile } = makeHome("");
+		writeFileSync(join(home, "state", "default-claude-config-dir"), profile);
+		expect(
+			resolveClaudeWrapper({
+				SUPERSET_TERMINAL_ID: "t1",
+				SUPERSET_HOME_DIR: home,
+			}),
+		).toBe(profile);
 	});
 });

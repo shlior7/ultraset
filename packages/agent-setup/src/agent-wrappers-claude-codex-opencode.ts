@@ -334,6 +334,7 @@ export function createClaudeWrapper(): void {
 				"CLAUDE_CONFIG_DIR",
 				"default-claude-config-dir",
 				"SUPERSET_AMBIENT_CLAUDE_CONFIG_DIR",
+				true,
 			)}${buildClaudeRouterBlock(
 				supersetBinPath(),
 				SANDBOX_CREDENTIAL_PLACEHOLDER,
