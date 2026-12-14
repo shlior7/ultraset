@@ -43,3 +43,31 @@ cd packages/db && DATABASE_URL="postgres://ultraset:$PW@127.0.0.1:6543/main" \
 
 `VERCEL_ENV=production` is set on the services so production-only code paths
 behave as on Vercel.
+
+## Deploy on push
+
+`.github/workflows/deploy-gcp.yml` runs `deploy.sh <app> <short sha>` on every
+push to `main`. A change under `apps/api`, `packages`, `deploy/gcp`, `bun.lock`
+or `package.json` deploys api; the same paths with `apps/web` in place of
+`apps/api` deploy web. Each app has one deploy at a time; a new push waits for
+the running one and never cancels it. After the deploy the job checks that
+`https://api.ultraset.epox.ai/api/health` or `https://ultraset.epox.ai` (after
+redirects) returns 200. Run it by hand from the Actions tab (`app`: api, web or
+both).
+
+The job signs in to Google Cloud with Workload Identity Federation, with no
+JSON key. `deploy/gcp/github-oidc.sh` sets it up and can run again:
+
+- Pool `github`, OIDC provider `github-actions`, condition
+  `assertion.repository == 'shlior7/ultraset' && assertion.ref == 'refs/heads/main'`.
+  A run on any other branch fails at sign-in.
+- Service account `ultraset-deploy`, which only that provider can impersonate.
+  Its roles: `artifactregistry.reader`, `cloudbuild.builds.editor`,
+  `logging.viewer` (streams the build log), `serviceusage.serviceUsageConsumer`,
+  `secretmanager.viewer`, `run.developer` on the project;
+  `storage.objectAdmin` on bucket `epox-ultraset_cloudbuild` (build source
+  upload); `iam.serviceAccountUser` on `ultraset-build` and `ultraset-run`.
+
+It cannot create secrets, so a secret that `deploy.sh` adds to `SECRETS` must
+exist before the push: create it by hand first. Database migrations are not
+part of the deploy.
