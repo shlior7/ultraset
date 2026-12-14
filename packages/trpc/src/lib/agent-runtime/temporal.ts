@@ -1,4 +1,4 @@
-import { Client, Connection } from "@temporalio/client";
+import type { Client } from "@temporalio/client";
 import { TRPCError } from "@trpc/server";
 import { env } from "../../env";
 
@@ -14,14 +14,14 @@ export function agentTemporal(): Promise<Client> {
 	}
 	const address = env.TEMPORAL_ADDRESS;
 	const apiKey = env.TEMPORAL_API_KEY;
-	client ??= Connection.connect({
-		address,
-		...(apiKey ? { tls: true, apiKey } : {}),
-	})
-		.then(
-			(connection) =>
-				new Client({ connection, namespace: env.TEMPORAL_NAMESPACE }),
-		)
+	client ??= import("@temporalio/client")
+		.then(async ({ Client, Connection }) => {
+			const connection = await Connection.connect({
+				address,
+				...(apiKey ? { tls: true, apiKey } : {}),
+			});
+			return new Client({ connection, namespace: env.TEMPORAL_NAMESPACE });
+		})
 		.catch((error) => {
 			client = null;
 			throw error;

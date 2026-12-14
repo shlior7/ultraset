@@ -12,4 +12,5 @@ export const posthog = new PostHog(env.NEXT_PUBLIC_POSTHOG_KEY, {
 	flushAt: 1,
 	flushInterval: 0,
 	requestTimeout: 3000,
+	disabled: env.NEXT_PUBLIC_POSTHOG_KEY.includes("disabled"),
 });

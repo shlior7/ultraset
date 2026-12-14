@@ -4,7 +4,11 @@ import os from "node:os";
 import path from "node:path";
 import { getSearchIndex } from "./search";
 import type { FsWatchEvent } from "./types";
-import { FsWatcherManager, type FsWatcherManagerOptions } from "./watch";
+import {
+	FsWatcherManager,
+	type FsWatcherManagerOptions,
+	type OverflowTimers,
+} from "./watch";
 
 /**
  * FSEvents overflow → coalesced, backed-off rescan. Overflow errors are
@@ -49,8 +53,55 @@ async function createTempRoot(): Promise<string> {
 	return rootPath;
 }
 
-function createManager(options?: FsWatcherManagerOptions): FsWatcherManager {
-	const manager = new FsWatcherManager(options);
+function createClock() {
+	let now = 1_000_000;
+	let nextId = 0;
+	const pending = new Map<number, { at: number; callback: () => void }>();
+	const timers: OverflowTimers = {
+		setTimeout: (callback, delayMs) => {
+			nextId += 1;
+			pending.set(nextId, { at: now + delayMs, callback });
+			return nextId;
+		},
+		clearTimeout: (handle) => {
+			pending.delete(handle as number);
+		},
+	};
+	return {
+		now: () => now,
+		timers,
+		pending: () => pending.size,
+		/** Moves time forward, running each due timer at its own time. */
+		advance(ms: number) {
+			const end = now + ms;
+			for (;;) {
+				let due: [number, { at: number; callback: () => void }] | undefined;
+				for (const entry of pending) {
+					if (entry[1].at <= end && (!due || entry[1].at < due[1].at)) {
+						due = entry;
+					}
+				}
+				if (!due) break;
+				pending.delete(due[0]);
+				now = due[1].at;
+				due[1].callback();
+			}
+			now = end;
+		},
+	};
+}
+
+type Clock = ReturnType<typeof createClock>;
+
+function createManager(
+	clock: Clock,
+	options: FsWatcherManagerOptions,
+): FsWatcherManager {
+	const manager = new FsWatcherManager({
+		...options,
+		now: clock.now,
+		overflowTimers: clock.timers,
+	});
 	managers.push(manager);
 	return manager;
 }
@@ -58,28 +109,29 @@ function createManager(options?: FsWatcherManagerOptions): FsWatcherManager {
 async function subscribeWithEvents(
 	manager: FsWatcherManager,
 	rootPath: string,
+	clock: Clock,
 ): Promise<{
 	events: FsWatchEvent[];
-	overflowTimes: number[];
+	rescanTimes: number[];
 	state: WatcherStateView;
 }> {
 	const events: FsWatchEvent[] = [];
-	const overflowTimes: number[] = [];
+	const rescanTimes: number[] = [];
 	await manager.subscribe({ absolutePath: rootPath }, (batch) => {
 		events.push(...batch.events);
 		for (const event of batch.events) {
-			if (event.kind === "overflow") overflowTimes.push(Date.now());
+			if (event.kind === "overflow") rescanTimes.push(clock.now());
 		}
 	});
 	expect(events).toEqual([
 		{ kind: "overflow", absolutePath: rootPath, isDirectory: true },
 	]);
 	events.length = 0;
-	overflowTimes.length = 0;
+	rescanTimes.length = 0;
 	const internal = manager as unknown as FsWatcherManagerInternal;
 	const state = internal.watchers.get(rootPath);
 	if (!state) throw new Error("watcher state missing");
-	return { events, overflowTimes, state };
+	return { events, rescanTimes, state };
 }
 
 function injectOverflow(manager: FsWatcherManager, state: WatcherStateView) {
@@ -89,46 +141,35 @@ function injectOverflow(manager: FsWatcherManager, state: WatcherStateView) {
 	);
 }
 
-async function waitUntil(
-	predicate: () => boolean,
-	label: string,
-	timeoutMs = 5_000,
-): Promise<void> {
-	const deadline = Date.now() + timeoutMs;
-	while (!predicate()) {
-		if (Date.now() > deadline) throw new Error(`Timed out waiting: ${label}`);
-		await new Promise((resolve) => setTimeout(resolve, 10));
-	}
-}
-
 const overflowEvents = (events: FsWatchEvent[]) =>
 	events.filter((event) => event.kind === "overflow");
 
 describe("FSEvents overflow rescan backoff", () => {
 	it("coalesces an overflow burst into one trailing rescan event", async () => {
 		const rootPath = await createTempRoot();
-		const manager = createManager({
+		const clock = createClock();
+		const manager = createManager(clock, {
 			overflowRescanInitialMs: 100,
 			overflowRescanMaxMs: 400,
 			overflowBackoffResetMs: 10_000,
 		});
-		const { events, state } = await subscribeWithEvents(manager, rootPath);
+		const { events, rescanTimes, state } = await subscribeWithEvents(
+			manager,
+			rootPath,
+			clock,
+		);
+		const start = clock.now();
 
 		for (let i = 0; i < 25; i++) {
 			injectOverflow(manager, state);
 		}
 		expect(state.overflowsCoalesced).toBe(25);
-		expect(overflowEvents(events)).toHaveLength(0); // still suppressed
+		clock.advance(99);
+		expect(overflowEvents(events)).toHaveLength(0);
 
-		await waitUntil(
-			() => overflowEvents(events).length > 0,
-			"trailing rescan event",
-		);
-		// Give a spare window to prove no extra rescans fire for the same burst.
-		await new Promise((resolve) => setTimeout(resolve, 250));
-		const rescans = overflowEvents(events);
-		expect(rescans).toHaveLength(1);
-		expect(rescans[0]).toEqual({
+		clock.advance(1_000);
+		expect(rescanTimes).toEqual([start + 100]);
+		expect(overflowEvents(events)[0]).toEqual({
 			kind: "overflow",
 			absolutePath: rootPath,
 			isDirectory: true,
@@ -137,70 +178,84 @@ describe("FSEvents overflow rescan backoff", () => {
 
 	it("backs off exponentially to the cap while overflows keep arriving, and resets after quiet", async () => {
 		const rootPath = await createTempRoot();
-		const manager = createManager({
+		const clock = createClock();
+		const manager = createManager(clock, {
 			overflowRescanInitialMs: 50,
 			overflowRescanMaxMs: 200,
 			overflowBackoffResetMs: 300,
 		});
-		const { events, state } = await subscribeWithEvents(manager, rootPath);
+		const { rescanTimes, state } = await subscribeWithEvents(
+			manager,
+			rootPath,
+			clock,
+		);
 
 		injectOverflow(manager, state);
-		expect(state.overflowRescanDelayMs).toBe(50); // window stable while armed
-		await waitUntil(() => overflowEvents(events).length === 1, "rescan 1");
-		expect(state.overflowRescanDelayMs).toBe(100); // doubled at fire
+		expect(state.overflowRescanDelayMs).toBe(50);
+		clock.advance(50);
+		expect(rescanTimes).toHaveLength(1);
+		expect(state.overflowRescanDelayMs).toBe(100);
 
 		injectOverflow(manager, state);
-		await waitUntil(() => overflowEvents(events).length === 2, "rescan 2");
-		expect(state.overflowRescanDelayMs).toBe(200); // doubled again
+		clock.advance(100);
+		expect(rescanTimes).toHaveLength(2);
+		expect(state.overflowRescanDelayMs).toBe(200);
 
 		injectOverflow(manager, state);
-		await waitUntil(() => overflowEvents(events).length === 3, "rescan 3");
-		expect(state.overflowRescanDelayMs).toBe(200); // capped
+		clock.advance(200);
+		expect(rescanTimes).toHaveLength(3);
+		expect(state.overflowRescanDelayMs).toBe(200);
 
-		// Quiet longer than the reset window → next overflow starts over.
-		await new Promise((resolve) => setTimeout(resolve, 350));
+		// Quiet longer than the reset window: the next overflow starts over.
+		clock.advance(350);
 		injectOverflow(manager, state);
-		expect(state.overflowRescanDelayMs).toBe(50); // reset to initial
-		await waitUntil(() => overflowEvents(events).length === 4, "rescan 4");
+		expect(state.overflowRescanDelayMs).toBe(50);
+		clock.advance(50);
+		expect(rescanTimes).toHaveLength(4);
 	});
 
 	it("a change during the suppressed window is reflected after settle", async () => {
 		const rootPath = await createTempRoot();
-		const manager = createManager({
+		const clock = createClock();
+		const manager = createManager(clock, {
 			debounceMs: 25,
 			overflowRescanInitialMs: 150,
 			overflowRescanMaxMs: 400,
 			overflowBackoffResetMs: 10_000,
 		});
-		const { events, state } = await subscribeWithEvents(manager, rootPath);
+		const { events, state } = await subscribeWithEvents(
+			manager,
+			rootPath,
+			clock,
+		);
 
 		injectOverflow(manager, state);
-		// A write whose native event was (hypothetically) dropped: the trailing
-		// rescan's broad signal must still arrive so consumers refetch.
+		// A write whose native event was dropped: the trailing rescan's broad
+		// signal must still arrive so consumers refetch.
 		await fs.writeFile(path.join(rootPath, "during-suppression.ts"), "x");
 		injectOverflow(manager, state);
 
-		await waitUntil(
-			() => overflowEvents(events).length === 1,
-			"trailing rescan after settle",
-		);
+		clock.advance(150);
+		expect(overflowEvents(events)).toHaveLength(1);
 	});
 
 	it("rearms the trailing window when a second overflow lands near expiry", async () => {
 		const rootPath = await createTempRoot();
-		const manager = createManager({
+		const clock = createClock();
+		const manager = createManager(clock, {
 			debounceMs: 25,
 			overflowRescanInitialMs: 300,
 			overflowRescanMaxMs: 2_000,
 			overflowBackoffResetMs: 10_000,
 		});
-		const { overflowTimes: rescanTimes, state } = await subscribeWithEvents(
+		const { rescanTimes, state } = await subscribeWithEvents(
 			manager,
 			rootPath,
+			clock,
 		);
 
 		// Prime the index cache first so the final lookup can't pass by simply
-		// building fresh — it must reflect invalidation/patching after the burst.
+		// building fresh: it must reflect the invalidation after the burst.
 		const primed = await getSearchIndex({ rootPath, includeHidden: false });
 		expect(
 			primed.some((entry) =>
@@ -209,17 +264,17 @@ describe("FSEvents overflow rescan backoff", () => {
 		).toBe(false);
 
 		injectOverflow(manager, state);
-		await new Promise((resolve) => setTimeout(resolve, 200));
-		// A change landing between the two overflows must survive the burst.
+		clock.advance(200);
 		await fs.writeFile(path.join(rootPath, "between-overflows.ts"), "x");
 		injectOverflow(manager, state);
-		const secondOverflowAt = Date.now();
+		const secondOverflowAt = clock.now();
 
-		await waitUntil(() => rescanTimes.length > 0, "trailing rescan");
-		// Must trail the SECOND overflow by a full window, not fire on the
-		// first overflow's timer (~100ms after the second).
-		const firstRescanAt = rescanTimes[0] ?? 0;
-		expect(firstRescanAt - secondOverflowAt).toBeGreaterThanOrEqual(290);
+		// The first overflow's timer fires 100 ms after the second and must
+		// push itself out to a full window after the second.
+		clock.advance(299);
+		expect(rescanTimes).toEqual([]);
+		clock.advance(1);
+		expect(rescanTimes).toEqual([secondOverflowAt + 300]);
 
 		const index = await getSearchIndex({ rootPath, includeHidden: false });
 		expect(
@@ -231,47 +286,39 @@ describe("FSEvents overflow rescan backoff", () => {
 
 	it("sustained overflow cannot postpone rescans past the cap", async () => {
 		const rootPath = await createTempRoot();
-		const manager = createManager({
+		const clock = createClock();
+		const manager = createManager(clock, {
 			overflowRescanInitialMs: 100,
 			overflowRescanMaxMs: 300,
 			overflowBackoffResetMs: 10_000,
 		});
-		const { overflowTimes: rescanTimes, state } = await subscribeWithEvents(
+		const { rescanTimes, state } = await subscribeWithEvents(
 			manager,
 			rootPath,
+			clock,
 		);
 
-		// Overflows every 50ms for ~1s: each rearm (window >= 100ms) would push
-		// the rescan out forever without the batch deadline clamp.
-		let lastInjectAt = 0;
+		// Overflows every 50 ms for 1 s: each rearm (window >= 100 ms) would
+		// push the rescan out forever without the batch deadline.
 		for (let i = 0; i < 20; i++) {
 			injectOverflow(manager, state);
-			lastInjectAt = Date.now();
-			await new Promise((resolve) => setTimeout(resolve, 50));
+			clock.advance(50);
 		}
-		const stormEndAt = Date.now();
-		const duringStorm = rescanTimes.filter((t) => t <= stormEndAt);
-		expect(duringStorm.length).toBeGreaterThanOrEqual(2);
+		const lastInjectAt = clock.now() - 50;
+		expect(rescanTimes.length).toBeGreaterThanOrEqual(2);
 
-		// And the storm still ends with a true trailing rescan: wait for rescans
-		// to stop, then assert the final one trails the last overflow by a full
-		// window (>= initial 100ms, minus scheduler tolerance) — a deadline-forced
-		// fire right after the last overflow doesn't satisfy the guarantee alone.
-		await waitUntil(
-			() =>
-				rescanTimes.length > 0 &&
-				Date.now() - (rescanTimes[rescanTimes.length - 1] ?? 0) > 500,
-			"rescans settled after sustained storm",
-			8_000,
-		);
+		// The storm still ends with a true trailing rescan, a full window after
+		// the last overflow.
+		clock.advance(5_000);
+		expect(clock.pending()).toBe(0);
 		const finalRescanAt = rescanTimes[rescanTimes.length - 1] ?? 0;
-		expect(finalRescanAt).toBeGreaterThan(lastInjectAt);
-		expect(finalRescanAt - lastInjectAt).toBeGreaterThanOrEqual(90);
+		expect(finalRescanAt - lastInjectAt).toBeGreaterThanOrEqual(100);
 	});
 
 	it("does not fire a pending rescan after the watcher is disposed", async () => {
 		const rootPath = await createTempRoot();
-		const manager = createManager({
+		const clock = createClock();
+		const manager = createManager(clock, {
 			overflowRescanInitialMs: 50,
 			overflowRescanMaxMs: 200,
 			overflowBackoffResetMs: 10_000,
@@ -292,7 +339,8 @@ describe("FSEvents overflow rescan backoff", () => {
 		injectOverflow(manager, state);
 		await unsubscribe();
 		expect(state.overflowRescanTimer).toBeNull();
-		await new Promise((resolve) => setTimeout(resolve, 150));
+		expect(clock.pending()).toBe(0);
+		clock.advance(1_000);
 		expect(overflowEvents(events)).toHaveLength(0);
 	});
 });

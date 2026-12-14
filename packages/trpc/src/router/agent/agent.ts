@@ -1,7 +1,4 @@
-import {
-	interruptTurn,
-	MAX_PROMPT_CHARS,
-} from "@superset/agent-harness/session";
+import { MAX_PROMPT_CHARS } from "@superset/agent-harness/session/limits";
 import { db, dbWs } from "@superset/db/client";
 import {
 	agentSessions,
@@ -35,7 +32,7 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../env";
-import { agentTemporal } from "../../lib/agent-runtime";
+import { agentSession, agentTemporal } from "../../lib/agent-runtime";
 import { personProcedure } from "../../trpc";
 import { agentNotFound, loadAgentAccess, loadManagedAgent } from "./access";
 import { announceAgentChanged } from "./agents-changed";
@@ -364,6 +361,7 @@ export const agentRouter = {
 				ctx.session.user.id,
 				input.sessionId,
 			);
+			const { interruptTurn } = await agentSession();
 			await interruptTurn(await agentTemporal(), session.id);
 			return { interrupted: true };
 		}),

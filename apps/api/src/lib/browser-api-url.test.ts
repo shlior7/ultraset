@@ -2,26 +2,27 @@ import { expect, test } from "bun:test";
 
 const identityUrl = "https://api.superset.sh";
 
-for (const browserUrl of [
+const browserUrls = [
 	undefined,
 	"",
 	"https://api.paradev.com",
 	"http://localhost:3001",
-]) {
-	test(`OAuth browser URLs and token issuer with BROWSER_API_URL=${browserUrl}`, () => {
-		const env = {
-			...process.env,
-			NEXT_PUBLIC_API_URL: identityUrl,
-			NEXT_PUBLIC_ROOT_DOMAIN: "paradev.com",
-			BROWSER_API_URL: browserUrl,
-			SKIP_ENV_VALIDATION: "1",
-		};
-		if (browserUrl === undefined) delete env.BROWSER_API_URL;
-		const result = Bun.spawnSync(
-			[
-				process.execPath,
-				"--eval",
-				`
+];
+
+async function readConfig(browserUrl: string | undefined) {
+	const env = {
+		...process.env,
+		NEXT_PUBLIC_API_URL: identityUrl,
+		NEXT_PUBLIC_ROOT_DOMAIN: "paradev.com",
+		BROWSER_API_URL: browserUrl,
+		SKIP_ENV_VALIDATION: "1",
+	};
+	if (browserUrl === undefined) delete env.BROWSER_API_URL;
+	const child = Bun.spawn(
+		[
+			process.execPath,
+			"--eval",
+			`
 			const { auth } = await import("@superset/auth/server");
 			const { redirectUriFor, clientMetadataUrl } = await import("../../packages/trpc/src/lib/connectors/client-identity.ts");
 			const { githubUserCallbackUrl } = await import("../../packages/trpc/src/lib/github-user/github-user.ts");
@@ -73,11 +74,32 @@ for (const browserUrl of [
 				trustedOrigins: await auth.options.trustedOrigins(),
 			}));
 		`,
-			],
-			{ cwd: new URL("../../", import.meta.url).pathname, env },
-		);
-		expect(result.exitCode, result.stderr.toString()).toBe(0);
-		const config = JSON.parse(result.stdout.toString().trim());
+		],
+		{
+			cwd: new URL("../../", import.meta.url).pathname,
+			env,
+			stdout: "pipe",
+			stderr: "pipe",
+		},
+	);
+	const [stdout, stderr] = await Promise.all([
+		new Response(child.stdout).text(),
+		new Response(child.stderr).text(),
+	]);
+	return { exitCode: await child.exited, stdout, stderr };
+}
+
+// Each variant needs its own process because the env is read at import, and
+// one import of the auth server takes seconds on a busy CI runner. Starting
+// them together before the tests keeps the slow part out of each test.
+const results = await Promise.all(browserUrls.map(readConfig));
+
+for (const [index, browserUrl] of browserUrls.entries()) {
+	test(`OAuth browser URLs and token issuer with BROWSER_API_URL=${browserUrl}`, () => {
+		const result = results[index];
+		if (!result) throw new Error(`no result for ${browserUrl}`);
+		expect(result.exitCode, result.stderr).toBe(0);
+		const config = JSON.parse(result.stdout.trim());
 		const expectedUrl = browserUrl || identityUrl;
 		const expectedIssuer =
 			browserUrl === "https://api.paradev.com" ? browserUrl : identityUrl;

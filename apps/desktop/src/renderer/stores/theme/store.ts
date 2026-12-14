@@ -186,7 +186,7 @@ function applyTheme(
 } {
 	// Apply UI colors to CSS variables
 	applyUIColors(theme.ui);
-	applyThemeCss(theme.css);
+	void applyThemeCss(theme.css);
 
 	// The window-controls overlay (Windows, Linux) is painted by the window,
 	// not the page, so it follows the theme from here. Electron parses only
