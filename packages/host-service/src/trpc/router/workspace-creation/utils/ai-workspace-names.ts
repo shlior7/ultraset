@@ -341,9 +341,7 @@ export function runAgentCliPrompt(
 			}
 		};
 		const timer = setTimeout(() => {
-			console.warn(
-				`[runAgentCliPrompt] timed out after ${timeoutMs}ms`,
-			);
+			console.warn(`[runAgentCliPrompt] timed out after ${timeoutMs}ms`);
 			stop();
 		}, timeoutMs);
 		signal?.addEventListener("abort", stop, { once: true });
