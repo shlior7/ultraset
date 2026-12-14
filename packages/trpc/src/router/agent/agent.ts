@@ -3,6 +3,7 @@ import { MAX_PROMPT_CHARS } from "@superset/agent-harness/session/limits";
 import { acpHarnessForPreset } from "@superset/chat/core";
 import { db, dbWs } from "@superset/db/client";
 import {
+	agentMemories,
 	agentSessions,
 	agents,
 	agentTurns,
@@ -13,7 +14,7 @@ import {
 	tasks,
 	v2UsersHosts,
 } from "@superset/db/schema";
-import { findOrgMembership } from "@superset/db/utils";
+import { escapeLikePattern, findOrgMembership } from "@superset/db/utils";
 import { type BotAvatar, parseBotAvatar } from "@superset/shared/bot-avatar";
 import {
 	distinctBotAvatar,
@@ -33,6 +34,7 @@ import {
 	desc,
 	eq,
 	exists,
+	ilike,
 	inArray,
 	isNull,
 	ne,
@@ -50,6 +52,7 @@ import { ensureMainSession, eventText, submitPrompt } from "./turns";
 
 const agentIdSchema = z.object({ agentId: z.string().uuid() });
 const ACTIVITY_PAGE_SIZE = 50;
+const MAX_MEMORIES = 50;
 const avatarSchema = z.custom<DevAvatar>(isDevAvatar, "Invalid avatar");
 const botAvatarSchema = z.unknown().transform((value, ctx) => {
 	const avatar = parseBotAvatar(value);
@@ -550,6 +553,75 @@ export const agentRouter = {
 				reason: "direct_message",
 			});
 			return { sessionId: session.id, ...turn };
+		}),
+
+	/** One turn's outcome, for a caller that sent a prompt and reads the answer later. */
+	turn: personProcedure
+		.input(z.object({ turnId: z.string().uuid() }))
+		.query(async ({ ctx, input }) => {
+			const [turn] = await db
+				.select({
+					id: agentTurns.id,
+					sessionId: agentTurns.sessionId,
+					status: agentTurns.status,
+					reply: agentTurns.reply,
+					errorCode: agentTurns.errorCode,
+					startedAt: agentTurns.startedAt,
+					settledAt: agentTurns.settledAt,
+				})
+				.from(agentTurns)
+				.where(eq(agentTurns.id, input.turnId))
+				.limit(1);
+			if (!turn) throw agentNotFound();
+			await loadViewableSession(ctx.session.user.id, turn.sessionId);
+			return turn;
+		}),
+
+	addMemory: personProcedure
+		.input(
+			agentIdSchema.extend({ content: z.string().trim().min(1).max(4_000) }),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const agent = await loadManagedAgent(ctx.session.user.id, input.agentId);
+			const [memory] = await db
+				.insert(agentMemories)
+				.values({
+					organizationId: agent.organizationId,
+					agentId: agent.id,
+					content: input.content,
+				})
+				.returning({ id: agentMemories.id });
+			if (!memory) throw agentNotFound();
+			return memory;
+		}),
+
+	/** A Dev's notes, newest first; `query` filters by text. Notes can hold anything it was told, so only managers read them. */
+	memories: personProcedure
+		.input(
+			agentIdSchema.extend({ query: z.string().trim().max(200).optional() }),
+		)
+		.query(async ({ ctx, input }) => {
+			const agent = await loadManagedAgent(ctx.session.user.id, input.agentId);
+			return db
+				.select({
+					id: agentMemories.id,
+					content: agentMemories.content,
+					createdAt: agentMemories.createdAt,
+				})
+				.from(agentMemories)
+				.where(
+					and(
+						eq(agentMemories.agentId, agent.id),
+						input.query
+							? ilike(
+									agentMemories.content,
+									`%${escapeLikePattern(input.query)}%`,
+								)
+							: undefined,
+					),
+				)
+				.orderBy(desc(agentMemories.createdAt))
+				.limit(MAX_MEMORIES);
 		}),
 } satisfies TRPCRouterRecord;
 

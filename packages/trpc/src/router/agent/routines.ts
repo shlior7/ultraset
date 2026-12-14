@@ -36,6 +36,8 @@ import { ensureMainSession, replyTarget, submitPrompt } from "./turns";
 const MISSED_RUN_GRACE_MS = 5 * 60 * 1000;
 const DUE_BATCH = 50;
 
+export const ROUTINES_PER_DEV = 25;
+
 export const routineNotFound = () =>
 	userError({
 		code: "NOT_FOUND",
