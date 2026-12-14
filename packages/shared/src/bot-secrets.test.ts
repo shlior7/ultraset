@@ -35,7 +35,9 @@ describe("bot secrets", () => {
 		expect(
 			parseBotSecret({ ...login, provider: "1password", ref: login.ref }),
 		).toBeNull();
-		expect(parseBotSecret({ ...login, origins: ["javascript:alert(1)"] })).toBeNull();
+		expect(
+			parseBotSecret({ ...login, origins: ["javascript:alert(1)"] }),
+		).toBeNull();
 		expect(parseBotSecret({ ...login, origins: [] })).toBeNull();
 		expect(parseBotSecrets([login, login])).toBeNull();
 	});
@@ -43,9 +45,15 @@ describe("bot secrets", () => {
 	test("allows only the listed origins", () => {
 		const secret = parseBotSecret(login);
 		if (!secret) throw new Error("expected a secret");
-		expect(secretAllowedAt(secret, "https://shop.example.com/account")).toBe(true);
-		expect(secretAllowedAt(secret, "http://shop.example.com/account")).toBe(false);
-		expect(secretAllowedAt(secret, "https://shop.example.com.evil.io/")).toBe(false);
+		expect(secretAllowedAt(secret, "https://shop.example.com/account")).toBe(
+			true,
+		);
+		expect(secretAllowedAt(secret, "http://shop.example.com/account")).toBe(
+			false,
+		);
+		expect(secretAllowedAt(secret, "https://shop.example.com.evil.io/")).toBe(
+			false,
+		);
 	});
 
 	test("reads each provider with its own CLI", () => {

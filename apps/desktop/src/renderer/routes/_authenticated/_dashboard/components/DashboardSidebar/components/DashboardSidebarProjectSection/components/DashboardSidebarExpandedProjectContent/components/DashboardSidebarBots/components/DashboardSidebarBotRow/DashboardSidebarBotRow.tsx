@@ -49,8 +49,8 @@ export function DashboardSidebarBotRow({
 		<li>
 			<div
 				className={cn(
-					"group flex items-center gap-1 pr-1 transition-colors hover:bg-fill-hover",
-					indented ? "pl-5" : "pl-2",
+					"group flex items-center gap-1 pe-1 transition-colors hover:bg-fill-hover",
+					indented ? "ps-5" : "ps-2",
 					active && "bg-sidebar-accent",
 				)}
 			>
@@ -70,7 +70,7 @@ export function DashboardSidebarBotRow({
 									{bot.title}
 								</span>
 							)}
-							<span className="ml-auto shrink-0 pl-1 text-[11px] text-muted-foreground tabular-nums">
+							<span className="ms-auto shrink-0 ps-1 text-[11px] text-muted-foreground tabular-nums">
 								{formatCompactRelativeTime(
 									new Date(bot.nextMoveAt ?? bot.createdAt),
 								)}

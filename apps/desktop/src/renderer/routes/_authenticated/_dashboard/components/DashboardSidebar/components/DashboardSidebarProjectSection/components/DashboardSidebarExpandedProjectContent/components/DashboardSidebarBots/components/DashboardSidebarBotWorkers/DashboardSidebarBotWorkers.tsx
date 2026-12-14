@@ -31,8 +31,8 @@ export function DashboardSidebarBotWorkers({
 						params={{ botId: bot.id }}
 						search={{ worker: worker.sessionId }}
 						className={cn(
-							"flex h-7 items-center gap-2 pr-2 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
-							indented ? "pl-14" : "pl-10",
+							"flex h-7 items-center gap-2 pe-2 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
+							indented ? "ps-14" : "ps-10",
 						)}
 					>
 						<span

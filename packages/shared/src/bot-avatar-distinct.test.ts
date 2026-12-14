@@ -55,7 +55,7 @@ describe("distinctBotAvatar", () => {
 	});
 
 	test("after the first six, the next hue is the one furthest from every used hue", () => {
-		const seventh = nameOf(pickMany(7)[6]?.color ?? "");
+		const seventh = nameOf(pickMany(7)[6]?.color ?? "") ?? "";
 		expect(["teal", "sky", "magenta", "pink", "lime", "indigo"]).toContain(
 			seventh,
 		);

@@ -92,7 +92,7 @@ export function BotAvatar({
 				/>
 			)}
 			{badge > 0 && (
-				<span className="absolute -bottom-0.5 -left-0.5 grid min-w-4 place-items-center rounded-full bg-foreground px-1 text-[10px] font-semibold leading-4 text-background tabular-nums ring-2 ring-sidebar">
+				<span className="absolute -bottom-0.5 -start-0.5 grid min-w-4 place-items-center rounded-full bg-foreground px-1 text-[10px] font-semibold leading-4 text-background tabular-nums ring-2 ring-sidebar">
 					{formatNumber(badge)}
 				</span>
 			)}
