@@ -30,7 +30,7 @@ export function BotSidePanel({
 			badge: workers.length,
 			content: (
 				<div className="min-h-0 flex-1 overflow-y-auto py-1">
-					<WorkerList workers={workers} />
+					<WorkerList bot={bot} workers={workers} />
 				</div>
 			),
 		},

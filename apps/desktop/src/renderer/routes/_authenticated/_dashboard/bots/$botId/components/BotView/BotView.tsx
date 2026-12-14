@@ -11,6 +11,7 @@ import { BotChat } from "./components/BotChat";
 import { BotHeader } from "./components/BotHeader";
 import { type BotPanelTab, BotSidePanel } from "./components/BotSidePanel";
 import { NextMoveStrip } from "./components/NextMoveStrip";
+import { botAvatarState } from "./utils/botAvatarState";
 
 const REFRESH_MS = 5_000;
 
@@ -73,6 +74,7 @@ export function BotView({ botId }: { botId: string }) {
 				<BotHeader
 					bot={bot.data}
 					workers={workers}
+					state={botAvatarState(workers)}
 					onOpenLedger={() => setPanelTab("ledger")}
 					onOpenSettings={() => setPanelTab("settings")}
 				/>

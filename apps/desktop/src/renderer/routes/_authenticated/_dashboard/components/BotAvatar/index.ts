@@ -1,1 +1,1 @@
-export { BotAvatar, DEFAULT_BOT_COLOR } from "./BotAvatar";
+export { BotAvatar, type BotAvatarBot, DEFAULT_BOT_COLOR } from "./BotAvatar";

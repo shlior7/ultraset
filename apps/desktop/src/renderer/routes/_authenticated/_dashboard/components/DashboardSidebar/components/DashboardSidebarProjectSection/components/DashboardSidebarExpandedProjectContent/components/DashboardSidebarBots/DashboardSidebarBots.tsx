@@ -43,7 +43,7 @@ export function DashboardSidebarBots({
 								active && "bg-sidebar-accent text-foreground",
 							)}
 						>
-							<BotAvatar name={bot.name} color={bot.chatColor} />
+							<BotAvatar bot={bot} />
 							<span className="min-w-0 flex-1 truncate">{bot.name}</span>
 							{bot.nextMove && (
 								<span
@@ -54,7 +54,7 @@ export function DashboardSidebarBots({
 						</Link>
 						{organizationId && (
 							<DashboardSidebarBotWorkers
-								botId={bot.id}
+								bot={bot}
 								organizationId={organizationId}
 								indented={indented}
 							/>

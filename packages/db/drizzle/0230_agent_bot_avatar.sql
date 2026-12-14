@@ -1,0 +1,1 @@
+ALTER TABLE "agents" ADD COLUMN "bot_avatar" jsonb;

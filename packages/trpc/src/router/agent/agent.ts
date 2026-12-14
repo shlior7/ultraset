@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { MAX_PROMPT_CHARS } from "@superset/agent-harness/session/limits";
 import { db, dbWs } from "@superset/db/client";
 import {
@@ -12,6 +13,7 @@ import {
 	v2UsersHosts,
 } from "@superset/db/schema";
 import { findOrgMembership } from "@superset/db/utils";
+import { botAvatarFromSeed, parseBotAvatar } from "@superset/shared/bot-avatar";
 import {
 	type DevAvatar,
 	isDevAvatar,
@@ -43,6 +45,11 @@ import { ensureMainSession, eventText, submitPrompt } from "./turns";
 const agentIdSchema = z.object({ agentId: z.string().uuid() });
 const ACTIVITY_PAGE_SIZE = 50;
 const avatarSchema = z.custom<DevAvatar>(isDevAvatar, "Invalid avatar");
+const botAvatarSchema = z.unknown().transform((value, ctx) => {
+	const avatar = parseBotAvatar(value);
+	if (!avatar) ctx.addIssue({ code: "custom", message: "Invalid avatar" });
+	return avatar ?? z.NEVER;
+});
 const nameSchema = z.string().trim().min(1).max(80);
 const descriptionSchema = z.string().trim().max(2000).nullish();
 const botFieldsSchema = z.object({
@@ -50,6 +57,7 @@ const botFieldsSchema = z.object({
 	model: z.string().trim().max(200).nullish(),
 	effort: z.string().trim().max(40).nullish(),
 	chatColor: z.string().trim().max(32).nullish(),
+	botAvatar: botAvatarSchema.optional(),
 	localHostId: z.string().trim().min(1).max(200).nullish(),
 	projectId: z.string().trim().min(1).max(200).nullish(),
 });
@@ -63,6 +71,7 @@ const listColumns = {
 	model: agents.model,
 	effort: agents.effort,
 	chatColor: agents.chatColor,
+	botAvatar: agents.botAvatar,
 	nextMove: agents.nextMove,
 	nextMoveReason: agents.nextMoveReason,
 	nextMoveAt: agents.nextMoveAt,
@@ -275,6 +284,7 @@ export const agentRouter = {
 					model: input.model ?? null,
 					effort: input.effort ?? null,
 					chatColor: input.chatColor ?? null,
+					botAvatar: input.botAvatar ?? botAvatarFromSeed(randomUUID()),
 					localHostId: input.localHostId ?? null,
 					projectId: input.projectId ?? null,
 					createdByUserId: ctx.session.user.id,

@@ -5,6 +5,7 @@ import {
 	getHostServiceWsToken,
 	resolveHostServiceHeaders,
 } from "renderer/lib/host-service-auth";
+import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
 import { AgentChatPane } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatPane/components/AgentChatPane";
 import { WorkspaceTrpcProvider } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceTrpcProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -60,6 +61,22 @@ export function BotChat({ bot }: { bot: Bot }) {
 						isActive
 						pendingPrompts={NO_PROMPTS}
 						onPendingPromptsSent={() => {}}
+						emptyState={
+							<div className="flex max-w-sm flex-col items-center gap-3 text-center">
+								<BotAvatar bot={bot} size="lg" />
+								<div className="flex flex-col gap-1">
+									<p className="text-base font-medium">{bot.name}</p>
+									{bot.title && (
+										<p className="text-sm text-muted-foreground">{bot.title}</p>
+									)}
+								</div>
+								{bot.description && (
+									<p className="text-sm text-muted-foreground/80">
+										{bot.description}
+									</p>
+								)}
+							</div>
+						}
 					/>
 				</WorkspaceTrpcProvider>
 			) : (
