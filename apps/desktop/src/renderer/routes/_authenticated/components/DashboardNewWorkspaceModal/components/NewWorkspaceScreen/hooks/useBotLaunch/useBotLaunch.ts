@@ -8,6 +8,7 @@ import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId"
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unavailable";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import type { BotLaunchDraft } from "../../components/BotLaunchReviewCard";
 import { botInstructionsWithSkills } from "./utils/botInstructionsWithSkills";
@@ -29,7 +30,8 @@ export function useBotLaunch({
 	const navigate = useNavigate();
 	const organizationId = useActiveOrganizationId();
 	const utils = cloudTrpc.useUtils();
-	const { activeHostUrl, machineId } = useLocalHostService();
+	const hostService = useLocalHostService();
+	const { activeHostUrl, machineId, waitForHostReady } = hostService;
 	const [phase, setPhase] = useState<Phase>("idle");
 	const [draft, setDraft] = useState<BotLaunchDraft | null>(null);
 	const [creating, setCreating] = useState(false);
@@ -43,14 +45,21 @@ export function useBotLaunch({
 
 	const start = useCallback(
 		async (definition: string, agent: string | null) => {
-			if (!activeHostUrl || !organizationId || !definition.trim()) return;
+			if (!organizationId || !definition.trim()) return;
 			const id = ++run.current;
 			setDraft(null);
 			setPhase("generating");
 			try {
+				const hostUrl = activeHostUrl ?? (await waitForHostReady());
+				if (id !== run.current) return;
+				if (!hostUrl) {
+					setPhase("idle");
+					showHostServiceUnavailableToast(hostService);
+					return;
+				}
 				const [generated, bots] = await Promise.all([
 					getHostServiceClientByUrl(
-						activeHostUrl,
+						hostUrl,
 					).workspaceCreation.generateBotDefinition.mutate({
 						definition: definition.trim(),
 						agent,
@@ -83,7 +92,7 @@ export function useBotLaunch({
 				});
 			}
 		},
-		[activeHostUrl, organizationId, t, utils],
+		[activeHostUrl, hostService, organizationId, t, utils, waitForHostReady],
 	);
 
 	const back = useCallback(() => {
