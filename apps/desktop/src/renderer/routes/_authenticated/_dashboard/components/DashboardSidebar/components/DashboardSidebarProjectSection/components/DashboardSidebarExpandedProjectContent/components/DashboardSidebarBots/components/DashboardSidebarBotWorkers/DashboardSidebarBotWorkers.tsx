@@ -1,36 +1,27 @@
 import { useLingui } from "@lingui/react/macro";
+import type { AppRouter } from "@superset/trpc";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
-import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import type { inferRouterOutputs } from "@trpc/server";
 import {
 	BotAvatar,
 	type BotAvatarBot,
 } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
 
-const REFRESH_MS = 10_000;
-const SETTLED = new Set(["done", "failed", "stopped"]);
+type BotSession =
+	inferRouterOutputs<AppRouter>["agent"]["listSessions"][number];
 
-/** A bot's workers that are still going, one row each under the bot. */
+/** A bot's open worker threads; each opens inside the bot, never as its own page. */
 export function DashboardSidebarBotWorkers({
 	bot,
-	organizationId,
+	workers,
 	indented,
 }: {
 	bot: BotAvatarBot;
-	organizationId: string;
+	workers: BotSession[];
 	indented: boolean;
 }) {
 	const { t } = useLingui();
-	const sessions = cloudTrpc.agent.listSessions.useQuery(
-		{ organizationId, agentId: bot.id },
-		{ refetchInterval: REFRESH_MS },
-	);
-	const workers = (sessions.data ?? []).filter(
-		(session) =>
-			session.kind === "task" && !SETTLED.has(session.taskStatus ?? ""),
-	);
-	if (workers.length === 0) return null;
-
 	return (
 		<ul aria-label={t({ message: "Workers" })}>
 			{workers.map((worker) => (
@@ -38,6 +29,7 @@ export function DashboardSidebarBotWorkers({
 					<Link
 						to="/bots/$botId"
 						params={{ botId: bot.id }}
+						search={{ worker: worker.sessionId }}
 						className={cn(
 							"flex h-6 items-center gap-2 pr-2 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
 							indented ? "pl-12" : "pl-8",

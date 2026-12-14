@@ -14,6 +14,7 @@ export function AgentChatPane({
 	agentSessionId,
 	agentName,
 	emptyState,
+	readOnly,
 	workspaceId,
 	isActive,
 	pendingPrompts,
@@ -27,6 +28,7 @@ export function AgentChatPane({
 	agentSessionId: string;
 	agentName?: string;
 	emptyState?: ReactNode;
+	readOnly?: boolean;
 	workspaceId: string;
 	isActive: boolean;
 	pendingPrompts: UserContent[][];
@@ -66,6 +68,7 @@ export function AgentChatPane({
 			onPendingPromptsSent={onPendingPromptsSent}
 			agentLabel={agentName}
 			emptyState={emptyState}
+			readOnly={readOnly}
 			openFile={onOpenFile}
 			openPage={onOpenPage}
 			openLink={onOpenLink}
