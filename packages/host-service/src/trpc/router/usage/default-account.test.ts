@@ -101,6 +101,33 @@ describe("host-wide default account pointers", () => {
 		);
 	});
 
+	it("keeps the system default when a published pointer is deleted", () => {
+		const legacy = "/Users/kietho/.claude-epox";
+		const pointerPath = join(home, "state", "default-claude-config-dir");
+		syncDefaultAccountPointers(mockDb(legacy));
+		rmSync(pointerPath);
+
+		expect(
+			getDefaultAccountSelections(mockDb(legacy)).claudeConfigDir,
+		).toBeNull();
+		expect(existsSync(pointerPath)).toBe(false);
+	});
+
+	it("does not resurrect a pointer an older build published", () => {
+		const legacy = "/Users/kietho/.claude-epox";
+		const stateDir = join(home, "state");
+		mkdirSync(stateDir, { recursive: true });
+		const pointerPath = join(stateDir, "default-claude-config-dir");
+		writeFileSync(pointerPath, legacy);
+		getDefaultAccountSelections(mockDb(legacy));
+		rmSync(pointerPath);
+
+		expect(
+			getDefaultAccountSelections(mockDb(legacy)).claudeConfigDir,
+		).toBeNull();
+		expect(existsSync(pointerPath)).toBe(false);
+	});
+
 	it("keeps the first legacy selection when org migrations race", () => {
 		const first = "/Users/kietho/.claude-work";
 		const second = "/Users/kietho/.claude-personal";

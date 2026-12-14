@@ -31,6 +31,7 @@ if ! gcloud artifacts docker images describe "$IMAGE" --project "$PROJECT" >/dev
 	git -C "$ROOT" archive "$TAG" | tar -x -C "$SRC"
 	gcloud builds submit "$SRC" --project "$PROJECT" --region "$REGION" \
 		--config "$SRC/deploy/gcp/cloudbuild.yaml" \
+		--gcs-source-staging-dir "gs://${PROJECT}_cloudbuild/source" \
 		--service-account="projects/$PROJECT/serviceAccounts/ultraset-build@$PROJECT.iam.gserviceaccount.com" \
 		--substitutions="_APP=$APP,_TAG=$TAG" || { rm -rf "$SRC"; exit 1; }
 	rm -rf "$SRC"
