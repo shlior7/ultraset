@@ -10,9 +10,11 @@ import { env } from "@/env";
  *
  * Returns the response to send when the caller is refused, or null to proceed.
  */
-export function authorizeJobRequest(request: Request): Response | null {
+export function authorizeJobRequest(
+	request: Request,
+	secret: string | undefined = env.JOBS_SECRET,
+): Response | null {
 	if (process.env.VERCEL) return null;
-	const secret = env.JOBS_SECRET;
 	if (!secret) {
 		return Response.json({ error: "Jobs not configured" }, { status: 404 });
 	}

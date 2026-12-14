@@ -13,7 +13,7 @@ jobs:
     concurrency:
       group: story-screenshots-${{ github.head_ref || github.ref_name }}${{ github.event_name == 'pull_request' && github.event.label.name != 'update-screenshots' && format('-{0}', github.run_id) || '' }}
       cancel-in-progress: false
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write

@@ -31,7 +31,10 @@ import { userConnection } from "../../lib/connectors";
 import { generateImagePathname, uploadImage } from "../../lib/upload";
 import { personProcedure, publicProcedure, userError } from "../../trpc";
 import { verifyOrgAdmin, verifyOrgMembership } from "../integration/utils";
-import { requireActiveOrgMembership } from "../utils/active-org";
+import {
+	requireActiveOrgId,
+	requireActiveOrgMembership,
+} from "../utils/active-org";
 import { organizationMembersRouter } from "./members";
 
 async function getInvitationById(invitationId: string) {
@@ -103,10 +106,16 @@ export const organizationRouter = {
 
 	listMembers: personProcedure
 		.input(
-			z.object({ includeDeactivated: z.boolean().default(false) }).nullish(),
+			z
+				.object({
+					includeDeactivated: z.boolean().default(false),
+					organizationId: z.string().optional(),
+				})
+				.nullish(),
 		)
 		.query(async ({ ctx, input }) => {
-			const organizationId = await requireActiveOrgMembership(ctx);
+			const organizationId = input?.organizationId ?? requireActiveOrgId(ctx);
+			await verifyOrgMembership(ctx.session.user.id, organizationId);
 			const conditions = [eq(members.organizationId, organizationId)];
 			if (!input?.includeDeactivated) {
 				conditions.push(isNull(users.deletionRequestedAt));

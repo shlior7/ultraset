@@ -1,7 +1,10 @@
 import { createQueueClient } from "@superset/auth/queue";
 import { env } from "@/env";
 
-const qstash = createQueueClient({ token: env.QSTASH_TOKEN, baseUrl: env.QSTASH_URL });
+const qstash = createQueueClient({
+	token: env.QSTASH_TOKEN,
+	baseUrl: env.QSTASH_URL,
+});
 
 /**
  * The watch is set up out of band: a failure there (an unreachable topic,

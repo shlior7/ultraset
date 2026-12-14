@@ -175,9 +175,7 @@ export function classifyDigest(
 	for (const reason of DIGEST_REASON_ORDER) {
 		const entries = byReason.get(reason);
 		if (!entries?.length) continue;
-		entries.sort((a, b) =>
-			compareWorkspaces(a.workspace, b.workspace),
-		);
+		entries.sort((a, b) => compareWorkspaces(a.workspace, b.workspace));
 		groups.push({ reason, entries });
 	}
 	return groups;
