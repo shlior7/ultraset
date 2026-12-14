@@ -1454,9 +1454,6 @@ msgstr "Dev משלך, עם פגישת 1:1 משלו"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "קובץ בשם ״{firstName}״ כבר קיים ב-{where}. להחליף אותו?"
 
-msgid "A friend or colleague"
-msgstr "חבר או עמית"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Gateway מחובר באמצעות מפתח API."
 
@@ -1474,9 +1471,6 @@ msgstr "כדי להמשיך נדרשת גרסה חדשה של Ultraset. יש ל�
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "סביבת עבודה חדשה מהענף הזה, והשיחה מועברת לסוכן חדש"
-
-msgid "A newsletter or blog"
-msgstr "ניוזלטר או בלוג"
 
 msgid "A process is still running in this terminal"
 msgstr "תהליך עדיין רץ בטרמינל הזה"
@@ -2005,9 +1999,6 @@ msgstr "AI · שיחה"
 msgid "AI · Status"
 msgstr "AI · סטטוס"
 
-msgid "AI assistants"
-msgstr "עוזרי AI"
-
 msgid "Alert"
 msgstr "התראה"
 
@@ -2285,9 +2276,6 @@ msgstr "מדי שנה ב-{date} בשעה {time}"
 
 msgid "Anonymous Assembler"
 msgstr "מרכיב אנונימי"
-
-msgid "Another AI assistant"
-msgstr "עוזר AI אחר"
 
 msgid "another Dev"
 msgstr "Dev אחר"
@@ -3700,9 +3688,6 @@ msgstr "איך תצוגת השינויים נפתחת מהסרגל העליון"
 msgid "Choose MCP servers for this message"
 msgstr "בחירת שרתי MCP להודעה הזו"
 
-msgid "Choose one"
-msgstr "יש לבחור אחד"
-
 msgid "Choose the model"
 msgstr "בחירת המודל"
 
@@ -3751,9 +3736,6 @@ msgstr "שקוף"
 
 msgid "Clear all"
 msgstr "ניקוי הכול"
-
-msgid "Clear answer"
-msgstr "ניקוי התשובה"
 
 msgid "Clear browsing data"
 msgstr "מחיקת נתוני גלישה"
@@ -8248,9 +8230,6 @@ msgstr "מעבר לסביבת העבודה"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google לא העניקה גישה קבועה. יש להסיר את Ultraset מהגישה של צד שלישי בחשבון Google ולנסות שוב."
 
-msgid "Google or another search engine"
-msgstr "Google או מנוע חיפוש אחר"
-
 msgid "Got it"
 msgstr "הבנתי"
 
@@ -8534,9 +8513,6 @@ msgstr "כרטיס ריחוף"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "איך נוצרים ענפים ושמות סביבות עבודה בפרויקט הזה."
-
-msgid "How did you hear about Ultraset?"
-msgstr "איך שמעת על Ultraset?"
 
 msgid "How do you want to work?"
 msgstr "איך נוח לך לעבוד?"
@@ -12267,9 +12243,6 @@ msgstr "אופציונלי"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "הקשר אופציונלי שמוצג ברשימת סקריפטי הטרמינל."
-
-msgid "Optional. Helps us learn what works."
-msgstr "אופציונלי. עוזר לנו להבין מה עובד."
 
 msgid "Options"
 msgstr "אפשרויות"
@@ -19383,9 +19356,6 @@ msgstr "כשהיתרה הכוללת יורדת מתחת ל-"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "איפה נפתחים תגי הפורטים שזוהו בסרגל הצד בלחיצה עליהם."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "איפה שמעת על Ultraset?"
-
 msgid "Where do you rank?"
 msgstr "איפה המקום שלך בדירוג?"
 
@@ -19397,9 +19367,6 @@ msgstr "איפה המאגר ו-worktrees חדשים נמצאים במארח הז
 
 msgid "Where this terminal script is available."
 msgstr "איפה סקריפט הטרמינל הזה זמין."
-
-msgid "Where? (optional)"
-msgstr "איפה? (אופציונלי)"
 
 msgid "Which agents are supported?"
 msgstr "אילו סוכנים נתמכים?"
