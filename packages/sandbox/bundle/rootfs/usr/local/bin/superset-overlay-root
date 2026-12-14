@@ -164,7 +164,10 @@ case "${1:-}" in
 		[ ! -d "$TRASH" ] || entries="$(find "$TRASH" -mindepth 1 -maxdepth 1 | wc -l)"
 		started="$(date +%s%3N)"
 		if empty_trash; then result=emptied; else result=failed; fi
-		printf '%s overlay.trash.%s entries=%s ms=%s\n' "$(date +%s%3N)" "$result" "$entries" "$(($(date +%s%3N) - started))" >> "$SUPERSET_BOOT_LOG"
+		ended="$(date +%s%3N)"
+		# The wall clock can step back under NTP.
+		ms=$((ended - started)); [ "$ms" -ge 0 ] || ms=0
+		printf '%s overlay.trash.%s entries=%s ms=%s\n' "$ended" "$result" "$entries" "$ms" >> "$SUPERSET_BOOT_LOG"
 		;;
 	run)
 		shift
