@@ -19,6 +19,10 @@
 		"./session/definitions": {
 			"types": "./src/session/definitions.ts",
 			"default": "./src/session/definitions.ts"
+		},
+		"./session/limits": {
+			"types": "./src/session/limits.ts",
+			"default": "./src/session/limits.ts"
 		}
 	},
 	"scripts": {

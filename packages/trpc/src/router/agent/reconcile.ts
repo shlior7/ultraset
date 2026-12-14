@@ -1,8 +1,8 @@
-import { sessionWorkflowId, stateQuery } from "@superset/agent-harness/session";
 import { db } from "@superset/db/client";
 import { agents, agentTurns } from "@superset/db/schema";
 import type { Client } from "@temporalio/client";
 import { and, eq, sql } from "drizzle-orm";
+import { agentSession } from "../../lib/agent-runtime";
 import { posthog } from "../../lib/analytics";
 import { afterTaskTurn } from "./tasks";
 import {
@@ -41,6 +41,7 @@ export async function reconcileDevs(
 	temporal: Client,
 	{ organizationId }: { organizationId?: string } = {},
 ): Promise<ReconcileReport> {
+	const { sessionWorkflowId } = await agentSession();
 	const report: ReconcileReport = {
 		redelivered: 0,
 		dequeued: 0,
@@ -182,6 +183,7 @@ async function workflowState(
 	if (description?.status.name !== "RUNNING") return "lost";
 	const attempt = description.raw.pendingWorkflowTask?.attempt ?? 0;
 	if (attempt >= WEDGED_ATTEMPTS) return "wedged";
+	const { stateQuery } = await agentSession();
 	const state = await workflow.query(stateQuery).catch(() => null);
 	if (!state) return "healthy";
 	if (state.turnId === turnId || state.pendingTurns > 0) return "healthy";

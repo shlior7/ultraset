@@ -449,6 +449,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 		try {
 			const run = await runScript(
 				renderBuilderScript({
+					syncCommand: ":",
 					root,
 					baseUrl,
 					assets: {
@@ -485,6 +486,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 		try {
 			const run = await runScript(
 				renderBuilderScript({
+					syncCommand: ":",
 					root,
 					baseUrl,
 					assets: { claude: row(sha("a"), "") },
@@ -527,6 +529,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 		try {
 			const run = await runScript(
 				renderBuilderScript({
+					syncCommand: ":",
 					root,
 					baseUrl,
 					assets: {
@@ -582,6 +585,7 @@ describe.skipIf(process.platform !== "linux")("builder script", () => {
 		try {
 			const run = await runScript(
 				renderBuilderScript({
+					syncCommand: ":",
 					root,
 					baseUrl,
 					assets: {
