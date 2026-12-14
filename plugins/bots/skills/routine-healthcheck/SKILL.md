@@ -9,7 +9,7 @@ Check that each routine still earns its place. Change nothing in this run.
 
 ## 1. Collect
 
-`list_bots`, then `list_routines` for each Bot. For each routine note: enabled, schedule, last run, next run, and the result of its recent runs where the tool shows them.
+`bots_list`, then `bots_routines_list` for each Bot. For each routine note: enabled, schedule, last run, next run, and the result of its recent runs where the tool shows them.
 
 ## 2. Judge
 
@@ -27,4 +27,4 @@ Paused routines are fine unless the user asked for them to run. Do not judge wha
 
 If nothing needs attention, end the run without a message.
 
-Otherwise send the user one message: at most 5 bullets, worst first. Each bullet: Bot, routine title, the problem, the evidence (time or count), and one proposed fix (pause, change schedule to <x>, rewrite prompt, merge with <y>). End with "Pick one and I will do it." Act only on the one the user picks, then `list_routines` to show the change.
+Otherwise send the user one message: at most 5 bullets, worst first. Each bullet: Bot, routine title, the problem, the evidence (time or count), and one proposed fix (pause, change schedule to <x>, rewrite prompt, merge with <y>). End with "Pick one and I will do it." Act only on the one the user picks, then `bots_routines_list` to show the change.
