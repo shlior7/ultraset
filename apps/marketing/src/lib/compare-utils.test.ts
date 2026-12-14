@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { BRAND } from "@superset/shared/brand";
 import {
 	compareSearchDescription,
 	compareSearchTitle,
@@ -29,16 +30,24 @@ describe("splitComparisonFaq", () => {
 	});
 });
 
+const RENAMED_INTRO_NAMES = [
+	"Paradev (formerly Superset)",
+	"Paradev (ex-Superset)",
+];
+
 describe("compareSearchTitle", () => {
 	test("names the former brand when the title is short", () => {
-		expect(compareSearchTitle("Best Orca Alternatives in 2026")).toBe(
-			"Best Orca Alternatives in 2026 | Paradev (formerly Superset)",
-		);
+		expect(
+			compareSearchTitle("Best Orca Alternatives in 2026", RENAMED_INTRO_NAMES),
+		).toBe("Best Orca Alternatives in 2026 | Paradev (formerly Superset)");
 	});
 
 	test("uses the short former name when the full one does not fit", () => {
 		expect(
-			compareSearchTitle("How to Run Codex Agents in Parallel Today"),
+			compareSearchTitle(
+				"How to Run Codex Agents in Parallel Today",
+				RENAMED_INTRO_NAMES,
+			),
 		).toBe("How to Run Codex Agents in Parallel Today | Paradev (ex-Superset)");
 	});
 
@@ -52,15 +61,23 @@ describe("compareSearchTitle", () => {
 
 	test("keeps only the current brand when the title is long", () => {
 		const title = "Claude Code vs Cursor CLI: Which Terminal Agent Wins";
-		expect(compareSearchTitle(title)).toBe(`${title} | Paradev`);
+		expect(compareSearchTitle(title, RENAMED_INTRO_NAMES)).toBe(
+			`${title} | ${BRAND.NAME}`,
+		);
+	});
+
+	test("defaults to the brand's own intro name", () => {
+		expect(compareSearchTitle("Best Orca Alternatives in 2026")).toBe(
+			`Best Orca Alternatives in 2026 | ${BRAND.INTRO_NAME}`,
+		);
 	});
 });
 
 describe("compareSearchDescription", () => {
-	test("names the former brand at the first mention", () => {
-		expect(
-			compareSearchDescription("Compare Paradev, Orca, and Paradev Cloud."),
-		).toBe("Compare Paradev (formerly Superset), Orca, and Paradev Cloud.");
+	test("leaves the brand alone while it has no former name", () => {
+		const description = `Compare ${BRAND.NAME}, Orca, and ${BRAND.NAME} Cloud.`;
+		expect(BRAND.FORMER_NAME).toBe(BRAND.NAME);
+		expect(compareSearchDescription(description)).toBe(description);
 	});
 
 	test("leaves descriptions without the brand unchanged", () => {

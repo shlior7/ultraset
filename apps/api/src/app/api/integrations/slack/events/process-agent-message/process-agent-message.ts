@@ -657,7 +657,7 @@ async function publishHandBack({
 	handoffId,
 	files,
 }: {
-	qstash: QStash;
+	qstash: ReturnType<typeof createQueueClient>;
 	isDm: boolean;
 	event: SlackAgentMessageEvent;
 	teamId: string;

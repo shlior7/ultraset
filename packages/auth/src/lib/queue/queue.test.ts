@@ -6,7 +6,10 @@ const realFetch = globalThis.fetch;
 
 function captureFetch(status = 200) {
 	const calls: { url: string; body?: unknown }[] = [];
-	globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+	globalThis.fetch = (async (
+		input: string | URL | Request,
+		init?: RequestInit,
+	) => {
 		const url = String(input);
 		if (url.startsWith("http://metadata")) {
 			return Response.json({ access_token: "t", expires_in: 3600 });
