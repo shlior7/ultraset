@@ -1,0 +1,107 @@
+name: Deploy GCP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App to deploy
+        type: choice
+        options: [api, web, both]
+        default: both
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.pick.outputs.api }}
+      web: ${{ steps.pick.outputs.web }}
+    steps:
+      - name: Checkout
+        if: github.event_name == 'push'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Filter paths
+        if: github.event_name == 'push'
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            api:
+              - 'apps/api/**'
+              - 'packages/**'
+              - 'deploy/gcp/**'
+              - 'bun.lock'
+              - 'package.json'
+            web:
+              - 'apps/web/**'
+              - 'packages/**'
+              - 'deploy/gcp/**'
+              - 'bun.lock'
+              - 'package.json'
+
+      - name: Pick apps
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          APP: ${{ inputs.app }}
+          API: ${{ steps.filter.outputs.api }}
+          WEB: ${{ steps.filter.outputs.web }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            API=$([ "$APP" != web ] && echo true || echo false)
+            WEB=$([ "$APP" != api ] && echo true || echo false)
+          fi
+          echo "api=$API" >> "$GITHUB_OUTPUT"
+          echo "web=$WEB" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy ${{ matrix.app }}
+    needs: changes
+    if: needs.changes.outputs.api == 'true' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [api, web]
+        exclude:
+          - app: ${{ needs.changes.outputs.api != 'true' && 'api' || 'none' }}
+          - app: ${{ needs.changes.outputs.web != 'true' && 'web' || 'none' }}
+    concurrency:
+      group: deploy-gcp-${{ matrix.app }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/595596680614/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: ultraset-deploy@epox-ultraset.iam.gserviceaccount.com
+
+      - name: Deploy
+        shell: bash
+        run: deploy/gcp/deploy.sh ${{ matrix.app }} "${GITHUB_SHA::9}"
+
+      - name: Check health
+        shell: bash
+        env:
+          URL: ${{ matrix.app == 'api' && 'https://api.ultraset.epox.ai/api/health' || 'https://ultraset.epox.ai' }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 30 "$URL" || true)
+            echo "$URL -> $code"
+            [ "$code" = 200 ] && exit 0
+            sleep 10
+          done
+          exit 1
