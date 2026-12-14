@@ -31,7 +31,7 @@ export function DashboardSidebarAgentAvatar({
 			{agent.status !== "idle" && (
 				<StatusIndicator
 					status={agent.status}
-					className="absolute -top-0.5 -right-0.5"
+					className="absolute -top-0.5 -end-0.5"
 				/>
 			)}
 		</span>

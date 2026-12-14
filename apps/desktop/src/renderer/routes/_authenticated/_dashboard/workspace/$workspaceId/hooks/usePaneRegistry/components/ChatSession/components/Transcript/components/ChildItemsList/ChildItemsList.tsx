@@ -16,7 +16,7 @@ export function ChildItemsList({
 		<div
 			className={cn(
 				"flex flex-col gap-0.5",
-				!flat && "mt-0.5 mb-2 ml-[7px] border-border/60 border-l pl-3",
+				!flat && "mt-0.5 mb-2 ms-[7px] border-border/60 border-l ps-3",
 			)}
 		>
 			{children.map((child) => (

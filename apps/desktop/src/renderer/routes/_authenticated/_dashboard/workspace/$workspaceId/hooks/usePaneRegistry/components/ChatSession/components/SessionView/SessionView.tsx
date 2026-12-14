@@ -876,7 +876,7 @@ export function SessionView({
 						)}
 						{!focusedSubagentId && rail.length > 1 && (
 							<ChatHistorySidebarScroller
-								className="absolute inset-y-0 left-0 my-auto hidden h-fit max-h-full flex-col pl-3 @[56rem]:flex"
+								className="absolute inset-y-0 start-0 my-auto hidden h-fit max-h-full flex-col ps-3 @[56rem]:flex"
 								messages={rail}
 								onMessageSelect={setRevealMessageId}
 							/>

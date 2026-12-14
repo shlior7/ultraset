@@ -48,9 +48,9 @@ describe("indexable locale variants", () => {
 		"/browser",
 		"/team",
 	])("preserves translated pages at %s", (path) => {
-		const alternates = localizedAlternates("fr", path);
+		const alternates = localizedAlternates("he", path);
 		expect(alternates.canonical).toBe(
-			`${COMPANY.MARKETING_URL}/fr${path === "/" ? "" : path}`,
+			`${COMPANY.MARKETING_URL}/he${path === "/" ? "" : path}`,
 		);
 		expect(Object.keys(alternates.languages ?? {})).toHaveLength(
 			SUPPORTED_LOCALES.length + 1,
@@ -59,17 +59,17 @@ describe("indexable locale variants", () => {
 	});
 
 	test("gives the Open Graph URL the same canonical as the page", () => {
-		expect(canonicalUrl("fr", "/blog")).toBe(`${COMPANY.MARKETING_URL}/blog`);
-		expect(canonicalUrl("de", "/team/kiet")).toBe(
+		expect(canonicalUrl("he", "/blog")).toBe(`${COMPANY.MARKETING_URL}/blog`);
+		expect(canonicalUrl("he", "/team/kiet")).toBe(
 			`${COMPANY.MARKETING_URL}/team/kiet`,
 		);
-		expect(canonicalUrl("fr", "/pricing")).toBe(
-			`${COMPANY.MARKETING_URL}/fr/pricing`,
+		expect(canonicalUrl("he", "/pricing")).toBe(
+			`${COMPANY.MARKETING_URL}/he/pricing`,
 		);
 		expect(canonicalUrl("en", "/")).toBe(`${COMPANY.MARKETING_URL}/`);
 		for (const path of ["/blog", "/stats", "/team/kiet"]) {
-			expect(canonicalUrl("vi", path)).toBe(
-				localizedAlternates("vi", path).canonical as string,
+			expect(canonicalUrl("he", path)).toBe(
+				localizedAlternates("he", path).canonical as string,
 			);
 		}
 	});
@@ -80,10 +80,10 @@ describe("indexable locale variants", () => {
 		).toEqual({
 			"text/markdown": `${COMPANY.MARKETING_URL}/compare/superset-vs-warp.md`,
 		});
-		expect(localizedAlternates("nl", "/pricing").types).toEqual({
-			"text/markdown": `${COMPANY.MARKETING_URL}/nl/pricing.md`,
+		expect(localizedAlternates("he", "/pricing").types).toEqual({
+			"text/markdown": `${COMPANY.MARKETING_URL}/he/pricing.md`,
 		});
-		expect(localizedAlternates("nl", "/").types).toEqual({
+		expect(localizedAlternates("he", "/").types).toEqual({
 			"text/markdown": `${COMPANY.MARKETING_URL}/index.md`,
 		});
 		expect(localizedAlternates("en", "/leaderboard").types).toBeUndefined();
@@ -108,9 +108,6 @@ describe("compare pages are served in the locales that have a translation file",
 		for (const slug of slugs) {
 			expect(contentLocales(`/compare/${slug}`)).toEqual(translatedIn(slug));
 		}
-		expect(contentLocales("/compare/superset-vs-conductor")).toEqual(
-			SUPPORTED_LOCALES,
-		);
 		expect(contentLocales("/compare/superset-vs-warp")).toEqual(["en"]);
 	});
 

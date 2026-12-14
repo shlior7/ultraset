@@ -86,7 +86,7 @@ export function DashboardSidebarWorkspaceHoverCardContent({
 							<button
 								type="button"
 								onClick={() => onEditBranchClick(branch)}
-								className={`group/branch flex min-w-0 flex-1 items-center gap-1 font-mono break-all text-left hover:text-foreground hover:underline ${hasCustomAlias ? "text-xs" : "text-sm"}`}
+								className={`group/branch flex min-w-0 flex-1 items-center gap-1 font-mono break-all text-start hover:text-foreground hover:underline ${hasCustomAlias ? "text-xs" : "text-sm"}`}
 								title={t({
 									message: "Rename branch",
 								})}
@@ -209,7 +209,7 @@ export function DashboardSidebarWorkspaceHoverCardContent({
 							<FaGithub className="size-3" />
 							<Trans>View on GitHub</Trans>
 							{hasOpenPRShortcut && (
-								<KbdGroup className="ml-auto">
+								<KbdGroup className="ms-auto">
 									{openPRDisplay.map((key) => (
 										<Kbd key={key} className="h-4 min-w-4 text-[10px]">
 											{key}

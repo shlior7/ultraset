@@ -25,15 +25,13 @@ describe("proxy", () => {
 			status: 308,
 			location: "/careers?ref=yc",
 		});
-		expect((await run("/zh-cn/Careers")).location).toBe("/zh-CN/careers");
+		expect((await run("/HE/Careers")).location).toBe("/he/careers");
 		expect((await run("/EN/Pricing")).location).toBe("/pricing");
 		expect((await run("/User/Kitenite")).location).toBe("/kitenite");
-		expect((await run("/JA/User/Kitenite")).location).toBe("/ja/kitenite");
+		expect((await run("/HE/User/Kitenite")).location).toBe("/he/kitenite");
 		expect((await run("/EN/User/Kitenite")).location).toBe("/kitenite");
-		expect((await run("/en/zh-cn/Careers")).location).toBe("/zh-CN/careers");
-		expect((await run("/en/zh-cn/user/Kitenite")).location).toBe(
-			"/zh-CN/kitenite",
-		);
+		expect((await run("/en/HE/Careers")).location).toBe("/he/careers");
+		expect((await run("/en/HE/user/Kitenite")).location).toBe("/he/kitenite");
 	});
 
 	test("routes only the landing URLs, in every locale, without taking the land handle", async () => {
@@ -65,29 +63,27 @@ describe("proxy", () => {
 			});
 			expect((await run(`/en${path}`)).location).toBe(path);
 			expect((await run(`/en/en${path}`)).location).toBe(`/en${path}`);
-			expect((await run(`/fr${path}${query}`)).rewrite).toBe(
-				`/fr/en${path}${query}`,
+			expect((await run(`/he${path}${query}`)).rewrite).toBe(
+				`/he/en${path}${query}`,
 			);
-			expect((await run(`/zh-CN${path}`)).rewrite).toBe(`/zh-CN/en${path}`);
-			expect(await run(`/fr${path}/`)).toMatchObject({
+			expect(await run(`/he${path}/`)).toMatchObject({
 				status: 308,
-				location: `/fr${path}`,
+				location: `/he${path}`,
 			});
 		}
 		expect((await run("/land")).rewrite).toBe("/en/user/land");
 		expect((await run("/land/")).rewrite).toBe("/en/user/land/");
 		expect((await run("/land/other")).rewrite).toBe("/en/land/other");
 		expect((await run("/land/other/")).rewrite).toBe("/en/land/other/");
-		expect((await run("/fr/land")).rewrite).toBe("/fr/user/land");
-		expect((await run("/fr/land/other")).rewrite).toBeUndefined();
+		expect((await run("/he/land")).rewrite).toBe("/he/user/land");
+		expect((await run("/he/land/other")).rewrite).toBeUndefined();
 	});
 
 	test("sends a missing profile handle to the static 404 page", async () => {
 		expect((await run("/kiet")).rewrite).toBe("/en/user/kiet");
 		expect((await run("/faq")).rewrite).toBe("/en/user/missing--profile");
-		expect((await run("/ja/faq")).rewrite).toBe("/ja/user/missing--profile");
-		expect((await run("/vi/swarm")).rewrite).toBe("/vi/user/missing--profile");
-		for (const locale of ["de", "vi"]) {
+		expect((await run("/he/faq")).rewrite).toBe("/he/user/missing--profile");
+		for (const locale of ["he"]) {
 			const response = await proxy(
 				new NextRequest(`${ORIGIN}/${locale}/swarm`),
 			);
@@ -113,7 +109,7 @@ describe("proxy", () => {
 
 	test("serves canonical paths without a redirect", async () => {
 		expect((await run("/careers")).rewrite).toBe("/en/careers");
-		expect(await run("/zh-CN/careers")).toMatchObject({
+		expect(await run("/he/careers")).toMatchObject({
 			location: undefined,
 			rewrite: undefined,
 		});
@@ -170,8 +166,8 @@ describe("proxy", () => {
 				?.replace(ORIGIN, "");
 
 		expect(await rewrite("/compare/a-vs-b.md")).toBe("/en/md/compare/a-vs-b");
-		expect(await rewrite("/nl/compare/a-vs-b", "text/markdown, */*")).toBe(
-			"/nl/md/compare/a-vs-b",
+		expect(await rewrite("/he/compare/a-vs-b", "text/markdown, */*")).toBe(
+			"/he/md/compare/a-vs-b",
 		);
 		expect(await rewrite("/", "text/markdown")).toBe("/index.md");
 		expect(await rewrite("/compare/a-vs-b", "text/html, */*")).toBe(
@@ -182,10 +178,10 @@ describe("proxy", () => {
 	});
 
 	test("advertises the Markdown twin on the HTML page", async () => {
-		const page = await proxy(new NextRequest(`${ORIGIN}/nl/blog/a-post`));
+		const page = await proxy(new NextRequest(`${ORIGIN}/he/blog/a-post`));
 		expect(page.headers.get("vary")).toBe("Accept");
 		expect(page.headers.get("link")).toBe(
-			'</nl/blog/a-post.md>; rel="alternate"; type="text/markdown"',
+			'</he/blog/a-post.md>; rel="alternate"; type="text/markdown"',
 		);
 		const plain = await proxy(new NextRequest(`${ORIGIN}/leaderboard`));
 		expect(plain.headers.get("vary")).toBeNull();

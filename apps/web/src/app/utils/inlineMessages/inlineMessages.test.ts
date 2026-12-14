@@ -9,7 +9,7 @@ describe("inlineMessages", () => {
 	});
 
 	test("sends the catalog for other locales", () => {
-		const messages = { a: "サインイン" };
-		expect(inlineMessages({ locale: "ja", messages })).toBe(messages);
+		const messages = { a: "התחברות" };
+		expect(inlineMessages({ locale: "he", messages })).toBe(messages);
 	});
 });

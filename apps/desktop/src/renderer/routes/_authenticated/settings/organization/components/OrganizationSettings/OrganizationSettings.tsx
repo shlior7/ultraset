@@ -499,17 +499,17 @@ export function OrganizationSettings({
 											aria-label={t({
 												message: "Copy organization ID",
 											})}
-											className="group relative block w-72 cursor-pointer rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+											className="group relative block w-72 cursor-pointer rounded-md text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 										>
 											<Input
 												value={organization.id}
 												readOnly
 												tabIndex={-1}
-												className="w-full font-mono text-xs pr-10 select-none caret-transparent cursor-pointer pointer-events-none group-hover:bg-accent"
+												className="w-full font-mono text-xs pe-10 select-none caret-transparent cursor-pointer pointer-events-none group-hover:bg-accent"
 											/>
 											<Tooltip>
 												<TooltipTrigger asChild>
-													<span className="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-secondary-foreground group-hover:bg-secondary/80">
+													<span className="absolute end-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-md bg-secondary text-secondary-foreground group-hover:bg-secondary/80">
 														{copied ? (
 															<HiOutlineClipboardDocumentCheck className="h-4 w-4" />
 														) : (

@@ -35,9 +35,16 @@ for (const locale of SUPPORTED_LOCALES) {
 		).text();
 		expect(plurals).toContain("<key>other</key>");
 		expect(plurals).toContain("NSStringPluralRuleType");
-		if (["pl", "ru", "cs", "uk"].includes(locale)) {
-			expect(plurals).toContain("<key>few</key>");
-			expect(plurals).toContain("<key>many</key>");
-		}
 	});
 }
+
+test("native modules bundle only the shipped locales' resources", async () => {
+	for (const podspec of [
+		"composer/ios/Composer.podspec",
+		"attachments-sheet/ios/AttachmentsSheet.podspec",
+	]) {
+		const source = await Bun.file(`${mobile}/modules/${podspec}`).text();
+		const bundled = source.match(/Resources\/\{([^}]+)\}\.lproj/)?.[1];
+		expect(bundled?.split(",").sort()).toEqual([...SUPPORTED_LOCALES].sort());
+	}
+});

@@ -20,7 +20,7 @@ export function QuotedReplyBlock({ text }: { text: string }) {
 	}, [open]);
 	return (
 		<div
-			className="flex max-w-[min(100%,36rem)] flex-col items-start gap-1 border-border border-l-2 pl-3"
+			className="flex max-w-[min(100%,36rem)] flex-col items-start gap-1 border-border border-s-2 ps-3"
 			data-quoted-reply
 		>
 			<p

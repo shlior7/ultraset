@@ -15,21 +15,21 @@ describe("resolveLocaleTag", () => {
 	test("Auto tags the inferred system language as system", () => {
 		expect(
 			resolveLocaleTag({
-				activeLocale: "ja",
+				activeLocale: "he",
 				language: null,
-				inferredLocale: "ja",
+				inferredLocale: "he",
 			}),
-		).toEqual({ app_locale: "ja", app_locale_source: "system" });
+		).toEqual({ app_locale: "he", app_locale_source: "system" });
 	});
 
 	test("a pinned language is tagged as setting", () => {
 		expect(
 			resolveLocaleTag({
-				activeLocale: "fr",
-				language: "fr",
+				activeLocale: "he",
+				language: "he",
 				inferredLocale: "en",
 			}),
-		).toEqual({ app_locale: "fr", app_locale_source: "setting" });
+		).toEqual({ app_locale: "he", app_locale_source: "setting" });
 	});
 
 	test("skips the transitional English while a catalog loads", () => {
@@ -37,13 +37,13 @@ describe("resolveLocaleTag", () => {
 			resolveLocaleTag({
 				activeLocale: "en",
 				language: null,
-				inferredLocale: "ja",
+				inferredLocale: "he",
 			}),
 		).toBeNull();
 		expect(
 			resolveLocaleTag({
 				activeLocale: "en",
-				language: "zh-CN",
+				language: "he",
 				inferredLocale: "en",
 			}),
 		).toBeNull();
@@ -54,7 +54,7 @@ describe("resolveLocaleTag", () => {
 			resolveLocaleTag({
 				activeLocale: "en",
 				language: "en",
-				inferredLocale: "de",
+				inferredLocale: "he",
 			}),
 		).toEqual({ app_locale: "en", app_locale_source: "setting" });
 	});

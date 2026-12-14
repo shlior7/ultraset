@@ -138,8 +138,8 @@ export const Narrow: Story = {
 	},
 };
 
-export const LongValuesGerman: Story = {
-	globals: { locale: "de" },
+export const LongValuesHebrew: Story = {
+	globals: { locale: "he" },
 	args: LongValues.args,
 	play: async ({ canvasElement }) => expectSoundLayout(frame(canvasElement)),
 };

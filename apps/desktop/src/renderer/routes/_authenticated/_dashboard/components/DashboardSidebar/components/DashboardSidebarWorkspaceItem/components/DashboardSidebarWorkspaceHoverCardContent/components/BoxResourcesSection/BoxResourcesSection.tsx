@@ -54,7 +54,7 @@ export function BoxResourcesSection({ workspaceId }: { workspaceId: string }) {
 			onOpenChange={setOpenByUser}
 			className="pt-2 border-t border-border"
 		>
-			<CollapsibleTrigger className="group/machine flex w-full items-center gap-1.5 text-left text-xs">
+			<CollapsibleTrigger className="group/machine flex w-full items-center gap-1.5 text-start text-xs">
 				<LuCpu className="size-3.5 shrink-0 text-muted-foreground" />
 				<span className="min-w-0 flex-1 truncate">
 					{currentOption

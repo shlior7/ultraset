@@ -34,7 +34,7 @@ export function LinearIssueSidebar({ issue }: LinearIssueSidebarProps) {
 	};
 
 	return (
-		<div className="w-64 shrink-0 border-l border-border">
+		<div className="w-64 shrink-0 border-s border-border">
 			<ScrollArea className="h-full">
 				<div className="space-y-6 p-4">
 					<h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">

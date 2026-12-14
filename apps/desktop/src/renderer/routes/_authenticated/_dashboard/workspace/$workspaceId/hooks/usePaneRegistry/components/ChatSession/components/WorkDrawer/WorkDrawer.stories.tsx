@@ -47,21 +47,22 @@ const READABLE_PROMPT_PX = 96;
 const drawer = (canvasElement: HTMLElement) =>
 	canvasElement.querySelector("[data-work-drawer]") ?? canvasElement;
 
-const rowsShareLeftEdge = async (canvasElement: HTMLElement) => {
+const rowsShareStartEdge = async (canvasElement: HTMLElement) => {
 	const root = drawer(canvasElement);
 	const header = root.querySelector("[data-drawer-stop^=header] svg");
 	const row = root.querySelector("[role=option] [data-prompt-text]");
 	if (!header || !row) throw new Error("header or row text missing");
+	const edge = getComputedStyle(root).direction === "rtl" ? "right" : "left";
 	await expect(
 		Math.abs(
-			header.getBoundingClientRect().left - row.getBoundingClientRect().left,
+			header.getBoundingClientRect()[edge] - row.getBoundingClientRect()[edge],
 		),
 	).toBeLessThanOrEqual(1);
 };
 
 export const Queued: Story = {
 	play: async ({ args, canvasElement }) => {
-		await rowsShareLeftEdge(canvasElement);
+		await rowsShareStartEdge(canvasElement);
 		const last = within(canvasElement).getByRole("option", {
 			name: "Explain what you changed",
 		});
@@ -112,9 +113,9 @@ export const ActionsAtRest: Story = {
 	play: ({ canvasElement }) => expectEveryRowsActions(canvasElement, "text"),
 };
 
-export const ActionsAtRestGerman: Story = {
+export const ActionsAtRestHebrew: Story = {
 	...ActionsAtRest,
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 };
 
 const steerTooltipShown = () =>
@@ -220,13 +221,13 @@ export const WithAttachments: Story = {
 	},
 };
 
-export const WithAttachments240German: Story = {
+export const WithAttachments240Hebrew: Story = {
 	...WithAttachments,
 	parameters: { paneWidth: 240 },
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 	args: {
 		queue: queueOf([
-			withAttachment("q1", "Passe den Abstand an", "settings-page.png"),
+			withAttachment("q1", "התאם את הריווח", "settings-page.png"),
 			{
 				...withAttachment("q2", "Fix the retry", "retry-notes.txt"),
 				content: [
@@ -253,10 +254,7 @@ export const WithAttachments240German: Story = {
 			within(canvasElement)
 				.getAllByRole("option")
 				.map((row) => row.getAttribute("aria-label")),
-		).toEqual([
-			`Passe den Abstand an, ${files(1)}`,
-			`Fix the retry, ${files(2)}`,
-		]);
+		).toEqual([`התאם את הריווח, ${files(1)}`, `Fix the retry, ${files(2)}`]);
 	},
 };
 
@@ -357,7 +355,7 @@ export const Narrow: Story = {
 	},
 };
 
-export const NarrowGerman: Story = { ...Narrow, globals: { locale: "de" } };
+export const NarrowHebrew: Story = { ...Narrow, globals: { locale: "he" } };
 
 export const Narrow240: Story = {
 	parameters: { paneWidth: 240 },
@@ -366,14 +364,14 @@ export const Narrow240: Story = {
 	},
 	play: async ({ canvasElement }) => {
 		expectSoundLayout(drawer(canvasElement));
-		await rowsShareLeftEdge(canvasElement);
+		await rowsShareStartEdge(canvasElement);
 		await expectEveryRowsActions(canvasElement, "icon", "folded");
 	},
 };
 
-export const Narrow240German: Story = {
+export const Narrow240Hebrew: Story = {
 	...Narrow240,
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 };
 
 export const Wide: Story = {

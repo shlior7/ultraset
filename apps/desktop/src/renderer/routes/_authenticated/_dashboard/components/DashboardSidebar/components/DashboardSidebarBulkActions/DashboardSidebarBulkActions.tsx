@@ -135,7 +135,7 @@ export function DashboardSidebarBulkActions({
 					// scrolled far out of view when selecting rows at the bottom of a
 					// long sidebar — pin it to the scroller top so the selection always
 					// has visible actions.
-					className="sticky top-0 z-10 flex h-7 w-full shrink-0 items-center gap-0.5 bg-background/85 pl-2 pr-2 backdrop-blur-sm"
+					className="sticky top-0 z-10 flex h-7 w-full shrink-0 items-center gap-0.5 bg-background/85 ps-2 pe-2 backdrop-blur-sm"
 				>
 					<Tooltip delayDuration={300}>
 						<TooltipTrigger asChild>
@@ -155,7 +155,7 @@ export function DashboardSidebarBulkActions({
 						</TooltipContent>
 					</Tooltip>
 
-					<span className="min-w-0 flex-1 truncate pl-1 text-xs font-medium text-foreground">
+					<span className="min-w-0 flex-1 truncate ps-1 text-xs font-medium text-foreground">
 						<Plural
 							value={selectedWorkspaces.length}
 							one="# workspace"

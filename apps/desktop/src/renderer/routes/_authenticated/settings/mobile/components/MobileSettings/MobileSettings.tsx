@@ -40,7 +40,7 @@ export function MobileSettings() {
 							</span>
 							<Trans>Install on your phone</Trans>
 						</h3>
-						<div className="flex flex-wrap items-center gap-6 pl-9">
+						<div className="flex flex-wrap items-center gap-6 ps-9">
 							<AppStoreQr
 								className="size-[180px]"
 								label={t({
@@ -79,7 +79,7 @@ export function MobileSettings() {
 						</span>
 						<Trans>Connect this computer</Trans>
 					</h3>
-					<div className="space-y-4 pl-9">
+					<div className="space-y-4 ps-9">
 						<p className="text-sm text-muted-foreground">
 							<Trans>
 								Enable Remote Access and keep this computer awake with Ultraset

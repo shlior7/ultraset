@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro";
-import { DEFAULT_LOCALE } from "@superset/i18n/locales";
+import { DEFAULT_LOCALE, localeDirection } from "@superset/i18n/locales";
 import { I18nProvider } from "@superset/i18n/react";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
@@ -85,6 +85,7 @@ export default async function Layout({ children }: LayoutProps<"/">) {
 	return (
 		<html
 			lang={i18n.locale}
+			dir={localeDirection(i18n.locale)}
 			className={`${inter.className} overscroll-none`}
 			suppressHydrationWarning
 		>

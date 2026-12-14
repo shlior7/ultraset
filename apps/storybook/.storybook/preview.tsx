@@ -6,6 +6,7 @@ import {
 	initI18nAsync,
 	isSupportedLocale,
 	LOCALE_LABELS,
+	localeDirection,
 	SUPPORTED_LOCALES,
 } from "@superset/i18n";
 import { TooltipProvider } from "@superset/ui/tooltip";
@@ -58,6 +59,7 @@ const preview: Preview = {
 			const locale = isSupportedLocale(globals.locale) ? globals.locale : "en";
 			await initI18nAsync(locale);
 			document.documentElement.lang = i18n.locale;
+			document.documentElement.dir = localeDirection(i18n.locale);
 			return {};
 		},
 	],

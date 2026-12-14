@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro";
-import { i18n } from "@superset/i18n";
+import { useLingui } from "@lingui/react";
 import { recordingUnmaskProps } from "@superset/shared/posthog-privacy";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
@@ -18,6 +18,7 @@ interface GeneralSettingsProps {
 }
 
 export function GeneralSettings({ matchCounts }: GeneralSettingsProps) {
+	const { i18n } = useLingui();
 	const visibility = useSettingsSectionVisibility();
 	const matchRoute = useMatchRoute();
 	const hostsNeedingUpdate = useHostsNeedingUpdateCount();
@@ -56,7 +57,7 @@ export function GeneralSettings({ matchCounts }: GeneralSettingsProps) {
 										to={section.id}
 										className={settingsListItemClass(
 											isActive,
-											"gap-2 px-3 text-left",
+											"gap-2 px-3 text-start",
 										)}
 									>
 										<section.icon className="h-4 w-4" />

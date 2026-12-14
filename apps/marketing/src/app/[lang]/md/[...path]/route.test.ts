@@ -84,8 +84,8 @@ test("an untranslated article in another locale names its English URL", async ()
 	const [post] = getBlogPosts();
 	if (!post) throw new Error("Expected a blog article");
 	const response = await GET(
-		new Request(`https://superset.sh/nl/md/blog/${post.slug}`),
-		{ params: Promise.resolve({ lang: "nl", path: ["blog", post.slug] }) },
+		new Request(`https://superset.sh/he/md/blog/${post.slug}`),
+		{ params: Promise.resolve({ lang: "he", path: ["blog", post.slug] }) },
 	);
 	const body = await response.text();
 	expect(response.headers.get("x-robots-tag")).toBe("noindex");
@@ -99,23 +99,15 @@ test("an untranslated comparison in another locale is the English page", async (
 	const english = getComparisonPage(slug);
 	if (!english) throw new Error("Expected an English comparison");
 	const response = await GET(
-		new Request(`https://superset.sh/nl/md/compare/${slug}`),
-		{ params: Promise.resolve({ lang: "nl", path: ["compare", slug] }) },
+		new Request(`https://superset.sh/he/md/compare/${slug}`),
+		{ params: Promise.resolve({ lang: "he", path: ["compare", slug] }) },
 	);
 	const body = await response.text();
 	expect(body).toContain(`\n# ${english.title}\n`);
 	expect(body).toContain(`\nURL: ${COMPANY.MARKETING_URL}/compare/${slug}\n`);
 });
 
-test("a translated article names its own URL and a missing one is a 404", async () => {
-	const slug = "superset-vs-conductor";
-	const response = await GET(
-		new Request(`https://superset.sh/nl/md/compare/${slug}`),
-		{ params: Promise.resolve({ lang: "nl", path: ["compare", slug] }) },
-	);
-	expect(await response.text()).toContain(
-		`\nURL: ${COMPANY.MARKETING_URL}/nl/compare/${slug}\n`,
-	);
+test("a missing article is a 404", async () => {
 	const missing = await GET(new Request("https://superset.sh/md/compare/x"), {
 		params: Promise.resolve({ lang: "en", path: ["compare", "no-such-page"] }),
 	});

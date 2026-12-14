@@ -1,23 +1,4 @@
-export const SUPPORTED_LOCALES = [
-	"en",
-	"ja",
-	"zh-CN",
-	"fr",
-	"ko",
-	"zh-TW",
-	"es",
-	"de",
-	"pt-BR",
-	"it",
-	"ru",
-	"tr",
-	"pl",
-	"nl",
-	"id",
-	"cs",
-	"vi",
-	"uk",
-] as const;
+export const SUPPORTED_LOCALES = ["en", "he"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
@@ -32,45 +13,26 @@ export const LOCALE_COOKIE = "superset_locale";
 // able to recognize their own in the picker, so these are never translated.
 export const LOCALE_LABELS: Record<SupportedLocale, string> = {
 	en: "English",
-	ja: "日本語",
-	"zh-CN": "简体中文",
-	fr: "Français",
-	ko: "한국어",
-	"zh-TW": "繁體中文",
-	es: "Español",
-	de: "Deutsch",
-	"pt-BR": "Português (Brasil)",
-	it: "Italiano",
-	ru: "Русский",
-	tr: "Türkçe",
-	pl: "Polski",
-	nl: "Nederlands",
-	id: "Bahasa Indonesia",
-	cs: "Čeština",
-	vi: "Tiếng Việt",
-	uk: "Українська",
+	he: "עברית",
 };
 
-// Locales written right-to-left. Empty until RTL layout work is in scope; kept
-// here so every surface asks the same source instead of hardcoding direction.
-export const RTL_LOCALES: ReadonlySet<string> = new Set();
+// Locales written right-to-left. Every surface asks this set instead of
+// hardcoding direction.
+export const RTL_LOCALES: ReadonlySet<string> = new Set(["he"]);
+
+export function localeDirection(locale: string): "ltr" | "rtl" {
+	return RTL_LOCALES.has(locale) ? "rtl" : "ltr";
+}
 
 export function isSupportedLocale(value: string): value is SupportedLocale {
 	return (SUPPORTED_LOCALES as readonly string[]).includes(value);
 }
 
-// Script and region subtags that pick a variant our locale codes do not spell
-// out. We ship Chinese as zh-CN and zh-TW, but a runtime may report the script
-// ("zh-Hant") or a different Traditional-script region (Hong Kong, Macau).
-// Without these, every Traditional preference falls through to the first zh-*
-// in SUPPORTED_LOCALES and a Taiwanese user gets Simplified.
+// Tags that name a shipped language with a code our locale list does not
+// spell out. Older Java and Android runtimes still report Hebrew as "iw".
 // Keys are lowercase; lookups normalize.
 const LOCALE_ALIASES: Readonly<Record<string, SupportedLocale>> = {
-	"zh-hant": "zh-TW",
-	"zh-hk": "zh-TW",
-	"zh-mo": "zh-TW",
-	"zh-hans": "zh-CN",
-	"zh-sg": "zh-CN",
+	iw: "he",
 };
 
 // Picks the first supported locale from a BCP 47 preference list (e.g.
@@ -101,13 +63,13 @@ export function resolveLocale(preferences: readonly string[]): SupportedLocale {
 			parts.join("-"),
 			script && `${base}-${script}`,
 			region && `${base}-${region}`,
+			base,
 		]) {
 			if (key && LOCALE_ALIASES[key]) return LOCALE_ALIASES[key];
 		}
 
-		// Then the base language, then any supported locale sharing it. Bare
-		// "zh" lands on "zh-CN", and region-specific tags win over bare ones so
-		// "pt" reaches "pt-BR".
+		// Then the base language, then any supported locale sharing it, so a
+		// bare base tag still reaches a region-specific locale.
 		if (isSupportedLocale(base)) return base;
 		const sharesBase = SUPPORTED_LOCALES.find(
 			(supported) => supported.split("-")[0] === base,

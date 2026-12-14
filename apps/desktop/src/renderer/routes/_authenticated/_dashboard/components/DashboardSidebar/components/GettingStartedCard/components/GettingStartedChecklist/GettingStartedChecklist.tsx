@@ -53,7 +53,7 @@ export function GettingStartedChecklist({
 							type="button"
 							onClick={() => onStart(index)}
 							className={cn(
-								"flex w-full items-center gap-2.5 rounded-md px-1 py-2 text-left text-xs hover:bg-fill-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+								"flex w-full items-center gap-2.5 rounded-md px-1 py-2 text-start text-xs hover:bg-fill-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 								isCompleted && "text-muted-foreground",
 							)}
 						>

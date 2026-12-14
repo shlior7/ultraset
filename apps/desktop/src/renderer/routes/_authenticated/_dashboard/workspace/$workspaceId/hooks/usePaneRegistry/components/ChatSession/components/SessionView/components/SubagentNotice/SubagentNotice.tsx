@@ -58,7 +58,7 @@ export function SubagentNotice({
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: Escape from either button goes back, as it does from the composer
 		<div
-			className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pr-2 pl-3"
+			className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pe-2 ps-3"
 			onKeyDown={onKeyDown}
 		>
 			<span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground/[0.07] text-foreground/70">
@@ -70,7 +70,7 @@ export function SubagentNotice({
 				</output>
 				<div className="text-[12px] text-muted-foreground">{detail}</div>
 			</div>
-			<div className="ml-auto flex min-w-0 max-w-full items-center gap-0.5">
+			<div className="ms-auto flex min-w-0 max-w-full items-center gap-0.5">
 				{onStop && (
 					<button
 						className={cn(PILL_TRIGGER_CLASS, "shrink-0")}
@@ -93,7 +93,7 @@ export function SubagentNotice({
 							? t({ message: `Back to ${parentTitle}` })
 							: t({ message: "Back to main chat" })}
 					</span>
-					<Kbd className="ml-0.5 shrink-0">{BACK_KEYS}</Kbd>
+					<Kbd className="ms-0.5 shrink-0">{BACK_KEYS}</Kbd>
 				</button>
 			</div>
 		</div>

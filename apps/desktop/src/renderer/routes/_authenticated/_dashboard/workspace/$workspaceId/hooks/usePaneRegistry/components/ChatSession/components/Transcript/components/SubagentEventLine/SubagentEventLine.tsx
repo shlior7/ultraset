@@ -25,7 +25,7 @@ export function SubagentEventLine({ item }: { item: ToolCall }) {
 		<div className="flex min-w-0 max-w-full items-center gap-2">
 			<button
 				className={cn(
-					"flex min-w-0 items-center gap-1.5 rounded py-1 text-left font-sans text-sm transition-colors duration-200 hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-ring",
+					"flex min-w-0 items-center gap-1.5 rounded py-1 text-start font-sans text-sm transition-colors duration-200 hover:text-foreground/80 focus-visible:outline-2 focus-visible:outline-ring",
 					outcome === "failed" ? "text-destructive/80" : "text-foreground/50",
 				)}
 				data-find-item={item.id}

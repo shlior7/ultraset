@@ -49,7 +49,7 @@ export const TaskListRow = memo(function TaskListRow({
 			<button
 				type="button"
 				onClick={() => onOpen(task)}
-				className="flex h-full min-w-0 flex-1 items-center gap-3 text-left"
+				className="flex h-full min-w-0 flex-1 items-center gap-3 text-start"
 			>
 				<span
 					className={cn(

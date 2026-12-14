@@ -173,7 +173,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 					else if (ref) ref.current = node;
 				}}
 				className={cn(
-					"relative mx-2 rounded-md text-left text-sm transition-colors",
+					"relative mx-2 rounded-md text-start text-sm transition-colors",
 					isActive && "bg-fill-selected",
 					isSelected && "bg-fill-selected",
 					onClick &&
@@ -205,17 +205,17 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 					onFocus={handleRowFocus}
 					onBlur={handleRowBlur}
 					className={cn(
-						"group relative flex h-7 w-full items-center pr-2",
+						"group relative flex h-7 w-full items-center pe-2",
 						resolvedIndentation === "top-level"
-							? "pl-2"
+							? "ps-2"
 							: resolvedIndentation === "grouped"
-								? "pl-10"
-								: "pl-6",
+								? "ps-10"
+								: "ps-6",
 						onClick && "cursor-pointer",
 					)}
 				>
 					{isSelected ? (
-						<span className="mr-2 flex size-4 shrink-0 items-center justify-center text-foreground">
+						<span className="me-2 flex size-4 shrink-0 items-center justify-center text-foreground">
 							<HiCheck className="size-3.5" />
 						</span>
 					) : showsPullRequest && pullRequest ? (
@@ -246,14 +246,14 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 							aria-label={t({
 								message: `Open pull request #${pullRequest.number}`,
 							})}
-							className="mr-2 flex size-4 shrink-0 cursor-pointer items-center justify-center rounded hover:bg-foreground/10"
+							className="me-2 flex size-4 shrink-0 cursor-pointer items-center justify-center rounded hover:bg-foreground/10"
 						>
 							{leadIndicator}
 						</button>
 					) : sandboxLabel || (workspaceStatus && !isPending) ? (
 						<Tooltip delayDuration={500}>
 							<TooltipTrigger asChild>
-								<span className="mr-2 flex size-4 shrink-0 items-center justify-center">
+								<span className="me-2 flex size-4 shrink-0 items-center justify-center">
 									{leadIndicator}
 								</span>
 							</TooltipTrigger>
@@ -267,19 +267,19 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 							</TooltipContent>
 						</Tooltip>
 					) : (
-						<span className="mr-2 flex size-4 shrink-0 items-center justify-center">
+						<span className="me-2 flex size-4 shrink-0 items-center justify-center">
 							{leadIndicator}
 						</span>
 					)}
 
 					{creatorDevId && (
-						<DevFace devId={creatorDevId} size={16} className="mr-2" />
+						<DevFace devId={creatorDevId} size={16} className="me-2" />
 					)}
 
 					{pinnedContext && (
 						<Tooltip delayDuration={500}>
 							<TooltipTrigger asChild>
-								<div className="mr-1.5 flex shrink-0 items-center">
+								<div className="me-1.5 flex shrink-0 items-center">
 									<ProjectThumbnail
 										projectName={
 											pinnedContext.projectName ??
@@ -310,7 +310,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 								onCancel={onCancelRename}
 								aria-label={t({ message: "Workspace name" })}
 								className={cn(
-									"h-5 w-full -ml-1 border-none bg-transparent px-1 py-0 text-[13px] leading-tight outline-none",
+									"h-5 w-full -ms-1 border-none bg-transparent px-1 py-0 text-[13px] leading-tight outline-none",
 								)}
 							/>
 						) : (
@@ -348,7 +348,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 											},
 										]}
 										size={16}
-										className="ml-1.5"
+										className="ms-1.5"
 									/>
 								)}
 							</div>

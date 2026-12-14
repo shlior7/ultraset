@@ -79,7 +79,7 @@ export function ClickablePath({
 					type="button"
 					title={truncate ? path : undefined}
 					className={cn(
-						"group inline-flex items-center gap-1.5 text-sm font-mono text-left max-w-full min-w-0",
+						"group inline-flex items-center gap-1.5 text-sm font-mono text-start max-w-full min-w-0",
 						truncate ? "" : "break-all",
 						"hover:underline decoration-current/40 underline-offset-2",
 						"transition-colors cursor-pointer",
@@ -100,7 +100,7 @@ export function ClickablePath({
 					onCopyPath={handleCopyPath}
 					renderAppTrailing={(appId) =>
 						appId === defaultApp ? (
-							<span className="ml-auto text-xs text-muted-foreground">
+							<span className="ms-auto text-xs text-muted-foreground">
 								<Trans>Default</Trans>
 							</span>
 						) : null

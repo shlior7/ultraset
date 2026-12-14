@@ -112,7 +112,7 @@ export function KanbanCard({ task, onClick, overlay }: KanbanCardProps) {
 				)}
 
 				{createdDate && (
-					<span className="text-[10px] text-muted-foreground ml-auto">
+					<span className="text-[10px] text-muted-foreground ms-auto">
 						<Trans>Created {createdDate}</Trans>
 					</span>
 				)}

@@ -336,16 +336,16 @@ function SessionsSectionInner() {
 						<table className="w-full text-xs">
 							<thead className="sticky top-0 bg-background">
 								<tr className="text-muted-foreground">
-									<th className="px-2 py-2 text-left font-medium">
+									<th className="px-2 py-2 text-start font-medium">
 										<Trans>Session</Trans>
 									</th>
-									<th className="px-2 py-2 text-right font-medium">
+									<th className="px-2 py-2 text-end font-medium">
 										<Trans>PID</Trans>
 									</th>
-									<th className="px-2 py-2 text-right font-medium">
+									<th className="px-2 py-2 text-end font-medium">
 										<Trans>Size</Trans>
 									</th>
-									<th className="px-2 py-2 text-left font-medium">
+									<th className="px-2 py-2 text-start font-medium">
 										<Trans>Status</Trans>
 									</th>
 								</tr>
@@ -354,10 +354,10 @@ function SessionsSectionInner() {
 								{sessions.map((s) => (
 									<tr key={s.id} className="hover:bg-muted/30">
 										<td className="px-2 py-2 font-mono">{s.id}</td>
-										<td className="px-2 py-2 text-right font-mono">
+										<td className="px-2 py-2 text-end font-mono">
 											{s.pid || "—"}
 										</td>
-										<td className="px-2 py-2 text-right font-mono">
+										<td className="px-2 py-2 text-end font-mono">
 											{s.cols}×{s.rows}
 										</td>
 										<td className="px-2 py-2">

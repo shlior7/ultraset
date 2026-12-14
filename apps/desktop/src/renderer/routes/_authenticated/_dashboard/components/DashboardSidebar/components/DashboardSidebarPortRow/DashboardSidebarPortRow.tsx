@@ -38,7 +38,7 @@ export function DashboardSidebarPortRow({
 				type="button"
 				onClick={onOpen}
 				disabled={isBusy}
-				className="flex min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+				className="flex min-w-0 flex-1 items-center gap-1.5 text-start focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 			>
 				<span className="size-1.5 shrink-0 rounded-full bg-green-500" />
 				{port.label && (

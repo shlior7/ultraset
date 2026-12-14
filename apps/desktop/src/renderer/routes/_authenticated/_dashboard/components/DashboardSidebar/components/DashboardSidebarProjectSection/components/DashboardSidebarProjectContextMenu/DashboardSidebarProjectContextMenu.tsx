@@ -70,26 +70,26 @@ export function DashboardSidebarProjectContextMenu({
 				{hasCheckout && (
 					<>
 						<ContextMenuItem onSelect={onRename}>
-							<LuPencil className="size-4 mr-2" />
+							<LuPencil className="size-4 me-2" />
 							<Trans>Rename</Trans>
 						</ContextMenuItem>
 						<ContextMenuSeparator />
 						<ContextMenuItem onSelect={onOpenInFinder}>
-							<LuFolderOpen className="size-4 mr-2" />
+							<LuFolderOpen className="size-4 me-2" />
 							<Trans>Open in Finder</Trans>
 						</ContextMenuItem>
 						<ContextMenuItem onSelect={onOpenSettings}>
-							<LuSettings className="size-4 mr-2" />
+							<LuSettings className="size-4 me-2" />
 							<Trans>Project Settings</Trans>
 						</ContextMenuItem>
 						<ContextMenuItem onSelect={onCreateSection}>
-							<LuFolderPlus className="size-4 mr-2" />
+							<LuFolderPlus className="size-4 me-2" />
 							<Trans>New group</Trans>
 						</ContextMenuItem>
 						{hiddenTags.length > 0 ? (
 							<ContextMenuSub>
 								<ContextMenuSubTrigger>
-									<LuEye className="size-4 mr-2" />
+									<LuEye className="size-4 me-2" />
 									<Trans>Hidden folders</Trans>
 								</ContextMenuSubTrigger>
 								<ContextMenuSubContent className="w-48 max-h-80 overflow-y-auto">
@@ -105,7 +105,7 @@ export function DashboardSidebarProjectContextMenu({
 							</ContextMenuSub>
 						) : null}
 						<ContextMenuItem onSelect={onImportWorktrees}>
-							<LuFolderInput className="size-4 mr-2" />
+							<LuFolderInput className="size-4 me-2" />
 							<Trans>Import untracked worktrees</Trans>
 						</ContextMenuItem>
 						<ContextMenuSeparator />
@@ -113,7 +113,7 @@ export function DashboardSidebarProjectContextMenu({
 				)}
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>
-						<LuList className="size-4 mr-2" />
+						<LuList className="size-4 me-2" />
 						<Trans>Section</Trans>
 					</ContextMenuSubTrigger>
 					<ContextMenuSubContent className="w-48 max-h-80 overflow-y-auto">
@@ -146,12 +146,12 @@ export function DashboardSidebarProjectContextMenu({
 				</ContextMenuSub>
 				<ContextMenuSeparator />
 				<ContextMenuItem onSelect={onHide}>
-					<LuEyeOff className="size-4 mr-2" />
+					<LuEyeOff className="size-4 me-2" />
 					<Trans>Hide from Sidebar</Trans>
 				</ContextMenuItem>
 				{onDelete ? (
 					<ContextMenuItem variant="destructive" onSelect={onDelete}>
-						<LuTrash2 className="size-4 mr-2" />
+						<LuTrash2 className="size-4 me-2" />
 						<Trans>Delete Project…</Trans>
 					</ContextMenuItem>
 				) : null}

@@ -7,26 +7,7 @@ const repoRoot = resolve(import.meta.dirname, "../..");
 
 export default defineConfig({
 	sourceLocale: "en",
-	locales: [
-		"en",
-		"ja",
-		"zh-CN",
-		"fr",
-		"ko",
-		"zh-TW",
-		"es",
-		"de",
-		"pt-BR",
-		"it",
-		"ru",
-		"tr",
-		"pl",
-		"nl",
-		"id",
-		"cs",
-		"vi",
-		"uk",
-	],
+	locales: ["en", "he"],
 	// Origins follow filesystem order, which differs between macOS and Linux
 	// and would dirty the CI diff.
 	format: formatter({ origins: false }),

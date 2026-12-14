@@ -96,7 +96,7 @@ export function RankNeighbors({ me, rows }: RankNeighborsProps) {
 	].filter((row) => row !== null);
 
 	return (
-		<ol className="mt-3 divide-y divide-border border-t border-border pl-7 text-xs">
+		<ol className="mt-3 divide-y divide-border border-t border-border ps-7 text-xs">
 			{strip.map((row) => (
 				<li
 					key={row.rank}
@@ -116,7 +116,7 @@ export function RankNeighbors({ me, rows }: RankNeighborsProps) {
 					<span className="tabular-nums text-foreground">
 						{formatTokens(row.tokens)}
 					</span>
-					<span className="w-36 shrink-0 whitespace-nowrap text-right tabular-nums text-muted-foreground">
+					<span className="w-36 shrink-0 whitespace-nowrap text-end tabular-nums text-muted-foreground">
 						{row.detail}
 					</span>
 				</li>

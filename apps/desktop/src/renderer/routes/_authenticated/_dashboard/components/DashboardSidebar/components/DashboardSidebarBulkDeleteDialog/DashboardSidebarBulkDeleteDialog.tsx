@@ -114,13 +114,13 @@ export function DashboardSidebarBulkDeleteDialog({
 									</span>
 								)}
 								{item.status === "blocked" && (
-									<span className="select-text cursor-text max-w-52 text-right text-destructive">
+									<span className="select-text cursor-text max-w-52 text-end text-destructive">
 										{item.reason}
 									</span>
 								)}
 								{item.status === "ready" &&
 									(item.hasChanges || item.hasUnpushedCommits) && (
-										<span className="shrink-0 text-right text-yellow-700 dark:text-yellow-400">
+										<span className="shrink-0 text-end text-yellow-700 dark:text-yellow-400">
 											{item.hasChanges && item.hasUnpushedCommits ? (
 												<Trans>Uncommitted · Unpushed</Trans>
 											) : item.hasChanges ? (

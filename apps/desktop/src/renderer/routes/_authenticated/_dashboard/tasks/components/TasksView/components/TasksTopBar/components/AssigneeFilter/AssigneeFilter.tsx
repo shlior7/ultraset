@@ -153,7 +153,7 @@ export function AssigneeFilter({ value, onChange }: AssigneeFilterProps) {
 									<span className="text-sm">
 										<Trans>All assignees</Trans>
 									</span>
-									{value === null && <HiCheck className="ml-auto size-3.5" />}
+									{value === null && <HiCheck className="ms-auto size-3.5" />}
 								</CommandItem>
 								<CommandItem onSelect={() => handleSelect("unassigned")}>
 									<HiOutlineUserCircle className="size-4" />
@@ -161,7 +161,7 @@ export function AssigneeFilter({ value, onChange }: AssigneeFilterProps) {
 										<Trans>Unassigned</Trans>
 									</span>
 									{value === "unassigned" && (
-										<HiCheck className="ml-auto size-3.5" />
+										<HiCheck className="ms-auto size-3.5" />
 									)}
 								</CommandItem>
 							</CommandGroup>
@@ -193,7 +193,7 @@ export function AssigneeFilter({ value, onChange }: AssigneeFilterProps) {
 													</span>
 												</div>
 												{user.id === value && (
-													<HiCheck className="ml-auto size-3.5 shrink-0" />
+													<HiCheck className="ms-auto size-3.5 shrink-0" />
 												)}
 											</CommandItem>
 										))}

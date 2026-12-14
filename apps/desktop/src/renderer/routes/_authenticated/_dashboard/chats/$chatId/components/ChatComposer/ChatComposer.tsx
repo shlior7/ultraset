@@ -230,7 +230,7 @@ export function ChatComposer({
 			}}
 		>
 			{strip && (
-				<div className="mb-1.5 flex items-center gap-2 rounded-lg bg-fill-selected py-1.5 pr-1.5 pl-3.5 text-xs">
+				<div className="mb-1.5 flex items-center gap-2 rounded-lg bg-fill-selected py-1.5 pe-1.5 ps-3.5 text-xs">
 					<strip.icon className="size-3.5 shrink-0 text-highlight" />
 					<span className="shrink-0 font-medium">{strip.label}</span>
 					<span className="min-w-0 flex-1 truncate text-muted-foreground">

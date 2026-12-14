@@ -72,23 +72,23 @@ export function DashboardSidebarWorkspaceBulkContextMenu({
 			<ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
 			<ContextMenuContent onCloseAutoFocus={(event) => event.preventDefault()}>
 				<ContextMenuItem onSelect={pinSelection}>
-					<LuPin className="size-4 mr-2" />
+					<LuPin className="size-4 me-2" />
 					<Trans>Pin {count}</Trans>
 				</ContextMenuItem>
 				{isAnyUnread ? (
 					<ContextMenuItem onSelect={() => markRead(selectedIds)}>
-						<LuEye className="size-4 mr-2" />
+						<LuEye className="size-4 me-2" />
 						<Trans>Mark as Read</Trans>
 					</ContextMenuItem>
 				) : (
 					<ContextMenuItem onSelect={() => markUnread(selectedIds)}>
-						<LuEyeOff className="size-4 mr-2" />
+						<LuEyeOff className="size-4 me-2" />
 						<Trans>Mark as Unread</Trans>
 					</ContextMenuItem>
 				)}
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>
-						<LuFolderSymlink className="size-4 mr-2" />
+						<LuFolderSymlink className="size-4 me-2" />
 						<Trans>Move {count} to Group</Trans>
 					</ContextMenuSubTrigger>
 					<ContextMenuSubContent>
@@ -99,7 +99,7 @@ export function DashboardSidebarWorkspaceBulkContextMenu({
 							>
 								{section.color && (
 									<span
-										className="size-2 shrink-0 rounded-full mr-2"
+										className="size-2 shrink-0 rounded-full me-2"
 										style={{ backgroundColor: section.color }}
 									/>
 								)}
@@ -117,14 +117,14 @@ export function DashboardSidebarWorkspaceBulkContextMenu({
 						)}
 						<ContextMenuSeparator />
 						<ContextMenuItem onSelect={createGroupFromSelection}>
-							<LuFolderPlus className="size-4 mr-2" />
+							<LuFolderPlus className="size-4 me-2" />
 							<Trans>Create new group</Trans>
 						</ContextMenuItem>
 					</ContextMenuSubContent>
 				</ContextMenuSub>
 				{groupedWorkspaceIds.length > 0 && (
 					<ContextMenuItem onSelect={ungroupSelection}>
-						<LuArrowUp className="size-4 mr-2" />
+						<LuArrowUp className="size-4 me-2" />
 						<Trans>Ungroup</Trans>
 					</ContextMenuItem>
 				)}
@@ -134,7 +134,7 @@ export function DashboardSidebarWorkspaceBulkContextMenu({
 						onSelect={requestDelete}
 						className="text-destructive focus:text-destructive"
 					>
-						<LuTrash2 className="size-4 mr-2 text-destructive" />
+						<LuTrash2 className="size-4 me-2 text-destructive" />
 						<Plural
 							value={deletableCount}
 							one="Delete # Workspace"
@@ -144,7 +144,7 @@ export function DashboardSidebarWorkspaceBulkContextMenu({
 				)}
 				{archivableCount > 0 && (
 					<ContextMenuItem onSelect={archiveSelection}>
-						<LuArchive className="size-4 mr-2" />
+						<LuArchive className="size-4 me-2" />
 						<Plural
 							value={archivableCount}
 							one="Archive # Cloud Workspace"
@@ -154,7 +154,7 @@ export function DashboardSidebarWorkspaceBulkContextMenu({
 				)}
 				<ContextMenuSeparator />
 				<ContextMenuItem onSelect={clearSelection}>
-					<LuX className="size-4 mr-2" />
+					<LuX className="size-4 me-2" />
 					<Trans>Clear Selection</Trans>
 				</ContextMenuItem>
 			</ContextMenuContent>

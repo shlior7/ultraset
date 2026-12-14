@@ -99,7 +99,7 @@ export function HostHeader({
 					<button
 						type="button"
 						onClick={() => setIsEditing(true)}
-						className="flex min-w-0 items-center gap-2 text-left hover:text-foreground"
+						className="flex min-w-0 items-center gap-2 text-start hover:text-foreground"
 						title={t({
 							message: "Rename host",
 						})}

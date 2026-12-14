@@ -99,6 +99,57 @@
 		0;
 }
 
+/* Right to left: a sidebar's edge and the column's centering translate mirror. */
+[data-sidebar-slide][data-edge="left"]:dir(rtl) > .sidebar-slide-layer {
+	left: auto;
+	right: 0;
+}
+
+[data-sidebar-slide][data-edge="right"]:dir(rtl) > .sidebar-slide-layer {
+	right: auto;
+	left: 0;
+}
+
+[data-sidebar-slide][data-edge="left"][data-mode="closed"]:dir(rtl)
+	> .sidebar-slide-layer {
+	translate: 100%;
+}
+
+[data-sidebar-slide][data-edge="right"][data-mode="closed"]:dir(rtl)
+	> .sidebar-slide-layer {
+	translate: -100%;
+}
+
+.slide-follower:dir(rtl) {
+	translate: calc(
+			-1 *
+			max(0px, (100cqw - var(--slide-follower-width, 100cqw)) / 2)
+		)
+		0;
+}
+
+[data-slide-row]:has(
+		> [data-sidebar-slide][data-mode="open"][data-moving="slide"]
+	)
+	.slide-follower:dir(rtl):not(
+		[data-panel-group-direction="horizontal"] *,
+		[data-sidebar-slide] *
+	) {
+	translate: calc(
+			-1 *
+			max(
+				0px,
+				(
+					100cqw -
+					var(--slide-width, 0px) -
+					var(--slide-follower-width, 100cqw)
+				) /
+				2
+			)
+		)
+		0;
+}
+
 /* Scoped to the row, not :root: a restyle of :root restarts its inherited values. */
 [data-slide-row]:has(> [data-sidebar-slide][data-moving="slide"])
 	.slide-follower {

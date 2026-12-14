@@ -30,7 +30,7 @@ export function RepositorySection({ repoUrl }: RepositorySectionProps) {
 				placeholder={t({
 					message: "No git remote detected",
 				})}
-				className="w-full font-mono text-sm pr-9"
+				className="w-full font-mono text-sm pe-9"
 			/>
 			{parsed && (
 				<Tooltip>
@@ -39,7 +39,7 @@ export function RepositorySection({ repoUrl }: RepositorySectionProps) {
 							type="button"
 							variant="ghost"
 							size="icon"
-							className="absolute right-1 top-1 size-7 text-muted-foreground hover:text-foreground"
+							className="absolute end-1 top-1 size-7 text-muted-foreground hover:text-foreground"
 							onClick={() => openUrl.mutate(parsed.url)}
 							aria-label={t({
 								message: "Open in GitHub",

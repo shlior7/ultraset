@@ -62,19 +62,19 @@ export const DashboardSidebarGroupHeader = forwardRef<
 			className={cn(
 				// Group containers have a 2px left accent border. Use a 6px left
 				// margin so their content aligns with borderless top-level rows.
-				"group ml-1.5 mr-2 flex min-h-7 items-center rounded-md py-1 pr-2 text-[13px] font-medium transition-colors",
+				"group ms-1.5 me-2 flex min-h-7 items-center rounded-md py-1 pe-2 text-[13px] font-medium transition-colors",
 				isActive
 					? "bg-fill-selected text-foreground hover:bg-fill-selected"
 					: "text-muted-foreground hover:bg-fill-hover",
 				// Mirrors DashboardSidebarExpandedWorkspaceRow's per-lane padding.
-				indentation === "top-level" ? "pl-2" : "pl-6",
+				indentation === "top-level" ? "ps-2" : "ps-6",
 				className,
 			)}
 			{...props}
 		>
 			<div
 				className={cn(
-					"mr-1 grid h-5 w-5 shrink-0 place-items-center",
+					"me-1 grid h-5 w-5 shrink-0 place-items-center",
 					isDraggable && "cursor-grab active:cursor-grabbing",
 				)}
 			>
@@ -87,7 +87,7 @@ export const DashboardSidebarGroupHeader = forwardRef<
 			</div>
 			<div className="flex min-w-0 flex-1 items-center gap-1.5">{label}</div>
 			{!isEditing && (
-				<div className="ml-1 flex size-5 shrink-0 items-center justify-center">
+				<div className="ms-1 flex size-5 shrink-0 items-center justify-center">
 					{actions ? (
 						// biome-ignore lint/a11y/noStaticElementInteractions: Nested action controls own their semantics; this wrapper isolates them from the header toggle.
 						<div

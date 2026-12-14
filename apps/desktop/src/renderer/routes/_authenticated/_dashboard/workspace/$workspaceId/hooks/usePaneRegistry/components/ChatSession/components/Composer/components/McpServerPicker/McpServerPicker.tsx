@@ -155,7 +155,7 @@ export function McpServerPicker({
 				onClose();
 			}}
 		>
-			<div className="flex items-center pr-1.5 [&>[data-slot=command-input-wrapper]]:flex-1 [&>[data-slot=command-input-wrapper]]:border-b-0">
+			<div className="flex items-center pe-1.5 [&>[data-slot=command-input-wrapper]]:flex-1 [&>[data-slot=command-input-wrapper]]:border-b-0">
 				<CommandInput
 					ref={searchRef}
 					value={query}
@@ -254,7 +254,7 @@ export function McpServerPicker({
 			<button
 				type="button"
 				onClick={onManage}
-				className="flex w-full cursor-pointer items-center gap-2 border-border border-t px-3 py-2 text-left text-muted-foreground text-xs transition-colors hover:bg-accent hover:text-foreground"
+				className="flex w-full cursor-pointer items-center gap-2 border-border border-t px-3 py-2 text-start text-muted-foreground text-xs transition-colors hover:bg-accent hover:text-foreground"
 			>
 				<SettingsIcon className="size-3.5" />
 				<Trans>Manage plugins…</Trans>

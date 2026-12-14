@@ -81,7 +81,7 @@ export function LeaderboardRank({
 				</>
 			}
 		>
-			<p className="mt-1 pl-7 text-xs text-muted-foreground">
+			<p className="mt-1 ps-7 text-xs text-muted-foreground">
 				{ranked ? (
 					<Trans>
 						{formatTokens(tokens)} tokens in the last 30 days. Publishing as{" "}

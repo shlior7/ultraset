@@ -87,7 +87,7 @@ export function TurnFailureCard({
 		return (
 			<button
 				aria-expanded={false}
-				className="flex w-full max-w-[36rem] items-center gap-1.5 py-0.5 text-left font-sans text-muted-foreground text-xs transition-colors hover:text-foreground"
+				className="flex w-full max-w-[36rem] items-center gap-1.5 py-0.5 text-start font-sans text-muted-foreground text-xs transition-colors hover:text-foreground"
 				data-turn-failure={kind}
 				onClick={() => actions.setDismissed(turnId, false)}
 				type="button"
@@ -224,7 +224,7 @@ export function TurnFailureCard({
 	return (
 		<div
 			className={cn(
-				"relative flex w-full max-w-[36rem] gap-2.5 rounded-lg border py-2.5 pr-9 pl-3 font-sans text-xs",
+				"relative flex w-full max-w-[36rem] gap-2.5 rounded-lg border py-2.5 pe-9 ps-3 font-sans text-xs",
 				tone.card,
 			)}
 			data-turn-failure={kind}
@@ -272,7 +272,7 @@ export function TurnFailureCard({
 					</p>
 				)}
 				{limit && expanded && (
-					<div className="-ml-2 order-last">{copyError}</div>
+					<div className="-ms-2 order-last">{copyError}</div>
 				)}
 				{manualSignIn && (
 					<p className="text-muted-foreground">
@@ -294,7 +294,7 @@ export function TurnFailureCard({
 				<div
 					className={cn(
 						"flex flex-wrap items-center gap-1",
-						limit ? "mt-0.5" : "-ml-2",
+						limit ? "mt-0.5" : "-ms-2",
 					)}
 				>
 					{limit && offeredButtons}
@@ -332,7 +332,7 @@ export function TurnFailureCard({
 				<button
 					aria-label={t({ message: "Dismiss error" })}
 					className={cn(
-						"absolute top-2 right-2 rounded p-1 transition-colors",
+						"absolute top-2 end-2 rounded p-1 transition-colors",
 						tone.dismiss,
 					)}
 					onClick={() => actions.setDismissed(turnId, true)}

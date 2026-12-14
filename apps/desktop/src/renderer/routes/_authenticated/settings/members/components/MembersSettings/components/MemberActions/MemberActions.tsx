@@ -238,7 +238,7 @@ export function MemberActions({
 						<p>
 							<Trans>This also:</Trans>
 						</p>
-						<ul className="mt-1 list-disc pl-5">
+						<ul className="mt-1 list-disc ps-5">
 							{items.map((item) => (
 								<li key={item}>{item}</li>
 							))}

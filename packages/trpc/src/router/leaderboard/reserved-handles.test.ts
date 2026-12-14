@@ -61,14 +61,7 @@ describe("route collisions", () => {
 
 describe("handleSchema", () => {
 	test("rejects reserved words", () => {
-		for (const handle of [
-			"pricing",
-			"blog",
-			"ja",
-			"zh-CN",
-			"openai",
-			"users",
-		]) {
+		for (const handle of ["pricing", "blog", "he", "openai", "users"]) {
 			expect(handleSchema.safeParse(handle).success).toBe(false);
 		}
 	});

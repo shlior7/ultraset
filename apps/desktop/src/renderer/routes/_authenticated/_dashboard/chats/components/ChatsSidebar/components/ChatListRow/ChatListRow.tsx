@@ -46,7 +46,7 @@ export const ChatListRow = memo(function ChatListRow({
 			aria-current={isActive ? "page" : undefined}
 			onClick={() => onOpen(row.chat.id)}
 			className={cn(
-				"flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors",
+				"flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-start transition-colors",
 				isActive ? "bg-fill-selected" : "hover:bg-fill-hover",
 			)}
 		>

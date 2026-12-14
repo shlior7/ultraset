@@ -46,16 +46,28 @@ export async function expectRowActionsShown(
 		await expect(rect.left).toBeGreaterThanOrEqual(box.left - TOLERANCE_PX);
 		await expect(rect.right).toBeLessThanOrEqual(box.right + TOLERANCE_PX);
 	}
-	const lefts = buttons.map((button) => button.getBoundingClientRect().left);
-	await expect(lefts).toEqual([...lefts].sort((a, b) => a - b));
+	const rtl = getComputedStyle(row).direction === "rtl";
+	const starts = buttons.map((button) => {
+		const rect = button.getBoundingClientRect();
+		return rtl ? -rect.right : rect.left;
+	});
+	await expect(starts).toEqual([...starts].sort((a, b) => a - b));
 
 	const [steer] = buttons;
 	if (!steer) throw new Error("Steer missing");
 	const text = row.querySelector("[data-prompt-text]");
 	if (text) {
-		await expect(text.getBoundingClientRect().right).toBeLessThanOrEqual(
-			steer.getBoundingClientRect().left + TOLERANCE_PX,
-		);
+		const textRect = text.getBoundingClientRect();
+		const steerRect = steer.getBoundingClientRect();
+		if (rtl) {
+			await expect(textRect.left).toBeGreaterThanOrEqual(
+				steerRect.right - TOLERANCE_PX,
+			);
+		} else {
+			await expect(textRect.right).toBeLessThanOrEqual(
+				steerRect.left + TOLERANCE_PX,
+			);
+		}
 	}
 	const label = within(steer).getByText(steerName).getBoundingClientRect();
 	if (steerLabel === "text") {

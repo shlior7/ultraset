@@ -41,9 +41,9 @@ export function ChangedFileRow({
 	return (
 		<ContextMenu>
 			<ContextMenuTrigger asChild>
-				<div className="group/file flex min-w-0 items-center gap-1 pr-1.5 transition-colors hover:bg-foreground/[0.04]">
+				<div className="group/file flex min-w-0 items-center gap-1 pe-1.5 transition-colors hover:bg-foreground/[0.04]">
 					<button
-						className="flex min-w-0 flex-1 items-center gap-2 py-1 pl-3 text-left focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px] disabled:cursor-default"
+						className="flex min-w-0 flex-1 items-center gap-2 py-1 ps-3 text-start focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px] disabled:cursor-default"
 						disabled={!onRowClick}
 						onClick={onRowClick}
 						title={shownPath}
@@ -73,7 +73,7 @@ export function ChangedFileRow({
 							</span>
 						)}
 						<span
-							className="ml-auto shrink-0 whitespace-nowrap font-mono text-xs tabular-nums"
+							className="ms-auto shrink-0 whitespace-nowrap font-mono text-xs tabular-nums"
 							data-find-skip
 						>
 							<DiffStatText

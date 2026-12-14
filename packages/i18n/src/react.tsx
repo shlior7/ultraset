@@ -7,6 +7,7 @@ import { i18n, inferLocale, initI18n, initI18nAsync } from "./index";
 import {
 	LOCALE_COOKIE,
 	LOCALE_LABELS,
+	localeDirection,
 	SUPPORTED_LOCALES,
 	type SupportedLocale,
 } from "./locales";
@@ -49,6 +50,7 @@ export function I18nProvider({
 		const updateDocumentLanguage = () => {
 			if (typeof document !== "undefined") {
 				document.documentElement.lang = renderI18n.locale;
+				document.documentElement.dir = localeDirection(renderI18n.locale);
 			}
 		};
 		updateDocumentLanguage();

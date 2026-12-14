@@ -33,7 +33,7 @@ export function EnvironmentMenuItems({
 					})
 				}
 			>
-				<LuContainer className="size-4 mr-2" />
+				<LuContainer className="size-4 me-2" />
 				<Trans>Manage environment</Trans>
 			</ContextMenuItem>
 			{checkpoint.environment && (
@@ -41,7 +41,7 @@ export function EnvironmentMenuItems({
 					disabled={!checkpoint.isReady}
 					onSelect={onSaveCheckpoint}
 				>
-					<LuDatabaseBackup className="size-4 mr-2" />
+					<LuDatabaseBackup className="size-4 me-2" />
 					<Trans>Save checkpoint</Trans>
 				</ContextMenuItem>
 			)}

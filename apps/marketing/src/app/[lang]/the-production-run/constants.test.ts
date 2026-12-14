@@ -245,10 +245,10 @@ describe("runStatus", () => {
 	test("the status text and its date follow the active locale", async () => {
 		if (!run) throw new Error("expected at least one run");
 		try {
-			// Non-English catalogs load lazily; wait for Japanese before asserting.
-			await initI18nAsync("ja");
-			expect(runStatusLabel("active", run, i18n)).toBe("開催中");
-			expect(runStatusLabel("upcoming", run, i18n)).toBe("9月1日 開始");
+			// Non-English catalogs load lazily; wait for Hebrew before asserting.
+			await initI18nAsync("he");
+			expect(runStatusLabel("active", run, i18n)).toBe("קורה עכשיו");
+			expect(runStatusLabel("upcoming", run, i18n)).toBe("מתחיל ב-1 בספטמבר");
 		} finally {
 			initI18n("en");
 		}

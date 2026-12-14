@@ -462,7 +462,7 @@ export function ThemeSection() {
 						size="sm"
 						onClick={handleDownloadBaseTheme}
 					>
-						<HiOutlineArrowDownTray className="mr-1.5 h-4 w-4" />
+						<HiOutlineArrowDownTray className="me-1.5 h-4 w-4" />
 						<Trans>Download starter</Trans>
 					</Button>
 					<Button
@@ -473,7 +473,7 @@ export function ThemeSection() {
 						onClick={() => setShowImportWarning(true)}
 						disabled={isImporting}
 					>
-						<HiOutlineArrowUpTray className="mr-1.5 h-4 w-4" />
+						<HiOutlineArrowUpTray className="me-1.5 h-4 w-4" />
 						{isImporting ? <Trans>Importing...</Trans> : <Trans>Import</Trans>}
 					</Button>
 				</div>

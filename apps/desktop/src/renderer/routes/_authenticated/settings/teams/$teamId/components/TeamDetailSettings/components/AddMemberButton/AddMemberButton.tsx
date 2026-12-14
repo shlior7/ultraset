@@ -110,7 +110,7 @@ export function AddMemberButton({
 		<Popover open={isOpen} onOpenChange={handleOpenChange}>
 			<PopoverTrigger asChild>
 				<Button size="sm">
-					<HiOutlinePlus className="h-4 w-4 mr-1" />
+					<HiOutlinePlus className="h-4 w-4 me-1" />
 					<Trans>Add member</Trans>
 				</Button>
 			</PopoverTrigger>
@@ -141,7 +141,7 @@ export function AddMemberButton({
 									key={user.id}
 									disabled={isPending}
 									onClick={() => toggleMembership(user, isMember)}
-									className="flex items-center gap-2.5 w-full px-2 py-1.5 rounded-md text-left text-sm hover:bg-accent disabled:opacity-60 disabled:cursor-not-allowed"
+									className="flex items-center gap-2.5 w-full px-2 py-1.5 rounded-md text-start text-sm hover:bg-accent disabled:opacity-60 disabled:cursor-not-allowed"
 								>
 									<Checkbox checked={isMember} aria-hidden tabIndex={-1} />
 									<Avatar
@@ -165,7 +165,7 @@ export function AddMemberButton({
 								setIsOpen(false);
 								inviteMember();
 							}}
-							className="flex items-center gap-2 w-full px-2 py-1.5 rounded-md text-left text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+							className="flex items-center gap-2 w-full px-2 py-1.5 rounded-md text-start text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
 						>
 							<HiOutlineUserPlus className="h-4 w-4" />
 							<Trans>Invite member</Trans>

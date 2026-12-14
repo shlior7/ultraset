@@ -38,7 +38,7 @@ export function WorkingRow({ state, live, turn, isGroup }: WorkingRowProps) {
 			className="flex justify-start px-4 pt-2.5"
 		>
 			{isGroup && (
-				<div className="mr-2 flex w-6 shrink-0 items-end">
+				<div className="me-2 flex w-6 shrink-0 items-end">
 					<DevFace devId={turn.devId} size={24} />
 				</div>
 			)}
@@ -48,7 +48,7 @@ export function WorkingRow({ state, live, turn, isGroup }: WorkingRowProps) {
 						{name}
 					</span>
 				)}
-				<div className="flex min-w-0 max-w-full flex-col gap-0.5 rounded-[20px] rounded-bl-md bg-fill-selected px-3.5 py-2 text-sm leading-relaxed">
+				<div className="flex min-w-0 max-w-full flex-col gap-0.5 rounded-[20px] rounded-es-md bg-fill-selected px-3.5 py-2 text-sm leading-relaxed">
 					{turn.phase === "waking" ? (
 						<WorkingLine label={t({ message: "Waking up…" })} />
 					) : (

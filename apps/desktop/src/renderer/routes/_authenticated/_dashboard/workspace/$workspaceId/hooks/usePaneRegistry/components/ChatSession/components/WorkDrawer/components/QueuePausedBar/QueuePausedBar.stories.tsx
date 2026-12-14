@@ -42,9 +42,11 @@ const resumeComesFirst = async (canvasElement: HTMLElement) => {
 		button.getBoundingClientRect(),
 	);
 	if (!resume || !clear) throw new Error("buttons missing");
+	const rtl = getComputedStyle(canvasElement).direction === "rtl";
 	const readsFirst =
 		resume.bottom <= clear.top ||
-		(resume.top === clear.top && resume.right <= clear.left);
+		(resume.top === clear.top &&
+			(rtl ? clear.right <= resume.left : resume.right <= clear.left));
 	await expect(readsFirst).toBe(true);
 };
 
@@ -80,8 +82,8 @@ export const Narrow: Story = {
 	},
 };
 
-export const NarrowGerman: Story = {
+export const NarrowHebrew: Story = {
 	...Narrow,
 	args: { reason: "interrupt" },
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 };

@@ -3,6 +3,7 @@ import {
 	DEFAULT_LOCALE,
 	isSupportedLocale,
 	LOCALE_LABELS,
+	localeDirection,
 	resolveLocale,
 	SUPPORTED_LOCALES,
 } from "./locales";
@@ -42,53 +43,42 @@ describe("isSupportedLocale", () => {
 });
 
 describe("multi-locale support", () => {
+	test("ships English and Hebrew only", () => {
+		expect([...SUPPORTED_LOCALES]).toEqual(["en", "he"]);
+	});
+
 	test("every supported locale has a native label", () => {
 		for (const locale of SUPPORTED_LOCALES) {
 			expect(LOCALE_LABELS[locale]).toBeTruthy();
 		}
 	});
 
-	test("matches a regional tag to its supported variant", () => {
-		expect(resolveLocale(["zh-Hans-CN"])).toBe("zh-CN");
-		expect(resolveLocale(["zh"])).toBe("zh-CN");
-		expect(resolveLocale(["ja-JP"])).toBe("ja");
+	test("matches a regional tag to its supported locale", () => {
+		expect(resolveLocale(["he-IL"])).toBe("he");
+		expect(resolveLocale(["HE"])).toBe("he");
 	});
 
-	test("routes Traditional-script Chinese to zh-TW, not the first zh-*", () => {
-		// The failure this guards: matching on the base language alone sends
-		// every Traditional preference to whichever zh-* is listed first, so a
-		// Taiwanese or Hong Kong user is shown Simplified. Chrome and macOS
-		// both report the script subtag rather than a bare region.
-		expect(resolveLocale(["zh-Hant"])).toBe("zh-TW");
-		expect(resolveLocale(["zh-Hant-TW"])).toBe("zh-TW");
-		expect(resolveLocale(["zh-HK"])).toBe("zh-TW");
-		expect(resolveLocale(["zh-MO"])).toBe("zh-TW");
-	});
-
-	test("keeps Simplified-script preferences on zh-CN", () => {
-		expect(resolveLocale(["zh-Hans"])).toBe("zh-CN");
-		expect(resolveLocale(["zh-SG"])).toBe("zh-CN");
-	});
-
-	test("matches tags case-insensitively", () => {
-		// navigator.languages is not guaranteed to use canonical casing.
-		expect(resolveLocale(["zh-tw"])).toBe("zh-TW");
-		expect(resolveLocale(["ZH-HANT"])).toBe("zh-TW");
+	test("maps the legacy Hebrew code iw to he", () => {
+		expect(resolveLocale(["iw"])).toBe("he");
+		expect(resolveLocale(["iw-IL"])).toBe("he");
 	});
 
 	test("ignores BCP 47 extension subtags when resolving", () => {
-		// "-u-nu-latn" changes numbering, not language identity; it must not
-		// defeat the exact or alias match and demote zh-TW to Simplified.
-		expect(resolveLocale(["zh-TW-u-nu-latn"])).toBe("zh-TW");
-		expect(resolveLocale(["zh-HK-u-nu-latn"])).toBe("zh-TW");
-		expect(resolveLocale(["ja-JP-u-ca-japanese"])).toBe("ja");
+		expect(resolveLocale(["he-IL-u-nu-latn"])).toBe("he");
 	});
 
 	test("prefers an earlier preference over a later exact match", () => {
-		expect(resolveLocale(["ja", "en"])).toBe("ja");
+		expect(resolveLocale(["he", "en"])).toBe("he");
 	});
 
-	test("falls back to English for unsupported languages", () => {
-		expect(resolveLocale(["is", "fo"])).toBe("en");
+	test("locales that are no longer shipped fall back to English", () => {
+		expect(resolveLocale(["ja-JP", "zh-TW", "fr"])).toBe("en");
+	});
+});
+
+describe("localeDirection", () => {
+	test("Hebrew is right-to-left, English left-to-right", () => {
+		expect(localeDirection("he")).toBe("rtl");
+		expect(localeDirection("en")).toBe("ltr");
 	});
 });

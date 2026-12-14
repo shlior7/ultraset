@@ -68,7 +68,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 							}
 				}
 				className={cn(
-					"group mx-2 flex h-7 items-center rounded-md pl-2 pr-1 text-[13px] font-medium",
+					"group mx-2 flex h-7 items-center rounded-md ps-2 pe-1 text-[13px] font-medium",
 					"transition-colors",
 					isActive
 						? "bg-fill-selected hover:bg-fill-selected"
@@ -99,7 +99,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 							onSubmit={onSubmitRename}
 							onCancel={onCancelRename}
 							aria-label={t({ message: "Project name" })}
-							className="-ml-1 h-6 min-w-0 flex-1 bg-transparent border-none px-1 py-0 text-sm font-medium outline-none"
+							className="-ms-1 h-6 min-w-0 flex-1 bg-transparent border-none px-1 py-0 text-sm font-medium outline-none"
 						/>
 					) : (
 						<span className="truncate">{projectName}</span>
@@ -107,7 +107,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 				</div>
 
 				{!isRenaming && (
-					<div className="ml-1 flex size-6 shrink-0 items-center justify-center">
+					<div className="ms-1 flex size-6 shrink-0 items-center justify-center">
 						<Tooltip delayDuration={500}>
 							<TooltipTrigger asChild>
 								<button

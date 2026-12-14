@@ -41,7 +41,7 @@ export function PriorityProperty({ task }: PriorityPropertyProps) {
 			<DropdownMenuTrigger asChild>
 				<button
 					type="button"
-					className="-mx-1 inline-flex items-center gap-1.5 rounded-sm px-1 py-0.5 text-left whitespace-nowrap hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:outline-none"
+					className="-mx-1 inline-flex items-center gap-1.5 rounded-sm px-1 py-0.5 text-start whitespace-nowrap hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:outline-none"
 				>
 					<PriorityIcon priority={currentPriority} statusType={statusType} />
 					<span className="capitalize">{priorityLabels[currentPriority]}</span>
