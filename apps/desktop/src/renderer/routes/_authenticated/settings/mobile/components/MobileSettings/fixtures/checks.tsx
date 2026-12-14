@@ -9,12 +9,6 @@ let ready = true;
 let remoteEnabled = false;
 let remoteLoading = false;
 let remotePending = false;
-let flags: string[] | undefined = [];
-let enabled: boolean | undefined = true;
-mock.module("posthog-js/react", () => ({
-	useActiveFeatureFlags: () => flags,
-	useFeatureFlagEnabled: () => enabled,
-}));
 mock.module("renderer/components/Paywall", () => ({
 	GATED_FEATURES,
 	usePaywall: () => ({
@@ -40,8 +34,6 @@ const { MobileSettings } = await import("../MobileSettings");
 const { Route } = await import("../../../page");
 const MobilePage = Route.options.component as ComponentType;
 beforeEach(() => {
-	flags = [];
-	enabled = true;
 	paid = true;
 	ready = true;
 	remoteEnabled = false;
@@ -81,15 +73,7 @@ test("reflects the saved remote access state and disables the switch while busy"
 });
 
 test("mobile route opens without the mobile-launch flag", () => {
-	for (const [loaded, value] of [
-		[undefined, undefined],
-		[[], undefined],
-		[[], false],
-	] as const) {
-		flags = loaded ? [...loaded] : undefined;
-		enabled = value;
-		expect(renderToStaticMarkup(<MobilePage />)).toContain(
-			"Install on your phone",
-		);
-	}
+	expect(renderToStaticMarkup(<MobilePage />)).toContain(
+		"Install on your phone",
+	);
 });

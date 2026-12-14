@@ -1,7 +1,6 @@
 import { formatPrice } from "@superset/i18n/format";
 import { isPaymentFailingStatus } from "@superset/shared/billing";
 import { useNavigate } from "@tanstack/react-router";
-import { track } from "renderer/lib/analytics";
 import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -16,8 +15,7 @@ import type { SidebarCardEntry } from "../../types";
  *
  * `lapsed` — Stripe gave up, cancelled, and the organization dropped to free.
  * Keying only on `past_due` meant the card vanished at exactly that moment:
- * every one of the 87 organizations this happened to recorded zero
- * `payment_failed_banner_shown`. They were never told, they just quietly lost
+ * every one of the 87 organizations this happened to was never told, they just quietly lost
  * their triggers. Paying the old invoice cannot undo it either — Stripe will
  * not reactivate a cancelled subscription — so this state sends people to
  * Billing to resubscribe instead of to the invoice.
@@ -25,11 +23,7 @@ import type { SidebarCardEntry } from "../../types";
  * A dismissal holds for one state of one invoice, so a new failed charge or
  * the move from `past_due` to `lapsed` shows the card again.
  */
-export function usePaymentFailedCard({
-	surface,
-}: {
-	surface: "v1" | "v2";
-}): SidebarCardEntry | null {
+export function usePaymentFailedCard(): SidebarCardEntry | null {
 	const { data: session } = authClient.useSession();
 	const { data: activePlan } = cloudTrpc.billing.activePlan.useQuery(undefined);
 	const isFailing = isPaymentFailingStatus(activePlan?.status);
@@ -82,7 +76,6 @@ export function usePaymentFailedCard({
 	if (isDismissed) return null;
 
 	const onDismiss = () => {
-		track("payment_failed_banner_dismissed", { surface, isOwner, state });
 		dismiss(state, invoiceId);
 	};
 
@@ -105,13 +98,10 @@ export function usePaymentFailedCard({
 			actionLabel: isOwner ? "Restart Pro" : undefined,
 			onAction: isOwner
 				? () => {
-						track("payment_failed_banner_clicked", { surface, state });
 						navigate({ to: "/settings/billing" });
 					}
 				: undefined,
 			onDismiss,
-			onShown: () =>
-				track("payment_failed_banner_shown", { surface, isOwner, state }),
 		};
 	}
 
@@ -137,7 +127,6 @@ export function usePaymentFailedCard({
 			: undefined,
 		onAction: isOwner
 			? () => {
-					track("payment_failed_banner_clicked", { surface, state });
 					// Straight to the invoice when we have one — the billing portal
 					// is several clicks from the same place.
 					if (hostedInvoiceUrl) {
@@ -148,7 +137,5 @@ export function usePaymentFailedCard({
 				}
 			: undefined,
 		onDismiss,
-		onShown: () =>
-			track("payment_failed_banner_shown", { surface, isOwner, state }),
 	};
 }

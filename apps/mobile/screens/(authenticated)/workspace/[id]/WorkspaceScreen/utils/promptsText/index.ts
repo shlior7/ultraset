@@ -1,1 +1,0 @@
-export { promptsText } from "./promptsText";

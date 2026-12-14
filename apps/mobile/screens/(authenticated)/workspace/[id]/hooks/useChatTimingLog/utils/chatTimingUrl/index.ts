@@ -1,1 +1,0 @@
-export { chatTimingUrl } from "./chatTimingUrl";

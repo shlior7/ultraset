@@ -10,7 +10,6 @@
 import { runCheck } from "./check-versions.ts";
 import { runCli } from "./cli.ts";
 import { runDesktop } from "./desktop.ts";
-import { runMobile } from "./mobile.ts";
 
 function usage(): void {
 	console.log(`Usage: bun run release <command> [flags]
@@ -20,10 +19,6 @@ Commands:
       New version; desktop + host-service + cli move together, publishes desktop.
   cli [suffix] [--daemon] [--no-tag]
       Interim prerelease (<desktop>-N) for cli + host-service.
-  mobile [--platform ios|android] [--ref <commit>] [--yes]
-      Builds iOS and Android on EAS; iOS to TestFlight, Android to Play production.
-  mobile review --whats-new <text> [--build <number>] [--dry-run]
-      Sends the uploaded iOS build to App Review.
   check
       Verify versions are unified (exit 1 on drift).
 
@@ -38,9 +33,6 @@ switch (sub) {
 		break;
 	case "cli":
 		await runCli(rest);
-		break;
-	case "mobile":
-		await runMobile(rest);
 		break;
 	case "check":
 		process.exit((await runCheck()) ? 0 : 1);

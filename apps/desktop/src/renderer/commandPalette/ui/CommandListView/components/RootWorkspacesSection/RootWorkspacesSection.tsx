@@ -19,24 +19,22 @@ export function RootWorkspacesSection({
 	query,
 }: RootWorkspacesSectionProps) {
 	const { t } = useLingui();
-	const switchTo = useSwitchToWorkspace("palette");
+	const switchTo = useSwitchToWorkspace();
 	const switcher = useHotkeyDisplay("OPEN_WORKSPACE_LIST");
 	return (
 		<CommandGroup heading={t({ message: "Workspaces" })}>
-			{rows.map((row, index) => (
+			{rows.map((row) => (
 				<WorkspaceSwitcherRow
 					key={row.workspace.id}
 					workspace={row.workspace}
 					isCurrent={row.isCurrent}
 					query={query}
-					onSelect={() =>
-						switchTo(row, index, { searched: query.length > 0, hold: false })
-					}
+					onSelect={() => switchTo(row)}
 				/>
 			))}
 			<CommandItem
 				value="workspaces.all"
-				onSelect={() => openWorkspaceList({ via: "command" })}
+				onSelect={openWorkspaceList}
 				className="gap-2.5 text-[13px]"
 			>
 				<span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">

@@ -1,1 +1,0 @@
-export { themeMetaDescription } from "./themeMetaDescription";

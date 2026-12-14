@@ -988,7 +988,10 @@ set -eu
 : > "$CODEX_TUI_SESSION_LOG_PATH"
 sleep 0.3
 printf '{"dir":"from_tui","kind":"op","payload":{"UserTurn":{"items":[]}}}\n' >> "$CODEX_TUI_SESSION_LOG_PATH"
-sleep 0.3
+for _ in $(seq 40); do
+  grep -q '"Start"' "$NOTIFY_CAPTURE_PATH" 2>/dev/null && break
+  sleep 0.05
+done
 exit 0
 `,
 			{ mode: 0o755 },
@@ -1047,7 +1050,10 @@ set -eu
 : > "$CODEX_TUI_SESSION_LOG_PATH"
 sleep 0.3
 printf '{"dir":"from_tui","kind":"op","payload":{"UserTurn":{"items":[]}}}\n' >> "$CODEX_TUI_SESSION_LOG_PATH"
-sleep 0.3
+for _ in $(seq 40); do
+  grep -q '"Start"' "$NOTIFY_CAPTURE_PATH" 2>/dev/null && break
+  sleep 0.05
+done
 exit 0
 `,
 			{ mode: 0o755 },

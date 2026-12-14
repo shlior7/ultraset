@@ -1,4 +1,3 @@
-import { track } from "renderer/lib/analytics";
 import { create } from "zustand";
 import type { Command } from "./types";
 
@@ -7,8 +6,6 @@ interface Frame {
 }
 
 export type PaletteRoot = "commands" | "switcher";
-
-export type SwitcherOpenedVia = "hotkey" | "pill" | "command";
 
 export const PALETTE_TOGGLE_ATTRIBUTE = "data-command-palette-toggle";
 
@@ -21,10 +18,7 @@ interface FrameStackState {
 	/** Armed once a further hotkey press steps while the modifier is held: releasing it then switches. */
 	switcherHold: boolean;
 	setOpen: (open: boolean) => void;
-	openSwitcher: (options: {
-		via: SwitcherOpenedVia;
-		holdsModifier: boolean;
-	}) => void;
+	openSwitcher: () => void;
 	stepSwitcher: (holdsModifier: boolean) => void;
 	releaseSwitcherHold: () => void;
 	pushFrame: (command: Command) => void;
@@ -43,25 +37,14 @@ const CLOSED = {
 export const useFrameStackStore = create<FrameStackState>((set) => ({
 	...CLOSED,
 	setOpen: (open) =>
-		set((state) => {
-			if (open) {
-				if (!state.open) track("command_palette_opened");
-				return { open: true, root: "commands", switcherHold: false };
-			}
-			return CLOSED;
-		}),
-	openSwitcher: ({ via, holdsModifier }) =>
-		set((state) => {
-			if (!state.open || state.root !== "switcher") {
-				track("workspace_switcher_opened", { via, holdsModifier });
-			}
-			return {
-				open: true,
-				root: "switcher",
-				frames: [],
-				switcherStep: 0,
-				switcherHold: false,
-			};
+		set(open ? { open: true, root: "commands", switcherHold: false } : CLOSED),
+	openSwitcher: () =>
+		set({
+			open: true,
+			root: "switcher",
+			frames: [],
+			switcherStep: 0,
+			switcherHold: false,
 		}),
 	stepSwitcher: (holdsModifier) =>
 		set((state) => ({

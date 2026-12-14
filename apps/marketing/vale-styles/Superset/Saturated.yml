@@ -1,6 +1,0 @@
-extends: existence
-message: "'%s' is saturated in the category; fine in SEO keyword slots, avoid it in fresh prose."
-level: suggestion
-ignorecase: true
-tokens:
-  - agentic

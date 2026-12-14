@@ -1,1 +1,0 @@
-export { ProofPoints } from "./ProofPoints";
