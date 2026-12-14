@@ -1808,6 +1808,9 @@ msgstr "15 min"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ estrelas, 100+ colaboradores"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 agentes · 14 arquivos alterados"
 
@@ -1874,6 +1877,9 @@ msgstr "87,4 mil de 200 mil tokens usados nesta sessão."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Um navegador embutido melhor: veja suas mudanças e clique em qualquer elemento para enviá-lo ao agente como contexto."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Um bot só pode usar os segredos listados aqui, e só nos sites deles. O app digita os valores; o bot nunca os vê."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Um bot planeja o trabalho, entrega para workers e diz o próximo passo."
@@ -2347,6 +2353,9 @@ msgstr "Adicionar repositório"
 
 msgid "Add script"
 msgstr "Adicionar script"
+
+msgid "Add secret"
+msgstr "Adicionar segredo"
 
 msgid "Add stack to merge queue"
 msgstr "Adicionar pilha à fila de merge"
@@ -2865,6 +2874,9 @@ msgstr "Permitido nesta sessão"
 
 msgid "Allowed plugins"
 msgstr "Plugins permitidos"
+
+msgid "Allowed sites"
+msgstr "Sites permitidos"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Já foi transferido para outra organização. Mude para ela para ver este projeto."
@@ -4617,6 +4629,9 @@ msgstr "Verificar recursos"
 
 msgid "Check Resources"
 msgstr "Verificar recursos"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Confira o nome, a referência e os sites. Os nomes são em minúsculas e únicos."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Confira seu acesso em Configurações > Segurança nesse dispositivo."
@@ -10367,6 +10382,9 @@ msgstr "O Google não concedeu acesso duradouro. Remova o Ultraset dos acessos d
 msgid "Google or another search engine"
 msgstr "Google ou outro buscador"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Entendi"
 
@@ -11984,6 +12002,13 @@ msgstr "Menos"
 
 msgid "less than a minute ago"
 msgstr "há menos de um minuto"
+
+msgid "Let a bot {action}?"
+msgstr "Permitir que um bot possa: {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Permitir que um bot entre em {origin} com \"{0}\"?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Permitir que um agente use seus logins do {browserName}?"
@@ -14712,6 +14737,9 @@ msgstr "Ligado"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "em {offScopeHostName}, não vai rodar aqui"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "Em {origin}. Isso talvez não possa ser desfeito."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "No Mac, o Git vem com as Command Line Tools da Apple."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Caminho {path}"
 msgid "Refactor to shared helper"
 msgstr "Refatorar para um helper compartilhado"
 
+msgid "Reference"
+msgstr "Referência"
+
 msgid "Referenced, not demoed"
 msgstr "Referenciados, não demonstrados"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Remover"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Remover {0}"
@@ -19221,6 +19253,9 @@ msgstr "Secundário"
 
 msgid "Secret Shift Lead"
 msgstr "Líder de Turno Secreto"
+
+msgid "Secrets"
+msgstr "Segredos"
 
 msgid "Section"
 msgstr "Seção"
@@ -21772,6 +21807,9 @@ msgstr "O agente que acompanha a página lê cada comentário. Ele atualiza a p�
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "O app está na {appVersion}, mas conectado a um serviço de host iniciado por outra coisa, provavelmente uma CLI antiga ou outro build do Ultraset. Reiniciar o substitui pela cópia deste app."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "O app lê o segredo e o digita na página. O bot nunca vê o valor. Você recebe a pergunta uma vez por site até o app reiniciar."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "A automação e o histórico de execuções são removidos. Isso não pode ser desfeito."
 
@@ -24007,6 +24045,9 @@ msgstr "Valor"
 
 msgid "Variables"
 msgstr "Variáveis"
+
+msgid "Vault"
+msgstr "Cofre"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "O Vercel AI Gateway rejeitou esta chave."

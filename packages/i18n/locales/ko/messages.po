@@ -1808,6 +1808,9 @@ msgstr "15분"
 msgid "15k+ stars, 100+ contributors"
 msgstr "스타 15k+, 기여자 100+"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "에이전트 2개 · 파일 14개 변경"
 
@@ -1874,6 +1877,9 @@ msgstr "이 세션에서 200K 중 87.4K 토큰을 사용했습니다."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "더 나은 인앱 브라우저입니다. 변경 사항을 미리 보고, 아무 요소나 클릭해 에이전트에 컨텍스트로 보내세요."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "봇은 여기에 등록된 시크릿만, 지정된 사이트에서만 사용할 수 있습니다. 입력은 앱이 하며 봇은 값을 볼 수 없습니다."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "봇은 작업을 계획하고 워커에게 맡긴 뒤 다음 할 일을 알려줍니다."
@@ -2347,6 +2353,9 @@ msgstr "저장소 추가"
 
 msgid "Add script"
 msgstr "스크립트 추가"
+
+msgid "Add secret"
+msgstr "시크릿 추가"
 
 msgid "Add stack to merge queue"
 msgstr "스택을 머지 대기열에 추가"
@@ -2865,6 +2874,9 @@ msgstr "세션 동안 허용됨"
 
 msgid "Allowed plugins"
 msgstr "허용된 플러그인"
+
+msgid "Allowed sites"
+msgstr "허용된 사이트"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "이미 다른 조직으로 옮겨졌습니다. 이 프로젝트를 보려면 해당 조직으로 전환하세요."
@@ -4617,6 +4629,9 @@ msgstr "리소스 확인"
 
 msgid "Check Resources"
 msgstr "리소스 확인"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "이름, 참조, 사이트를 확인하세요. 이름은 소문자이며 고유해야 합니다."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "해당 기기의 설정 > 보안에서 접근 권한을 확인해 주세요."
@@ -10367,6 +10382,9 @@ msgstr "Google이 지속적인 접근 권한을 부여하지 않았습니다. Go
 msgid "Google or another search engine"
 msgstr "Google 또는 다른 검색 엔진"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "확인"
 
@@ -11984,6 +12002,13 @@ msgstr "적음"
 
 msgid "less than a minute ago"
 msgstr "1분 이내"
+
+msgid "Let a bot {action}?"
+msgstr "봇이 {action} 작업을 하도록 허용할까요?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "봇이 \"{0}\"(으)로 {origin}에 로그인하도록 허용할까요?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "에이전트가 {browserName} 로그인을 사용하도록 허용할까요?"
@@ -14712,6 +14737,9 @@ msgstr "켬"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "{offScopeHostName}에 있음, 여기서는 실행되지 않습니다"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "{origin}에서 실행됩니다. 되돌릴 수 없을 수 있습니다."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Mac에서는 Git이 Apple의 Command Line Tools에 포함되어 있습니다."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · 경로 {path}"
 msgid "Refactor to shared helper"
 msgstr "공유 헬퍼로 리팩터링"
 
+msgid "Reference"
+msgstr "참조"
+
 msgid "Referenced, not demoed"
 msgstr "참조만 하고 시연하지 않음"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "제거"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "{0} 제거"
@@ -19221,6 +19253,9 @@ msgstr "보조"
 
 msgid "Secret Shift Lead"
 msgstr "비밀의 교대조장"
+
+msgid "Secrets"
+msgstr "시크릿"
 
 msgid "Section"
 msgstr "섹션"
@@ -21772,6 +21807,9 @@ msgstr "페이지를 지켜보는 에이전트가 각 댓글을 읽고 페이지
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "앱은 {appVersion}이지만 다른 것(오래된 CLI나 다른 Ultraset 빌드일 가능성)이 시작한 호스트 서비스에 연결되어 있습니다. 다시 시작하면 이 앱의 복사본으로 교체됩니다."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "앱이 시크릿을 읽어 페이지에 입력합니다. 봇은 값을 볼 수 없습니다. 앱을 다시 시작할 때까지 사이트마다 한 번 묻습니다."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "자동화와 실행 기록이 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
 
@@ -24007,6 +24045,9 @@ msgstr "값"
 
 msgid "Variables"
 msgstr "변수"
+
+msgid "Vault"
+msgstr "보관소"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway에서 이 키를 거부했습니다."

@@ -1802,6 +1802,9 @@ msgstr "15 хв"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ зірок, 100+ контриб'юторів"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 агенти · змінено 14 файлів"
 
@@ -1868,6 +1871,9 @@ msgstr "У цьому сеансі використано 87,4K із 200K ток
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Кращий вбудований браузер: переглядайте свої зміни й клацайте будь-який елемент, щоб надіслати його агенту як контекст."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Бот може використовувати лише перелічені тут секрети й лише на їхніх сайтах. Вводить їх застосунок; бот ніколи не бачить значення."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Бот планує роботу, передає її воркерам і каже вам наступний крок."
@@ -2341,6 +2347,9 @@ msgstr "Додати репозиторій"
 
 msgid "Add script"
 msgstr "Додати скрипт"
+
+msgid "Add secret"
+msgstr "Додати секрет"
 
 msgid "Add stack to merge queue"
 msgstr "Додати стек до черги злиття"
@@ -2859,6 +2868,9 @@ msgstr "Дозволено на сеанс"
 
 msgid "Allowed plugins"
 msgstr "Дозволені плагіни"
+
+msgid "Allowed sites"
+msgstr "Дозволені сайти"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Уже перенесено в іншу організацію. Перейдіть до неї, щоб побачити цей проєкт."
@@ -4611,6 +4623,9 @@ msgstr "Перевірити ресурси"
 
 msgid "Check Resources"
 msgstr "Перевірити ресурси"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Перевірте назву, посилання й сайти. Назви пишуться малими літерами й не повторюються."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Перевірте доступ у розділі Налаштування > Безпека на тому пристрої."
@@ -10361,6 +10376,9 @@ msgstr "Google не надав постійного доступу. Видалі
 msgid "Google or another search engine"
 msgstr "Google або інша пошукова система"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Зрозуміло"
 
@@ -11978,6 +11996,13 @@ msgstr "Менше"
 
 msgid "less than a minute ago"
 msgstr "менш ніж хвилину тому"
+
+msgid "Let a bot {action}?"
+msgstr "Дозволити боту: {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Дозволити боту ввійти на {origin} за допомогою «{0}»?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Дозволити агенту використовувати сеанси сайтів, у які ви ввійшли через {browserName}?"
@@ -14706,6 +14731,9 @@ msgstr "Увімкнено"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "на {offScopeHostName}, тут не запуститься"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "На {origin}. Це може бути незворотно."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "На Mac Git входить до складу Command Line Tools від Apple."
@@ -17469,6 +17497,9 @@ msgstr "Ref {ref} · Шлях {path}"
 msgid "Refactor to shared helper"
 msgstr "Винести в спільну допоміжну функцію"
 
+msgid "Reference"
+msgstr "Посилання"
+
 msgid "Referenced, not demoed"
 msgstr "Згадано, не продемонстровано"
 
@@ -17621,6 +17652,7 @@ msgid "Remove"
 msgstr "Видалити"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Видалити {0}"
@@ -19215,6 +19247,9 @@ msgstr "Другорядний"
 
 msgid "Secret Shift Lead"
 msgstr "Таємний начальник зміни"
+
+msgid "Secrets"
+msgstr "Секрети"
 
 msgid "Section"
 msgstr "Розділ"
@@ -21766,6 +21801,9 @@ msgstr "Агент, який стежить за сторінкою, читає 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Застосунок має версію {appVersion}, але під'єднаний до служби хоста, яку запустило щось інше, імовірно старіший CLI або інша збірка Ultraset. Перезапуск замінить її копією з цього застосунку."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Застосунок читає секрет і вводить його на сторінці. Бот ніколи не бачить значення. Запит з’являється один раз для кожного сайту до перезапуску застосунку."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Автоматизацію та її історію запусків буде видалено. Цю дію не можна скасувати."
 
@@ -24001,6 +24039,9 @@ msgstr "Значення"
 
 msgid "Variables"
 msgstr "Змінні"
+
+msgid "Vault"
+msgstr "Сховище"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway відхилив цей ключ."

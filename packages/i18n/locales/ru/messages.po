@@ -1808,6 +1808,9 @@ msgstr "15 мин"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ звёзд, 100+ участников"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 агента · изменено 14 файлов"
 
@@ -1874,6 +1877,9 @@ msgstr "В этой сессии использовано 87.4K из 200K ток
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Лучший встроенный браузер: смотрите свои изменения и кликайте по любому элементу, чтобы отправить его агенту как контекст."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Бот может использовать только перечисленные здесь секреты и только на их сайтах. Вводит их приложение; бот никогда не видит значение."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Бот планирует работу, передаёт её воркерам и говорит вам следующий шаг."
@@ -2347,6 +2353,9 @@ msgstr "Добавить репозиторий"
 
 msgid "Add script"
 msgstr "Добавить скрипт"
+
+msgid "Add secret"
+msgstr "Добавить секрет"
 
 msgid "Add stack to merge queue"
 msgstr "Добавить стек в очередь объединения"
@@ -2865,6 +2874,9 @@ msgstr "Разрешено на сессию"
 
 msgid "Allowed plugins"
 msgstr "Разрешённые плагины"
+
+msgid "Allowed sites"
+msgstr "Разрешённые сайты"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Уже перенесено в другую организацию. Переключитесь на неё, чтобы увидеть этот проект."
@@ -4617,6 +4629,9 @@ msgstr "Проверить ресурсы"
 
 msgid "Check Resources"
 msgstr "Проверить ресурсы"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Проверьте имя, ссылку и сайты. Имена пишутся строчными буквами и не повторяются."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Проверьте свой доступ в разделе «Настройки» > «Безопасность» на этом устройстве."
@@ -10367,6 +10382,9 @@ msgstr "Google не выдал длительный доступ. Удалите
 msgid "Google or another search engine"
 msgstr "Google или другой поисковик"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Понятно"
 
@@ -11984,6 +12002,13 @@ msgstr "Меньше"
 
 msgid "less than a minute ago"
 msgstr "меньше минуты назад"
+
+msgid "Let a bot {action}?"
+msgstr "Разрешить боту: {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Разрешить боту войти на {origin} с помощью «{0}»?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Разрешить агенту использовать ваши входы из {browserName}?"
@@ -14712,6 +14737,9 @@ msgstr "Вкл."
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "на {offScopeHostName}, здесь не запустится"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "На {origin}. Это может быть необратимо."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "На Mac Git входит в состав Command Line Tools от Apple."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Путь {path}"
 msgid "Refactor to shared helper"
 msgstr "Вынести в общую вспомогательную функцию"
 
+msgid "Reference"
+msgstr "Ссылка"
+
 msgid "Referenced, not demoed"
 msgstr "Упомянуто, не показано"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Удалить"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Удалить {0}"
@@ -19221,6 +19253,9 @@ msgstr "Вторичная"
 
 msgid "Secret Shift Lead"
 msgstr "Тайный начальник смены"
+
+msgid "Secrets"
+msgstr "Секреты"
 
 msgid "Section"
 msgstr "Раздел"
@@ -21772,6 +21807,9 @@ msgstr "Агент, который следит за страницей, чит�
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Приложение версии {appVersion}, но подключено к службе хоста, запущенной чем-то другим, вероятно старой CLI или другой сборкой Ultraset. Перезапуск заменит её копией из этого приложения."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Приложение читает секрет и вводит его на странице. Бот никогда не видит значение. Вопрос задаётся один раз для каждого сайта до перезапуска приложения."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Автоматизация и её история запусков будут удалены. Это действие нельзя отменить."
 
@@ -24007,6 +24045,9 @@ msgstr "Значение"
 
 msgid "Variables"
 msgstr "Переменные"
+
+msgid "Vault"
+msgstr "Хранилище"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway отклонил этот ключ."

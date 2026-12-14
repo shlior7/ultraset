@@ -131,6 +131,42 @@ export class BrowserBridgeClient {
 		});
 	}
 
+	fillSecret(
+		workspaceId: string,
+		paneId: string,
+		input: { botId: string; secret: string; selector: string },
+	) {
+		return this.request<{ filled: true; origin: string }>(
+			"POST",
+			`/panes/${encodeURIComponent(paneId)}/fill-secret`,
+			{ workspaceId, ...input },
+		);
+	}
+
+	click(
+		workspaceId: string,
+		paneId: string,
+		input: { selector: string; consequential?: string },
+	) {
+		return this.request<{ clicked: true }>(
+			"POST",
+			`/panes/${encodeURIComponent(paneId)}/click`,
+			{ workspaceId, ...input },
+		);
+	}
+
+	type(
+		workspaceId: string,
+		paneId: string,
+		input: { selector: string; text: string },
+	) {
+		return this.request<{ typed: true }>(
+			"POST",
+			`/panes/${encodeURIComponent(paneId)}/type`,
+			{ workspaceId, ...input },
+		);
+	}
+
 	listExtensions() {
 		return this.request<{ extensions: BrowserExtension[] }>(
 			"GET",

@@ -138,4 +138,45 @@ export const browserRouter = router({
 				input.sourceId,
 			),
 		),
+
+	/** Types a Bot's vault secret into a field; the value never comes back. */
+	fillSecret: protectedProcedure
+		.input(
+			z.object({
+				workspaceId: z.string(),
+				paneId: z.string(),
+				botId: z.string().uuid(),
+				secret: z.string().min(1).max(64),
+				selector: z.string().min(1).max(500),
+			}),
+		)
+		.mutation(({ ctx, input: { workspaceId, paneId, ...rest } }) =>
+			requireBridge(ctx).fillSecret(workspaceId, paneId, rest),
+		),
+
+	click: protectedProcedure
+		.input(
+			z.object({
+				workspaceId: z.string(),
+				paneId: z.string(),
+				selector: z.string().min(1).max(500),
+				consequential: z.string().trim().min(1).max(200).optional(),
+			}),
+		)
+		.mutation(({ ctx, input: { workspaceId, paneId, ...rest } }) =>
+			requireBridge(ctx).click(workspaceId, paneId, rest),
+		),
+
+	type: protectedProcedure
+		.input(
+			z.object({
+				workspaceId: z.string(),
+				paneId: z.string(),
+				selector: z.string().min(1).max(500),
+				text: z.string().max(10_000),
+			}),
+		)
+		.mutation(({ ctx, input: { workspaceId, paneId, ...rest } }) =>
+			requireBridge(ctx).type(workspaceId, paneId, rest),
+		),
 });

@@ -1808,6 +1808,9 @@ msgstr "15 phút"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ sao, 100+ người đóng góp"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 agent · 14 tệp thay đổi"
 
@@ -1874,6 +1877,9 @@ msgstr "Đã dùng 87.4K trên 200K token trong phiên này."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Trình duyệt trong ứng dụng tốt hơn: xem trước thay đổi và nhấp vào bất kỳ phần tử nào để gửi cho agent làm ngữ cảnh."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Bot chỉ dùng được các bí mật có trong danh sách này, và chỉ trên các trang của chúng. Ứng dụng tự nhập; bot không bao giờ thấy giá trị."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot lên kế hoạch, giao việc cho worker và cho bạn biết bước tiếp theo."
@@ -2347,6 +2353,9 @@ msgstr "Thêm repository"
 
 msgid "Add script"
 msgstr "Thêm script"
+
+msgid "Add secret"
+msgstr "Thêm bí mật"
 
 msgid "Add stack to merge queue"
 msgstr "Thêm stack vào hàng đợi merge"
@@ -2865,6 +2874,9 @@ msgstr "Đã cho phép trong phiên này"
 
 msgid "Allowed plugins"
 msgstr "Plugin được phép"
+
+msgid "Allowed sites"
+msgstr "Trang được phép"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Đã được chuyển sang một tổ chức khác. Hãy chuyển sang tổ chức đó để xem dự án này."
@@ -4617,6 +4629,9 @@ msgstr "Kiểm tra tài nguyên"
 
 msgid "Check Resources"
 msgstr "Kiểm tra tài nguyên"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Hãy kiểm tra tên, tham chiếu và các trang. Tên viết thường và không trùng lặp."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Kiểm tra quyền truy cập của bạn trong Cài đặt > Bảo mật trên thiết bị đó."
@@ -10367,6 +10382,9 @@ msgstr "Google không cấp quyền truy cập lâu dài. Hãy gỡ Ultraset kh�
 msgid "Google or another search engine"
 msgstr "Google hoặc công cụ tìm kiếm khác"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Đã hiểu"
 
@@ -11984,6 +12002,13 @@ msgstr "Ít"
 
 msgid "less than a minute ago"
 msgstr "chưa đầy một phút trước"
+
+msgid "Let a bot {action}?"
+msgstr "Cho phép bot {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Cho phép bot đăng nhập vào {origin} bằng \"{0}\"?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Cho phép agent dùng thông tin đăng nhập {browserName} của bạn?"
@@ -14712,6 +14737,9 @@ msgstr "Bật"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "trên {offScopeHostName}, sẽ không chạy ở đây"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "Trên {origin}. Thao tác này có thể không hoàn tác được."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Trên Mac, Git đi kèm với Command Line Tools của Apple."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Đường dẫn {path}"
 msgid "Refactor to shared helper"
 msgstr "Tái cấu trúc thành hàm trợ giúp dùng chung"
 
+msgid "Reference"
+msgstr "Tham chiếu"
+
 msgid "Referenced, not demoed"
 msgstr "Chỉ được nhắc tới, không demo"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Gỡ"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Gỡ {0}"
@@ -19221,6 +19253,9 @@ msgstr "Secondary"
 
 msgid "Secret Shift Lead"
 msgstr "Trưởng ca bí mật"
+
+msgid "Secrets"
+msgstr "Bí mật"
 
 msgid "Section"
 msgstr "Mục"
@@ -21772,6 +21807,9 @@ msgstr "Agent theo dõi trang sẽ đọc từng bình luận. Agent cập nhậ
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Ứng dụng đang ở {appVersion} nhưng kết nối với dịch vụ máy chủ do thứ khác khởi động, có thể là CLI cũ hoặc bản dựng Ultraset khác. Khởi động lại sẽ thay thế nó bằng bản của ứng dụng này."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Ứng dụng đọc bí mật và nhập vào trang. Bot không bao giờ thấy giá trị. Bạn được hỏi một lần cho mỗi trang cho đến khi ứng dụng khởi động lại."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Tự động hóa và lịch sử chạy của nó sẽ bị xóa. Không thể hoàn tác thao tác này."
 
@@ -24007,6 +24045,9 @@ msgstr "Giá trị"
 
 msgid "Variables"
 msgstr "Biến"
+
+msgid "Vault"
+msgstr "Kho"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway đã từ chối khóa này."

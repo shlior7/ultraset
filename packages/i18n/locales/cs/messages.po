@@ -1808,6 +1808,9 @@ msgstr "15 min"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ hvězd, 100+ přispěvatelů"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 agenti · 14 změněných souborů"
 
@@ -1874,6 +1877,9 @@ msgstr "V této relaci využito 87,4 tis. z 200 tis. tokenů."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Lepší vestavěný prohlížeč: prohlédněte si své změny a kliknutím na libovolný prvek ho pošlete agentovi jako kontext."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Bot může použít jen tajné údaje uvedené zde, a jen na jejich webech. Aplikace je vyplní sama; bot hodnotu nikdy nevidí."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot plánuje práci, předá ji workerům a řekne vám další krok."
@@ -2347,6 +2353,9 @@ msgstr "Přidat repozitář"
 
 msgid "Add script"
 msgstr "Přidat skript"
+
+msgid "Add secret"
+msgstr "Přidat tajný údaj"
 
 msgid "Add stack to merge queue"
 msgstr "Přidat stack do fronty slučování"
@@ -2865,6 +2874,9 @@ msgstr "Povoleno pro relaci"
 
 msgid "Allowed plugins"
 msgstr "Povolené pluginy"
+
+msgid "Allowed sites"
+msgstr "Povolené weby"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Už přeneseno do jiné organizace. Přepněte se do ní, abyste tento projekt viděli."
@@ -4617,6 +4629,9 @@ msgstr "Zkontrolovat prostředky"
 
 msgid "Check Resources"
 msgstr "Zkontrolovat prostředky"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Zkontrolujte název, odkaz a weby. Názvy jsou malými písmeny a jedinečné."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Zkontrolujte svůj přístup v Nastavení > Zabezpečení na daném zařízení."
@@ -10367,6 +10382,9 @@ msgstr "Google neudělil trvalý přístup. Odeberte Ultraset z přístupu třet
 msgid "Google or another search engine"
 msgstr "Google nebo jiný vyhledávač"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Rozumím"
 
@@ -11984,6 +12002,13 @@ msgstr "Méně"
 
 msgid "less than a minute ago"
 msgstr "před méně než minutou"
+
+msgid "Let a bot {action}?"
+msgstr "Povolit botovi: {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Povolit botovi přihlásit se na {origin} pomocí „{0}“?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Povolit agentovi používat vaše přihlášení z {browserName}?"
@@ -14712,6 +14737,9 @@ msgstr "Zapnuto"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "na {offScopeHostName}, tady nepoběží"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "Na {origin}. Nemusí to jít vrátit zpět."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Na Macu je Git součástí Command Line Tools od společnosti Apple."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Cesta {path}"
 msgid "Refactor to shared helper"
 msgstr "Refaktorovat do sdílené pomocné funkce"
 
+msgid "Reference"
+msgstr "Odkaz"
+
 msgid "Referenced, not demoed"
 msgstr "Odkazované, bez ukázky"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Odebrat"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Odebrat {0}"
@@ -19221,6 +19253,9 @@ msgstr "Secondary"
 
 msgid "Secret Shift Lead"
 msgstr "Tajný vedoucí směny"
+
+msgid "Secrets"
+msgstr "Tajné údaje"
 
 msgid "Section"
 msgstr "Sekce"
@@ -21772,6 +21807,9 @@ msgstr "Agent, který stránku sleduje, čte každý komentář. Aktualizuje str
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Aplikace je ve verzi {appVersion}, ale připojená ke službě hostitele spuštěné něčím jiným, pravděpodobně starší CLI nebo jiným sestavením Ultraset. Restart ji nahradí kopií této aplikace."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Aplikace přečte tajný údaj a vepíše ho do stránky. Bot hodnotu nikdy nevidí. Na každý web se zeptáme jednou, dokud aplikaci nerestartujete."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Automatizace a její historie spuštění budou odstraněny. Tuto akci nelze vrátit zpět."
 
@@ -24007,6 +24045,9 @@ msgstr "Hodnota"
 
 msgid "Variables"
 msgstr "Proměnné"
+
+msgid "Vault"
+msgstr "Trezor"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway tento klíč odmítl."

@@ -1808,6 +1808,9 @@ msgstr "15 dk"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ yıldız, 100+ katkıda bulunan"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 ajan · 14 dosya değişti"
 
@@ -1874,6 +1877,9 @@ msgstr "Bu oturumda 200K token'ın 87,4K'sı kullanıldı."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Daha iyi bir uygulama içi tarayıcı: değişikliklerinizi önizleyin ve herhangi bir öğeye tıklayarak bağlam olarak ajana gönderin."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Bir bot yalnızca burada listelenen gizli bilgileri ve yalnızca kendi sitelerinde kullanabilir. Bunları uygulama yazar; bot değeri asla görmez."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bir bot işi planlar, worker'lara dağıtır ve sana sonraki adımı söyler."
@@ -2347,6 +2353,9 @@ msgstr "Depo ekle"
 
 msgid "Add script"
 msgstr "Betik ekle"
+
+msgid "Add secret"
+msgstr "Gizli bilgi ekle"
 
 msgid "Add stack to merge queue"
 msgstr "Yığını birleştirme kuyruğuna ekle"
@@ -2865,6 +2874,9 @@ msgstr "Oturum boyunca izin verildi"
 
 msgid "Allowed plugins"
 msgstr "İzin verilen eklentiler"
+
+msgid "Allowed sites"
+msgstr "İzin verilen siteler"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Zaten başka bir kuruluşa taşındı. Bu projeyi görmek için o kuruluşa geçin."
@@ -4617,6 +4629,9 @@ msgstr "Kaynakları denetle"
 
 msgid "Check Resources"
 msgstr "Kaynakları denetle"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Adı, referansı ve siteleri kontrol edin. Adlar küçük harfli ve benzersizdir."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "O cihazda Ayarlar > Güvenlik bölümünden erişiminizi kontrol edin."
@@ -10367,6 +10382,9 @@ msgstr "Google kalıcı erişim vermedi. Ultraset'i Google hesabınızın üçü
 msgid "Google or another search engine"
 msgstr "Google veya başka bir arama motoru"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Anladım"
 
@@ -11984,6 +12002,13 @@ msgstr "Az"
 
 msgid "less than a minute ago"
 msgstr "bir dakikadan az önce"
+
+msgid "Let a bot {action}?"
+msgstr "Bir botun şunu yapmasına izin verilsin mi: {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Bir botun \"{0}\" ile {origin} sitesinde oturum açmasına izin verilsin mi?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Bir ajanın {browserName} oturumlarınızı kullanmasına izin verilsin mi?"
@@ -14712,6 +14737,9 @@ msgstr "Açık"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "{offScopeHostName} üzerinde, burada çalışmaz"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "{origin} üzerinde. Bu geri alınamayabilir."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Mac'te Git, Apple'ın Command Line Tools paketiyle birlikte gelir."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Yol {path}"
 msgid "Refactor to shared helper"
 msgstr "Paylaşılan yardımcıya yeniden düzenle"
 
+msgid "Reference"
+msgstr "Referans"
+
 msgid "Referenced, not demoed"
 msgstr "Referans verildi, gösterilmedi"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Kaldır"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "{0} kişisini kaldır"
@@ -19221,6 +19253,9 @@ msgstr "İkincil"
 
 msgid "Secret Shift Lead"
 msgstr "Gizli Vardiya Amiri"
+
+msgid "Secrets"
+msgstr "Gizli bilgiler"
 
 msgid "Section"
 msgstr "Bölüm"
@@ -21772,6 +21807,9 @@ msgstr "Sayfayı izleyen ajan her yorumu okur. Sayfayı günceller ve konuda yan
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Uygulama {appVersion} sürümünde, ancak başka bir şeyin (muhtemelen eski bir CLI veya başka bir Ultraset derlemesi) başlattığı bir ana makine hizmetine bağlı. Yeniden başlatmak onu bu uygulamanın kopyasıyla değiştirir."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Uygulama gizli bilgiyi okuyup sayfaya yazar. Bot değeri asla görmez. Uygulama yeniden başlayana kadar her site için bir kez sorulur."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Otomasyon ve çalıştırma geçmişi kaldırılır. Bu işlem geri alınamaz."
 
@@ -24007,6 +24045,9 @@ msgstr "Değer"
 
 msgid "Variables"
 msgstr "Değişkenler"
+
+msgid "Vault"
+msgstr "Kasa"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway bu anahtarı reddetti."

@@ -659,6 +659,10 @@
 		"./automation-group": {
 			"types": "./src/automation-group.ts",
 			"default": "./src/automation-group.ts"
+		},
+		"./bot-secrets": {
+			"types": "./src/bot-secrets.ts",
+			"default": "./src/bot-secrets.ts"
 		}
 	},
 	"scripts": {

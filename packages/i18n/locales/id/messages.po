@@ -1808,6 +1808,9 @@ msgstr "15 mnt"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ bintang, 100+ kontributor"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 agen · 14 file berubah"
 
@@ -1874,6 +1877,9 @@ msgstr "87,4 rb dari 200 rb token dipakai di sesi ini."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Browser dalam aplikasi yang lebih baik: lihat pratinjau perubahan Anda dan klik elemen mana pun untuk mengirimkannya ke agen sebagai konteks."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Bot hanya dapat memakai rahasia yang tercantum di sini, dan hanya di situsnya. Aplikasi yang mengetikkannya; bot tidak pernah melihat nilainya."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot merencanakan pekerjaan, menyerahkannya ke worker, dan memberi tahu langkah berikutnya."
@@ -2347,6 +2353,9 @@ msgstr "Tambah repositori"
 
 msgid "Add script"
 msgstr "Tambah skrip"
+
+msgid "Add secret"
+msgstr "Tambah rahasia"
 
 msgid "Add stack to merge queue"
 msgstr "Tambahkan stack ke antrean merge"
@@ -2865,6 +2874,9 @@ msgstr "Diizinkan untuk sesi ini"
 
 msgid "Allowed plugins"
 msgstr "Plugin yang diizinkan"
+
+msgid "Allowed sites"
+msgstr "Situs yang diizinkan"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Sudah dipindahkan ke organisasi lain. Beralih ke organisasi itu untuk melihat proyek ini."
@@ -4617,6 +4629,9 @@ msgstr "Periksa sumber daya"
 
 msgid "Check Resources"
 msgstr "Periksa Sumber Daya"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Periksa nama, referensi, dan situs. Nama memakai huruf kecil dan unik."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Periksa akses Anda di Pengaturan > Keamanan pada perangkat tersebut."
@@ -10367,6 +10382,9 @@ msgstr "Google tidak memberikan akses jangka panjang. Hapus Ultraset dari akses 
 msgid "Google or another search engine"
 msgstr "Google atau mesin pencari lain"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Mengerti"
 
@@ -11984,6 +12002,13 @@ msgstr "Lebih sedikit"
 
 msgid "less than a minute ago"
 msgstr "kurang dari semenit lalu"
+
+msgid "Let a bot {action}?"
+msgstr "Izinkan bot untuk {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Izinkan bot masuk ke {origin} dengan \"{0}\"?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Izinkan agen memakai login {browserName} Anda?"
@@ -14712,6 +14737,9 @@ msgstr "Nyala"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "di {offScopeHostName}, tidak akan berjalan di sini"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "Di {origin}. Tindakan ini mungkin tidak dapat dibatalkan."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Di Mac, Git disertakan dalam Command Line Tools dari Apple."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Path {path}"
 msgid "Refactor to shared helper"
 msgstr "Refaktor ke helper bersama"
 
+msgid "Reference"
+msgstr "Referensi"
+
 msgid "Referenced, not demoed"
 msgstr "Dirujuk, tidak didemokan"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Hapus"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Hapus {0}"
@@ -19221,6 +19253,9 @@ msgstr "Secondary"
 
 msgid "Secret Shift Lead"
 msgstr "Ketua Shift Rahasia"
+
+msgid "Secrets"
+msgstr "Rahasia"
 
 msgid "Section"
 msgstr "Bagian"
@@ -21772,6 +21807,9 @@ msgstr "Agen yang memantau halaman membaca setiap komentar. Agen memperbarui hal
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Aplikasi berada di {appVersion} tetapi terhubung ke layanan host yang dimulai oleh hal lain, kemungkinan CLI lama atau build Ultraset lain. Memulai ulang akan menggantinya dengan salinan dari aplikasi ini."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Aplikasi membaca rahasia dan mengetikkannya ke halaman. Bot tidak pernah melihat nilainya. Anda ditanya sekali per situs sampai aplikasi dimulai ulang."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Otomatisasi dan riwayat jalannya dihapus. Tindakan ini tidak dapat dibatalkan."
 
@@ -24007,6 +24045,9 @@ msgstr "Nilai"
 
 msgid "Variables"
 msgstr "Variabel"
+
+msgid "Vault"
+msgstr "Brankas"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway menolak kunci ini."

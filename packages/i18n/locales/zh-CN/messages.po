@@ -1808,6 +1808,9 @@ msgstr "15 分钟"
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ 星标，100+ 贡献者"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2个智能体 · 14个文件已更改"
 
@@ -1874,6 +1877,9 @@ msgstr "本次会话已使用87.4K/200K个token。"
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "更好用的应用内浏览器：预览改动，点击任意元素即可作为上下文发给智能体。"
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "机器人只能使用此处列出的密钥，且只能在对应网站上使用。由应用输入；机器人永远看不到值。"
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "机器人规划工作，交给执行者，并告诉你下一步。"
@@ -2347,6 +2353,9 @@ msgstr "添加仓库"
 
 msgid "Add script"
 msgstr "添加脚本"
+
+msgid "Add secret"
+msgstr "添加密钥"
 
 msgid "Add stack to merge queue"
 msgstr "将堆栈加入合并队列"
@@ -2865,6 +2874,9 @@ msgstr "本次会话内已允许"
 
 msgid "Allowed plugins"
 msgstr "允许的插件"
+
+msgid "Allowed sites"
+msgstr "允许的网站"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "已迁移到另一个组织。切换到该组织即可查看此项目。"
@@ -4617,6 +4629,9 @@ msgstr "检查资源"
 
 msgid "Check Resources"
 msgstr "查看资源"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "请检查名称、引用和网站。名称须为小写且唯一。"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "请在该设备的“设置 > 安全”中检查你的访问权限。"
@@ -10367,6 +10382,9 @@ msgstr "Google没有授予持久访问权限。请在你的Google账户的第三
 msgid "Google or another search engine"
 msgstr "Google 或其他搜索引擎"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "知道了"
 
@@ -11984,6 +12002,13 @@ msgstr "少"
 
 msgid "less than a minute ago"
 msgstr "不到一分钟前"
+
+msgid "Let a bot {action}?"
+msgstr "允许机器人执行：{action}？"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "允许机器人使用“{0}”登录 {origin}？"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "允许智能体使用你的 {browserName} 登录信息吗？"
@@ -14712,6 +14737,9 @@ msgstr "开启"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "在{offScopeHostName}上，不会在这里运行"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "在 {origin} 上。此操作可能无法撤销。"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "在 Mac 上，Git 随 Apple 的 Command Line Tools 一起提供。"
@@ -17475,6 +17503,9 @@ msgstr "引用 {ref} · 路径 {path}"
 msgid "Refactor to shared helper"
 msgstr "重构为共享辅助函数"
 
+msgid "Reference"
+msgstr "引用"
+
 msgid "Referenced, not demoed"
 msgstr "仅作引用，未做演示"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "移除"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "移除{0}"
@@ -19221,6 +19253,9 @@ msgstr "次要"
 
 msgid "Secret Shift Lead"
 msgstr "秘密班长"
+
+msgid "Secrets"
+msgstr "密钥"
 
 msgid "Section"
 msgstr "分区"
@@ -21772,6 +21807,9 @@ msgstr "关注该页面的智能体会读取每条评论，更新页面并在讨
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "应用版本为 {appVersion}，但连接的是由其他程序（可能是旧版 CLI 或另一个 Ultraset 版本）启动的主机服务。重启会将其替换为此应用自带的副本。"
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "应用会读取密钥并输入到页面中。机器人永远看不到值。在应用重启前，每个网站只询问一次。"
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "此自动化及其运行历史将被删除。此操作无法撤销。"
 
@@ -24007,6 +24045,9 @@ msgstr "值"
 
 msgid "Variables"
 msgstr "变量"
+
+msgid "Vault"
+msgstr "保管库"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway 拒绝了此密钥。"

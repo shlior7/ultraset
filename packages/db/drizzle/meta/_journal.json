@@ -1618,6 +1618,13 @@
       "when": 1797211231266,
       "tag": "0230_agent_bot_avatar",
       "breakpoints": true
+    },
+    {
+      "idx": 231,
+      "version": "7",
+      "when": 1797236804628,
+      "tag": "0231_agent_bot_secrets",
+      "breakpoints": true
     }
   ]
 }

@@ -1808,6 +1808,9 @@ msgstr "15 Min."
 msgid "15k+ stars, 100+ contributors"
 msgstr "15k+ Sterne, 100+ Mitwirkende"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 Agenten · 14 Dateien geändert"
 
@@ -1874,6 +1877,9 @@ msgstr "87,4 Tsd. von 200 Tsd. Tokens in dieser Sitzung verbraucht."
 
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Ein besserer In-App-Browser: Änderungen in der Vorschau ansehen und ein beliebiges Element anklicken, um es dem Agenten als Kontext zu schicken."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "Ein Bot kann nur die hier aufgeführten Geheimnisse verwenden, und nur auf deren Websites. Die App gibt sie ein; der Bot sieht den Wert nie."
 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Ein Bot plant die Arbeit, gibt sie an Worker weiter und nennt dir den nächsten Schritt."
@@ -2347,6 +2353,9 @@ msgstr "Repository hinzufügen"
 
 msgid "Add script"
 msgstr "Skript hinzufügen"
+
+msgid "Add secret"
+msgstr "Geheimnis hinzufügen"
 
 msgid "Add stack to merge queue"
 msgstr "Stack zur Merge-Warteschlange hinzufügen"
@@ -2865,6 +2874,9 @@ msgstr "Für diese Sitzung erlaubt"
 
 msgid "Allowed plugins"
 msgstr "Erlaubte Plugins"
+
+msgid "Allowed sites"
+msgstr "Erlaubte Websites"
 
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Bereits in eine andere Organisation übernommen. Wechsle zu ihr, um dieses Projekt zu sehen."
@@ -4617,6 +4629,9 @@ msgstr "Ressourcen prüfen"
 
 msgid "Check Resources"
 msgstr "Ressourcen prüfen"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Prüfe Name, Referenz und Websites. Namen sind kleingeschrieben und eindeutig."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Prüfe deinen Zugriff auf dem Gerät unter Einstellungen > Sicherheit."
@@ -10367,6 +10382,9 @@ msgstr "Google hat keinen dauerhaften Zugriff gewährt. Entferne Ultraset aus de
 msgid "Google or another search engine"
 msgstr "Google oder eine andere Suchmaschine"
 
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
+
 msgid "Got it"
 msgstr "Verstanden"
 
@@ -11984,6 +12002,13 @@ msgstr "Weniger"
 
 msgid "less than a minute ago"
 msgstr "vor weniger als einer Minute"
+
+msgid "Let a bot {action}?"
+msgstr "Einem Bot erlauben: {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Einem Bot erlauben, sich bei {origin} mit „{0}“ anzumelden?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Einen Agenten deine angemeldeten {browserName}-Sitzungen nutzen lassen?"
@@ -14712,6 +14737,9 @@ msgstr "An"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "auf {offScopeHostName}, läuft hier nicht"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "Auf {origin}. Das lässt sich eventuell nicht rückgängig machen."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Auf dem Mac ist Git in Apples Command Line Tools enthalten."
@@ -17475,6 +17503,9 @@ msgstr "Ref {ref} · Pfad {path}"
 msgid "Refactor to shared helper"
 msgstr "In gemeinsame Hilfsfunktion refaktorieren"
 
+msgid "Reference"
+msgstr "Referenz"
+
 msgid "Referenced, not demoed"
 msgstr "Referenziert, nicht gezeigt"
 
@@ -17627,6 +17658,7 @@ msgid "Remove"
 msgstr "Entfernen"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "{0} entfernen"
@@ -19221,6 +19253,9 @@ msgstr "Sekundär"
 
 msgid "Secret Shift Lead"
 msgstr "Geheimer Schichtleiter"
+
+msgid "Secrets"
+msgstr "Geheimnisse"
 
 msgid "Section"
 msgstr "Abschnitt"
@@ -21772,6 +21807,9 @@ msgstr "Der Agent, der die Seite beobachtet, liest jeden Kommentar. Er aktualisi
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "Die App ist auf {appVersion}, hängt aber an einem Host-Dienst, den etwas anderes gestartet hat, vermutlich eine ältere CLI oder ein anderer Ultraset-Build. Ein Neustart ersetzt ihn durch die Kopie dieser App."
 
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "Die App liest das Geheimnis und gibt es in die Seite ein. Der Bot sieht den Wert nie. Du wirst pro Website einmal gefragt, bis die App neu startet."
+
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "Die Automatisierung und ihr Ausführungsverlauf werden entfernt. Das kann nicht rückgängig gemacht werden."
 
@@ -24007,6 +24045,9 @@ msgstr "Wert"
 
 msgid "Variables"
 msgstr "Variablen"
+
+msgid "Vault"
+msgstr "Tresor"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway hat diesen Schlüssel abgelehnt."

@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatNumber } from "@superset/i18n/format";
 import { SUPERSET_CHAT_MODELS } from "@superset/shared/agent-models";
+import { parseBotSecrets } from "@superset/shared/bot-secrets";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import {
@@ -32,6 +33,7 @@ import {
 import type { Bot } from "../../types";
 import { AvatarEditor } from "./components/AvatarEditor";
 import { InstructionsEditor } from "./components/InstructionsEditor";
+import { SecretsEditor } from "./components/SecretsEditor";
 import { SettingsGroup } from "./components/SettingsGroup";
 import { SettingsRow } from "./components/SettingsRow";
 import { useBotUpdate } from "./hooks/useBotUpdate";
@@ -311,6 +313,13 @@ export function BotSettingsPanel({ bot }: { bot: Bot }) {
 					label={t({ message: "Routines, usage, apps and publish" })}
 					value={later}
 					inert
+				/>
+			</SettingsGroup>
+
+			<SettingsGroup title={t({ message: "Secrets" })}>
+				<SecretsEditor
+					secrets={parseBotSecrets(bot.botSecrets ?? []) ?? []}
+					onSave={(botSecrets) => save({ botSecrets })}
 				/>
 			</SettingsGroup>
 
