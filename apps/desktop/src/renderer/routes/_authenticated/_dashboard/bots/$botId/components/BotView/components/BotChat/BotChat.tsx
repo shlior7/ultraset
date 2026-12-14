@@ -63,7 +63,7 @@ export function BotChat({ bot }: { bot: Bot }) {
 						onPendingPromptsSent={() => {}}
 						emptyState={
 							<div className="flex max-w-sm flex-col items-center gap-3 text-center">
-								<BotAvatar bot={bot} size="lg" />
+								<BotAvatar bot={bot} size="hero" />
 								<div className="flex flex-col gap-1">
 									<p className="text-base font-medium">{bot.name}</p>
 									{bot.title && (
