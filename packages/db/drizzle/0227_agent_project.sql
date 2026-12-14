@@ -1,0 +1,2 @@
+ALTER TABLE "agents" ADD COLUMN "project_id" uuid;--> statement-breakpoint
+ALTER TABLE "agents" ADD CONSTRAINT "agents_project_id_v2_projects_id_fk" FOREIGN KEY ("project_id") REFERENCES "public"."v2_projects"("id") ON DELETE set null ON UPDATE no action;
