@@ -1590,6 +1590,27 @@
       "when": 1797206786856,
       "tag": "0226_agent_bot_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 227,
+      "version": "7",
+      "when": 1797208851599,
+      "tag": "0227_agent_project",
+      "breakpoints": true
+    },
+    {
+      "idx": 228,
+      "version": "7",
+      "when": 1797208856922,
+      "tag": "0228_agent_drop_local_project",
+      "breakpoints": true
+    },
+    {
+      "idx": 229,
+      "version": "7",
+      "when": 1797208925573,
+      "tag": "0229_agent_project_text",
+      "breakpoints": true
     }
   ]
 }

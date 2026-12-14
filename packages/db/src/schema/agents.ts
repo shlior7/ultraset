@@ -63,9 +63,10 @@ export const agents = pgTable(
 		nextMove: text("next_move"),
 		nextMoveReason: text("next_move_reason"),
 		nextMoveAt: timestamp("next_move_at", { withTimezone: true }),
-		/** Set with `localProjectId`: task sessions run in a workspace on this host instead of a cloud box. */
+		/** A host project id, which a local-first project has only on its host. Null for a general Dev. */
+		projectId: text("project_id"),
+		/** Task sessions run in a workspace on this host, in `projectId`, instead of a cloud box. */
 		localHostId: text("local_host_id"),
-		localProjectId: uuid("local_project_id"),
 		pausedAt: timestamp("paused_at", { withTimezone: true }),
 		createdByUserId: uuid("created_by_user_id").references(() => users.id, {
 			onDelete: "set null",
