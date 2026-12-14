@@ -540,6 +540,10 @@
 			"types": "./src/chats-realtime/index.ts",
 			"default": "./src/chats-realtime/index.ts"
 		},
+		"./bot-avatar-distinct": {
+			"types": "./src/bot-avatar-distinct.ts",
+			"default": "./src/bot-avatar-distinct.ts"
+		},
 		"./bot-avatar": {
 			"types": "./src/bot-avatar.ts",
 			"default": "./src/bot-avatar.ts"

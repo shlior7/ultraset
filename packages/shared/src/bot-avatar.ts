@@ -1,20 +1,24 @@
 import { type AvatarDefinition, validateAvatar } from "open-bot-avatar";
 
-/** Body and backdrop pairs: a clear, saturated body on a pale tint of its own hue. */
+/**
+ * Twelve bright hues, each pair far apart in OKLab (the test holds the minimum), so bots never
+ * read as the same color. The backdrop is a pale tint of the same hue.
+ */
 export const BOT_AVATAR_PALETTES = [
-	{ color: "#5fae84", backdrop: "#d8efe1" },
-	{ color: "#e0855c", backdrop: "#f8e0d3" },
-	{ color: "#9580e0", backdrop: "#e5dffa" },
-	{ color: "#5f86e0", backdrop: "#dae5fb" },
-	{ color: "#e0aa3e", backdrop: "#f8ebcc" },
-	{ color: "#35a3a4", backdrop: "#d2eeee" },
-	{ color: "#e07592", backdrop: "#f9dde5" },
-	{ color: "#8aab42", backdrop: "#e6f0cf" },
-	{ color: "#ef5b5b", backdrop: "#fde0de" },
-	{ color: "#f09460", backdrop: "#fde4d4" },
-	{ color: "#a262b0", backdrop: "#efdcf3" },
-	{ color: "#4eb0de", backdrop: "#d6eefa" },
+	{ name: "red", color: "#f2443a", backdrop: "#fde1df" },
+	{ name: "orange", color: "#ff8c1a", backdrop: "#ffe9d1" },
+	{ name: "yellow", color: "#ffd60a", backdrop: "#fff6cc" },
+	{ name: "lime", color: "#a6e22e", backdrop: "#eef9d6" },
+	{ name: "green", color: "#1fc85a", backdrop: "#d4f5df" },
+	{ name: "teal", color: "#13c2b0", backdrop: "#d0f3ef" },
+	{ name: "sky", color: "#2ec4f2", backdrop: "#d4f2fc" },
+	{ name: "blue", color: "#2a7af0", backdrop: "#d6e5fc" },
+	{ name: "indigo", color: "#6b4bff", backdrop: "#e3dcff" },
+	{ name: "violet", color: "#a24cf6", backdrop: "#eedcfd" },
+	{ name: "magenta", color: "#f03ec0", backdrop: "#fcdaf2" },
+	{ name: "pink", color: "#ff6fa3", backdrop: "#ffe2ec" },
 ] as const;
+export type BotAvatarHue = (typeof BOT_AVATAR_PALETTES)[number]["name"];
 
 /** "flat" renders anywhere; the others need WebGL2 and render flat in lists. */
 export const BOT_AVATAR_MATERIALS = ["flat", "glass", "fluffy"] as const;
@@ -128,7 +132,7 @@ function cone(
 	];
 }
 
-const SILHOUETTES = [
+export const BOT_AVATAR_SILHOUETTES = [
 	"round",
 	"squircle",
 	"egg",
@@ -139,7 +143,8 @@ const SILHOUETTES = [
 	"ghost",
 	"bean",
 ] as const;
-type Silhouette = (typeof SILHOUETTES)[number];
+export type BotAvatarSilhouette = (typeof BOT_AVATAR_SILHOUETTES)[number];
+type Silhouette = BotAvatarSilhouette;
 
 /** Every seed gets one; "none" is only the fallback when an accessory cannot fit. */
 const ACCESSORIES = [
@@ -508,10 +513,14 @@ const FALLBACK: AvatarDefinition = {
 };
 
 /** A silhouette, accessory, face and pattern drawn from the seed; one seed always gives the same bot. */
-export function botDefinitionFromSeed(seed: string): AvatarDefinition {
+export function botDefinitionFromSeed(
+	seed: string,
+	silhouette?: Silhouette,
+): AvatarDefinition {
 	const random = seededRandom(`${seed}:shape`);
+	const seeded = pick(random, BOT_AVATAR_SILHOUETTES);
 	const look: Look = {
-		silhouette: pick(random, SILHOUETTES),
+		silhouette: silhouette ?? seeded,
 		accessory: pick(random, ACCESSORIES),
 		mouth: pick(random, MOUTHS),
 		pattern: pick(random, PATTERNS),

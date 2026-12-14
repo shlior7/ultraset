@@ -4,11 +4,11 @@ import {
 	BOT_AVATAR_PALETTES,
 	type BotAvatarMaterial,
 	type BotAvatar as BotAvatarSpec,
-	botAvatarFromSeed,
 	botDefinitionFromSeed,
 	parseBotAvatar,
 	resolveBotAvatar,
 } from "@superset/shared/bot-avatar";
+import { distinctBotAvatar } from "@superset/shared/bot-avatar-distinct";
 import { Button } from "@superset/ui/button";
 import { Textarea } from "@superset/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
@@ -20,6 +20,8 @@ import {
 } from "open-bot-avatar";
 import { useMemo, useState } from "react";
 import { LuPencil, LuShuffle } from "react-icons/lu";
+import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
+import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
 import type { Bot } from "../../../../types";
 import { EditorRow } from "./components/EditorRow";
@@ -56,6 +58,21 @@ export function AvatarEditor({
 }) {
 	const { t } = useLingui();
 	const avatar = resolveBotAvatar(bot.botAvatar, bot.id);
+	const organizationId = useActiveOrganizationId();
+	const orgBots =
+		cloudTrpc.agent.list.useQuery(
+			{ organizationId: organizationId ?? "" },
+			{ enabled: !!organizationId },
+		).data ?? [];
+	const regenerate = () =>
+		onSave(
+			distinctBotAvatar(
+				crypto.randomUUID(),
+				orgBots.flatMap((other) =>
+					other.id === bot.id ? [] : (parseBotAvatar(other.botAvatar) ?? []),
+				),
+			),
+		);
 	const [editing, setEditing] = useState(false);
 	const [preview, setPreview] = useState<AvatarState>("idle");
 	const [shapeRound, setShapeRound] = useState(0);
@@ -99,7 +116,7 @@ export function AvatarEditor({
 							variant="outline"
 							size="sm"
 							className="h-7 gap-1.5 px-2.5 text-xs"
-							onClick={() => onSave(botAvatarFromSeed(crypto.randomUUID()))}
+							onClick={regenerate}
 						>
 							<LuShuffle className="size-3.5" />
 							<Trans>Regenerate</Trans>
