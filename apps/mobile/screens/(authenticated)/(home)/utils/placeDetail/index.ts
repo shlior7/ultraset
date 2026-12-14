@@ -1,1 +1,0 @@
-export { placeDetail } from "./placeDetail";

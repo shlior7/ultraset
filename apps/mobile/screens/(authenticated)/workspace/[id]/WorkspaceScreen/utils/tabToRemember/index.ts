@@ -1,1 +1,0 @@
-export { tabToRemember } from "./tabToRemember";

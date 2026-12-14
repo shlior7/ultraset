@@ -63,9 +63,6 @@ msgstr "הגודל של “{name}” הוא {size}. אי אפשר לצרף לס�
 msgid "\"{name}\" is a folder. Attach the files inside it instead."
 msgstr "“{name}” היא תיקייה. יש לצרף את הקבצים שבתוכה במקום."
 
-msgid "\"{name}\" is over {limit}, the most a workspace outside the cloud can take"
-msgstr "“{name}” גדול מ-{limit}, המקסימום שסביבת עבודה מחוץ לענן יכולה לקבל"
-
 msgid "\"{name}\" paused"
 msgstr "“{name}” הושהתה"
 
@@ -138,36 +135,16 @@ msgid "{0, plural, one {# chat could not move. Open it to try again.} other {# c
 msgstr "{0, plural, one {צ׳אט אחד לא הועבר. יש לפתוח אותו כדי לנסות שוב.} other {# צ׳אטים לא הועברו. יש לפתוח אותם כדי לנסות שוב.}}"
 
 #. placeholder {0}: comments.length
-msgid "{0, plural, one {# comment attached} other {# comments attached}}"
-msgstr "{0, plural, one {הערה אחת צורפה} other {# הערות צורפו}}"
-
-#. placeholder {0}: comments.length
 msgid "{0, plural, one {# comment} other {# comments}}"
 msgstr "{0, plural, one {הערה אחת} other {# הערות}}"
-
-#. placeholder {0}: commits.length
-msgid "{0, plural, one {# Commit} other {# Commits}}"
-msgstr "{0, plural, one {קומיט אחד} other {# קומיטים}}"
 
 #. placeholder {0}: summary.updated
 msgid "{0, plural, one {# existing theme updated} other {# existing themes updated}}"
 msgstr "{0, plural, one {ערכת נושא קיימת אחת עודכנה} other {# ערכות נושא קיימות עודכנו}}"
 
-#. placeholder {0}: summary.failed
-msgid "{0, plural, one {# failed} other {# failed}}"
-msgstr "{0, plural, one {# נכשלה} other {# נכשלו}}"
-
 #. placeholder {0}: summary.failing
 msgid "{0, plural, one {# failing} other {# failing}}"
 msgstr "{0, plural, one {# נכשלת} other {# נכשלות}}"
-
-#. placeholder {0}: detail.pullRequest.changedFiles
-msgid "{0, plural, one {# file changed} other {# files changed}}"
-msgstr "{0, plural, one {קובץ אחד השתנה} other {# קבצים השתנו}}"
-
-#. placeholder {0}: pullRequest.changedFiles
-msgid "{0, plural, one {# File} other {# Files}}"
-msgstr "{0, plural, one {קובץ אחד} other {# קבצים}}"
 
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
@@ -177,10 +154,6 @@ msgstr "{0, plural, one {פרויקט מוסתר אחד} other {# פרויקטי
 msgid "{0, plural, one {# history item} other {# history items}}"
 msgstr "{0, plural, one {פריט היסטוריה אחד} other {# פריטי היסטוריה}}"
 
-#. placeholder {0}: label.count
-msgid "{0, plural, one {# host} other {# hosts}}"
-msgstr "{0, plural, one {מארח אחד} other {# מארחים}}"
-
 #. placeholder {0}: chosenLabels.length
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {תווית אחת} other {# תוויות}}"
@@ -188,10 +161,6 @@ msgstr "{0, plural, one {תווית אחת} other {# תוויות}}"
 #. placeholder {0}: result.imported
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {פרטי התחברות אחד} other {# פרטי התחברות}}"
-
-#. placeholder {0}: summary.passed
-msgid "{0, plural, one {# passed} other {# passed}}"
-msgstr "{0, plural, one {# עברה} other {# עברו}}"
 
 #. placeholder {0}: summary.pending
 msgid "{0, plural, one {# pending} other {# pending}}"
@@ -221,22 +190,6 @@ msgid "{0, plural, one {# repository} other {# repositories}}"
 msgstr "{0, plural, one {מאגר אחד} other {# מאגרים}}"
 
 #. placeholder {0}: results.length
-msgid "{0, plural, one {# result across all hosts} other {# results across all hosts}}"
-msgstr "{0, plural, one {תוצאה אחת בכל המארחים} other {# תוצאות בכל המארחים}}"
-
-#. placeholder {0}: results.length
-msgid "{0, plural, one {# result across the selected places} other {# results across the selected places}}"
-msgstr "{0, plural, one {תוצאה אחת במקומות שנבחרו} other {# תוצאות במקומות שנבחרו}}"
-
-#. placeholder {0}: results.length
-msgid "{0, plural, one {# result in Cloud} other {# results in Cloud}}"
-msgstr "{0, plural, one {תוצאה אחת בענן} other {# תוצאות בענן}}"
-
-#. placeholder {0}: results.length
-msgid "{0, plural, one {# result on this host} other {# results on this host}}"
-msgstr "{0, plural, one {תוצאה אחת במארח הזה} other {# תוצאות במארח הזה}}"
-
-#. placeholder {0}: results.length
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {תוצאה אחת} other {# תוצאות}}"
 
@@ -251,10 +204,6 @@ msgstr "{0, plural, one {סוכן פועל אחד: הצגת פרטים} other {#
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {סשן אחד פועל} other {# סשנים פועלים}}"
-
-#. placeholder {0}: summary.skipped
-msgid "{0, plural, one {# skipped} other {# skipped}}"
-msgstr "{0, plural, one {# דולגה} other {# דולגו}}"
 
 #. placeholder {0}: subagents.length
 msgid "{0, plural, one {# subagent} other {# subagents}}"
@@ -327,10 +276,6 @@ msgstr "{0, plural, one {סביבת עבודה אחת נמחקה} other {# סב�
 msgid "{0, plural, one {Deletes # host with no other owner, along with its workspaces} other {Deletes # hosts with no other owner, along with their workspaces}}"
 msgstr "{0, plural, one {מוחק מארח אחד ללא בעלים נוספים, יחד עם סביבות העבודה שלו} other {מוחק # מארחים ללא בעלים נוספים, יחד עם סביבות העבודה שלהם}}"
 
-#. placeholder {0}: item.hiddenCount
-msgid "{0, plural, one {Diff truncated — # more line on the host} other {Diff truncated — # more lines on the host}}"
-msgstr "{0, plural, one {השינויים קוצרו — עוד שורה אחת במארח} other {השינויים קוצרו — עוד # שורות במארח}}"
-
 #. placeholder {0}: failed.length
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {סגירת פורט אחד נכשלה} other {סגירת # פורטים נכשלה}}"
@@ -372,18 +317,9 @@ msgstr "{0, plural, one {אוטומציה אחת שוחזרה} other {# אוטו
 msgid "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgstr "{0, plural, one {הפעלת סביבת עבודה אחת} other {הפעלת # סביבות עבודה}}"
 
-#. placeholder {0}: lineCount - MAX_OUTPUT_LINES
-#. placeholder {0}: lines.length - MAX_VISIBLE_LINES
-msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
-msgstr "{0, plural, one {הצגת שורה נוספת} other {הצגת # שורות נוספות}}"
-
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {סביבת העבודה הועברה. הצ׳אט שלה נשאר כאן.} other {סביבת העבודה הועברה. # הצ׳אטים שלה נשארו כאן.}}"
-
-#. placeholder {0}: resolved.length
-msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
-msgstr "{0, plural, one {הצגת הערה אחת שנפתרה} other {הצגת # הערות שנפתרו}}"
 
 #. placeholder {0}: mine.length
 msgid "{0, plural, one {Watching # page for comments} other {Watching # pages for comments}}"
@@ -407,10 +343,6 @@ msgstr "{0} · מאחור"
 #. placeholder {0}: option.name
 msgid "{0} (you)"
 msgstr "{0} (את/ה)"
-
-#. placeholder {0}: actor.login
-msgid "{0} {actorVerb}"
-msgstr "{0} {actorVerb}"
 
 #. placeholder {0}: versions.running
 #. placeholder {1}: versions.expected
@@ -485,20 +417,6 @@ msgstr "{0} אינו מאגר שבו מותקנת ה-GitHub App"
 msgid "{0} is not running."
 msgstr "{0} לא פועל."
 
-#. placeholder {0}: host.name
-msgid "{0} is offline"
-msgstr "{0} לא מקוון"
-
-#. placeholder {0}: activeOrganization.name
-msgid "{0} is on the Free plan. {appName} Mobile is available for organizations on Pro."
-msgstr "{0} בתוכנית Free. {appName} Mobile זמין לארגונים בתוכנית Pro."
-
-#. placeholder {0}: host?.name ?? t({ message: "This host" })
-#. placeholder {1}: hostCompatibility.hostVersion
-#. placeholder {2}: hostCompatibility.minVersion
-msgid "{0} is running host service {1} — this app needs {2} or newer. Update {appName} on that machine."
-msgstr "{0} מריץ host service {1} — האפליקציה הזו דורשת {2} ומעלה. יש לעדכן את {appName} במכונה ההיא."
-
 #. placeholder {0}: displayName(name)
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} is set up on this machine, but not on your account"
@@ -551,10 +469,6 @@ msgstr "אפשרויות {0}"
 msgid "{0} projects"
 msgstr "{0} פרויקטים"
 
-#. placeholder {0}: tally.running
-msgid "{0} Running"
-msgstr "{0} פועלים"
-
 #. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "{0} נבחרו"
@@ -588,11 +502,6 @@ msgstr "{0} נמחק בשינוי הזה."
 msgid "{0} was in use on this computer, so it moved to {localPort}."
 msgstr "{0} היה בשימוש במחשב הזה, ולכן הועבר אל {localPort}."
 
-#. placeholder {0}: check.name
-#. placeholder {1}: took ? `, ${took}` : ""
-msgid "{0}, {outcome}{1}"
-msgstr "{0}, {outcome}{1}"
-
 #. placeholder {0}: workspace.hostName
 msgid "{0}: device offline"
 msgstr "{0}: המכשיר לא מקוון"
@@ -608,16 +517,6 @@ msgstr "הזיכרון של {0}"
 #. placeholder {0}: agent.name
 msgid "{0}'s plugins"
 msgstr "התוספים של {0}"
-
-#. placeholder {0}: tally.passed
-#. placeholder {1}: tally.total
-msgid "{0}/{1} Checks Passing"
-msgstr "{0}/{1} בדיקות עוברות"
-
-#. placeholder {0}: summary.passed
-#. placeholder {1}: summary.total
-msgid "{0}/{1} tests passed"
-msgstr "{0}/{1} בדיקות עברו"
 
 #. placeholder {0}: String(bio.length)
 #. placeholder {1}: String(BIO_MAX)
@@ -764,23 +663,11 @@ msgstr "{agentLabel} צריך חשבון כדי לרוץ בענן."
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "{agents} סשנים יתחדשו כשפותחים את סביבת העבודה שלהם."
 
-msgid "{appName} may be closed"
-msgstr "ייתכן ש-{appName} סגור"
-
-msgid "{appName} Mobile is part of Pro"
-msgstr "{appName} Mobile הוא חלק מ-Pro"
-
-msgid "{appName} Mobile runs agents on the computers you connect."
-msgstr "{appName} Mobile מריץ סוכנים על המחשבים שמחוברים אליו."
-
 msgid "{archivableCount, plural, one {Archive # Cloud Workspace} other {Archive # Cloud Workspaces}}"
 msgstr "{archivableCount, plural, one {העברת סביבת עבודה אחת בענן לארכיון} other {העברת # סביבות עבודה בענן לארכיון}}"
 
 msgid "{behindCount, plural, one {Behind main by # commit, needs rebase} other {Behind main by # commits, needs rebase}}"
 msgstr "{behindCount, plural, one {מאחורי main בקומיט אחד, נדרש ריבייס} other {מאחורי main ב-# קומיטים, נדרש ריבייס}}"
-
-msgid "{branchPosition} of {totalBranches}"
-msgstr "{branchPosition} מתוך {totalBranches}"
 
 msgid "{calls} calls in 30 days"
 msgstr "{calls} קריאות ב-30 יום"
@@ -819,12 +706,6 @@ msgstr "{count, plural, one {אוטומציה אחת} other {# אוטומציו�
 msgid "{count, plural, one {# chat stayed in the old workspace.} other {# chats stayed in the old workspace.}}"
 msgstr "{count, plural, one {צ׳אט אחד נשאר בסביבת העבודה הישנה.} other {# צ׳אטים נשארו בסביבת העבודה הישנה.}}"
 
-msgid "{count, plural, one {# Check Failed} other {# Checks Failed}}"
-msgstr "{count, plural, one {בדיקה אחת נכשלה} other {# בדיקות נכשלו}}"
-
-msgid "{count, plural, one {# Check Needs Action} other {# Checks Need Action}}"
-msgstr "{count, plural, one {בדיקה אחת דורשת פעולה} other {# בדיקות דורשות פעולה}}"
-
 msgid "{count, plural, one {# comment, new replies} other {# comments, new replies}}"
 msgstr "{count, plural, one {הערה אחת, תגובות חדשות} other {# הערות, תגובות חדשות}}"
 
@@ -840,17 +721,11 @@ msgstr "{count, plural, one {עוד פריט אחד} other {עוד # פריטי�
 msgid "{count, plural, one {# search} other {# searches}}"
 msgstr "{count, plural, one {חיפוש אחד} other {# חיפושים}}"
 
-msgid "{count, plural, one {# step} other {# steps}}"
-msgstr "{count, plural, one {שלב אחד} other {# שלבים}}"
-
 msgid "{count, plural, one {# terminal stayed in the old workspace.} other {# terminals stayed in the old workspace.}}"
 msgstr "{count, plural, one {טרמינל אחד נשאר בסביבת העבודה הישנה.} other {# טרמינלים נשארו בסביבת העבודה הישנה.}}"
 
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {טרמינל אחד נעצר ולא הצליח לעלות שוב.} other {# טרמינלים נעצרו ולא הצליחו לעלות שוב.}}"
-
-msgid "{count, plural, one {# workspace} other {# workspaces}}"
-msgstr "{count, plural, one {סביבת עבודה אחת} other {# סביבות עבודה}}"
 
 msgid "{count, plural, one {# worktree in this repository has no workspace. It will be imported as a workspace.} other {# worktrees in this repository have no workspace. They will be imported as workspaces.}}"
 msgstr "{count, plural, one {ל-worktree אחד במאגר הזה אין סביבת עבודה. הוא ייובא כסביבת עבודה.} other {ל-# worktrees במאגר הזה אין סביבת עבודה. הם ייובאו כסביבות עבודה.}}"
@@ -1000,9 +875,6 @@ msgstr "{duration, plural, one {חשב שנייה אחת} two {חשב שתי ש�
 msgid "serverError.page.entryPathHeldByAnotherOrganization"
 msgstr "{entryPath} בסביבת העבודה הזו כבר פורסם כדף בארגון אחר. אפשר להעביר את הקובץ או לפרסם עם המזהה של אותו דף."
 
-msgid "{failed, plural, one {# failed} other {# failed}}"
-msgstr "{failed, plural, one {אחד נכשל} other {# נכשלו}}"
-
 msgid "{failing} of {total} check failing"
 msgstr "{failing} מתוך {total} בדיקה נכשלת"
 
@@ -1024,29 +896,14 @@ msgstr "{focusShortcutText} למיקוד"
 msgid "{formerName} is now {productName}!"
 msgstr "{formerName} נקרא עכשיו {productName}!"
 
-msgid "{hidden, plural, one {# hidden line} other {# hidden lines}}"
-msgstr "{hidden, plural, one {שורה מוסתרת אחת} other {# שורות מוסתרות}}"
-
-msgid "{hidden, plural, one {Show # hidden line} other {Show # hidden lines}}"
-msgstr "{hidden, plural, one {הצגת שורה מוסתרת אחת} other {הצגת # שורות מוסתרות}}"
-
 msgid "{hidden, plural, one {Show # reply} other {Show # replies}}"
 msgstr "{hidden, plural, one {הצגת תגובה אחת} other {הצגת # תגובות}}"
-
-msgid "{hidden, plural, one {View # more reply} other {View # more replies}}"
-msgstr "{hidden, plural, one {הצגת תגובה נוספת} other {הצגת # תגובות נוספות}}"
 
 msgid "{hiddenCount, plural, one {Show # more file} other {Show # more files}}"
 msgstr "{hiddenCount, plural, one {הצגת קובץ נוסף} other {הצגת # קבצים נוספים}}"
 
-msgid "{hiddenCount, plural, one {Show # more frame} other {Show # more frames}}"
-msgstr "{hiddenCount, plural, one {הצגת פריים נוסף} other {הצגת # פריימים נוספים}}"
-
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "עוד {hiddenLabel}. אפשר להקליד כדי לצמצם את הרשימה."
-
-msgid "{hostName} is offline"
-msgstr "{hostName} לא מקוון"
 
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText} להסתרה"
@@ -1095,9 +952,6 @@ msgstr "{machineSize} (לא כלול בתוכנית שלך)"
 msgid "{matchCount, plural, one {{0}} other {{1}}}"
 msgstr "{matchCount, plural, one {{0}} other {{1}}}"
 
-msgid "{MAX_SELECTED_HOSTS, plural, one {Up to # host at a time} other {Up to # hosts at a time}}"
-msgstr "{MAX_SELECTED_HOSTS, plural, one {עד מארח אחד בכל פעם} other {עד # מארחים בכל פעם}}"
-
 msgid "{members, plural, one {# member} other {# members}}"
 msgstr "{members, plural, one {חבר צוות אחד} other {# חברי צוות}}"
 
@@ -1139,9 +993,6 @@ msgstr "{name} נכשל ולא יכול לקבל הודעות."
 
 msgid "{name} finished"
 msgstr "{name} סיים"
-
-msgid "{name} group, {count, plural, one {# workspace} other {# workspaces}}"
-msgstr "קבוצת {name}, {count, plural, one {סביבת עבודה אחת} other {# סביבות עבודה}}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -1242,9 +1093,6 @@ msgstr "{pageTitle} משתמש ב-{pluginLabel}. יש להתקין אותו כד
 msgid "{pageTitle} will use this account."
 msgstr "{pageTitle} ישתמש בחשבון הזה."
 
-msgid "{passed, plural, one {# passed} other {# passed}}"
-msgstr "{passed, plural, one {אחד עבר} other {# עברו}}"
-
 msgid "{passing}/{total} checks"
 msgstr "{passing}/{total} בדיקות"
 
@@ -1263,9 +1111,6 @@ msgstr "{percent} בשימוש"
 
 msgid "{period} days"
 msgstr "{period} ימים"
-
-msgid "{planLabel} · Joined {joined}"
-msgstr "{planLabel} · הצטרף/ה ב-{joined}"
 
 msgid "{planLabel} plan"
 msgstr "תוכנית {planLabel}"
@@ -1288,9 +1133,6 @@ msgstr "{price} למשתמש לחודש"
 
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} למשתמש לחודש, {gbHours} GB-שעות בענן לכל מושב בכל חודש"
-
-msgid "{pullRequestCount, plural, one {# PR} other {# PRs}}"
-msgstr "{pullRequestCount, plural, one {PR אחד} other {# PRs}}"
 
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · מכוון אל {base}"
@@ -1343,9 +1185,6 @@ msgstr "{shownCount} מוצגים · {0} · {1} טוקנים"
 
 msgid "{size}, {memory} GB"
 msgstr "{size}, {memory} GB"
-
-msgid "{skipped, plural, one {# skipped} other {# skipped}}"
-msgstr "{skipped, plural, one {אחד דולג} other {# דולגו}}"
 
 msgid "{spent} of {limit} used"
 msgstr "{spent} מתוך {limit} נוצלו"
@@ -1428,9 +1267,6 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} מגביל הורדות כרגע. כדאי לחכות דקה ולנסות שוב."
 
-msgid "{waiting} Waiting"
-msgstr "{waiting} ממתינים"
-
 msgid "{windowLabel} limit {percent} used"
 msgstr "מגבלת {windowLabel}: {percent} בשימוש"
 
@@ -1469,16 +1305,6 @@ msgstr "/{name} לא מקבל קבצים מצורפים"
 msgid "/{name} doesn't take quotes"
 msgstr "/{name} לא מקבל ציטוטים"
 
-#. placeholder {0}: detail.pullRequest.number
-#. placeholder {1}: detail.pullRequest.title
-#. placeholder {2}: detail.pullRequest.baseBranch
-msgid "#{0} {1}\n"
-"\n"
-"This merges into {2} and cannot be undone here."
-msgstr "#{0} {1}\n"
-"\n"
-"הפעולה ממזגת אל {2} ואי אפשר לבטל אותה כאן."
-
 msgid "#{mergedNumber} merged, and this branch still carries its commits."
 msgstr "#{mergedNumber} מוזג, והענף הזה עדיין נושא את הקומיטים שלו."
 
@@ -1515,20 +1341,8 @@ msgstr "↻ ניסיון חוזר"
 msgid "⇧ click"
 msgstr "⇧ קליק"
 
-#. placeholder {0}: changeset.additions
-#. placeholder {1}: changeset.deletions
-#. placeholder {2}: changeset.files.length
-msgid "+{0} −{1} · {2, plural, one {# file} other {# files}}"
-msgstr "+{0} −{1} · {2, plural, one {קובץ אחד} other {# קבצים}}"
-
-msgid "+{hidden} more"
-msgstr "+{hidden} נוספים"
-
 msgid "+{hiddenCount}"
 msgstr "+{hiddenCount}"
-
-msgid "+{hiddenCount} earlier"
-msgstr "+{hiddenCount} קודמים"
 
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Ultraset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
@@ -1550,9 +1364,6 @@ msgstr "מומלץ להשתמש ב-<0>Nerd Fonts</0>."
 
 msgid "<0>vs</0> <1/>"
 msgstr "<0>מול</0> <1/>"
-
-msgid "~{totalSeconds}s typical"
-msgstr "~{totalSeconds} שנ׳ בדרך כלל"
 
 msgid "~/agent $"
 msgstr "~/agent $"
@@ -1643,9 +1454,6 @@ msgstr "Dev משלך, עם פגישת 1:1 משלו"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "קובץ בשם ״{firstName}״ כבר קיים ב-{where}. להחליף אותו?"
 
-msgid "A friend or colleague"
-msgstr "חבר או עמית"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Gateway מחובר באמצעות מפתח API."
 
@@ -1658,17 +1466,11 @@ msgstr "למארח חייב להיות לפחות בעלים אחד."
 msgid "A living reference of every component exported from"
 msgstr "מסמך חי של כל רכיב שמיוצא מ-"
 
-msgid "A new version of Paradev is out. Reload to continue."
-msgstr "גרסה חדשה של Paradev זמינה. יש לטעון מחדש כדי להמשיך."
-
 msgid "A new version of Ultraset is required to continue. Please update to the latest version."
 msgstr "כדי להמשיך נדרשת גרסה חדשה של Ultraset. יש לעדכן לגרסה האחרונה."
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "סביבת עבודה חדשה מהענף הזה, והשיחה מועברת לסוכן חדש"
-
-msgid "A newsletter or blog"
-msgstr "ניוזלטר או בלוג"
 
 msgid "A process is still running in this terminal"
 msgstr "תהליך עדיין רץ בטרמינל הזה"
@@ -1730,9 +1532,6 @@ msgstr "גישה עבור {name}"
 msgid "Access for the people you add"
 msgstr "גישה לאנשים שמוסיפים"
 
-msgid "Access for this person"
-msgstr "גישה לאדם הזה"
-
 msgid "Access the page debugger backend"
 msgstr "גישה ל-backend של מנפה הבאגים של הדף"
 
@@ -1788,10 +1587,6 @@ msgstr "פעולות עבור {0}"
 
 msgid "Active"
 msgstr "פעיל"
-
-msgctxt "cloud workspace status"
-msgid "Active"
-msgstr "פעילה"
 
 msgctxt "presence"
 msgid "Active"
@@ -1910,9 +1705,6 @@ msgstr "אפשר להוסיף חשבון נוסף, או לנתק חשבון שכ
 msgid "Add at least one agent to continue."
 msgstr "יש להוסיף לפחות סוכן אחד כדי להמשיך."
 
-msgid "Add attachment"
-msgstr "הוספת קובץ מצורף"
-
 msgid "Add Attachment"
 msgstr "הוספת קובץ מצורף"
 
@@ -1921,9 +1713,6 @@ msgstr "הוספה מחדש"
 
 msgid "Add command"
 msgstr "הוספת פקודה"
-
-msgid "Add comment"
-msgstr "הוספת הערה"
 
 msgid "Add custom audio"
 msgstr "הוספת שמע מותאם"
@@ -1936,9 +1725,6 @@ msgstr "הוספת משתני סביבה"
 
 msgid "Add extension"
 msgstr "הוספת הרחבה"
-
-msgid "Add file comment"
-msgstr "הוספת הערה לקובץ"
 
 msgid "Add files, apps, and more"
 msgstr "הוספת קבצים, אפליקציות ועוד"
@@ -2113,17 +1899,11 @@ msgstr "נוסף לקלט של הסוכן"
 msgid "Added to merge queue"
 msgstr "נוסף לתור המיזוג"
 
-msgid "Adding people to {organizationName} needs a paid plan."
-msgstr "הוספת אנשים ל-{organizationName} דורשת תוכנית בתשלום."
-
 msgid "Adding to queue…"
 msgstr "מוסיף לתור…"
 
 msgid "Adding..."
 msgstr "מוסיף..."
-
-msgid "Address Comments with Agent"
-msgstr "טיפול בהערות עם סוכן"
 
 msgid "Address Unreachable"
 msgstr "הכתובת לא נגישה"
@@ -2219,9 +1999,6 @@ msgstr "AI · שיחה"
 msgid "AI · Status"
 msgstr "AI · סטטוס"
 
-msgid "AI assistants"
-msgstr "עוזרי AI"
-
 msgid "Alert"
 msgstr "התראה"
 
@@ -2271,9 +2048,6 @@ msgstr "כל המחברים"
 msgid "All changes saved"
 msgstr "כל השינויים נשמרו"
 
-msgid "All Checks Passed"
-msgstr "כל הבדיקות עברו"
-
 msgid "All checks skipped or cancelled"
 msgstr "כל הבדיקות דולגו או בוטלו"
 
@@ -2292,9 +2066,6 @@ msgstr "כל הנתונים יימחקו לצמיתות עבור כל {0} החב
 
 msgid "All files exceed the maximum size."
 msgstr "כל הקבצים חורגים מהגודל המרבי."
-
-msgid "All hosts"
-msgstr "כל המארחים"
 
 msgid "All in a new tab (split panes)"
 msgstr "הכול בכרטיסייה חדשה (חלוניות מפוצלות)"
@@ -2380,14 +2151,8 @@ msgstr "כל סביבות העבודה"
 msgid "Allow"
 msgstr "אישור"
 
-msgid "Allow access through the relay"
-msgstr "אישור גישה דרך הממסר"
-
 msgid "Allow for session"
 msgstr "אישור לסשן הזה"
-
-msgid "Allow microphone access in Settings to dictate."
-msgstr "כדי להכתיב, יש לאשר גישה למיקרופון בהגדרות."
 
 msgid "Allow microphone access to use dictation"
 msgstr "יש לאשר גישה למיקרופון כדי להשתמש בהכתבה"
@@ -2439,9 +2204,6 @@ msgstr "מחיקה גם של הענף המקומי"
 
 msgid "Also delete local branches"
 msgstr "מחיקה גם של הענפים המקומיים"
-
-msgid "Also viewing this page"
-msgstr "צופים גם בדף הזה"
 
 msgid "Also: @superset/ui/ai-elements/braille-spinner"
 msgstr "ראו גם: @superset/ui/ai-elements/braille-spinner"
@@ -2514,9 +2276,6 @@ msgstr "מדי שנה ב-{date} בשעה {time}"
 
 msgid "Anonymous Assembler"
 msgstr "מרכיב אנונימי"
-
-msgid "Another AI assistant"
-msgstr "עוזר AI אחר"
 
 msgid "another Dev"
 msgstr "Dev אחר"
@@ -2616,17 +2375,11 @@ msgstr "כל מי שב-{organizationName}"
 msgid "Anyone in {organizationName} who isn't listed here loses access."
 msgstr "מי ב-{organizationName} שלא מופיע כאן מאבד גישה."
 
-msgid "Anyone in {organizationName} with the link can open it"
-msgstr "כל מי שב-{organizationName} ויש לו את הקישור יכול לפתוח"
-
 msgid "Anyone with the link"
 msgstr "כל מי שיש לו את הקישור"
 
 msgid "Anyone with the link can view it, including people outside {organizationName} and people who aren't signed in."
 msgstr "כל מי שיש לו את הקישור יכול לצפות, כולל אנשים מחוץ ל-{organizationName} ואנשים שלא מחוברים."
-
-msgid "Anyone with the link can view it, signed in or not"
-msgstr "כל מי שיש לו את הקישור יכול לצפות, מחובר או לא"
 
 msgid "anything"
 msgstr "כל דבר"
@@ -2762,9 +2515,6 @@ msgstr "העברת האוטומציה לארכיון"
 msgid "Archive environment"
 msgstr "העברת הסביבה לארכיון"
 
-msgid "Archive failed"
-msgstr "ההעברה לארכיון נכשלה"
-
 msgid "Archive selected cloud workspaces"
 msgstr "העברת סביבות העבודה בענן שנבחרו לארכיון"
 
@@ -2782,7 +2532,6 @@ msgid "Archived"
 msgstr "בארכיון"
 
 #. placeholder {0}: formatCompactRelativeTime(archivedAt, now)
-#. placeholder {0}: formatCompactRelativeTime(cloud.deletedAt)
 msgid "Archived · {0}"
 msgstr "בארכיון · {0}"
 
@@ -2858,9 +2607,6 @@ msgstr "לבקש מ-{0} להפעיל מחדש"
 msgid "Ask a member to add you to this channel"
 msgstr "יש לבקש מחבר להוסיף אותך לערוץ הזה"
 
-msgid "Ask an agent to publish one from the desktop app."
-msgstr "אפשר לבקש מסוכן לפרסם דף מאפליקציית הדסקטופ."
-
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "לשאול לפני סגירת טרמינל, כרטיסייה או פורט שעדיין רץ בהם תהליך"
 
@@ -2887,9 +2633,6 @@ msgstr "אפשר לבקש שינויים"
 
 msgid "Ask to make changes, @mention files, run /commands"
 msgstr "אפשר לבקש שינויים, לאזכר קבצים עם @, להריץ /commands"
-
-msgid "Ask what your agents are up to, or tell one what to do next."
-msgstr "אפשר לשאול מה הסוכנים שלך עושים, או לומר לאחד מהם מה לעשות הלאה."
 
 msgid "Asked <0>{name}</0>"
 msgstr "נשאל <0>{name}</0>"
@@ -2938,9 +2681,6 @@ msgstr "הוקצו לי"
 msgid "Assignee"
 msgstr "אחראי"
 
-msgid "at"
-msgstr "ב-"
-
 msgid "At limit"
 msgstr "במגבלה"
 
@@ -2965,12 +2705,6 @@ msgstr "קובץ מצורף"
 msgid "Attachment"
 msgstr "קובץ מצורף"
 
-msgid "Attachment is no longer available"
-msgstr "הקובץ המצורף כבר לא זמין"
-
-msgid "Attachment is too large"
-msgstr "הקובץ המצורף גדול מדי"
-
 msgid "Attachment not found"
 msgstr "הקובץ המצורף לא נמצא"
 
@@ -2988,12 +2722,6 @@ msgstr "העלאת הקובץ המצורף נכשלה: {0}"
 
 msgid "Attachment was not uploaded — send the bytes first"
 msgstr "הקובץ המצורף לא הועלה — יש לשלוח קודם את הבייטים"
-
-msgid "Attachments can't be sent until the chat is ready. Your message and attachments are still in the composer."
-msgstr "אי אפשר לשלוח קבצים מצורפים עד שהצ׳אט מוכן. ההודעה והקבצים המצורפים עדיין בתיבת הכתיבה."
-
-msgid "Attachments need an online host"
-msgstr "קבצים מצורפים דורשים מארח מקוון"
 
 msgid "Attempt before checks pass"
 msgstr "ניסיון לפני שהבדיקות עוברות"
@@ -3167,9 +2895,6 @@ msgstr "חזרה לנוכחי"
 msgid "Back to GitHub issues"
 msgstr "חזרה ל-issues של GitHub"
 
-msgid "Back to Home"
-msgstr "חזרה לדף הבית"
-
 msgid "Back to Integrations"
 msgstr "חזרה לאינטגרציות"
 
@@ -3266,9 +2991,6 @@ msgstr "מערכת החיוב סירבה להפעיל סביבת עבודה בע
 msgid "Binary"
 msgstr "בינארי"
 
-msgid "Binary file changed"
-msgstr "קובץ בינארי השתנה"
-
 msgid "Binary file hidden"
 msgstr "קובץ בינארי מוסתר"
 
@@ -3290,9 +3012,6 @@ msgstr "חסום"
 msgctxt "pull request status"
 msgid "Blocked"
 msgstr "חסום"
-
-msgid "Blocked by Branch Rules"
-msgstr "חסום על ידי כללי ענף"
 
 msgid "Blockquote"
 msgstr "ציטוט"
@@ -3348,9 +3067,6 @@ msgstr "הענף „{0}” לא נמצא במכשיר הזה או ב-{1}. אפש
 msgid "Branch behavior for new workspaces on this device. Projects can override the prefix individually."
 msgstr "התנהגות ענפים לסביבות עבודה חדשות במכשיר הזה. כל פרויקט יכול לדרוס את הקידומת בנפרד."
 
-msgid "Branch from here"
-msgstr "פיצול מכאן"
-
 msgid "Branch in a new worktree"
 msgstr "ענף ב-worktree חדש"
 
@@ -3382,14 +3098,8 @@ msgstr "פיצול השיחה הזו"
 msgid "Branch: {0}"
 msgstr "ענף: {0}"
 
-msgid "Branches"
-msgstr "ענפים"
-
 msgid "Branches & naming"
 msgstr "ענפים ושמות"
-
-msgid "Branches..."
-msgstr "ענפים..."
 
 msgid "breadcrumb"
 msgstr "פירורי לחם"
@@ -3519,11 +3229,6 @@ msgstr "לפי יום"
 msgid "By person"
 msgstr "לפי אדם"
 
-msgid "By signing in, you agree to our\n"
-"<0>Terms of Service</0> and <1>Privacy Policy</1>"
-msgstr "ההתחברות מהווה הסכמה ל\n"
-"<0>תנאי השימוש</0> ול<1>מדיניות הפרטיות</1> שלנו"
-
 msgid "By signing in, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>"
 msgstr "ההתחברות מהווה הסכמה ל<0>תנאי השימוש</0> ול<1>מדיניות הפרטיות</1> שלנו"
 
@@ -3548,15 +3253,6 @@ msgstr "יומן"
 msgid "Calendar and Gmail triggers in this organization will stop firing until an account is connected again."
 msgstr "טריגרים של Calendar ו-Gmail בארגון הזה יפסיקו לפעול עד שיחובר שוב חשבון."
 
-msgid "Camera"
-msgstr "מצלמה"
-
-msgid "Camera access is not allowed"
-msgstr "אין הרשאת גישה למצלמה"
-
-msgid "Camera is not available"
-msgstr "המצלמה לא זמינה"
-
 msgid "Can comment"
 msgstr "הרשאת תגובה"
 
@@ -3571,12 +3267,6 @@ msgstr "הרשאת צפייה"
 
 msgid "Can you standardize the tooltips across the app?"
 msgstr "אפשר לאחד את ה-tooltips בכל האפליקציה?"
-
-msgid "can’t check"
-msgstr "אי אפשר לבדוק"
-
-msgid "Can’t check {hostName}"
-msgstr "אי אפשר לבדוק את {hostName}"
 
 msgid "Can't collapse the current workspace's section"
 msgstr "אי אפשר לכווץ את המקטע של סביבת העבודה הנוכחית"
@@ -3787,9 +3477,6 @@ msgstr "יעד הפתיחה של השינויים"
 msgid "Changes requested"
 msgstr "התבקשו שינויים"
 
-msgid "Changes Requested"
-msgstr "התבקשו שינויים"
-
 msgid "Changes saved"
 msgstr "השינויים נשמרו"
 
@@ -3823,9 +3510,6 @@ msgstr "פרטי הצ׳אט"
 
 msgid "Chat history"
 msgstr "היסטוריית צ׳אט"
-
-msgid "Chat interface"
-msgstr "ממשק צ׳אט"
 
 msgid "Chat name"
 msgstr "שם הצ׳אט"
@@ -3881,9 +3565,6 @@ msgstr "אפשר לבדוק את ההרשאות בהגדרות > אבטחה במ
 msgid "Check your connection and try again"
 msgstr "יש לבדוק את החיבור ולנסות שוב"
 
-msgid "Check your connection, or try opening it again."
-msgstr "יש לבדוק את החיבור, או לנסות לפתוח שוב."
-
 msgid "Checkbox · Radio · Switch"
 msgstr "תיבת סימון · כפתור בחירה · מתג"
 
@@ -3917,20 +3598,11 @@ msgctxt "Paradev tool"
 msgid "Checking plugin"
 msgstr "בודק תוסף"
 
-msgid "Checking pull requests"
-msgstr "בודק בקשות משיכה"
-
-msgid "Checking pull requests in {what}"
-msgstr "בודק בקשות משיכה ב-{what}"
-
 msgid "Checking the download…"
 msgstr "בודק את ההורדה…"
 
 msgid "Checking with the provider."
 msgstr "בודק מול הספק."
-
-msgid "Checking workspaces"
-msgstr "בודק סביבות עבודה"
 
 msgid "Checking your cloud setup… Your prompt is sent when it is done."
 msgstr "בודק את הגדרת הענן… הפרומפט יישלח בסיום."
@@ -3970,9 +3642,6 @@ msgstr "בדיקות נכשלות"
 
 msgid "Checks passed"
 msgstr "הבדיקות עברו"
-
-msgid "Checks Skipped"
-msgstr "הבדיקות דולגו"
 
 msgid "Checks unavailable"
 msgstr "הבדיקות לא זמינות"
@@ -4018,9 +3687,6 @@ msgstr "איך תצוגת השינויים נפתחת מהסרגל העליון"
 
 msgid "Choose MCP servers for this message"
 msgstr "בחירת שרתי MCP להודעה הזו"
-
-msgid "Choose one"
-msgstr "יש לבחור אחד"
 
 msgid "Choose the model"
 msgstr "בחירת המודל"
@@ -4070,9 +3736,6 @@ msgstr "שקוף"
 
 msgid "Clear all"
 msgstr "ניקוי הכול"
-
-msgid "Clear answer"
-msgstr "ניקוי התשובה"
 
 msgid "Clear browsing data"
 msgstr "מחיקת נתוני גלישה"
@@ -4192,10 +3855,6 @@ msgstr "סגירה"
 msgid "Close (Esc)"
 msgstr "סגירה (Esc)"
 
-#. placeholder {0}: row.title
-msgid "Close {0}"
-msgstr "סגירת {0}"
-
 msgid "Close {displayName}"
 msgstr "סגירת {displayName}"
 
@@ -4289,9 +3948,6 @@ msgstr "סגירת בקשת המשיכה"
 msgid "Close review filter"
 msgstr "סגירת מסנן הסקירה"
 
-msgid "Close session"
-msgstr "סגירת הסשן"
-
 msgid "Close Tab"
 msgstr "סגירת הכרטיסייה"
 
@@ -4364,9 +4020,6 @@ msgstr "הגדרת סביבת ענן"
 msgid "Cloud environments"
 msgstr "סביבות ענן"
 
-msgid "Cloud environments are not included in your plan."
-msgstr "סביבות ענן לא כלולות בתוכנית שלך."
-
 msgid "Cloud environments check out your repositories from GitHub. Connect these first; you only do this once."
 msgstr "סביבות ענן מבצעות צ׳קאאוט למאגרים שלך מ-GitHub. יש לחבר אותם קודם; צריך לעשות את זה רק פעם אחת."
 
@@ -4381,9 +4034,6 @@ msgstr "שימוש בענן"
 
 msgid "Cloud usage is not enabled for this organization."
 msgstr "שימוש בענן לא מופעל בארגון הזה."
-
-msgid "Cloud usage is used up for this period."
-msgstr "מכסת השימוש בענן נוצלה לתקופה הזו."
 
 msgid "Cloud usage is used up for this period. An owner can buy more in Settings, Billing."
 msgstr "מכסת השימוש בענן נוצלה לתקופה הזו. בעלים יכולים לרכוש עוד בהגדרות, חיוב."
@@ -4409,9 +4059,6 @@ msgstr "סביבת עבודה בענן: אין מספיק זיכרון"
 msgid "Cloud workspace: under heavy load"
 msgstr "סביבת עבודה בענן: תחת עומס כבד"
 
-msgid "Cloud workspace: waking"
-msgstr "סביבת עבודה בענן: מתעוררת"
-
 msgid "Cloud workspaces"
 msgstr "סביבות עבודה בענן"
 
@@ -4421,9 +4068,6 @@ msgstr "סביבות עבודה בענן"
 #. js-lingui-explicit-id
 msgid "serverError.cloudWorkspace.cloudSandboxesAreInternalOnly"
 msgstr "סביבות עבודה בענן לא מופעלות עבור {account}. הן כלולות בתוכניות Team ו-Ultra: אפשר לשדרג בהגדרות, תחת חיוב."
-
-msgid "Cloud workspaces are not included in your plan."
-msgstr "סביבות עבודה בענן לא כלולות בתוכנית שלך."
 
 msgid "Cloud workspaces can't start until the allowance resets on {date}, or until you buy credits."
 msgstr "סביבות עבודה בענן לא יוכלו לפעול עד שהמכסה תתאפס ב-{date}, או עד לרכישת קרדיטים."
@@ -4589,9 +4233,6 @@ msgstr "התגובה מאזכרת משתמש"
 msgid "Comment not found"
 msgstr "התגובה לא נמצאה"
 
-msgid "Comment not posted"
-msgstr "התגובה לא פורסמה"
-
 msgid "Comment on this page"
 msgstr "תגובה על הדף הזה"
 
@@ -4606,9 +4247,6 @@ msgstr "התגובות נכתבות בשם חשבון ה-GitHub שלך"
 
 msgid "Comments"
 msgstr "תגובות"
-
-msgid "Comments could not be loaded"
-msgstr "לא ניתן היה לטעון את התגובות"
 
 msgid "Commit"
 msgstr "קומיט"
@@ -4634,9 +4272,6 @@ msgstr "תקשורת עם אפליקציות מקומיות משתפות פעו�
 
 msgid "Communication"
 msgstr "תקשורת"
-
-msgid "Community"
-msgstr "קהילה"
 
 msgid "Compact now"
 msgstr "דחיסה עכשיו"
@@ -4737,9 +4372,6 @@ msgstr "חיבור {name}"
 msgid "Connect {pluginLabel}"
 msgstr "חיבור {pluginLabel}"
 
-msgid "Connect a device"
-msgstr "חיבור מכשיר"
-
 msgid "Connect a Google account. Its mailbox is read-only, and triggers run for the person who connected it."
 msgstr "יש לחבר חשבון Google. תיבת הדואר שלו זמינה לקריאה בלבד, והטריגרים רצים בשם מי שחיבר אותו."
 
@@ -4763,9 +4395,6 @@ msgstr "חיבור GitHub"
 
 msgid "Connect GitHub in Settings to act on pull requests as yourself"
 msgstr "אפשר לחבר את GitHub בהגדרות כדי לפעול על בקשות משיכה בשמך"
-
-msgid "Connect GitHub to continue"
-msgstr "כדי להמשיך יש לחבר את GitHub"
 
 msgid "Connect GitHub to see and start work on GitHub issues."
 msgstr "אפשר לחבר את GitHub כדי לראות כרטיסי GitHub ולהתחיל לעבוד עליהם."
@@ -4809,9 +4438,6 @@ msgstr "אפשר לחבר את Slack כדי לנהל משימות מתוך שי�
 msgid "Connect this computer"
 msgstr "חיבור המחשב הזה"
 
-msgid "Connect to act on pull requests as yourself instead of as the workspace."
-msgstr "אפשר להתחבר כדי לפעול על בקשות משיכה בשמך ולא בשם סביבת העבודה."
-
 msgid "Connect your {pluginLabel} account, then reload this page."
 msgstr "יש לחבר את חשבון ה-{pluginLabel} שלך ואז לטעון את הדף מחדש."
 
@@ -4824,9 +4450,6 @@ msgstr "חיבור חשבון ה-GitHub שלך"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
 msgstr "יש לחבר את חשבון GitHub כדי להוסיף מאגר; הסנכרונים קוראים אותו עם החשבון שלך"
-
-msgid "Connect your GitHub account to load this pull request as you."
-msgstr "יש לחבר את חשבון ה-GitHub שלך כדי לטעון את בקשת המשיכה הזו בשמך."
 
 msgid "Connect your GitHub repositories and sync pull requests. Track CI status and reviews across your team."
 msgstr "חיבור מאגרי GitHub וסנכרון בקשות משיכה. מעקב אחרי סטטוס CI וסקירות בכל הצוות."
@@ -4909,9 +4532,6 @@ msgstr "חיבור"
 msgid "Connection Closed"
 msgstr "החיבור נסגר"
 
-msgid "Connection failed."
-msgstr "החיבור נכשל."
-
 #. js-lingui-explicit-id
 msgid "serverError.plugins.connectionNotFound"
 msgstr "החיבור לא נמצא"
@@ -4950,9 +4570,6 @@ msgid "Contact sales"
 msgstr "פנייה למכירות"
 
 msgid "Contact support"
-msgstr "פנייה לתמיכה"
-
-msgid "Contact Support"
 msgstr "פנייה לתמיכה"
 
 msgid "Contact us"
@@ -5001,10 +4618,6 @@ msgstr "המשך אל {0}"
 
 msgid "Continue update"
 msgstr "המשך העדכון"
-
-#. placeholder {0}: PROVIDER_NAME[provider]
-msgid "Continue with {0}"
-msgstr "המשך עם {0}"
 
 msgid "Continue with another agent"
 msgstr "המשך עם סוכן אחר"
@@ -5060,9 +4673,6 @@ msgstr "הועתק"
 #. placeholder {0}: portUrl.replace(/^https?:\/\//, "")
 msgid "Copied {0}"
 msgstr "{0} הועתק"
-
-msgid "Copied Link"
-msgstr "הקישור הועתק"
 
 msgid "Copied to clipboard."
 msgstr "הועתק ללוח."
@@ -5124,9 +4734,6 @@ msgstr "העתקת פרטי השגיאה"
 msgid "Copy failed"
 msgstr "ההעתקה נכשלה"
 
-msgid "Copy file name"
-msgstr "העתקת שם הקובץ"
-
 msgid "Copy ID"
 msgstr "העתקת מזהה"
 
@@ -5185,17 +4792,8 @@ msgstr "העתקת נתיב"
 msgid "Copy Path"
 msgstr "העתקת נתיב"
 
-msgid "Copy relative path"
-msgstr "העתקת נתיב יחסי"
-
 msgid "Copy Relative Path"
 msgstr "העתקת נתיב יחסי"
-
-msgid "Copy Selection"
-msgstr "העתקת הבחירה"
-
-msgid "Copy session ID"
-msgstr "העתקת מזהה הסשן"
 
 msgid "Copy task ID"
 msgstr "העתקת מזהה המשימה"
@@ -5242,23 +4840,11 @@ msgstr "לא ניתן היה להוסיף את הסוכן"
 msgid "Could not add repository"
 msgstr "לא ניתן היה להוסיף את המאגר"
 
-msgid "Could not answer the agent"
-msgstr "לא ניתן היה לענות לסוכן"
-
 msgid "Could not archive this page"
 msgstr "לא ניתן היה להעביר את הדף הזה לארכיון"
 
-msgid "Could not attach files"
-msgstr "לא ניתן היה לצרף קבצים"
-
-msgid "Could not branch the chat"
-msgstr "לא ניתן היה לפצל את הצ׳אט"
-
 msgid "Could not change access"
 msgstr "לא ניתן היה לשנות את הגישה"
-
-msgid "Could not change the mode"
-msgstr "לא ניתן היה לשנות את המצב"
 
 msgid "Could not change the shared version"
 msgstr "לא ניתן היה לשנות את הגרסה המשותפת"
@@ -5274,12 +4860,6 @@ msgstr "לא ניתן היה לבדוק את התוכנית שלך. יש לבד�
 
 msgid "Could not clear browsing data"
 msgstr "לא ניתן היה לנקות את נתוני הגלישה"
-
-msgid "Could not close session"
-msgstr "לא ניתן היה לסגור את הסשן"
-
-msgid "Could not close the session"
-msgstr "לא ניתן היה לסגור את הסשן"
 
 msgid "Could not connect {plugin}. Try again."
 msgstr "לא ניתן היה לחבר את {plugin}. אפשר לנסות שוב."
@@ -5302,15 +4882,6 @@ msgstr "לא ניתן היה ליצור פרויקט. אפשר לנסות שם �
 msgid "Could not create the project. Please try again."
 msgstr "לא ניתן היה ליצור את הפרויקט. אפשר לנסות שוב."
 
-msgid "Could not delete"
-msgstr "המחיקה נכשלה"
-
-msgid "Could not delete account"
-msgstr "לא ניתן היה למחוק את החשבון"
-
-msgid "Could not delete file"
-msgstr "לא ניתן היה למחוק את הקובץ"
-
 msgid "Could not delete this page"
 msgstr "לא ניתן היה למחוק את הדף הזה"
 
@@ -5332,15 +4903,8 @@ msgstr "לא ניתן היה לשכוח את {domain}"
 msgid "Could not import from browser"
 msgstr "הייבוא מהדפדפן נכשל"
 
-msgid "Could not leave the queue"
-msgstr "לא ניתן היה לצאת מהתור"
-
 msgid "Could not list directory"
 msgstr "לא ניתן היה להציג את תוכן התיקייה"
-
-#. placeholder {0}: host.name
-msgid "Could not load agents from {0}"
-msgstr "לא ניתן היה לטעון סוכנים מ-{0}"
 
 msgid "Could not load API keys."
 msgstr "לא ניתן היה לטעון את מפתחות ה-API."
@@ -5372,23 +4936,11 @@ msgstr "לא ניתן היה לטעון את התוספים."
 msgid "Could not load plugins. Check your connection and try again."
 msgstr "לא ניתן היה לטעון את התוספים. יש לבדוק את החיבור ולנסות שוב."
 
-msgid "Could not load presets from the host"
-msgstr "לא ניתן היה לטעון תבניות מוגדרות מראש מהמארח"
-
 msgid "Could not load repositories."
 msgstr "לא ניתן היה לטעון את המאגרים."
 
 msgid "Could not load teams."
 msgstr "לא ניתן היה לטעון את הצוותים."
-
-msgid "Could not load this diff"
-msgstr "לא ניתן היה לטעון את השינויים האלה"
-
-msgid "Could not load this file."
-msgstr "לא ניתן היה לטעון את הקובץ הזה."
-
-msgid "Could not load this pull request."
-msgstr "לא ניתן היה לטעון את בקשת המשיכה הזו."
 
 msgid "Could not load your agent accounts."
 msgstr "לא ניתן היה לטעון את חשבונות הסוכנים שלך."
@@ -5396,29 +4948,11 @@ msgstr "לא ניתן היה לטעון את חשבונות הסוכנים של�
 msgid "Could not load your GitHub connection"
 msgstr "לא ניתן היה לטעון את חיבור ה-GitHub שלך"
 
-msgid "Could not load your machines"
-msgstr "לא ניתן היה לטעון את המחשבים שלך"
-
-msgid "Could not mark ready"
-msgstr "לא ניתן היה לסמן כמוכן"
-
 msgid "Could not open {name}"
 msgstr "לא ניתן היה לפתוח את {name}"
 
 msgid "Could not open billing. Please try again."
 msgstr "לא ניתן היה לפתוח את החיוב. אפשר לנסות שוב."
-
-msgid "Could not open Files"
-msgstr "לא ניתן היה לפתוח את Files"
-
-msgid "Could not open link"
-msgstr "לא ניתן היה לפתוח את הקישור"
-
-msgid "Could not open Photos"
-msgstr "לא ניתן היה לפתוח את Photos"
-
-msgid "Could not open this file"
-msgstr "לא ניתן היה לפתוח את הקובץ הזה"
 
 #. placeholder {0}: params?.remote
 #. placeholder {1}: params?.branch
@@ -5441,17 +4975,8 @@ msgstr "לא ניתן היה להגיע למארח כדי להתחיל את הע
 msgid "Could not reach the provider. Try again."
 msgstr "לא ניתן היה להגיע לספק. אפשר לנסות שוב."
 
-msgid "Could not reach the server."
-msgstr "לא ניתן היה להגיע לשרת."
-
 msgid "Could not reach the workspace host"
 msgstr "לא ניתן היה להגיע למארח של סביבת העבודה"
-
-msgid "Could not reach this workspace's machine"
-msgstr "לא ניתן היה להגיע למחשב של סביבת העבודה הזו"
-
-msgid "Could not reactivate"
-msgstr "לא ניתן היה להפעיל מחדש"
 
 msgid "Could not read MCP servers."
 msgstr "לא ניתן היה לקרוא את שרתי ה-MCP."
@@ -5483,38 +5008,14 @@ msgstr "לא ניתן היה להסיר את הגישה"
 msgid "Could not remove repository"
 msgstr "לא ניתן היה להסיר את המאגר"
 
-msgid "Could not rename the session"
-msgstr "לא ניתן היה לשנות את שם הסשן"
-
 msgid "Could not rename this page"
 msgstr "לא ניתן היה לשנות את שם הדף הזה"
-
-msgid "Could not reopen"
-msgstr "לא ניתן היה לפתוח מחדש"
-
-msgid "Could not reopen this comment"
-msgstr "לא ניתן היה לפתוח מחדש את התגובה הזו"
 
 msgid "Could not resend the invite"
 msgstr "לא ניתן היה לשלוח שוב את ההזמנה"
 
-msgid "Could not resolve this comment"
-msgstr "לא ניתן היה לסמן את התגובה הזו כפתורה"
-
 msgid "Could not restart the host service"
 msgstr "לא ניתן היה להפעיל מחדש את שירות המארח"
-
-msgid "Could not resume"
-msgstr "לא ניתן היה לחדש"
-
-msgid "Could not resume the chat"
-msgstr "לא ניתן היה לחדש את הצ׳אט"
-
-msgid "Could not send"
-msgstr "השליחה נכשלה"
-
-msgid "Could not send review"
-msgstr "לא ניתן היה לשלוח את הסקירה"
 
 msgid "Could not set icon"
 msgstr "לא ניתן היה להגדיר סמל"
@@ -5537,26 +5038,11 @@ msgstr "לא ניתן היה להתחיל את התשלום. אפשר לנסות
 msgid "Could not start cloud workspace provisioning"
 msgstr "לא ניתן היה להתחיל את הקצאת סביבת העבודה בענן"
 
-msgid "Could not start dictation"
-msgstr "לא ניתן היה להפעיל את ההכתבה"
-
-msgid "Could not start session"
-msgstr "לא ניתן היה להתחיל סשן"
-
-msgid "Could not start the chat"
-msgstr "לא ניתן היה להתחיל את הצ׳אט"
-
 msgid "Could not start."
 msgstr "לא ניתן היה להתחיל."
 
-msgid "Could not steer"
-msgstr "לא ניתן היה לכוון את הסוכן"
-
 msgid "Could not stop it"
 msgstr "לא ניתן היה לעצור"
-
-msgid "Could not stop the agent"
-msgstr "לא ניתן היה לעצור את הסוכן"
 
 msgid "Could not stop watching"
 msgstr "לא ניתן היה להפסיק את המעקב"
@@ -5584,9 +5070,6 @@ msgstr "לא ניתן היה לעדכן את התוסף"
 
 msgid "Could not update skill"
 msgstr "לא ניתן היה לעדכן את הסקיל"
-
-msgid "Could not update the branch"
-msgstr "לא ניתן היה לעדכן את הענף"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
@@ -5616,15 +5099,9 @@ msgstr "לא ניתן היה לפצל את השיחה"
 msgid "Couldn't cancel the move"
 msgstr "לא ניתן היה לבטל את ההעברה"
 
-msgid "Couldn't change the group color"
-msgstr "לא ניתן היה לשנות את צבע הקבוצה"
-
 #. placeholder {0}: errorMessage(error)
 msgid "Couldn't change the machine size: {0}"
 msgstr "לא ניתן היה לשנות את גודל המחשב: {0}"
-
-msgid "Couldn't check"
-msgstr "הבדיקה נכשלה"
 
 msgid "Couldn't check the move"
 msgstr "לא ניתן היה לבדוק את ההעברה"
@@ -5662,14 +5139,8 @@ msgstr "לא ניתן היה להעתיק את צילום המסך"
 msgid "Couldn't create stack"
 msgstr "לא ניתן היה ליצור את הערימה"
 
-msgid "Couldn't create the group"
-msgstr "לא ניתן היה ליצור את הקבוצה"
-
 msgid "Couldn't create workspace"
 msgstr "לא ניתן היה ליצור את סביבת העבודה"
-
-msgid "Couldn't delete the group"
-msgstr "לא ניתן היה למחוק את הקבוצה"
 
 msgid "Couldn't discard changes"
 msgstr "לא ניתן היה לבטל את השינויים"
@@ -5784,9 +5255,6 @@ msgstr "לא ניתן היה להעביר את {name}"
 msgid "Couldn't move the subagent to the background"
 msgstr "לא ניתן היה להעביר את תת-הסוכן לרקע"
 
-msgid "Couldn't move the workspace"
-msgstr "לא ניתן היה להעביר את סביבת העבודה"
-
 msgid "Couldn't name \"{name}\" automatically"
 msgstr "לא ניתן היה לתת שם אוטומטי ל-\"{name}\""
 
@@ -5831,9 +5299,6 @@ msgstr "לא ניתן היה להגיע לספק המודל"
 msgid "Couldn't reach this workspace's chat."
 msgstr "לא ניתן היה להגיע לצ׳אט של סביבת העבודה הזו."
 
-msgid "Couldn't reach workspace"
-msgstr "לא ניתן היה להגיע לסביבת העבודה"
-
 msgid "Couldn't read its notes. Try again in a moment."
 msgstr "לא ניתן היה לקרוא את ההערות. יש לנסות שוב בעוד רגע."
 
@@ -5851,9 +5316,6 @@ msgstr "לא ניתן היה להסיר את ההתחברות המקומית"
 
 msgid "Couldn't remove them from the group"
 msgstr "לא ניתן היה להסיר אותם מהקבוצה"
-
-msgid "Couldn't rename the group"
-msgstr "לא ניתן היה לשנות את שם הקבוצה"
 
 msgid "Couldn't restart terminals"
 msgstr "לא ניתן היה להפעיל מחדש את הטרמינלים"
@@ -5936,12 +5398,6 @@ msgstr "לא ניתן היה להפעיל את סביבת העבודה בענן"
 
 msgid "Couldn't start design mode on this page"
 msgstr "לא ניתן היה להפעיל מצב עיצוב בדף הזה"
-
-msgid "Couldn't start voice mode"
-msgstr "לא ניתן היה להפעיל מצב קולי"
-
-msgid "Couldn't start workspace"
-msgstr "לא ניתן היה להפעיל את סביבת העבודה"
 
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "לא ניתן היה להפסיק את העברת פורט {portNumber}"
@@ -6050,9 +5506,6 @@ msgstr "אפשר ליצור משימה כדי להתחיל את סשן הסוכ�
 msgid "Create a team"
 msgstr "יצירת צוות"
 
-msgid "Create again"
-msgstr "יצירה מחדש"
-
 msgid "Create an account"
 msgstr "יצירת חשבון"
 
@@ -6079,9 +5532,6 @@ msgstr "יצירת כרטיס ב-Linear"
 
 msgid "Create manually"
 msgstr "יצירה ידנית"
-
-msgid "Create Merge Commit"
-msgstr "יצירת קומיט מיזוג"
 
 msgid "Create new group"
 msgstr "יצירת קבוצה חדשה"
@@ -6203,9 +5653,6 @@ msgstr "נוצר על ידי"
 msgid "Created by <0/> · {createdAgo}"
 msgstr "נוצר על ידי <0/> · {createdAgo}"
 
-msgid "Created by me"
-msgstr "שיצרתי"
-
 msgctxt "Paradev tool"
 msgid "Created environment"
 msgstr "סביבה נוצרה"
@@ -6234,12 +5681,6 @@ msgstr "ביצירה"
 msgctxt "file change"
 msgid "Creating"
 msgstr "ביצירה"
-
-msgid "Creating a task"
-msgstr "יוצר משימה"
-
-msgid "Creating a workspace"
-msgstr "יוצר סביבת עבודה"
 
 msgctxt "Paradev tool"
 msgid "Creating automation"
@@ -6281,9 +5722,6 @@ msgstr "יוצר סביבת עבודה: {name}"
 
 msgid "Creating workspace..."
 msgstr "יוצר סביבת עבודה..."
-
-msgid "Creating worktree"
-msgstr "יוצר worktree"
 
 msgid "Creating..."
 msgstr "יוצר..."
@@ -6401,9 +5839,6 @@ msgstr "כל יום ב-{time}"
 msgid "Danger zone"
 msgstr "אזור מסוכן"
 
-msgid "Danger Zone"
-msgstr "אזור מסוכן"
-
 msgid "Dark"
 msgstr "כהה"
 
@@ -6455,9 +5890,6 @@ msgstr "default · secondary · outline · ghost · link · destructive"
 msgid "Default branch"
 msgstr "ענף ברירת מחדל"
 
-msgid "Default effort"
-msgstr "רמת מאמץ ברירת מחדל"
-
 msgid "Default location for new worktree workspaces on this host."
 msgstr "מיקום ברירת המחדל לסביבות עבודה חדשות מסוג worktree במארח הזה."
 
@@ -6480,10 +5912,6 @@ msgstr "מחיקה"
 msgid "Delete \"{0}\" permanently?"
 msgstr "למחוק את \"{0}\" לצמיתות?"
 
-#. placeholder {0}: target.name
-msgid "Delete \"{0}\"? This removes its worktree from the host."
-msgstr "למחוק את \"{0}\"? פעולה זו מסירה את ה-worktree שלה מהמארח."
-
 msgid "Delete \"{basename}\"?"
 msgstr "למחוק את \"{basename}\"?"
 
@@ -6495,9 +5923,6 @@ msgstr "למחוק את \"{hostName}\"?"
 
 msgid "Delete \"{projectName}\"?"
 msgstr "למחוק את \"{projectName}\"?"
-
-msgid "Delete \"{title}\"?"
-msgstr "למחוק את \"{title}\"?"
 
 msgid "Delete “{title}”?"
 msgstr "למחוק את ״{title}״?"
@@ -6514,9 +5939,6 @@ msgid "Delete {title}?"
 msgstr "למחוק את {title}?"
 
 msgid "Delete account"
-msgstr "מחיקת החשבון"
-
-msgid "Delete Account"
 msgstr "מחיקת החשבון"
 
 msgid "Delete account?"
@@ -6537,12 +5959,6 @@ msgstr "מחיקת פקודה {0}"
 
 msgid "Delete Dev"
 msgstr "מחיקת Dev"
-
-msgid "Delete failed"
-msgstr "המחיקה נכשלה"
-
-msgid "Delete file"
-msgstr "מחיקת קובץ"
 
 msgid "Delete group"
 msgstr "מחיקת קבוצה"
@@ -6595,10 +6011,6 @@ msgstr "מחיקת צוות"
 
 msgid "Delete this"
 msgstr "מחיקה"
-
-msgctxt "quick reply button"
-msgid "Delete this"
-msgstr "תמחק את זה"
 
 msgid "Delete this comment?"
 msgstr "למחוק את התגובה הזו?"
@@ -6771,9 +6183,6 @@ msgstr "נדחה"
 msgid "Deny"
 msgstr "דחייה"
 
-msgid "Dependencies"
-msgstr "תלויות"
-
 msgid "descending"
 msgstr "יורד"
 
@@ -6837,9 +6246,6 @@ msgstr "זיהוי המיקום הפיזי שלך"
 msgid "Dev"
 msgstr "פיתוח"
 
-msgid "Dev sign in"
-msgstr "התחברות פיתוח"
-
 msgid "Dev sign-in failed"
 msgstr "התחברות פיתוח נכשלה"
 
@@ -6885,23 +6291,11 @@ msgstr "הכתבה"
 msgid "Dictation"
 msgstr "הכתבה"
 
-msgid "Dictation is not available in this language."
-msgstr "הכתבה לא זמינה בשפה הזו."
-
 msgid "Dictation is not available on this device"
 msgstr "הכתבה לא זמינה במכשיר הזה"
 
 msgid "Dictation is not available right now"
 msgstr "הכתבה לא זמינה כרגע"
-
-msgid "Dictation needs a network connection."
-msgstr "הכתבה דורשת חיבור לרשת."
-
-msgid "Dictation stopped. What was heard so far is in your message."
-msgstr "ההכתבה נעצרה. מה שנקלט עד עכשיו נמצא בהודעה שלך."
-
-msgid "Didn't hear back"
-msgstr "לא התקבלה תשובה"
 
 msgid "Didn't open? Use the link below."
 msgstr "לא נפתח? אפשר להשתמש בקישור שלמטה."
@@ -6999,9 +6393,6 @@ msgstr "לנתק את {accountLogin}?"
 
 msgid "Disconnect {title}"
 msgstr "ניתוק {title}"
-
-msgid "Disconnect GitHub?"
-msgstr "לנתק את GitHub?"
 
 msgid "Disconnect Google?"
 msgstr "לנתק את Google?"
@@ -7142,10 +6533,6 @@ msgstr "הושלם (isShimmering=false)"
 msgid "Download"
 msgstr "הורדה"
 
-#. placeholder {0}: COMPANY.DOMAIN
-msgid "Download {appName} at <0>{0}/download</0>."
-msgstr "אפשר להוריד את {appName} בכתובת <0>{0}/download</0>."
-
 msgid "Download failed"
 msgstr "ההורדה נכשלה"
 
@@ -7212,13 +6599,6 @@ msgctxt "pull request state"
 msgid "Draft"
 msgstr "טיוטה"
 
-msgid "Draft · file"
-msgstr "טיוטה · קובץ"
-
-#. placeholder {0}: comment.line
-msgid "Draft · line {0}"
-msgstr "טיוטה · שורה {0}"
-
 msgid "Draft opened"
 msgstr "הטיוטה נפתחה"
 
@@ -7272,9 +6652,6 @@ msgctxt "Paradev tool"
 msgid "Duplicating page"
 msgstr "משכפל דף"
 
-msgid "Duration"
-msgstr "משך"
-
 msgid "e.g. bun run dev"
 msgstr "לדוגמה bun run dev"
 
@@ -7292,10 +6669,6 @@ msgstr "לדוגמה הנדסה"
 
 msgid "e.g. My cloud reviews"
 msgstr "לדוגמה הסקירות שלי בענן"
-
-#. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
-msgid "Each attachment is at most {0} MB."
-msgstr "כל קובץ מצורף מוגבל ל-{0} MB."
 
 msgid "Each in its own new tab"
 msgstr "כל אחד בכרטיסייה חדשה משלו"
@@ -7349,9 +6722,6 @@ msgstr "עריכת קבצים בלי לשאול; לשאול לפני פקודו�
 msgid "Edit message"
 msgstr "עריכת ההודעה"
 
-msgid "Edit name"
-msgstr "עריכת השם"
-
 msgid "Edit queued message"
 msgstr "עריכת ההודעה שבתור"
 
@@ -7392,9 +6762,6 @@ msgstr "עורך"
 msgctxt "shell intent"
 msgid "Editing"
 msgstr "עורך"
-
-msgid "Editing file..."
-msgstr "עורך קובץ..."
 
 msgid "Editing message"
 msgstr "עריכת הודעה"
@@ -7468,14 +6835,8 @@ msgstr "יש להפעיל גישה מרחוק ולהשאיר את המחשב ה�
 msgid "Enable skill"
 msgstr "הפעלת סקיל"
 
-msgid "End voice session"
-msgstr "סיום הסשן הקולי"
-
 msgid "Ended"
 msgstr "הסתיים"
-
-msgid "Ending the call"
-msgstr "מסיים את השיחה"
 
 msgid "Ensure no regression"
 msgstr "לוודא שאין רגרסיה"
@@ -7545,9 +6906,6 @@ msgstr "היסטוריית הסביבה"
 
 msgid "Environment not found"
 msgstr "הסביבה לא נמצאה"
-
-msgid "Environment Variables"
-msgstr "משתני סביבה"
 
 msgid "Environment's size"
 msgstr "גודל הסביבה"
@@ -7707,9 +7065,6 @@ msgstr "הרחבת החלונית הימנית למילוי החלון, או ש�
 msgid "Expand thread"
 msgstr "הרחבת השרשור"
 
-msgid "Expand voice"
-msgstr "הרחבת הקול"
-
 msgid "Expand workspace"
 msgstr "הרחבת סביבת העבודה"
 
@@ -7760,9 +7115,6 @@ msgstr "תוספת ${used} מתוך ${limit}"
 msgid "Extra GB-hours, bought as needed"
 msgstr "GB-שעות נוספות, נרכשות לפי הצורך"
 
-msgid "Extra high"
-msgstr "גבוה במיוחד"
-
 msgid "Extra small"
 msgstr "קטן במיוחד"
 
@@ -7772,10 +7124,6 @@ msgstr "הגעת למגבלת השימוש הנוסף"
 msgid "failed"
 msgstr "נכשל"
 
-msgid "Failed"
-msgstr "נכשל"
-
-msgctxt "agent status"
 msgid "Failed"
 msgstr "נכשל"
 
@@ -8254,17 +7602,11 @@ msgstr "משוב"
 msgid "Feedback rate limiting is not configured"
 msgstr "הגבלת קצב למשוב לא מוגדרת"
 
-msgid "Fetching latest changes"
-msgstr "מושך את השינויים האחרונים"
-
 msgid "Field"
 msgstr "שדה"
 
 msgid "File"
 msgstr "קובץ"
-
-msgid "File actions"
-msgstr "פעולות על הקובץ"
 
 msgid "File changed on disk"
 msgstr "הקובץ השתנה בדיסק"
@@ -8347,9 +7689,6 @@ msgstr "סינון לוגים"
 msgid "Filter or name a group"
 msgstr "סינון או מתן שם לקבוצה"
 
-msgid "Filter pages"
-msgstr "סינון דפים"
-
 msgid "Filter projects"
 msgstr "סינון פרויקטים"
 
@@ -8413,9 +7752,6 @@ msgstr "חיפוש לא זמין בדף הזה"
 msgid "Finder"
 msgstr "Finder"
 
-msgid "Finish review"
-msgstr "סיום הסקירה"
-
 msgid "Finish signing in to {account} in your browser. The agent picks up by itself once you're done."
 msgstr "יש להשלים את ההתחברות ל-{account} בדפדפן. הסוכן ימשיך מעצמו כשתסיים."
 
@@ -8442,15 +7778,6 @@ msgstr "פעם ראשונה? יש להפעיל התחברות עם קוד מכש
 
 msgid "Fit"
 msgstr "התאמה"
-
-msgid "Fix all failing checks"
-msgstr "תיקון כל הבדיקות שנכשלו"
-
-msgid "Fix Check with Agent"
-msgstr "תיקון הבדיקה עם סוכן"
-
-msgid "Fix Checks with Agent"
-msgstr "תיקון הבדיקות עם סוכן"
 
 msgid "Fix CI failures"
 msgstr "תיקון כשלי CI"
@@ -8810,9 +8137,6 @@ msgstr "GitHub ימזג אותה כשיגיע תורה והבדיקות שלה �
 msgid "GitHub rate limit reached"
 msgstr "הגעת למגבלת הקריאות של GitHub"
 
-msgid "GitHub refused the merge"
-msgstr "GitHub סירב למיזוג"
-
 msgid "GitHub repositories with a plugin marketplace file. Ultraset syncs their plugins into your organization."
 msgstr "מאגרי GitHub עם קובץ marketplace של תוספים. Ultraset מסנכרן את התוספים שלהם לארגון שלך."
 
@@ -8894,9 +8218,6 @@ msgstr "מעבר לדף הבא"
 msgid "Go to previous page"
 msgstr "מעבר לדף הקודם"
 
-msgid "Go to Settings, then Remote Access"
-msgstr "יש לעבור להגדרות ואז לגישה מרחוק"
-
 msgid "Go to Slack integration settings"
 msgstr "מעבר להגדרות האינטגרציה עם Slack"
 
@@ -8908,9 +8229,6 @@ msgstr "מעבר לסביבת העבודה"
 
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google לא העניקה גישה קבועה. יש להסיר את Ultraset מהגישה של צד שלישי בחשבון Google ולנסות שוב."
-
-msgid "Google or another search engine"
-msgstr "Google או מנוע חיפוש אחר"
 
 msgid "Got it"
 msgstr "הבנתי"
@@ -9012,9 +8330,6 @@ msgstr "לב"
 msgid "Help"
 msgstr "עזרה"
 
-msgid "Help & Docs"
-msgstr "עזרה ותיעוד"
-
 msgid "Help improve Ultraset by sending usage data and crash reports. <0>Learn more<1/></0>"
 msgstr "אפשר לעזור לשפר את Ultraset על ידי שליחת נתוני שימוש ודוחות קריסה. <0>מידע נוסף<1/></0>"
 
@@ -9082,9 +8397,6 @@ msgstr "הסתרת התצוגה המקדימה של בקשת המשיכה"
 msgid "Hide resolved ({resolvedCount})"
 msgstr "הסתרת הפתורות ({resolvedCount})"
 
-msgid "Hide resolved comments"
-msgstr "הסתרת תגובות שנפתרו"
-
 msgid "Hide terminal"
 msgstr "הסתרת הטרמינל"
 
@@ -9131,9 +8443,6 @@ msgstr "מזהה מארח"
 
 msgid "Host is {whereLabel}"
 msgstr "המארח {whereLabel}"
-
-msgid "Host is not online"
-msgstr "המארח לא מחובר"
 
 msgid "Host is offline"
 msgstr "המארח לא מקוון"
@@ -9204,9 +8513,6 @@ msgstr "כרטיס ריחוף"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "איך נוצרים ענפים ושמות סביבות עבודה בפרויקט הזה."
-
-msgid "How did you hear about Ultraset?"
-msgstr "איך שמעת על Ultraset?"
 
 msgid "How do you want to work?"
 msgstr "איך נוח לך לעבוד?"
@@ -9286,9 +8592,6 @@ msgstr "תוכן לא חוקי"
 
 msgid "Image"
 msgstr "תמונה"
-
-msgid "Image attachment"
-msgstr "תמונה מצורפת"
 
 msgid "Image blocked"
 msgstr "התמונה נחסמה"
@@ -9453,14 +8756,8 @@ msgctxt "task status"
 msgid "In progress"
 msgstr "בביצוע"
 
-msgid "In Progress"
-msgstr "בתהליך"
-
 msgid "In review"
 msgstr "בסקירה"
-
-msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
-msgstr "באפליקציית {appName} למחשב, יש לפתוח את הגדרות ← גישה מרחוק ולהפעיל את “לאפשר גישה מרחוק למכשיר הזה דרך relay”."
 
 msgid "in the last 30 days"
 msgstr "ב-30 הימים האחרונים"
@@ -9593,9 +8890,6 @@ msgstr "התקנת תוסף"
 msgid "Install script"
 msgstr "סקריפט התקנה"
 
-msgid "Install the desktop app"
-msgstr "התקנת אפליקציית המחשב"
-
 msgid "Install the Ultraset GitHub App on each GitHub organization or account whose repositories you want to connect."
 msgstr "יש להתקין את ה-GitHub App של Ultraset בכל ארגון או חשבון GitHub שאת המאגרים שלו רוצים לחבר."
 
@@ -9667,9 +8961,6 @@ msgstr "טרמינל סוכן אינטראקטיבי."
 msgid "Internet Disconnected"
 msgstr "אין חיבור לאינטרנט"
 
-msgid "Interrupt"
-msgstr "עצירה"
-
 msgid "Invalid"
 msgstr "לא תקין"
 
@@ -9711,9 +9002,6 @@ msgstr "ההזמנה נשלחה אל {email}"
 
 msgid "Invite"
 msgstr "הזמנה"
-
-msgid "Invite ({pickCount})"
-msgstr "הזמנה ({pickCount})"
 
 msgid "Invite member"
 msgstr "הזמנת חבר צוות"
@@ -9808,20 +9096,11 @@ msgstr "הוא שלך בלבד. אפשר לדבר איתו כאן, ולהוסי�
 msgid "It keeps the title from your prompt."
 msgstr "הכותרת נלקחת מהפרומפט שלך."
 
-msgid "It may be asleep"
-msgstr "ייתכן שהוא במצב שינה"
-
 msgid "It may have been deleted, or it belongs to another organization."
 msgstr "ייתכן שהוא נמחק, או שהוא שייך לארגון אחר."
 
 msgid "It must join again and pass its checks to merge."
 msgstr "צריך להצטרף שוב ולעבור את הבדיקות כדי למזג."
-
-msgid "It will open once the connection is back."
-msgstr "זה ייפתח כשהחיבור יחזור."
-
-msgid "It will reconnect on its own once the machine is back. Pull to check again."
-msgstr "החיבור יתחדש מעצמו כשהמכונה תחזור. אפשר למשוך למטה כדי לבדוק שוב."
 
 msgid "Italic"
 msgstr "נטוי"
@@ -9862,9 +9141,6 @@ msgstr "המצב השמור שלו פג."
 msgid "Its terminal opens here when the cloud workspace starts it."
 msgstr "הטרמינל שלו ייפתח כאן כשסביבת העבודה בענן תפעיל אותו."
 
-msgid "Its work, including uncommitted changes, is pushed to a new branch. A workspace on {computerName} starts from that branch, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay where they are."
-msgstr "העבודה שלה, כולל שינויים שלא בוצע להם קומיט, נדחפת לענף חדש. סביבת עבודה ב-{computerName} מתחילה מהענף הזה, וכל צ׳אט של Claude ממשיך שם. סוכנים שעובדים ייעצרו קודם. טרמינלים וצ׳אטים אחרים נשארים במקומם."
-
 msgid "Its workspaces and terminals are unavailable until it restarts. Use the Ultraset tray menu > Host Service > Restart."
 msgstr "סביבות העבודה והטרמינלים שלו לא זמינים עד שיופעל מחדש. אפשר להשתמש בתפריט המגש של Ultraset > Host Service > Restart."
 
@@ -9894,9 +9170,6 @@ msgstr "הצטרף"
 
 msgid "Joining…"
 msgstr "מצטרף…"
-
-msgid "Jump to file"
-msgstr "מעבר לקובץ"
 
 msgid "Jump to user message {position}"
 msgstr "מעבר להודעת המשתמש {position}"
@@ -10110,9 +9383,6 @@ msgstr "הוספת תגובה…"
 msgid "Leave a reply…"
 msgstr "הוספת תשובה…"
 
-msgid "Leave a summary…"
-msgstr "הוספת סיכום…"
-
 msgid "Leave and delete"
 msgstr "עזיבה ומחיקה"
 
@@ -10224,9 +9494,6 @@ msgstr "שורה {0}"
 #. placeholder {1}: problem.message
 msgid "Line {0}: {1}"
 msgstr "שורה {0}: {1}"
-
-msgid "line changed"
-msgstr "שורה שהשתנתה"
 
 msgid "Line height"
 msgstr "גובה שורה"
@@ -10381,9 +9648,6 @@ msgctxt "Paradev tool"
 msgid "Listed workspaces"
 msgstr "רשימת סביבות העבודה הוצגה"
 
-msgid "Listening"
-msgstr "מאזין"
-
 msgid "Listening agents"
 msgstr "סוכנים מאזינים"
 
@@ -10461,12 +9725,6 @@ msgctxt "Paradev tool"
 msgid "Listing pull requests"
 msgstr "מציג רשימת בקשות משיכה"
 
-msgid "Listing sessions"
-msgstr "מציג רשימת סשנים"
-
-msgid "Listing sessions in {what}"
-msgstr "מציג רשימת סשנים ב-{what}"
-
 msgctxt "Paradev tool"
 msgid "Listing task statuses"
 msgstr "מציג רשימת סטטוסי משימות"
@@ -10511,9 +9769,6 @@ msgstr "טעינת הגדרות הסוכן"
 
 msgid "Load diff"
 msgstr "טעינת השינויים"
-
-msgid "Load earlier messages"
-msgstr "טעינת הודעות קודמות"
 
 msgid "Load more"
 msgstr "טעינת עוד"
@@ -10652,9 +9907,6 @@ msgstr "רמות לוג"
 msgid "Log out"
 msgstr "התנתקות"
 
-msgid "Log out?"
-msgstr "להתנתק?"
-
 msgid "Login unverified"
 msgstr "ההתחברות לא אומתה"
 
@@ -10679,28 +9931,12 @@ msgstr "טולטיפ של קיצור מקלדת בלבד בריחוף ארוך; 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "פקודות ארוכות, כמו שרת פיתוח. כל סביבת עבודה פותחת את ברירת המחדל כשהיא מתחילה."
 
-msgid "Looking at {what}"
-msgstr "בודק את {what}"
-
-msgid "Looking at tasks"
-msgstr "בודק משימות"
-
 msgid "Looking for a mobile simulator…"
 msgstr "מחפש סימולטור מובייל…"
 
 msgid "Looking for installed browsers…"
 msgstr "מחפש דפדפנים מותקנים…"
 
-msgid "Looking for pages"
-msgstr "מחפש דפים"
-
-msgid "Looking up a workspace"
-msgstr "מחפש סביבת עבודה"
-
-msgid "Looks good"
-msgstr "נראה טוב"
-
-msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "נראה טוב"
 
@@ -10776,9 +10012,6 @@ msgstr "ניהול חברים"
 msgid "Manage plan"
 msgstr "ניהול התוכנית"
 
-msgid "Manage Plan"
-msgstr "ניהול התוכנית"
-
 msgid "Manage plugins…"
 msgstr "ניהול תוספים…"
 
@@ -10812,9 +10045,6 @@ msgstr "סדר ידני"
 msgid "Mark all seen"
 msgstr "סימון הכול כנצפה"
 
-msgid "Mark as not viewed"
-msgstr "סימון כלא נצפה"
-
 msgid "Mark as Read"
 msgstr "סימון כנקרא"
 
@@ -10826,9 +10056,6 @@ msgstr "סימון כנצפה"
 
 msgid "Mark in progress"
 msgstr "סימון כבתהליך"
-
-msgid "Mark Ready"
-msgstr "סימון כמוכן"
 
 msgid "Markdown"
 msgstr "Markdown"
@@ -10951,9 +10178,6 @@ msgstr "למזג את #{prNumber}?"
 msgid "Merge commit"
 msgstr "קומיט מיזוג"
 
-msgid "Merge Commit"
-msgstr "קומיט מיזוג"
-
 #. placeholder {0}: error.message
 msgid "Merge failed: {0}"
 msgstr "המיזוג נכשל: {0}"
@@ -10982,10 +10206,6 @@ msgstr "מוזג"
 msgctxt "pull request state"
 msgid "Merged"
 msgstr "מוזגה"
-
-#. placeholder {0}: mergedBy.login
-msgid "Merged by {0}"
-msgstr "מוזג על ידי {0}"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "המיזוג בוצע, אבל לא ניתן היה לרענן את מצב ה-PR. אפשר לנסות שוב בעוד רגע"
@@ -11043,13 +10263,6 @@ msgstr "SDK מינימלי"
 
 msgid "Mine"
 msgstr "שלי"
-
-msgctxt "workspaces I created"
-msgid "Mine"
-msgstr "שלי"
-
-msgid "Minimal"
-msgstr "מינימלי"
 
 msgid "Minimal reasoning effort"
 msgstr "מאמץ חשיבה מינימלי"
@@ -11177,9 +10390,6 @@ msgstr "עוד אפשרויות יצירה"
 msgid "More options"
 msgstr "עוד אפשרויות"
 
-msgid "More options for {name}"
-msgstr "עוד אפשרויות עבור {name}"
-
 msgid "More pages"
 msgstr "עוד עמודים"
 
@@ -11190,9 +10400,6 @@ msgstr "יותר מחיבור {connector} אחד מתאים; יש לנתק את 
 msgid "More than one Linear account is connected. Disconnect Linear, then connect the account you want."
 msgstr "מחובר יותר מחשבון Linear אחד. יש לנתק את Linear ואז לחבר את החשבון הרצוי."
 
-msgid "Move"
-msgstr "העברה"
-
 msgid "Move {count} to Group"
 msgstr "העברת {count} לקבוצה"
 
@@ -11202,20 +10409,11 @@ msgstr "העברת {name} לרקע"
 msgid "Move focus between the main tabs and the right sidebar, and open the sidebar if it is closed"
 msgstr "מעבר פוקוס בין הכרטיסיות הראשיות לסרגל הצד הימני, ופתיחת סרגל הצד אם הוא סגור"
 
-msgid "Move this workspace to {computerName}?"
-msgstr "להעביר את סביבת העבודה הזו אל {computerName}?"
-
-msgid "Move this workspace to the cloud?"
-msgstr "להעביר את סביבת העבודה הזו לענן?"
-
 msgid "Move to"
 msgstr "העברה אל"
 
 msgid "Move to background"
 msgstr "העברה לרקע"
-
-msgid "Move to cloud"
-msgstr "העברה לענן"
 
 msgid "Move to group"
 msgstr "העברה לקבוצה"
@@ -11258,14 +10456,8 @@ msgstr "כמה פרויקטים משתמשים במאגר הזה ({0}). יש ל�
 msgid "Multiple projects use this repository ({0}). Open the project you want from settings to set it up on this device."
 msgstr "כמה פרויקטים משתמשים במאגר הזה ({0}). יש לפתוח את הפרויקט הרצוי מההגדרות כדי להגדיר אותו במכשיר הזה."
 
-msgid "Mute"
-msgstr "השתקה"
-
 msgid "Mute notifications"
 msgstr "השתקת התראות"
-
-msgid "Muted"
-msgstr "מושתק"
 
 msgid "My Agent"
 msgstr "הסוכן שלי"
@@ -11310,9 +10502,6 @@ msgstr "שם, אימייל או צוות"
 msgid "Nameless Foreman"
 msgstr "מנהל העבודה האלמוני"
 
-msgid "Names, emails, or teams"
-msgstr "שמות, כתובות אימייל או צוותים"
-
 msgid "Namespace new branches for this project. Defaults to the host-wide Git setting."
 msgstr "קידומת לענפים חדשים בפרויקט הזה. ברירת המחדל היא הגדרת ה-Git של המארח כולו."
 
@@ -11355,9 +10544,6 @@ msgstr "דורש"
 msgid "Needs a retry"
 msgstr "צריך ניסיון חוזר"
 
-msgid "Needs Action"
-msgstr "דורש פעולה"
-
 msgid "Needs attention"
 msgstr "דורש תשומת לב"
 
@@ -11375,10 +10561,6 @@ msgstr "דורש עדכון"
 
 msgid "Needs update"
 msgstr "דורש עדכון"
-
-msgctxt "agent status"
-msgid "Needs you"
-msgstr "ממתין לך"
 
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
@@ -11417,9 +10599,6 @@ msgstr "סוכנים חדשים יופעלו עם חשבון ברירת המחד
 
 msgid "New agent launches use this account. Relaunch a running agent to switch it."
 msgstr "סוכנים חדשים יופעלו עם החשבון הזה. כדי להעביר סוכן פועל, יש להפעיל אותו מחדש."
-
-msgid "New agent session"
-msgstr "סשן סוכן חדש"
 
 msgid "New agent sessions"
 msgstr "סשנים חדשים של סוכנים"
@@ -11550,9 +10729,6 @@ msgstr "סביבת עבודה חדשה"
 msgid "New Workspace ({shortcutText})"
 msgstr "סביבת עבודה חדשה ({shortcutText})"
 
-msgid "New workspace in {name}"
-msgstr "סביבת עבודה חדשה ב-{name}"
-
 msgid "New workspace page"
 msgstr "עמוד סביבת עבודה חדשה"
 
@@ -11660,13 +10836,6 @@ msgstr "לא הוגדר סוכן במארח הזה"
 msgid "No agent is stuck, no review is waiting, and nothing has gone red. Come back after your agents have run."
 msgstr "אף סוכן לא תקוע, אף סקירה לא ממתינה ושום דבר לא האדים. כדאי לחזור אחרי שהסוכנים שלך ירוצו."
 
-#. placeholder {0}: host.name
-msgid "No agents configured on {0}"
-msgstr "לא הוגדרו סוכנים ב-{0}"
-
-msgid "No agents configured on this machine"
-msgstr "לא הוגדרו סוכנים במחשב הזה"
-
 msgid "No agents match \"{q}\"."
 msgstr "אין סוכנים שתואמים ל-״{q}״."
 
@@ -11685,14 +10854,8 @@ msgstr "אין אוטומציות בארכיון"
 msgid "No archived pages"
 msgstr "אין עמודים בארכיון"
 
-msgid "No archived workspaces"
-msgstr "אין סביבות עבודה בארכיון"
-
 msgid "No assignee"
 msgstr "ללא אחראי"
-
-msgid "No attachments"
-msgstr "אין קבצים מצורפים"
 
 msgid "No authors found."
 msgstr "לא נמצאו מחברים."
@@ -11713,14 +10876,8 @@ msgstr "לא נמצאו ענפים"
 msgid "No builds yet"
 msgstr "אין עדיין בילדים"
 
-msgid "No changed files."
-msgstr "אין קבצים ששונו."
-
 msgid "No changes"
 msgstr "אין שינויים"
-
-msgid "No changes on this branch yet."
-msgstr "אין עדיין שינויים בענף הזה."
 
 msgid "No changes to display."
 msgstr "אין שינויים להצגה."
@@ -11743,17 +10900,8 @@ msgstr "לא נמצא Chrome,‏ Brave,‏ Arc או דפדפן Chromium אחר."
 msgid "No Claude or Codex usage found on this machine yet. Join now and you'll appear once you've used an agent."
 msgstr "עדיין לא נמצא שימוש ב-Claude או ב-Codex במחשב הזה. אפשר להצטרף עכשיו ולהופיע ברגע שתשתמשו בסוכן."
 
-msgid "No cloud environment opens {repository}."
-msgstr "אין סביבת ענן שפותחת את {repository}."
-
 msgid "No cloud workspaces"
 msgstr "אין סביבות עבודה בענן"
-
-msgid "No cloud workspaces match these filters"
-msgstr "אין סביבות עבודה בענן שתואמות למסננים האלה"
-
-msgid "No cloud workspaces yet"
-msgstr "אין עדיין סביבות עבודה בענן"
 
 msgid "No color"
 msgstr "ללא צבע"
@@ -11764,17 +10912,11 @@ msgstr "אין תוכן לתגובה"
 msgid "No comments"
 msgstr "אין תגובות"
 
-msgid "No comments on this page yet"
-msgstr "אין עדיין תגובות בעמוד הזה"
-
 msgid "No comments yet."
 msgstr "אין עדיין תגובות."
 
 msgid "No comments yet. Turn on comment mode and click anything on the page to start one."
 msgstr "אין עדיין תגובות. אפשר להפעיל את מצב התגובות וללחוץ על כל דבר בעמוד כדי להתחיל תגובה."
-
-msgid "No commits on this branch yet."
-msgstr "אין עדיין קומיטים בענף הזה."
 
 msgid "No commits to open a pull request from"
 msgstr "אין קומיטים לפתיחת בקשת משיכה"
@@ -11784,9 +10926,6 @@ msgstr "לא נמצאו תורמים."
 
 msgid "No days available"
 msgstr "אין ימים זמינים"
-
-msgid "No description"
-msgstr "אין תיאור"
 
 msgid "No description provided."
 msgstr "לא סופק תיאור."
@@ -11800,9 +10939,6 @@ msgstr "אין Dev שתואם ל-״{0}״."
 
 msgid "No device is running."
 msgstr "אין מכשיר פועל."
-
-msgid "No devices yet"
-msgstr "אין עדיין מכשירים"
 
 msgid "No Devs here yet."
 msgstr "אין כאן עדיין Devs."
@@ -11818,9 +10954,6 @@ msgstr "לא נמצא אימוג׳י"
 
 msgid "No environment variables yet"
 msgstr "אין עדיין משתני סביבה"
-
-msgid "No environments available"
-msgstr "אין סביבות זמינות"
 
 msgid "No environments found."
 msgstr "לא נמצאו סביבות."
@@ -11893,9 +11026,6 @@ msgstr "אין סוכן מותקן שאפשר לפתוח כצ׳אט"
 
 msgid "No Internet Connection"
 msgstr "אין חיבור לאינטרנט"
-
-msgid "No internet connection."
-msgstr "אין חיבור לאינטרנט."
 
 msgid "No invoices yet."
 msgstr "אין עדיין חשבוניות."
@@ -11975,9 +11105,6 @@ msgstr "אין עדיין חברי צוות"
 msgid "No members yet."
 msgstr "אין עדיין חברי צוות."
 
-msgid "No merge method allowed"
-msgstr "אין שיטת מיזוג מותרת"
-
 msgid "No merged pull requests."
 msgstr "אין בקשות משיכה שמוזגו."
 
@@ -12019,9 +11146,6 @@ msgstr "אין חשבונות משלך"
 
 msgid "No pages match"
 msgstr "אין עמודים תואמים"
-
-msgid "No pages match this filter"
-msgstr "אין עמודים שתואמים למסנן הזה"
 
 msgid "No pages yet"
 msgstr "אין עדיין עמודים"
@@ -12072,20 +11196,11 @@ msgstr "ללא עדיפות"
 msgid "No project"
 msgstr "ללא פרויקט"
 
-msgid "No project available"
-msgstr "אין פרויקט זמין"
-
-msgid "No project selected"
-msgstr "לא נבחר פרויקט"
-
 msgid "No project<0>session</0>"
 msgstr "ללא פרויקט<0>סשן</0>"
 
 msgid "No projects"
 msgstr "אין פרויקטים"
-
-msgid "No projects available"
-msgstr "אין פרויקטים זמינים"
 
 msgid "No projects available."
 msgstr "אין פרויקטים זמינים."
@@ -12101,9 +11216,6 @@ msgstr "אין פרויקטים שתואמים ל-״{trimmedFilterQuery}״"
 
 msgid "No projects match."
 msgstr "אין פרויקטים תואמים."
-
-msgid "No projects on this host yet"
-msgstr "אין עדיין פרויקטים במארח הזה"
 
 msgid "No projects to link."
 msgstr "אין פרויקטים לקישור."
@@ -12141,12 +11253,6 @@ msgstr "אין תוצאות עבור ״{query}״"
 msgid "No results found."
 msgstr "לא נמצאו תוצאות."
 
-msgid "No Reviewers Assigned"
-msgstr "לא הוקצו סוקרים"
-
-msgid "No reviewers assigned yet."
-msgstr "עדיין לא הוקצו סוקרים."
-
 msgid "No reviewers found."
 msgstr "לא נמצאו סוקרים."
 
@@ -12159,14 +11265,8 @@ msgstr "אין עדיין הרצות"
 msgid "No screenshots yet"
 msgstr "אין עדיין צילומי מסך"
 
-msgid "No sessions"
-msgstr "אין סשנים"
-
 msgid "No sessions running"
 msgstr "אין סשנים פעילים"
-
-msgid "No sessions yet"
-msgstr "אין עדיין סשנים"
 
 msgid "No shortcuts found matching \"{searchQuery}\""
 msgstr "לא נמצאו קיצורי מקלדת שתואמים ל-״{searchQuery}״"
@@ -12176,9 +11276,6 @@ msgstr "אין סימולטור פועל."
 
 msgid "No sites are signed in"
 msgstr "אין אתרים מחוברים"
-
-msgid "No stack frames"
-msgstr "אין מסגרות מחסנית"
 
 msgid "No stars in this range."
 msgstr "אין כוכבים בטווח הזה."
@@ -12270,14 +11367,8 @@ msgstr "אין עדיין סביבות עבודה בפרויקט הזה."
 msgid "No workspaces match your filters"
 msgstr "אין סביבות עבודה שתואמות למסננים"
 
-msgid "No workspaces match your search"
-msgstr "אין סביבות עבודה שתואמות לחיפוש"
-
 msgid "No workspaces match."
 msgstr "אין סביבות עבודה תואמות."
-
-msgid "No workspaces on this host yet"
-msgstr "אין עדיין סביבות עבודה במארח הזה"
 
 msgid "No workspaces yet"
 msgstr "אין עדיין סביבות עבודה"
@@ -12351,9 +11442,6 @@ msgstr "לא ניתנה הרשאה"
 msgid "Not included"
 msgstr "לא כלול"
 
-msgid "Not included in your plan"
-msgstr "לא כלול בתוכנית שלך"
-
 msgid "Not installed"
 msgstr "לא מותקן"
 
@@ -12394,9 +11482,6 @@ msgstr "עדיין לא דווח"
 msgid "Not reviewed by you"
 msgstr "לא נסקר על ידך"
 
-msgid "Not sent"
-msgstr "לא נשלח"
-
 msgid "not set up"
 msgstr "לא הוגדר"
 
@@ -12418,10 +11503,6 @@ msgstr "לא ממוין"
 msgid "Not synced yet"
 msgstr "עדיין לא סונכרן"
 
-msgctxt "agent status"
-msgid "Not updating"
-msgstr "לא מתעדכן"
-
 msgid "Note"
 msgstr "הערה"
 
@@ -12436,12 +11517,6 @@ msgstr "עדיין אין כאן כלום."
 
 msgid "Nothing here."
 msgstr "אין כאן כלום."
-
-msgid "Nothing is running. Archive it and create a new one."
-msgstr "שום דבר לא רץ. אפשר להעביר לארכיון וליצור חדש."
-
-msgid "Nothing lives at {pathname}."
-msgstr "אין כלום בנתיב {pathname}."
 
 msgid "Nothing needs a retry"
 msgstr "אין מה לנסות שוב"
@@ -12529,13 +11604,6 @@ msgstr "לא מקוון"
 msgid "Offline"
 msgstr "לא מקוון"
 
-#. placeholder {0}: formatRelativeTime(getLastSeenTime(lastSeenAt, now), now)
-msgid "offline, seen {0}"
-msgstr "לא מקוון, נראה {0}"
-
-msgid "OK"
-msgstr "אישור"
-
 msgid "On"
 msgstr "פועל"
 
@@ -12568,9 +11636,6 @@ msgstr "שורה אחת על סגנון העבודה שלך"
 
 msgid "one of the selected repositories"
 msgstr "אחד מהמאגרים שנבחרו"
-
-msgid "One step left"
-msgstr "נשאר עוד שלב אחד"
 
 msgid "One variable can't be saved. See the highlighted row"
 msgstr "אי אפשר לשמור משתנה אחד. השורה המסומנת מראה מה הבעיה"
@@ -12692,20 +11757,11 @@ msgstr "רק הבעלים יכולים לראות את היסטוריית הפר
 msgid "Only the owner or an organization owner can archive this automation"
 msgstr "רק הבעלים או בעלי הארגון יכולים להעביר את האוטומציה הזו לארכיון"
 
-msgid "Only the people listed above can open it"
-msgstr "רק האנשים שמופיעים למעלה יכולים לפתוח את זה"
-
 msgid "Only the person who created this environment or an organization admin can change its config."
 msgstr "רק מי שיצר את הסביבה הזו או מנהל בארגון יכולים לשנות את ההגדרות שלה."
 
 msgid "Only the person who created this page can change it"
 msgstr "רק מי שיצר את העמוד הזה יכול לשנות אותו"
-
-msgid "Only the person who created this page can change these."
-msgstr "רק מי שיצר את העמוד הזה יכול לשנות את אלה."
-
-msgid "Only the person who created this workspace can change these."
-msgstr "רק מי שיצר את סביבת העבודה הזו יכול לשנות את אלה."
 
 msgid "Only the plugins below"
 msgstr "רק התוספים שלמטה"
@@ -12756,14 +11812,8 @@ msgstr "פתיחת האתר של {0}"
 msgid "Open {appName}"
 msgstr "פתיחת {appName}"
 
-msgid "Open {appName} on that computer"
-msgstr "פתיחת {appName} במחשב ההוא"
-
 msgid "Open {displayName}"
 msgstr "פתיחת {displayName}"
-
-msgid "Open {filePath}"
-msgstr "פתיחת {filePath}"
 
 msgid "Open {parentLabel}"
 msgstr "פתיחת {parentLabel}"
@@ -12785,9 +11835,6 @@ msgstr "לפתוח צ׳אט {label} חדש?"
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "אפשר לפתוח בקשת משיכה כדי לראות את סטטוס הסקירה, הבדיקות והתגובות."
-
-msgid "Open actions menu"
-msgstr "פתיחת תפריט הפעולות"
 
 msgid "Open again"
 msgstr "פתיחה מחדש"
@@ -12833,9 +11880,6 @@ msgstr "פתיחת הגדרות ChatGPT"
 
 msgid "Open ChatGPT to sign in"
 msgstr "פתיחת ChatGPT להתחברות"
-
-msgid "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
-msgstr "פתיחת סשנים של Claude Code, Codex, OpenCode ו-Pi כצ׳אטים"
 
 msgid "Open Command Palette"
 msgstr "פתיחת לוח הפקודות"
@@ -12919,9 +11963,6 @@ msgstr "פתיחה בדפדפן"
 msgid "Open in Browser"
 msgstr "פתיחה בדפדפן"
 
-msgid "Open in Changes pane"
-msgstr "פתיחה בחלונית השינויים"
-
 msgid "Open in current tab"
 msgstr "פתיחה בכרטיסייה הנוכחית"
 
@@ -12942,9 +11983,6 @@ msgstr "פתיחה בעורך"
 
 msgid "Open in external browser"
 msgstr "פתיחה בדפדפן חיצוני"
-
-msgid "Open in File pane"
-msgstr "פתיחה בחלונית הקבצים"
 
 msgid "Open in file viewer"
 msgstr "פתיחה במציג הקבצים"
@@ -13166,15 +12204,6 @@ msgstr "פתח טרמינל"
 msgid "Opening {appName}…"
 msgstr "פותח את {appName}…"
 
-msgid "Opening {what}"
-msgstr "פותח {what}"
-
-msgid "Opening a page"
-msgstr "פותח דף"
-
-msgid "Opening a screen"
-msgstr "פותח מסך"
-
 msgid "Opening files"
 msgstr "פתיחת קבצים"
 
@@ -13214,9 +12243,6 @@ msgstr "אופציונלי"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "הקשר אופציונלי שמוצג ברשימת סקריפטי הטרמינל."
-
-msgid "Optional. Helps us learn what works."
-msgstr "אופציונלי. עוזר לנו להבין מה עובד."
 
 msgid "Options"
 msgstr "אפשרויות"
@@ -13341,9 +12367,6 @@ msgstr "מתאר"
 msgid "Output"
 msgstr "פלט"
 
-msgid "Output Schema"
-msgstr "סכמת פלט"
-
 msgid "Output truncated"
 msgstr "הפלט קוצר"
 
@@ -13386,9 +12409,6 @@ msgstr "packages/ui/src/components/ui/kbd.tsx"
 
 msgid "Page"
 msgstr "דף"
-
-msgid "Page actions"
-msgstr "פעולות דף"
 
 msgid "Page archived"
 msgstr "הדף הועבר לארכיון"
@@ -13462,9 +12482,6 @@ msgstr "PaneHeaderActions.tsx"
 msgid "Paradev"
 msgstr "Paradev"
 
-msgid "Paradev acts on GitHub as you. Connect your GitHub account to merge, comment on and update pull requests."
-msgstr "Paradev פועלת ב-GitHub בשמך. יש לחבר את חשבון ה-GitHub כדי למזג, להגיב ולעדכן בקשות משיכה."
-
 msgid "Paradev Agent"
 msgstr "הסוכן של Paradev"
 
@@ -13492,9 +12509,6 @@ msgstr "פסקה"
 msgid "Parallel agent worktrees"
 msgstr "worktrees לסוכנים במקביל"
 
-msgid "Parameters"
-msgstr "פרמטרים"
-
 msgid "Parent directory"
 msgstr "תיקיית אב"
 
@@ -13507,9 +12521,6 @@ msgstr "יש להעביר את לוח הזמנים בתוך triggers כטריג�
 msgid "Passed"
 msgstr "עבר"
 
-msgid "Password for {email}"
-msgstr "סיסמה עבור {email}"
-
 msgid "Paste"
 msgstr "הדבקה"
 
@@ -13521,9 +12532,6 @@ msgstr "הדבקת טוקן הגדרה"
 
 msgid "Paste an API key instead"
 msgstr "הדבקת מפתח API במקום"
-
-msgid "Paste attachment"
-msgstr "הדבקת קובץ מצורף"
 
 msgid "Paste this into Ultraset CLI:"
 msgstr "יש להדביק את זה ב-Ultraset CLI:"
@@ -13559,9 +12567,6 @@ msgstr "מושהה"
 msgctxt "Paradev tool"
 msgid "Paused automation"
 msgstr "השהה אוטומציה"
-
-msgid "Paused when Paradev closed"
-msgstr "הושהה כש-Paradev נסגרה"
 
 msgid "Paused when Ultraset closed"
 msgstr "הושהה כש-Ultraset נסגרה"
@@ -13625,9 +12630,6 @@ msgstr "״{projectName}״ נמחק לצמיתות"
 msgid "Permanently remove <0>{0}</0> and all of its members. This can't be undone."
 msgstr "הסרה לצמיתות של <0>{0}</0> ושל כל החברים בו. אי אפשר לבטל את הפעולה."
 
-msgid "Permission level"
-msgstr "רמת הרשאה"
-
 msgid "Permissions"
 msgstr "הרשאות"
 
@@ -13648,9 +12650,6 @@ msgstr "אישי לך"
 
 msgid "Phantom Forklift"
 msgstr "Phantom Forklift"
-
-msgid "Photos"
-msgstr "תמונות"
 
 msgid "Pick a different element"
 msgstr "בחירת אלמנט אחר"
@@ -13690,9 +12689,6 @@ msgstr "אפשר לבחור צליל או להוסיף צליל משלך. אוד
 
 msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
 msgstr "אפשר לבחור ערכת נושא או לעקוב אחרי מראה המערכת. אפשר לעיין ב<0>marketplace<1/></0> או ב<2>תיעוד<3/></2>."
-
-msgid "Pick an environment"
-msgstr "בחירת סביבה"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "אפשר לבחור אייקון וצבע, או להעלות תמונה מותאמת אישית. ברירת המחדל היא תמונת הפרופיל של הבעלים המקושר ב-GitHub."
@@ -13736,10 +12732,6 @@ msgstr "מוצמד"
 msgid "Plain text"
 msgstr "טקסט פשוט"
 
-msgid "Plan"
-msgstr "תוכנית"
-
-msgctxt "billing"
 msgid "Plan"
 msgstr "תוכנית"
 
@@ -13850,17 +12842,11 @@ msgstr "פורטים שהאפליקציה מאזינה להם. פורטים של
 msgid "Ports: {totalPortCount} live"
 msgstr "פורטים: {totalPortCount} פעילים"
 
-msgid "Post"
-msgstr "פרסום"
-
 msgid "Post comment"
 msgstr "פרסום תגובה"
 
 msgid "Post reply"
 msgstr "פרסום תשובה"
-
-msgid "PR"
-msgstr "PR"
 
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position} מתוך {size} · מכוון ל-{base}"
@@ -13874,14 +12860,8 @@ msgstr "PR #{0} ({1})"
 msgid "PR #{0} created"
 msgstr "PR #{0} נוצר"
 
-msgid "PR Closed"
-msgstr "ה-PR נסגר"
-
 msgid "PR merged"
 msgstr "ה-PR מוזג"
-
-msgid "PR Merged and Closed"
-msgstr "ה-PR מוזג ונסגר"
 
 msgid "PR ready for review"
 msgstr "ה-PR מוכן לסקירה"
@@ -14211,8 +13191,6 @@ msgid "Pull request"
 msgstr "בקשת משיכה"
 
 #. placeholder {0}: data.number
-#. placeholder {0}: pullRequest.number
-#. placeholder {0}: pullRequest.prNumber
 msgid "Pull request #{0}"
 msgstr "בקשת משיכה #{0}"
 
@@ -14220,9 +13198,6 @@ msgstr "בקשת משיכה #{0}"
 #. placeholder {1}: workspace.pr.state
 msgid "Pull request #{0}, {1}"
 msgstr "בקשת משיכה #{0}, {1}"
-
-msgid "Pull request actions"
-msgstr "פעולות בקשת משיכה"
 
 msgid "Pull request detail tabs"
 msgstr "כרטיסיות פרטי בקשת המשיכה"
@@ -14242,17 +13217,8 @@ msgstr "בקשת משיכה…"
 msgid "Pull requests"
 msgstr "בקשות משיכה"
 
-msgid "Pull Requests"
-msgstr "בקשות משיכה"
-
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "בקשות המשיכה שמעליה יישארו פתוחות, ו-GitHub יכוון אותן מחדש."
-
-msgid "Pull requests, comments and pushes from Paradev are made as you."
-msgstr "בקשות משיכה, תגובות ופושים מ-Paradev נעשים בשמך."
-
-msgid "Pull requests, comments and pushes from Paradev will no longer be made as you."
-msgstr "בקשות משיכה, תגובות ופושים מ-Paradev כבר לא ייעשו בשמך."
 
 msgid "Purple"
 msgstr "סגול"
@@ -14297,17 +13263,11 @@ msgstr "הוספת הודעה לתור · {SEND_NOW_KEYS} לשליחה מיד"
 msgid "Queue message"
 msgstr "הוספת הודעה לתור"
 
-msgid "Queue paused"
-msgstr "התור מושהה"
-
 msgid "Queue paused because you interrupted"
 msgstr "התור הושהה בגלל שעצרת"
 
 msgid "Queue paused by the usage limit"
 msgstr "התור הושהה בגלל מגבלת השימוש"
-
-msgid "Queue paused when Paradev closed"
-msgstr "התור הושהה כש-Paradev נסגרה"
 
 msgid "Queue paused when Ultraset closed"
 msgstr "התור הושהה כש-Ultraset נסגרה"
@@ -14327,22 +13287,12 @@ msgstr "בתור"
 msgid "Queued · {position}"
 msgstr "בתור · {position}"
 
-msgid "Queued messages"
-msgstr "הודעות בתור"
-
-msgid "Queued to Merge"
-msgstr "בתור למיזוג"
-
 msgid "Quick create workspace"
 msgstr "יצירה מהירה של סביבת עבודה"
 
 msgid "Quick Create Workspace"
 msgstr "יצירה מהירה של סביבת עבודה"
 
-msgid "Quick feedback"
-msgstr "משוב מהיר"
-
-msgctxt "quick reply button"
 msgid "Quick feedback"
 msgstr "משוב מהיר"
 
@@ -14401,9 +13351,6 @@ msgstr "השוואת השימוש שלך בסוכנים מול מהנדסים א
 
 msgid "Rarely asks before acting"
 msgstr "כמעט לא שואל לפני פעולה"
-
-msgid "Rate {appName}"
-msgstr "דירוג {appName}"
 
 msgid "Rate limit exceeded."
 msgstr "חריגה ממגבלת הקצב."
@@ -14508,9 +13455,6 @@ msgstr "קריאת הדף"
 msgid "Read the page and leave comments"
 msgstr "קריאת הדף והוספת תגובות"
 
-msgid "Read the setup guide"
-msgstr "קריאת מדריך ההתקנה"
-
 msgctxt "Paradev tool"
 msgid "Read workspace"
 msgstr "סביבת העבודה נקראה"
@@ -14525,12 +13469,6 @@ msgstr "קריאת היסטוריית הגלישה שלך"
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "קורא"
-
-msgid "Reading {what}"
-msgstr "קורא {what}"
-
-msgid "Reading a session"
-msgstr "קורא סשן"
 
 msgctxt "Paradev tool"
 msgid "Reading agent transcript"
@@ -14568,9 +13506,6 @@ msgctxt "Paradev tool"
 msgid "Reading terminal"
 msgstr "קורא את הטרמינל"
 
-msgid "Reading the page"
-msgstr "קורא את הדף"
-
 msgid "Reading usage…"
 msgstr "קורא נתוני שימוש…"
 
@@ -14592,18 +13527,12 @@ msgstr "מוכנה"
 msgid "Ready for review"
 msgstr "מוכן לסקירה"
 
-msgid "Ready for Review"
-msgstr "מוכן לסקירה"
-
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "סימון כמוכן לסקירה נכשל: {0}"
 
 msgctxt "stack verdict"
 msgid "Ready to merge"
-msgstr "מוכן למיזוג"
-
-msgid "Ready to Merge"
 msgstr "מוכן למיזוג"
 
 msgid "Reapply all commits"
@@ -14614,9 +13543,6 @@ msgstr "חשיבה"
 
 msgid "Reassign"
 msgstr "הקצאה מחדש"
-
-msgid "Rebase & Merge"
-msgstr "ריבייס ומיזוג"
 
 msgid "Rebase and merge"
 msgstr "ריבייס ומיזוג"
@@ -14656,9 +13582,6 @@ msgstr "נמחקו לאחרונה"
 msgid "Recently Viewed"
 msgstr "נצפו לאחרונה"
 
-msgid "Recents"
-msgstr "אחרונים"
-
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "קונטיינר וטולטיפ של Recharts בעיצוב לפי הטוקנים --chart-1…5"
 
@@ -14691,9 +13614,6 @@ msgstr "מתחבר מחדש"
 
 msgid "Reconnecting…"
 msgstr "מתחבר מחדש…"
-
-msgid "Reconnecting… your conversation is kept."
-msgstr "מתחבר מחדש… השיחה נשמרת."
 
 msgid "Recording"
 msgstr "מקליט"
@@ -14849,9 +13769,6 @@ msgstr "גישה מרחוק"
 msgid "Remote Access"
 msgstr "גישה מרחוק"
 
-msgid "Remote Access may be off"
-msgstr "ייתכן שהגישה מרחוק כבויה"
-
 msgid "Remote MCP server, connects over HTTP"
 msgstr "שרת MCP מרוחק, מתחבר דרך HTTP"
 
@@ -14903,9 +13820,6 @@ msgid "Remove from group"
 msgstr "הסרה מהקבוצה"
 
 msgid "Remove from queue"
-msgstr "הסרה מהתור"
-
-msgid "Remove from Queue"
 msgstr "הסרה מהתור"
 
 msgid "Remove from sidebar"
@@ -15052,9 +13966,6 @@ msgstr "שינוי שם הענף"
 msgid "Rename chat"
 msgstr "שינוי שם הצ׳אט"
 
-msgid "Rename failed"
-msgstr "שינוי השם נכשל"
-
 #. placeholder {0}: errorMessage(err)
 msgid "Rename failed: {0}"
 msgstr "שינוי השם נכשל: {0}"
@@ -15113,9 +14024,6 @@ msgstr "פתיחה מחדש של {title}"
 
 msgid "Reopen Closed Tab"
 msgstr "פתיחה מחדש של כרטיסייה שנסגרה"
-
-msgid "Reopen PR"
-msgstr "פתיחה מחדש של ה-PR"
 
 msgid "Reopen thread"
 msgstr "פתיחה מחדש של השרשור"
@@ -15227,17 +14135,8 @@ msgstr "כתובת URL או נתיב של המאגר"
 msgid "Request"
 msgstr "בקשה"
 
-msgid "Request Body"
-msgstr "גוף הבקשה"
-
 msgid "requested changes"
 msgstr "ביקש שינויים"
-
-msgid "Requested Changes"
-msgstr "נדרשו שינויים"
-
-msgid "required"
-msgstr "חובה"
 
 msgid "Required"
 msgstr "חובה"
@@ -15308,23 +14207,14 @@ msgstr "ניתן לשינוי גודל"
 msgid "Resize to {suggestedName}"
 msgstr "שינוי גודל ל-{suggestedName}"
 
-msgid "Resolve"
-msgstr "פתרון"
-
 msgid "Resolve all"
 msgstr "פתרון הכול"
 
 msgid "Resolve conflicts"
 msgstr "פתרון קונפליקטים"
 
-msgid "Resolve Conflicts to Merge"
-msgstr "יש לפתור קונפליקטים כדי למזג"
-
 msgid "Resolve conversation"
 msgstr "סימון השיחה כפתורה"
-
-msgid "Resolve Conversations to Merge"
-msgstr "יש לפתור את השיחות כדי למזג"
 
 #. placeholder {0}: data.base.ref
 msgid "Resolve the conflicts with {0} first"
@@ -15352,9 +14242,6 @@ msgstr "מוניטור משאבים"
 
 msgid "Resources"
 msgstr "משאבים"
-
-msgid "Response"
-msgstr "תגובה"
 
 msgid "Restack"
 msgstr "Restack"
@@ -15410,12 +14297,6 @@ msgstr "מופעל מחדש"
 
 msgid "Restarting {label}…"
 msgstr "מפעיל מחדש את {label}…"
-
-msgid "Restarting {what}"
-msgstr "מפעיל מחדש את {what}"
-
-msgid "Restarting a workspace"
-msgstr "סביבת העבודה מופעלת מחדש"
 
 msgid "Restarting agents on {accountLabel}."
 msgstr "מפעיל מחדש סוכנים ב-{accountLabel}."
@@ -15537,9 +14418,6 @@ msgstr "משחזר..."
 msgid "Restoring…"
 msgstr "משחזר…"
 
-msgid "Result"
-msgstr "תוצאה"
-
 msgctxt "what a tool returned"
 msgid "Result"
 msgstr "תוצאה"
@@ -15549,9 +14427,6 @@ msgstr "תוצאות"
 
 msgid "Resume"
 msgstr "המשך"
-
-msgid "Resume a chat"
-msgstr "המשך צ׳אט"
 
 msgid "Resume args"
 msgstr "ארגומנטים להמשך"
@@ -15633,21 +14508,11 @@ msgstr "חשיפת הדירוג שלי"
 msgid "Review"
 msgstr "סקירה"
 
-msgctxt "agent status"
-msgid "Review"
-msgstr "לסקירה"
-
-msgid "Review Dismissed"
-msgstr "הסקירה בוטלה"
-
 msgid "Review each failure before deciding whether to continue."
 msgstr "כדאי לבדוק כל כשל לפני שמחליטים אם להמשיך."
 
 msgid "Review loads when the workspace wakes up"
 msgstr "הסקירה תיטען כשסביבת העבודה תתעורר"
-
-msgid "Review message"
-msgstr "סקירת ההודעה"
 
 msgid "Review pending"
 msgstr "ממתין לסקירה"
@@ -15681,9 +14546,6 @@ msgstr "סוקר"
 
 msgid "Reviewer: {label}"
 msgstr "סוקר: {label}"
-
-msgid "Reviewers"
-msgstr "סוקרים"
 
 msgid "Reviews"
 msgstr "סקירות"
@@ -16036,9 +14898,6 @@ msgstr "לוחות זמנים חוזרים על עצמם — יש להסיר א�
 msgid "SCIM provisioning"
 msgstr "הקצאה עם SCIM"
 
-msgid "Scope"
-msgstr "היקף"
-
 msgid "Screenshot copied"
 msgstr "צילום המסך הועתק"
 
@@ -16292,12 +15151,6 @@ msgstr "אבטחה"
 msgid "See Changes"
 msgstr "הצגת השינויים"
 
-msgid "See Less"
-msgstr "פחות"
-
-msgid "See More"
-msgstr "עוד"
-
 msgid "See what it can do"
 msgstr "מה אפשר לעשות עם זה"
 
@@ -16482,38 +15335,17 @@ msgstr "שליחת הקשות מקלדת, ניהול חלונות ושליטה �
 msgid "Send message"
 msgstr "שליחת הודעה"
 
-msgid "Send now"
-msgstr "שליחה עכשיו"
-
 msgid "Send reply"
 msgstr "שליחת תשובה"
 
 msgid "Send report"
 msgstr "שליחת דיווח"
 
-msgid "Send review"
-msgstr "שליחת הסקירה"
-
-msgid "Send to"
-msgstr "שליחה אל"
-
 msgid "Send to agent"
 msgstr "שליחה לסוכן"
 
-msgid "Send to chat"
-msgstr "שליחה לצ׳אט"
-
-msgid "Send to chat ({draftCount})"
-msgstr "שליחה לצ׳אט ({draftCount})"
-
 msgid "Sending"
 msgstr "שולח"
-
-msgid "Sending a message"
-msgstr "שולח הודעה"
-
-msgid "Sending a message to {what}"
-msgstr "שולח הודעה אל {what}"
 
 msgctxt "Paradev tool"
 msgid "Sending feedback"
@@ -16727,9 +15559,6 @@ msgstr "הגדרות"
 msgid "Settings ({settingsHotkey})"
 msgstr "הגדרות ({settingsHotkey})"
 
-msgid "Settings → Remote Access → “Allow remote access to this device via relay”."
-msgstr "הגדרות ← גישה מרחוק ← ״לאפשר גישה מרחוק למכשיר הזה דרך relay״."
-
 msgid "Settings are not available for this device"
 msgstr "ההגדרות לא זמינות למכשיר הזה"
 
@@ -16773,9 +15602,6 @@ msgstr "שיתוף הדף (ציבורי)"
 msgid "Share usage data"
 msgstr "שיתוף נתוני שימוש"
 
-msgid "Share via…"
-msgstr "שיתוף דרך…"
-
 msgid "Share workspace"
 msgstr "שיתוף סביבת העבודה"
 
@@ -16810,9 +15636,6 @@ msgstr "משתף את סביבת העבודה"
 
 msgid "Sheet"
 msgstr "גיליון"
-
-msgid "Shell"
-msgstr "מעטפת"
 
 msgid "Shift+click"
 msgstr "Shift+לחיצה"
@@ -16932,12 +15755,6 @@ msgstr "הצגת קיצורי המקלדת"
 msgid "Show less"
 msgstr "פחות"
 
-msgid "Show lines after the change above"
-msgstr "הצגת השורות שאחרי השינוי שלמעלה"
-
-msgid "Show lines before the change below"
-msgstr "הצגת השורות שלפני השינוי שלמטה"
-
 msgid "Show link menu"
 msgstr "הצגת תפריט הקישור"
 
@@ -17038,10 +15855,6 @@ msgstr "כדי להשתמש בהכתבה יש להתחבר מחדש"
 msgid "Sign in as Local Admin (dev)"
 msgstr "התחברות כ-Local Admin (dev)"
 
-#. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
-msgid "Sign in to {0}"
-msgstr "התחברות אל {0}"
-
 msgid "Sign in to {label}"
 msgstr "התחברות אל {label}"
 
@@ -17059,9 +15872,6 @@ msgstr "כדי להמשיך יש להתחבר"
 
 msgid "Sign in to continue to Ultraset"
 msgstr "כדי להמשיך ל-Ultraset יש להתחבר"
-
-msgid "Sign in to get started"
-msgstr "כדי להתחיל יש להתחבר"
 
 msgid "Sign in to GitHub"
 msgstr "התחברות ל-GitHub"
@@ -17089,12 +15899,6 @@ msgstr "התחברות עם ChatGPT"
 
 msgid "Sign in with Claude"
 msgstr "התחברות עם Claude"
-
-msgid "Sign in with email"
-msgstr "התחברות עם אימייל"
-
-msgid "Sign in with email (dev)"
-msgstr "התחברות עם אימייל (dev)"
 
 msgid "Sign in with GitHub"
 msgstr "התחברות עם GitHub"
@@ -17377,14 +16181,8 @@ msgstr "משהו השתבש."
 msgid "Something went wrong. Please try again."
 msgstr "משהו השתבש. יש לנסות שוב."
 
-msgid "Something went wrong. Try again, or contact support@paradev.com."
-msgstr "משהו השתבש. אפשר לנסות שוב או לפנות אל support@paradev.com."
-
 msgid "soon"
 msgstr "בקרוב"
-
-msgid "Sort"
-msgstr "מיון"
 
 msgid "Sort by"
 msgstr "מיון לפי"
@@ -17419,14 +16217,8 @@ msgstr "ספאם או הונאה"
 msgid "Sparse checkout"
 msgstr "Sparse checkout"
 
-msgid "Speaking"
-msgstr "מדבר"
-
 msgid "Specific"
 msgstr "ספציפי"
-
-msgid "Speed"
-msgstr "מהירות"
 
 msgid "Spend"
 msgstr "הוצאה"
@@ -17496,9 +16288,6 @@ msgstr "פיצול עם דפדפן חדש"
 
 msgid "Split with Sandbox Desktop"
 msgstr "פיצול עם שולחן העבודה של ארגז החול"
-
-msgid "Squash & Merge"
-msgstr "Squash ומיזוג"
 
 msgid "Squash and merge"
 msgstr "Squash ומיזוג"
@@ -17602,9 +16391,6 @@ msgstr "התחלת צ׳אט חדש"
 msgid "Start a new workspace from {branch}"
 msgstr "התחלת סביבת עבודה חדשה מ-{branch}"
 
-msgid "Start a session"
-msgstr "התחלת סשן"
-
 msgid "Start again"
 msgstr "התחלה מחדש"
 
@@ -17613,9 +16399,6 @@ msgstr "הפעלת סוכן"
 
 msgid "Start agents in cloud workspaces that keep running when your laptop is closed. Included in the Team and Ultra plans."
 msgstr "הפעלת סוכנים בסביבות עבודה בענן שממשיכות לרוץ גם כשהמחשב הנייד סגור. כלול בתוכניות Team ו-Ultra."
-
-msgid "Start an agent or a terminal to begin working in this workspace."
-msgstr "אפשר להפעיל סוכן או טרמינל כדי להתחיל לעבוד בסביבת העבודה הזו."
 
 msgid "Start browsing"
 msgstr "התחלת גלישה"
@@ -17632,17 +16415,11 @@ msgstr "התחלה מתבנית"
 msgid "Start new session"
 msgstr "התחלת סשן חדש"
 
-msgid "Start one with +."
-msgstr "אפשר להתחיל אחד עם +."
-
 msgid "Start or stop the workspace run command"
 msgstr "הפעלה או עצירה של פקודת ההרצה של סביבת העבודה"
 
 msgid "Start script"
 msgstr "סקריפט התחלה"
-
-msgid "Start voice mode"
-msgstr "הפעלת מצב קולי"
 
 msgid "Start workspaces and coding agents"
 msgstr "הפעלת סביבות עבודה וסוכני קוד"
@@ -17668,12 +16445,6 @@ msgstr "מתחיל צ׳אט חדש…"
 
 msgid "Starting a workspace on this pull request"
 msgstr "מפעיל סביבת עבודה על בקשת המשיכה הזו"
-
-msgid "Starting an agent"
-msgstr "מפעיל סוכן"
-
-msgid "Starting an agent in {what}"
-msgstr "מפעיל סוכן ב-{what}"
 
 msgctxt "Paradev tool"
 msgid "Starting chat session"
@@ -17703,9 +16474,6 @@ msgstr "מתחיל…"
 #. placeholder {0}: nonBreaking(formatDate(new Date(cancelAt), { dateStyle: "medium" }))
 msgid "Starts {0}"
 msgstr "מתחיל ב-{0}"
-
-msgid "Starts a fresh session in this workspace"
-msgstr "מתחיל סשן חדש בסביבת העבודה הזו"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "יתחיל ב-{label} בהתעוררות הבאה"
@@ -17740,15 +16508,6 @@ msgstr "הכוונת התור הפעיל; ⌘↩ להוספה לתור"
 
 msgid "Still asks in Full access mode"
 msgstr "עדיין שואל במצב גישה מלאה"
-
-msgid "Still can't reach the host."
-msgstr "עדיין אין חיבור למארח."
-
-msgid "Still trying. If it keeps failing, archive it and create a new one."
-msgstr "עדיין מנסה. אם זה ממשיך להיכשל, אפשר להעביר לארכיון וליצור חדשה."
-
-msgid "Still working — large repos can take a few minutes. You can leave; the workspace will appear on Home when it's ready."
-msgstr "עדיין עובד — מאגרים גדולים יכולים לקחת כמה דקות. אפשר לצאת; סביבת העבודה תופיע בדף הבית כשתהיה מוכנה."
 
 msgid "Stop"
 msgstr "עצירה"
@@ -17814,18 +16573,9 @@ msgstr "מעקב הדף הופסק"
 msgid "Stopped."
 msgstr "נעצר."
 
-msgid "Stopping an agent"
-msgstr "עוצר סוכן"
-
 msgctxt "Paradev tool"
 msgid "Stopping page watch"
 msgstr "מפסיק את מעקב הדף"
-
-msgid "Stopping the agent in {what}"
-msgstr "עוצר את הסוכן ב-{what}"
-
-msgid "Stops the agent and sends this now"
-msgstr "עוצר את הסוכן ושולח את זה עכשיו"
 
 msgid "Strikethrough"
 msgstr "קו חוצה"
@@ -17923,9 +16673,6 @@ msgstr "מושעה"
 
 msgid "Switch account"
 msgstr "החלפת חשבון"
-
-msgid "Switch host"
-msgstr "החלפת מארח"
 
 msgid "Switch organization"
 msgstr "החלפת ארגון"
@@ -18113,12 +16860,6 @@ msgstr "תפוס"
 
 msgid "Takes effect in new agent sessions."
 msgstr "ייכנס לתוקף בסשנים חדשים של סוכנים."
-
-msgid "Taking longer than usual. It keeps going if you leave."
-msgstr "זה לוקח יותר זמן מהרגיל. התהליך ממשיך גם אם יוצאים."
-
-msgid "Tap anything on the page to comment on it"
-msgstr "אפשר להקיש על כל דבר בדף כדי להגיב עליו"
 
 msgctxt "project date"
 msgid "Target"
@@ -18331,9 +17072,6 @@ msgstr "לסשן הסוכן הזה עדיין אין שיחה לפתוח. הוא
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "לא ניתן היה לקרוא את הסמן הזה. אפשר להסיר אותו כדי להתחיל מהעמוד הראשון."
 
-msgid "that device"
-msgstr "המכשיר הזה"
-
 msgid "That device can't be reached"
 msgstr "אין גישה למכשיר הזה"
 
@@ -18354,12 +17092,6 @@ msgstr "ההזמנה הזו כבר לא ממתינה"
 
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "כרטיס ה-Linear הזה לא קיים או שאין לך הרשאה לראות אותו."
-
-msgid "That link doesn't lead anywhere in the app."
-msgstr "הקישור הזה לא מוביל לשום מקום באפליקציה."
-
-msgid "That machine is no longer available"
-msgstr "המכונה הזו כבר לא זמינה"
 
 msgid "That name isn't allowed."
 msgstr "השם הזה אינו מותר."
@@ -18543,9 +17275,6 @@ msgstr "המארח חזר בגרסה {0}, לא {targetVersion}."
 msgid "The host did not come back within fifteen minutes."
 msgstr "המארח לא חזר תוך חמש עשרה דקות."
 
-msgid "The host hasn't answered."
-msgstr "המארח לא ענה."
-
 msgid "The host is offline. Try again when it's back online, or delete the host if it's gone for good."
 msgstr "המארח לא מקוון. אפשר לנסות שוב כשהוא יחזור, או למחוק את המארח אם הוא לא יחזור."
 
@@ -18612,9 +17341,6 @@ msgstr "ההעברה חרגה מהזמן."
 msgid "The move was cancelled."
 msgstr "ההעברה בוטלה."
 
-msgid "The moved workspace shows on Home when it is ready."
-msgstr "סביבת העבודה שהועברה תופיע בדף הבית כשתהיה מוכנה."
-
 msgid "The name of your organization or team"
 msgstr "השם של הארגון או הצוות שלך"
 
@@ -18632,9 +17358,6 @@ msgstr "הצד השני של ההעברה מריץ גרסה ישנה יותר. �
 
 msgid "The owner's account no longer exists."
 msgstr "החשבון של הבעלים כבר לא קיים."
-
-msgid "The page and every version of it will be deleted."
-msgstr "הדף וכל הגרסאות שלו יימחקו."
 
 msgid "The page and its content are removed. Anyone with the link loses access."
 msgstr "הדף והתוכן שלו יוסרו. כל מי שיש לו את הקישור יאבד גישה."
@@ -18726,9 +17449,6 @@ msgstr "לא ניתן היה ליצור את התבנית לסביבות עבו�
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "הכותרת מופיעה בכל מקום שבו הדף הזה מופיע וגם בתצוגה המקדימה של הקישור."
 
-msgid "The turn failed"
-msgstr "התור נכשל"
-
 msgid "The Ultraset host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "ה-host service של Ultraset עבור {organization} נעצר באופן לא צפוי ({cause}) ולא ניתן היה להפעיל אותו מחדש אוטומטית."
 
@@ -18763,9 +17483,6 @@ msgstr "סביבת העבודה לא הפכה למוכנה."
 
 msgid "The workspace is not ready yet. Try again."
 msgstr "סביבת העבודה עדיין לא מוכנה. אפשר לנסות שוב."
-
-msgid "The workspace may still have been created. This screen opens it if it appears."
-msgstr "ייתכן שסביבת העבודה בכל זאת נוצרה. המסך הזה יפתח אותה אם היא תופיע."
 
 msgid "The workspace started while it was being saved. Try again."
 msgstr "סביבת העבודה הופעלה בזמן שנשמרה. אפשר לנסות שוב."
@@ -18888,9 +17605,6 @@ msgstr "הערוץ הזה בארכיון"
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "לא ניתן היה להעביר לכאן את הצ׳אט הזה. הוא עדיין בסביבת העבודה שממנה הגיע."
 
-msgid "This chat has ended."
-msgstr "הצ׳אט הזה הסתיים."
-
 msgid "This chat is empty."
 msgstr "הצ׳אט הזה ריק."
 
@@ -18983,23 +17697,14 @@ msgstr "לבנייה הנוכחית של הסביבה הזו אין תבנית �
 msgid "this file"
 msgstr "הקובץ הזה"
 
-msgid "This file is empty or was deleted."
-msgstr "הקובץ הזה ריק או שנמחק."
-
 msgid "This GitHub installation is already connected to another Ultraset organization. Disconnect it there, or uninstall the Ultraset GitHub App, then try again."
 msgstr "ההתקנה הזו של GitHub כבר מחוברת לארגון Ultraset אחר. אפשר לנתק אותה שם, או להסיר את ה-GitHub App של Ultraset, ואז לנסות שוב."
-
-msgid "This host"
-msgstr "המארח הזה"
 
 msgid "This host has not reported a version yet."
 msgstr "המארח הזה עדיין לא דיווח על גרסה."
 
 msgid "This host is behind the app you are using. Workspaces still open, but newer features may fail on it."
 msgstr "המארח הזה בגרסה ישנה יותר מהאפליקציה שבה משתמשים. סביבות עבודה עדיין נפתחות, אבל פיצ׳רים חדשים יותר עלולים להיכשל בו."
-
-msgid "This host needs an update"
-msgstr "המארח הזה צריך עדכון"
 
 msgid "This invitation has already been accepted."
 msgstr "ההזמנה הזו כבר התקבלה."
@@ -19064,9 +17769,6 @@ msgstr "ההעברה הזו נעצרה. הצ׳אט עדיין בסביבת הע�
 msgid "This only changes the display name, not the branch."
 msgstr "זה משנה רק את שם התצוגה, לא את הענף."
 
-msgid "this organization"
-msgstr "הארגון הזה"
-
 msgid "This organization already pays by card. Cancel that plan first, or choose another organization."
 msgstr "הארגון הזה כבר משלם בכרטיס אשראי. יש לבטל את התוכנית הזו קודם, או לבחור ארגון אחר."
 
@@ -19075,9 +17777,6 @@ msgstr "לארגון הזה אין תקופות חיוב. אפשר לבחור ט
 
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "הארגון הזה כבר מקושר למנוי אחר ב-AWS Marketplace."
-
-msgid "This organization is on the Free plan. {appName} Mobile is available for organizations on Pro."
-msgstr "הארגון הזה בתוכנית Free. {appName} Mobile זמין לארגונים בתוכנית Pro."
 
 msgid "This page could not be loaded"
 msgstr "לא ניתן היה לטעון את הדף הזה"
@@ -19142,9 +17841,6 @@ msgstr "לבקשת המשיכה הזו אין גישת GitHub לפעול דרכ�
 msgid "This pull request has no host to act through"
 msgstr "לבקשת המשיכה הזו אין מארח לפעול דרכו"
 
-msgid "This pull request is no longer available."
-msgstr "בקשת המשיכה הזו כבר לא זמינה."
-
 msgid "This pull request link is invalid."
 msgstr "הקישור לבקשת המשיכה הזו לא תקין."
 
@@ -19166,17 +17862,11 @@ msgstr "הפעולה מסירה את ה-worktree מהדיסק וסוגרת את 
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "הפעולה מחליפה את התווית, הפקודה, הארגומנטים, הפרומפט, הגדרות החידוש, משתני הסביבה והסמל בהגדרות המובנות הנוכחיות."
 
-msgid "This repository does not allow merging from here."
-msgstr "המאגר הזה לא מאפשר מיזוג מכאן."
-
 msgid "This schedule has no runs left."
 msgstr "לתזמון הזה לא נשארו הרצות."
 
 msgid "This schedule isn't valid."
 msgstr "התזמון הזה לא תקין."
-
-msgid "This screen doesn't exist"
-msgstr "המסך הזה לא קיים"
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "סביבת העבודה הזו ב-Slack כבר מחוברת על ידי {owner}. אפשר לבקש מהם לנתק קודם."
@@ -19320,14 +18010,8 @@ msgstr "לא ניתן היה לשמור את הקבצים של סביבת העב
 msgid "This workspace's host can't undo file changes yet."
 msgstr "המארח של סביבת העבודה הזו עדיין לא יכול לבטל שינויים בקבצים."
 
-msgid "This workspace's host is offline"
-msgstr "המארח של סביבת העבודה הזו לא מקוון"
-
 msgid "This workspace's host runs an older host service than this app supports. Update it to reconnect; the workspace and its files are untouched."
 msgstr "המארח של סביבת העבודה הזו מריץ host service ישן יותר ממה שהאפליקציה הזו תומכת בו. יש לעדכן אותו כדי להתחבר מחדש; סביבת העבודה והקבצים שלה לא נפגעו."
-
-msgid "This workspace's project is not on GitHub."
-msgstr "הפרויקט של סביבת העבודה הזו לא נמצא ב-GitHub."
 
 msgid "Thorough reasoning effort"
 msgstr "רמת חשיבה יסודית"
@@ -19387,9 +18071,6 @@ msgstr "החלפת מצב"
 msgid "Toggle bold"
 msgstr "החלפת הדגשה"
 
-msgid "Toggle description"
-msgstr "הצגה/הסתרה של התיאור"
-
 msgid "Toggle Group"
 msgstr "קבוצת מתגים"
 
@@ -19428,9 +18109,6 @@ msgstr "החלפת קלט עשיר בטרמינל"
 
 msgid "Toggle theme"
 msgstr "החלפת ערכת נושא"
-
-msgid "Toggle value visibility"
-msgstr "הצגה/הסתרה של הערך"
 
 msgid "Toggle Workspaces Sidebar"
 msgstr "הצגה/הסתרה של סרגל סביבות העבודה"
@@ -19609,9 +18287,6 @@ msgstr "אפשר להפעיל את זה מחדש ב״הגדרות ← כללי״
 msgid "Turn off"
 msgstr "כיבוי"
 
-msgid "Turn on “Allow remote access to this device via relay”"
-msgstr "יש להפעיל את ״לאפשר גישה מרחוק למכשיר הזה דרך ממסר״"
-
 msgid "Turn on {displayName}"
 msgstr "הפעלת {displayName}"
 
@@ -19642,9 +18317,6 @@ msgstr "יש להקליד <0>{hostName}</0> לאישור"
 
 msgid "Type a command or search…"
 msgstr "הקלדת פקודה או חיפוש…"
-
-msgid "Type a message..."
-msgstr "הקלדת הודעה..."
 
 msgid "Type a name, then press Enter"
 msgstr "יש להקליד שם וללחוץ Enter"
@@ -19781,9 +18453,6 @@ msgstr "לא ניתן לתמלל את ההקלטה הזו"
 msgid "Unarchive"
 msgstr "הוצאה מהארכיון"
 
-msgid "Unarchive failed"
-msgstr "ההוצאה מהארכיון נכשלה"
-
 msgid "Unarchive workspace"
 msgstr "הוצאת סביבת העבודה מהארכיון"
 
@@ -19916,9 +18585,6 @@ msgstr "ניתוק הקישור לפרויקט"
 msgid "Unlink task"
 msgstr "ניתוק הקישור למשימה"
 
-msgid "Unmute"
-msgstr "ביטול השתקה"
-
 msgid "Unmute notifications"
 msgstr "ביטול השתקת ההתראות"
 
@@ -19997,14 +18663,8 @@ msgstr "מעודכן"
 msgid "Update"
 msgstr "עדכון"
 
-msgid "Update {appName} on this machine to attach files"
-msgstr "יש לעדכן את {appName} במכונה הזו כדי לצרף קבצים"
-
 msgid "Update available"
 msgstr "יש עדכון זמין"
-
-msgid "Update Branch"
-msgstr "עדכון הענף"
 
 msgid "Update check failed. Please try again."
 msgstr "בדיקת העדכונים נכשלה. אפשר לנסות שוב."
@@ -20024,24 +18684,12 @@ msgstr "העדכון נכשל"
 msgid "Update host service"
 msgstr "עדכון שירות המארח"
 
-msgid "Update in the App Store"
-msgstr "עדכון ב-App Store"
-
 msgid "Update naming instructions"
 msgstr "עדכון הוראות מתן השמות"
 
 #. placeholder {0}: selectedProject.name
 msgid "Update naming instructions for {0}"
 msgstr "עדכון הוראות מתן השמות עבור {0}"
-
-msgid "Update on Google Play"
-msgstr "עדכון ב-Google Play"
-
-msgid "Update Paradev from Google Play to continue."
-msgstr "יש לעדכן את Paradev מ-Google Play כדי להמשיך."
-
-msgid "Update Paradev on {sourceName} to move its workspaces from this phone."
-msgstr "יש לעדכן את Paradev ב-{sourceName} כדי להעביר את סביבות העבודה שלו מהטלפון הזה."
 
 msgid "Update payment method"
 msgstr "עדכון אמצעי התשלום"
@@ -20152,9 +18800,6 @@ msgstr "שדרוג ל-{planName}"
 
 msgid "Upgrade to Pro"
 msgstr "שדרוג ל-Pro"
-
-msgid "Upgrade to Pro at {upgradeHost}"
-msgstr "שדרוג ל-Pro ב-{upgradeHost}"
 
 msgid "Upgrade to Team"
 msgstr "שדרוג ל-Team"
@@ -20375,9 +19020,6 @@ msgstr "גרסה"
 msgid "Version {0}"
 msgstr "גרסה {0}"
 
-msgid "Version {sharedVersion}"
-msgstr "גרסה {sharedVersion}"
-
 msgid "Version {version}"
 msgstr "גרסה {version}"
 
@@ -20416,33 +19058,18 @@ msgctxt "menu"
 msgid "View"
 msgstr "תצוגה"
 
-msgid "View {count} pull requests"
-msgstr "הצגת {count} בקשות משיכה"
-
 msgid "View {name}"
 msgstr "הצגת {name}"
 
 msgid "View all"
 msgstr "הצגת הכול"
 
-msgid "View All"
-msgstr "הצגת הכול"
-
 #. placeholder {0}: comment.authorLogin
 msgid "View comment by {0}"
 msgstr "הצגת התגובה של {0}"
 
-msgid "View file"
-msgstr "הצגת הקובץ"
-
-msgid "View files changed"
-msgstr "הצגת הקבצים שהשתנו"
-
 msgid "View full size"
 msgstr "הצגה בגודל מלא"
-
-msgid "View in GitHub"
-msgstr "הצגה ב-GitHub"
 
 msgid "View instead"
 msgstr "הצגה במקום זאת"
@@ -20461,9 +19088,6 @@ msgstr "הצגה ב-GitHub"
 
 msgid "View open roles"
 msgstr "למשרות הפתוחות"
-
-msgid "View pull request"
-msgstr "הצגת בקשת המשיכה"
 
 msgid "View stack {stackNumber}, pull request {position} of {size}"
 msgstr "הצגת מחסנית {stackNumber}, בקשת משיכה {position} מתוך {size}"
@@ -20486,15 +19110,6 @@ msgstr "אלימות או הטרדה"
 
 msgid "Visible to"
 msgstr "גלוי ל-"
-
-msgid "Voice"
-msgstr "קול"
-
-msgid "Voice ran into a problem. Try again."
-msgstr "הקול נתקל בבעיה. אפשר לנסות שוב."
-
-msgid "Voice settings"
-msgstr "הגדרות קול"
 
 msgid "VoiceOver"
 msgstr "VoiceOver"
@@ -20539,17 +19154,8 @@ msgstr "ממתין לסוכן"
 msgid "Waiting for approval…"
 msgstr "ממתין לאישור…"
 
-msgid "Waiting for Checks"
-msgstr "ממתין לבדיקות"
-
 msgid "Waiting for GitHub…"
 msgstr "ממתין ל-GitHub…"
-
-msgid "Waiting for it to connect…"
-msgstr "ממתין להתחברות…"
-
-msgid "Waiting for Review"
-msgstr "ממתין לסקירה"
 
 msgid "Waiting for sign-in…"
 msgstr "ממתין להתחברות…"
@@ -20603,14 +19209,8 @@ msgstr "אנחנו בודקים אותו מול הספק לפני השמירה."
 msgid "We couldn't confirm your AWS Marketplace subscription"
 msgstr "לא הצלחנו לאמת את המנוי שלך ב-AWS Marketplace"
 
-msgid "We couldn’t reach {appName} to see if it’s online. Check your connection and try again."
-msgstr "לא הצלחנו להגיע אל {appName} כדי לבדוק אם הוא מחובר. יש לבדוק את החיבור ולנסות שוב."
-
 msgid "We couldn't reach the device. Please try again in a moment."
 msgstr "לא הצלחנו להגיע למכשיר. אפשר לנסות שוב בעוד רגע."
-
-msgid "We found {hostName}. Turn on Remote Access there to finish."
-msgstr "מצאנו את {hostName}. כדי לסיים, יש להפעיל שם גישה מרחוק."
 
 msgid "We raised an {amount} seed round to help you run an army of coding agents."
 msgstr "גייסנו סבב סיד של {amount} כדי לעזור לך להריץ צבא של סוכני קוד."
@@ -20677,9 +19277,6 @@ msgstr "הגעת למגבלת Sonnet השבועית"
 
 msgid "Welcome back"
 msgstr "ברוך שובך"
-
-msgid "Welcome to {appName}"
-msgstr "ברוכים הבאים ל-{appName}"
 
 msgid "Welcome to the new Ultraset"
 msgstr "ברוכים הבאים ל-Ultraset החדש"
@@ -20759,9 +19356,6 @@ msgstr "כשהיתרה הכוללת יורדת מתחת ל-"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "איפה נפתחים תגי הפורטים שזוהו בסרגל הצד בלחיצה עליהם."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "איפה שמעת על Ultraset?"
-
 msgid "Where do you rank?"
 msgstr "איפה המקום שלך בדירוג?"
 
@@ -20773,9 +19367,6 @@ msgstr "איפה המאגר ו-worktrees חדשים נמצאים במארח הז
 
 msgid "Where this terminal script is available."
 msgstr "איפה סקריפט הטרמינל הזה זמין."
-
-msgid "Where? (optional)"
-msgstr "איפה? (אופציונלי)"
 
 msgid "Which agents are supported?"
 msgstr "אילו סוכנים נתמכים?"
@@ -20837,10 +19428,6 @@ msgstr "הרצת ה-workflow הושלמה…"
 msgid "Working"
 msgstr "עובד"
 
-msgctxt "agent status"
-msgid "Working"
-msgstr "עובד"
-
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60
 msgid "Working for {0}m {1}s"
@@ -20884,12 +19471,6 @@ msgstr "תצורת סביבת העבודה"
 
 msgid "Workspace created"
 msgstr "סביבת העבודה נוצרה"
-
-msgid "Workspace details"
-msgstr "פרטי סביבת העבודה"
-
-msgid "Workspace files are gone"
-msgstr "קבצי סביבת העבודה נעלמו"
 
 msgid "Workspace ID copied"
 msgstr "מזהה סביבת העבודה הועתק"
@@ -20969,9 +19550,6 @@ msgstr "להקצות אותו מחדש?"
 msgid "Wrap lines"
 msgstr "גלישת שורות"
 
-msgid "Write a comment"
-msgstr "כתיבת תגובה"
-
 msgid "Write a comment…"
 msgstr "כתיבת תגובה…"
 
@@ -20993,12 +19571,6 @@ msgstr "כתוב תיעוד לחלק שכולם שואלים עליו…"
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "כותב"
-
-msgid "Writing file..."
-msgstr "כותב קובץ..."
-
-msgid "Wrote"
-msgstr "כתב"
 
 msgctxt "shell intent"
 msgid "Wrote"
@@ -21047,9 +19619,6 @@ msgstr "אינך חבר בארגון הזה"
 msgid "You are not authorized to perform this action."
 msgstr "אין לך הרשאה לבצע את הפעולה הזו."
 
-msgid "You are offline"
-msgstr "אין חיבור לאינטרנט"
-
 msgid "You are signed in as {email}. This account is not a member of the organization this link is for."
 msgstr "התחברת בתור {email}. החשבון הזה אינו חבר בארגון שאליו מפנה הקישור."
 
@@ -21061,9 +19630,6 @@ msgstr "מוצגת גרסה {version}, לקריאה בלבד"
 
 msgid "You can @ a Dev you add. Other people here reach it through the group's Dev."
 msgstr "אפשר לאזכר עם @ Dev שהוספת. אנשים אחרים כאן מגיעים אליו דרך ה-Dev של הקבוצה."
-
-msgid "You can attach up to {MAX_ATTACHMENTS} files"
-msgstr "אפשר לצרף עד {MAX_ATTACHMENTS} קבצים"
 
 msgid "You can change this later in Settings."
 msgstr "אפשר לשנות את זה בהמשך בהגדרות."
@@ -21109,12 +19675,6 @@ msgstr "דחית את בקשת ההרשאה של {plugin}."
 
 msgid "You don't have access to this host"
 msgstr "אין לך גישה למארח הזה"
-
-msgid "You don't have access to this pull request on GitHub, or it no longer exists."
-msgstr "אין לך גישה לבקשת המשיכה הזו ב-GitHub, או שהיא כבר לא קיימת."
-
-msgid "You don't have access to this terminal."
-msgstr "אין לך גישה לטרמינל הזה."
 
 msgid "You don't have permission to remove this member"
 msgstr "אין לך הרשאה להסיר את חבר הצוות הזה"
@@ -21270,9 +19830,6 @@ msgstr "הארגון שלך מתקין עבורך את התוסף הזה. אפש
 msgid "Your organization is switching to a plan that allows up to {limit} members. Keep your current plan to add more."
 msgstr "הארגון שלך עובר לתוכנית שמאפשרת עד {limit} חברים. כדי להוסיף עוד, יש להישאר בתוכנית הנוכחית."
 
-msgid "Your organization reached its environment limit."
-msgstr "הארגון שלך הגיע למגבלת הסביבות."
-
 msgid "Your own accounts. Your organization's integrations let Ultraset reach its tools; connecting yours makes the work Ultraset does for you show up as you."
 msgstr "החשבונות האישיים שלך. האינטגרציות של הארגון מאפשרות ל-Ultraset להגיע לכלים שלו; חיבור החשבונות שלך גורם לעבודה ש-Ultraset עושה בשבילך להופיע בשמך."
 
@@ -21338,9 +19895,6 @@ msgstr "הפרויקטים וסביבות העבודה שלך מ-v1 עוברים
 
 msgid "Your version: {currentVersion}"
 msgstr "הגרסה שלך: {currentVersion}"
-
-msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
-msgstr "העבודה שלך, כולל שינויים שלא בוצע להם קומיט, נדחפת לענף חדש במרוחק. סביבת עבודה בענן מתחילה מהענף הזה בסביבה שבוחרים, וכל צ׳אט של Claude ממשיך שם. סוכנים שעובדים נעצרים קודם. טרמינלים וצ׳אטים אחרים נשארים כאן."
 
 msgid "Your workspace is unchanged. You can move it again in a few minutes."
 msgstr "סביבת העבודה שלך לא השתנתה. אפשר להעביר אותה שוב בעוד כמה דקות."

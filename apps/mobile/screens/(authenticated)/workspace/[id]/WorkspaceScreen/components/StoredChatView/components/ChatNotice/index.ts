@@ -1,1 +1,0 @@
-export { ChatNotice } from "./ChatNotice";

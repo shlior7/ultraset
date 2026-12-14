@@ -14,7 +14,7 @@ function onSwitcherHotkey(e: KeyboardEvent): void {
 		state.stepSwitcher(holdsAnyModifier(e));
 		return;
 	}
-	openWorkspaceList({ via: "hotkey", holdsModifier: holdsAnyModifier(e) });
+	openWorkspaceList();
 }
 
 export function CommandPaletteTrigger() {

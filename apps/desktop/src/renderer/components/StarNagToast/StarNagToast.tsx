@@ -7,7 +7,6 @@ import {
 	canActivateStarAction,
 	useGithubStarAction,
 } from "renderer/hooks/useGithubStarAction";
-import { track } from "renderer/lib/analytics";
 import { useStarNagStore } from "renderer/stores/star-nag";
 
 function StarNagToastContent({ toastId }: { toastId: string | number }) {
@@ -21,18 +20,7 @@ function StarNagToastContent({ toastId }: { toastId: string | number }) {
 		return () => clearTimeout(timer);
 	}, [state, toastId]);
 
-	function handleAction() {
-		// A click during the post-star celebration window (state === "starred")
-		// reaches this handler but activate() no-ops for it — don't record a
-		// "starred" event for a click that didn't actually do anything.
-		if (canActivateStarAction(state)) {
-			track("star_nag_starred", { surface: "toast" });
-		}
-		activate();
-	}
-
 	function handleClose() {
-		track("star_nag_dismissed", { surface: "toast" });
 		snooze();
 		toast.dismiss(toastId);
 	}
@@ -71,7 +59,7 @@ function StarNagToastContent({ toastId }: { toastId: string | number }) {
 				<AnimatedStarButton
 					state={state}
 					busy={isBusy}
-					onActivate={handleAction}
+					onActivate={activate}
 					className="mt-3 w-full justify-center"
 					compact
 				/>
@@ -98,21 +86,19 @@ export function showStarNagOnboardingToast() {
 	if (shownThisSession) return;
 	if (!useStarNagStore.getState().isEligible()) return;
 	shownThisSession = true;
-	track("star_nag_shown", { surface: "toast" });
 	toast.custom((id) => <StarNagToastContent toastId={id} />, {
 		duration: TOAST_DURATION_MS,
 		// Only fires when the toast's own duration elapses naturally — a
 		// manual toast.dismiss() from starring or clicking the X does not
 		// trigger this, so it can't double-count a dismissal.
 		onAutoClose: () => {
-			track("star_nag_dismissed", { surface: "toast" });
 			useStarNagStore.getState().snooze();
 		},
 	});
 }
 
 /** Dev-only: renders the toast regardless of eligibility/cooldown/session
- * state, for previewing via the command palette. Does not track "shown". */
+ * state, for previewing via the command palette. */
 export function previewStarNagOnboardingToast() {
 	toast.custom((id) => <StarNagToastContent toastId={id} />, {
 		duration: TOAST_DURATION_MS,

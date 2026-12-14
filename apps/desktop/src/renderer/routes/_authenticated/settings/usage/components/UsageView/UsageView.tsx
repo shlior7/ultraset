@@ -4,13 +4,13 @@ import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useState } from "react";
 import { LuEye, LuEyeOff, LuRefreshCw } from "react-icons/lu";
 import {
 	getPresetIcon,
 	useIsDarkTheme,
 } from "renderer/assets/app-icons/preset-icons";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { AgentAccounts } from "renderer/routes/_authenticated/components/AgentAccounts";
 import { AccountsTable } from "renderer/routes/_authenticated/components/AgentAccounts/components/AccountsTable";
 import { useAgentAccountRows } from "renderer/routes/_authenticated/components/AgentAccounts/hooks/useAgentAccountRows";

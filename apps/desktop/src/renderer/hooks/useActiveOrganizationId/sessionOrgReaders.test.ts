@@ -19,10 +19,6 @@ import { join } from "node:path";
  * most people run one window.
  */
 const ACCOUNT_WIDE_READERS: Record<string, string> = {
-	// Identity for analytics is the person, not the window they are looking at.
-	"components/PostHogUserIdentifier/PostHogUserIdentifier.tsx":
-		"analytics identity is per user, not per window",
-
 	// The v1 → v2 migration is a per-machine, per-account event. It runs once
 	// for the signed-in user and has no window-scoped meaning.
 	"routes/_authenticated/components/V1AutoMigration/V1AutoMigration.tsx":

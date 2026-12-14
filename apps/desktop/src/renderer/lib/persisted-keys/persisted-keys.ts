@@ -38,6 +38,11 @@ export const DEAD_KEYS: DeadKey[] = [
 	{ key: "superset_auth_completed", match: "exact" },
 	// One-shot hotkey migration marker; migration removed (#3391)
 	{ key: "hotkey-overrides-migrated-v2", match: "exact" },
+	// posthog-js localStorage persistence; PostHog was removed from the desktop app
+	{ key: "ph_", match: "prefix" },
+	{ key: "__ph_opt_in_out_", match: "prefix" },
+	// Written by the removed PostHogUserIdentifier; nothing read it
+	{ key: "active_organization_id", match: "exact" },
 	// Unattributed analytics remnants; no writer remains in repo or dependencies
 	{ key: "outlit_", match: "prefix" },
 	// Superseded by v2-workspace-local-state.sidebarState; store deleted in

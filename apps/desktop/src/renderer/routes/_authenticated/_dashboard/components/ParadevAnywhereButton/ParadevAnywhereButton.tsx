@@ -9,7 +9,6 @@ import { toast } from "@superset/ui/sonner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import { type ComponentProps, type RefObject, useState } from "react";
-import { track } from "renderer/lib/analytics";
 import {
 	RAIL_ICON_CLASS,
 	RAIL_ICON_STROKE_WIDTH,
@@ -40,13 +39,7 @@ export function ParadevAnywhereButton({
 	const updateSetting = useSettings((s) => s.update);
 	const label = t({ message: "Use Ultraset anywhere" });
 
-	const handleOpenChange = (open: boolean) => {
-		if (open) track("paradev_anywhere_opened", { variant });
-		setIsOpen(open);
-	};
-
 	const hide = () => {
-		track("paradev_anywhere_hidden", { variant });
 		setIsOpen(false);
 		updateSetting("showParadevAnywhereButton", false);
 		toast(t({ message: "Hidden from the sidebar" }), {
@@ -61,7 +54,7 @@ export function ParadevAnywhereButton({
 	if (!isShown) return null;
 
 	return (
-		<Popover open={isOpen} onOpenChange={handleOpenChange}>
+		<Popover open={isOpen} onOpenChange={setIsOpen}>
 			<Tooltip delayDuration={300}>
 				<TooltipTrigger asChild>
 					<PopoverTrigger asChild>

@@ -7,8 +7,8 @@ import {
 } from "@superset/ui/cloud-usage-page";
 import { PageLink } from "@superset/ui/page-link";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { CloudUsageLink } from "../../../../components/CloudUsageLink";
 import { useCloudUsagePeriod } from "../../../../hooks/useCloudUsagePeriod";
 import { cloudUsageRoute } from "../../../../utils/cloudUsageRoute";

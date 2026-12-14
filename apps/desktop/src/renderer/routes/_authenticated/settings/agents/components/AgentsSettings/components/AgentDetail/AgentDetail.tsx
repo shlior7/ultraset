@@ -24,7 +24,6 @@ import { Switch } from "@superset/ui/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { useMutation } from "@tanstack/react-query";
 import { Info, RotateCcw, Trash2 } from "lucide-react";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useEffect, useState } from "react";
 import {
 	getAgentCommandText,
@@ -33,6 +32,7 @@ import {
 } from "renderer/lib/agent-launch-command";
 import { joinArgs, parseArgs } from "renderer/lib/argv";
 import { electronTrpc } from "renderer/lib/electron-trpc";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { getHostServiceUnavailableMessage } from "renderer/lib/host-service-unavailable";
 import { AgentAccounts } from "renderer/routes/_authenticated/components/AgentAccounts";

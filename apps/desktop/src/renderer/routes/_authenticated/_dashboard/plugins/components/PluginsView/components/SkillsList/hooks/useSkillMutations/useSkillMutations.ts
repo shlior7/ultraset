@@ -3,9 +3,8 @@ import { errorMessage } from "@superset/i18n/errors";
 import { toast } from "@superset/ui/sonner";
 import { useMemo } from "react";
 import { electronTrpc } from "renderer/lib/electron-trpc";
-import { posthog } from "renderer/lib/posthog";
 
-/** Disabled-skill state and its toggle mutation, with shared toasts/analytics/invalidation. */
+/** Disabled-skill state and its toggle mutation, with shared toasts and invalidation. */
 export function useSkillMutations() {
 	const { t } = useLingui();
 	const utils = electronTrpc.useUtils();
@@ -18,9 +17,6 @@ export function useSkillMutations() {
 	const setEnabledMutation = electronTrpc.plugins.setSkillEnabled.useMutation({
 		onSuccess: (_data, variables) => {
 			void utils.plugins.getDisabledSkills.invalidate();
-			posthog.capture(variables.enabled ? "skill_enabled" : "skill_disabled", {
-				skill: variables.name,
-			});
 			toast.success(
 				variables.enabled
 					? t({
