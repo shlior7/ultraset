@@ -1,10 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 import type { SessionConfigOption } from "@superset/chat/protocol";
-import { SUPERSET_CHAT_MODELS } from "@superset/shared/agent-models";
 import { useState } from "react";
 import { ModelPicker } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker";
 import { useBotUpdate } from "../../../../hooks/useBotUpdate";
 import type { Bot } from "../../../../types";
+import {
+	botModelProviders,
+	providerOfModel,
+} from "../../../../utils/botModelProviders";
 
 const DEFAULT_OPTION = "default";
 const EFFORTS = ["low", "medium", "high", "max"] as const;
@@ -20,6 +23,9 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 		high: t({ message: "High" }),
 		max: t({ message: "Max" }),
 	};
+	const providers = botModelProviders();
+	const current = providerOfModel(bot.model) ?? providers[0];
+	const routerDefault = current?.name === providers[0]?.name;
 	const configOptions: SessionConfigOption[] = [
 		{
 			id: "model",
@@ -27,8 +33,10 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 			category: "model",
 			currentValue: bot.model ?? DEFAULT_OPTION,
 			options: [
-				{ id: DEFAULT_OPTION, label: t({ message: "Default model" }) },
-				...SUPERSET_CHAT_MODELS.map((model) => ({
+				...(routerDefault
+					? [{ id: DEFAULT_OPTION, label: t({ message: "Default model" }) }]
+					: []),
+				...(current?.models ?? []).map((model) => ({
 					id: model.id,
 					label: model.label,
 				})),
@@ -53,6 +61,25 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 			configOptions={configOptions}
 			open={open}
 			onOpenChange={setOpen}
+			agentSwitcher={{
+				currentPresetId: current?.name ?? "",
+				agents: providers.map((provider) => ({
+					presetId: provider.name,
+					iconId: provider.iconId,
+					label: provider.name,
+					models: provider.models.map((model) => ({
+						id: model.id,
+						label: model.label,
+					})),
+				})),
+				onSwitch: (presetId, model) => {
+					const fallback = providers.find(
+						(provider) => provider.name === presetId,
+					)?.models[0]?.id;
+					const next = model?.id ?? fallback;
+					if (next) void save({ model: next });
+				},
+			}}
 			onSelect={(configId, value) => {
 				const next = value === DEFAULT_OPTION ? null : value;
 				void save(configId === "model" ? { model: next } : { effort: next });

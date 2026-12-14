@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatNumber } from "@superset/i18n/format";
-import { SUPERSET_CHAT_MODELS } from "@superset/shared/agent-models";
 import { parseBotSecrets } from "@superset/shared/bot-secrets";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
@@ -24,6 +23,10 @@ import {
 	LuMic,
 	LuShield,
 } from "react-icons/lu";
+import {
+	getPresetIcon,
+	useIsDarkTheme,
+} from "renderer/assets/app-icons/preset-icons";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { DEFAULT_BOT_COLOR } from "../../../../../../components/BotAvatar";
 import {
@@ -32,6 +35,7 @@ import {
 } from "../../../../../../utils/botLimits";
 import { useBotUpdate } from "../../hooks/useBotUpdate";
 import type { Bot } from "../../types";
+import { botModelProviders } from "../../utils/botModelProviders";
 import { AvatarEditor } from "./components/AvatarEditor";
 import { InstructionsEditor } from "./components/InstructionsEditor";
 import { SecretsEditor } from "./components/SecretsEditor";
@@ -53,6 +57,7 @@ const DEFAULT_OPTION = "default";
 export function BotSettingsPanel({ bot }: { bot: Bot }) {
 	const { t } = useLingui();
 	const save = useBotUpdate(bot.id);
+	const isDark = useIsDarkTheme();
 	const { machineId } = useLocalHostService();
 	const [name, setName] = useState(bot.name);
 	const [title, setTitle] = useState(bot.title ?? "");
@@ -174,11 +179,17 @@ export function BotSettingsPanel({ bot }: { bot: Bot }) {
 							<SelectItem value={DEFAULT_OPTION}>
 								<Trans>Default</Trans>
 							</SelectItem>
-							{SUPERSET_CHAT_MODELS.map((option) => (
-								<SelectItem key={option.id} value={option.id}>
-									{option.label}
-								</SelectItem>
-							))}
+							{botModelProviders().flatMap((provider) => {
+								const icon = provider.iconId
+									? getPresetIcon(provider.iconId, isDark)
+									: undefined;
+								return provider.models.map((option) => (
+									<SelectItem key={option.id} value={option.id}>
+										{icon && <img src={icon} alt="" className="size-3.5" />}
+										{option.label}
+									</SelectItem>
+								));
+							})}
 						</SelectContent>
 					</Select>
 				</SettingsRow>
