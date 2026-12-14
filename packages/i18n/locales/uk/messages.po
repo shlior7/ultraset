@@ -1866,12 +1866,6 @@ msgstr "У цьому сеансі використано 87,4K із 200K ток
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Кращий вбудований браузер: переглядайте свої зміни й клацайте будь-який елемент, щоб надіслати його агенту як контекст."
 
-msgid "A boss for your work"
-msgstr "Бос для вашої роботи"
-
-msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
-msgstr "Бот планує роботу, передає код воркерам на цій машині або в хмарі, перевіряє їхні пул-реквести й залишає вам один наступний крок. Він ніколи не мержить за вас."
-
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Бот планує роботу, передає її воркерам і каже вам наступний крок."
 
@@ -2690,9 +2684,6 @@ msgstr "Усі виконавці"
 
 msgid "All authors"
 msgstr "Усі автори"
-
-msgid "All bots"
-msgstr "Усі боти"
 
 msgid "All changes saved"
 msgstr "Усі зміни збережено"
@@ -7106,9 +7097,6 @@ msgstr "Створюйте робочі простори, запускайте �
 
 msgid "Create your account"
 msgstr "Створіть обліковий запис"
-
-msgid "Create your first bot"
-msgstr "Створити першого бота"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Створюйте сеанси термінала, переглядайте їх список, надсилайте в них введення, читайте їхній екран і закривайте їх."

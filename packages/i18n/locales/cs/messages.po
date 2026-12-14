@@ -1872,12 +1872,6 @@ msgstr "V této relaci využito 87,4 tis. z 200 tis. tokenů."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Lepší vestavěný prohlížeč: prohlédněte si své změny a kliknutím na libovolný prvek ho pošlete agentovi jako kontext."
 
-msgid "A boss for your work"
-msgstr "Šéf pro vaši práci"
-
-msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
-msgstr "Bot plánuje práci, předává kód workerům na tomto počítači nebo v cloudu, kontroluje jejich pull requesty a nechá vám jeden další krok. Nikdy za vás nemerguje."
-
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot plánuje práci, předá ji workerům a řekne vám další krok."
 
@@ -2696,9 +2690,6 @@ msgstr "Všichni řešitelé"
 
 msgid "All authors"
 msgstr "Všichni autoři"
-
-msgid "All bots"
-msgstr "Všichni boti"
 
 msgid "All changes saved"
 msgstr "Všechny změny uloženy"
@@ -7112,9 +7103,6 @@ msgstr "Vytvářejte pracovní prostory, spouštějte agenty a čtěte jejich v�
 
 msgid "Create your account"
 msgstr "Vytvořte si účet"
-
-msgid "Create your first bot"
-msgstr "Vytvořte prvního bota"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Vytvářet relace terminálu, vypisovat je, posílat do nich vstup, číst obrazovku a zavírat je."

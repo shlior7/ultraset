@@ -1872,12 +1872,6 @@ msgstr "이 세션에서 200K 중 87.4K 토큰을 사용했습니다."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "더 나은 인앱 브라우저입니다. 변경 사항을 미리 보고, 아무 요소나 클릭해 에이전트에 컨텍스트로 보내세요."
 
-msgid "A boss for your work"
-msgstr "당신의 일을 맡을 보스"
-
-msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
-msgstr "봇은 작업을 계획하고, 이 기기나 클라우드의 워커에게 코드를 맡기고, 풀 리퀘스트를 확인한 뒤 다음 할 일 하나를 남깁니다. 대신 머지하지는 않습니다."
-
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "봇은 작업을 계획하고 워커에게 맡긴 뒤 다음 할 일을 알려줍니다."
 
@@ -2696,9 +2690,6 @@ msgstr "모든 담당자"
 
 msgid "All authors"
 msgstr "모든 작성자"
-
-msgid "All bots"
-msgstr "모든 봇"
 
 msgid "All changes saved"
 msgstr "모든 변경 사항 저장됨"
@@ -7112,9 +7103,6 @@ msgstr "어떤 터미널이나 스크립트에서든 워크스페이스를 만�
 
 msgid "Create your account"
 msgstr "계정을 만드세요"
-
-msgid "Create your first bot"
-msgstr "첫 봇 만들기"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "터미널 세션을 만들고, 나열하고, 입력을 보내고, 화면을 읽고, 닫습니다."

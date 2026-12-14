@@ -19,6 +19,7 @@ import { WorkspaceBulkMenuScope } from "../../../DashboardSidebarWorkspaceItem/c
 import { SidebarDropZone } from "../../../SidebarDropZone";
 import { SortableSectionHeader } from "../../../SortableSectionHeader";
 import { SortableWorkspaceItem } from "../../../SortableWorkspaceItem";
+import { DashboardSidebarBots } from "./components/DashboardSidebarBots";
 
 const isBulkSelectable = (workspace: DashboardSidebarWorkspace) =>
 	workspace.pendingTransaction?.type !== "insert";
@@ -124,6 +125,10 @@ export function DashboardSidebarExpandedProjectContent({
 
 	return (
 		<div className="pb-1">
+			<DashboardSidebarBots
+				projectId={projectId}
+				indented={topLevelIndentation !== "top-level"}
+			/>
 			<WorkspaceBulkMenuScope
 				projectId={projectId}
 				workspacesById={workspacesById}

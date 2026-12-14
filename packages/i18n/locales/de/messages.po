@@ -1872,12 +1872,6 @@ msgstr "87,4 Tsd. von 200 Tsd. Tokens in dieser Sitzung verbraucht."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Ein besserer In-App-Browser: Änderungen in der Vorschau ansehen und ein beliebiges Element anklicken, um es dem Agenten als Kontext zu schicken."
 
-msgid "A boss for your work"
-msgstr "Ein Boss für deine Arbeit"
-
-msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
-msgstr "Ein Bot plant die Arbeit, gibt Code an Worker auf diesem Rechner oder in der Cloud, prüft ihre Pull Requests und hinterlässt dir einen nächsten Schritt. Er mergt nie für dich."
-
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Ein Bot plant die Arbeit, gibt sie an Worker weiter und nennt dir den nächsten Schritt."
 
@@ -2696,9 +2690,6 @@ msgstr "Alle Zuständigen"
 
 msgid "All authors"
 msgstr "Alle Autoren"
-
-msgid "All bots"
-msgstr "Alle Bots"
 
 msgid "All changes saved"
 msgstr "Alle Änderungen gespeichert"
@@ -7112,9 +7103,6 @@ msgstr "Arbeitsbereiche erstellen, Agents starten und deren Ausgabe aus jedem Te
 
 msgid "Create your account"
 msgstr "Erstelle dein Konto"
-
-msgid "Create your first bot"
-msgstr "Ersten Bot erstellen"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Terminal-Sitzungen erstellen, auflisten, mit Eingaben versorgen, ihren Bildschirm lesen und schließen."

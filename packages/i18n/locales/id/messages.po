@@ -1872,12 +1872,6 @@ msgstr "87,4 rb dari 200 rb token dipakai di sesi ini."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Browser dalam aplikasi yang lebih baik: lihat pratinjau perubahan Anda dan klik elemen mana pun untuk mengirimkannya ke agen sebagai konteks."
 
-msgid "A boss for your work"
-msgstr "Bos untuk pekerjaanmu"
-
-msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
-msgstr "Bot merencanakan pekerjaan, menyerahkan kode ke worker di mesin ini atau di cloud, memeriksa pull request mereka, dan meninggalkan satu langkah berikutnya untukmu. Bot tidak pernah melakukan merge untukmu."
-
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot merencanakan pekerjaan, menyerahkannya ke worker, dan memberi tahu langkah berikutnya."
 
@@ -2696,9 +2690,6 @@ msgstr "Semua penerima tugas"
 
 msgid "All authors"
 msgstr "Semua penulis"
-
-msgid "All bots"
-msgstr "Semua bot"
 
 msgid "All changes saved"
 msgstr "Semua perubahan tersimpan"
@@ -7112,9 +7103,6 @@ msgstr "Buat workspace, jalankan agen, dan baca outputnya dari terminal atau skr
 
 msgid "Create your account"
 msgstr "Buat akun Anda"
-
-msgid "Create your first bot"
-msgstr "Buat bot pertamamu"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Membuat, menampilkan, mengirim input ke, membaca layar dari, dan menutup sesi terminal."

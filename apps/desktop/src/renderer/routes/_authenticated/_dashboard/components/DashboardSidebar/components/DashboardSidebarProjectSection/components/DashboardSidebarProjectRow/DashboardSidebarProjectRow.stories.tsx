@@ -12,6 +12,7 @@ const meta = {
 		),
 	],
 	args: {
+		projectId: "project-billing",
 		projectName: "Billing service",
 		iconUrl: null,
 		projectColor: null,

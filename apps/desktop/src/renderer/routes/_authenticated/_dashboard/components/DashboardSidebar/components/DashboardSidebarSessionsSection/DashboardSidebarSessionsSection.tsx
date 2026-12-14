@@ -1,5 +1,4 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { LuPlus } from "react-icons/lu";
 import { useOpenNewSession } from "renderer/hooks/useOpenNewWorkspace";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
@@ -13,6 +12,7 @@ import { DashboardSidebarLaneBody } from "../DashboardSidebarLaneBody";
 import { DashboardSidebarExpandedProjectContent } from "../DashboardSidebarProjectSection/components/DashboardSidebarExpandedProjectContent";
 import { DashboardSidebarSectionHeader } from "../DashboardSidebarSectionHeader";
 import { DashboardSidebarWorkspaceItem } from "../DashboardSidebarWorkspaceItem";
+import { SidebarAddMenu } from "../SidebarAddMenu";
 import { SidebarDropZone } from "../SidebarDropZone";
 
 interface DashboardSidebarSessionsSectionProps {
@@ -83,27 +83,13 @@ export function DashboardSidebarSessionsSection({
 				})}
 				section="sessions"
 			>
-				<Tooltip delayDuration={700}>
-					<TooltipTrigger asChild>
-						<button
-							type="button"
-							aria-label={t({
-								message: "New session",
-							})}
-							onClick={(event) => {
-								event.stopPropagation();
-								openNewSession();
-							}}
-							onKeyDown={(event) => event.stopPropagation()}
-							className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
-						>
-							<LuPlus className="size-3.5" />
-						</button>
-					</TooltipTrigger>
-					<TooltipContent side="bottom">
-						<Trans>New session</Trans>
-					</TooltipContent>
-				</Tooltip>
+				<SidebarAddMenu
+					projectId={null}
+					primaryLabel={<Trans>New session</Trans>}
+					primaryIcon={<LuPlus className="size-4" />}
+					onPrimary={openNewSession}
+					className="flex size-6 shrink-0"
+				/>
 			</DashboardSidebarSectionHeader>
 			<DashboardSidebarLaneBody isCollapsed={isSectionCollapsed}>
 				<DashboardSidebarExpandedProjectContent

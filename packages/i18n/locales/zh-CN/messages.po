@@ -1872,12 +1872,6 @@ msgstr "本次会话已使用87.4K/200K个token。"
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "更好用的应用内浏览器：预览改动，点击任意元素即可作为上下文发给智能体。"
 
-msgid "A boss for your work"
-msgstr "为你的工作配一位老板"
-
-msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
-msgstr "机器人负责规划工作，把代码交给本机或云端的执行者，检查他们的拉取请求，并给你留下一个下一步。它从不替你合并。"
-
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "机器人规划工作，交给执行者，并告诉你下一步。"
 
@@ -2696,9 +2690,6 @@ msgstr "全部负责人"
 
 msgid "All authors"
 msgstr "所有作者"
-
-msgid "All bots"
-msgstr "全部机器人"
 
 msgid "All changes saved"
 msgstr "所有更改已保存"
@@ -7112,9 +7103,6 @@ msgstr "在任意终端或脚本中创建工作区、启动智能体并读取其
 
 msgid "Create your account"
 msgstr "创建你的账户"
-
-msgid "Create your first bot"
-msgstr "创建第一个机器人"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "创建、列出终端会话，向其发送输入、读取屏幕内容并关闭它们。"
