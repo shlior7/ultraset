@@ -42,7 +42,7 @@ export function DashboardSidebarBotRow({
 		<li>
 			<div
 				className={cn(
-					"group flex h-7 items-center gap-2 pr-1 text-sm text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
+					"group flex h-10 items-center gap-2 pr-1 text-sm text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
 					indented ? "pl-6" : "pl-2",
 					active && "bg-sidebar-accent text-foreground",
 				)}
@@ -52,7 +52,7 @@ export function DashboardSidebarBotRow({
 					params={{ botId: bot.id }}
 					className="flex min-w-0 flex-1 items-center gap-2"
 				>
-					<BotAvatar bot={bot} />
+					<BotAvatar bot={bot} size="nav" />
 					<span className="min-w-0 flex-1 truncate">{bot.name}</span>
 					{bot.nextMove && (
 						<span

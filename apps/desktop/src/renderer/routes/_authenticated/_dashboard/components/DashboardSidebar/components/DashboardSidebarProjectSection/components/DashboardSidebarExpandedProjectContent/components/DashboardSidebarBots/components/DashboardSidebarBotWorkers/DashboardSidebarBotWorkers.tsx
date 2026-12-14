@@ -31,8 +31,8 @@ export function DashboardSidebarBotWorkers({
 						params={{ botId: bot.id }}
 						search={{ worker: worker.sessionId }}
 						className={cn(
-							"flex h-6 items-center gap-2 pr-2 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
-							indented ? "pl-12" : "pl-8",
+							"flex h-7 items-center gap-2 pr-2 text-xs text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
+							indented ? "pl-14" : "pl-10",
 						)}
 					>
 						<span
@@ -41,7 +41,7 @@ export function DashboardSidebarBotWorkers({
 								worker.running ? "bg-sky-400" : "bg-muted-foreground",
 							)}
 						/>
-						<BotAvatar bot={bot} size="xs" />
+						<BotAvatar bot={bot} size="sm" />
 						<span className="min-w-0 flex-1 truncate">
 							{worker.title ?? t({ message: "Untitled task" })}
 						</span>

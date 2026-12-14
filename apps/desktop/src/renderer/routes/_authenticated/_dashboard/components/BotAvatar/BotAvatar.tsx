@@ -10,7 +10,16 @@ import { LiveBotAvatar } from "./components/LiveBotAvatar";
 export const DEFAULT_BOT_COLOR = "#e07850";
 const BACKDROP = "#e0e4ec";
 
-const SIZES = { xs: 16, sm: 20, md: 24, lg: 56, xl: 112 } as const;
+const SIZES = {
+	xs: 16,
+	sm: 20,
+	md: 24,
+	nav: 32,
+	list: 40,
+	hero: 96,
+	lg: 56,
+	xl: 112,
+} as const;
 
 export interface BotAvatarBot {
 	id: string;

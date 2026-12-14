@@ -73,7 +73,7 @@ export function WorkerList({
 							aria-hidden
 							className={cn("size-1.5 shrink-0 rounded-full", STAGE_DOT[stage])}
 						/>
-						<BotAvatar bot={bot} size="xs" />
+						<BotAvatar bot={bot} size="list" />
 						<span className="min-w-0 flex-1 truncate text-left">{title}</span>
 						<span className="shrink-0 text-xs text-muted-foreground">
 							{stageLabel[stage]}
@@ -90,12 +90,12 @@ export function WorkerList({
 								type="button"
 								aria-expanded={open}
 								onClick={() => onToggle(worker.sessionId)}
-								className="flex h-8 w-full items-center gap-2.5 px-3 text-sm hover:bg-fill-hover"
+								className="flex h-12 w-full items-center gap-2.5 px-3 text-sm hover:bg-fill-hover"
 							>
 								{row}
 							</button>
 						) : (
-							<div className="flex h-8 items-center gap-2.5 px-3 text-sm">
+							<div className="flex h-12 items-center gap-2.5 px-3 text-sm">
 								{row}
 							</div>
 						)}
