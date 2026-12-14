@@ -40,7 +40,7 @@ RUN bun install --frozen-lockfile --ignore-scripts
 RUN bun run --filter=@superset/i18n build
 # Modules build their clients on import, so next build needs every key set.
 # The template's fake values serve; real secrets come from Cloud Run at runtime.
-RUN grep -E '^[A-Z][A-Z0-9_]*=' .env.local.example | grep -vE '^(NEXT_PUBLIC_|NODE_ENV=)' > /tmp/build.env \
+RUN grep -E '^[A-Z][A-Z0-9_]*=' .env.local.example | grep -vE '^(NEXT_PUBLIC_|NODE_ENV=|AGENTS_URL=)' > /tmp/build.env \
  && set -a && . /tmp/build.env && set +a \
  && cd apps/${APP} && NODE_OPTIONS=--max-old-space-size=12288 bun run build && mkdir -p public
 
