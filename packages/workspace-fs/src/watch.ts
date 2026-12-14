@@ -346,7 +346,11 @@ export interface OverflowTimers {
 }
 
 const realOverflowTimers: OverflowTimers = {
-	setTimeout: (callback, delayMs) => setTimeout(callback, delayMs).unref(),
+	setTimeout: (callback, delayMs) => {
+		const timer = setTimeout(callback, delayMs);
+		timer.unref?.();
+		return timer;
+	},
 	clearTimeout: (handle) =>
 		clearTimeout(handle as ReturnType<typeof setTimeout>),
 };
