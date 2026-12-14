@@ -22,9 +22,9 @@ describe("authorizeJobRequest", () => {
 	});
 
 	test("refuses everything while the secret is unset", () => {
-		expect(
-			authorizeJobRequest(request(`Bearer ${SECRET}`), undefined)?.status,
-		).toBe(404);
+		expect(authorizeJobRequest(request(`Bearer ${SECRET}`), "")?.status).toBe(
+			404,
+		);
 	});
 });
 
