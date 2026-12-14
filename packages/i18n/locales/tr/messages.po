@@ -998,6 +998,9 @@ msgstr "{count, plural, one {# kaynak kullanıldı} other {# kaynak kullanıldı
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {# araç kullanıldı} other {# araç kullanıldı}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} dosya {limit} sınırını aştığı için eklenmedi"
 
@@ -1869,6 +1872,15 @@ msgstr "Bu oturumda 200K token'ın 87,4K'sı kullanıldı."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Daha iyi bir uygulama içi tarayıcı: değişikliklerinizi önizleyin ve herhangi bir öğeye tıklayarak bağlam olarak ajana gönderin."
 
+msgid "A boss for your work"
+msgstr "İşin için bir patron"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "Bir bot işi planlar, kodu bu makinedeki ya da buluttaki worker'lara verir, pull request'lerini kontrol eder ve sana tek bir sonraki adım bırakır. Senin yerine asla merge etmez."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "Bir bot işi planlar, worker'lara dağıtır ve sana sonraki adımı söyler."
+
 msgid "A build of this environment is already running"
 msgstr "Bu ortamın bir derlemesi zaten çalışıyor"
 
@@ -2685,6 +2697,9 @@ msgstr "Tüm atananlar"
 msgid "All authors"
 msgstr "Tüm yazarlar"
 
+msgid "All bots"
+msgstr "Tüm botlar"
+
 msgid "All changes saved"
 msgstr "Tüm değişiklikler kaydedildi"
 
@@ -2904,6 +2919,9 @@ msgstr "Ayrıca: @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Doğrudan engellenen ajana bağlanan bildirimlerle, hangi ajanın size ihtiyacı olduğunu her zaman bilin."
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "Her zaman açık: kodu worker'lara devret, her raporu incele, asla merge etme, tek bir sonraki adımla bitir. Senin talimatların sonra gelir."
 
 msgid "Amount"
 msgstr "Tutar"
@@ -3759,6 +3777,9 @@ msgstr "Arka plan terminal belleği"
 msgid "Backlog"
 msgstr "Bekleyen işler"
 
+msgid "Backup models"
+msgstr "Yedek modeller"
+
 msgid "Badge"
 msgstr "Rozet"
 
@@ -3908,6 +3929,18 @@ msgstr "Çerçeveli çip varsayılandır (preset/HotkeyTooltip stili); ok, showA
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Otonom araçların notlandırılma biçiminden ödünç alındı, yazılımın üretilme biçimine uygulandı. İlginç sıçrama F3'ten F4'e: iş devrettiğiniz ajanlardan yönettiğiniz bir fabrikaya."
 
+msgid "Boss rules + {length} characters"
+msgstr "Patron kuralları + {length} karakter"
+
+msgid "Boss rules only"
+msgstr "Yalnızca patron kuralları"
+
+msgid "Bot memory"
+msgstr "Bot belleği"
+
+msgid "Bots"
+msgstr "Botlar"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Alt çekmece, dokunmatik cihazlarda kaydırmaya uygun."
 
@@ -3916,6 +3949,9 @@ msgstr "Satın alınan krediler"
 
 msgid "Box"
 msgstr "Kutu"
+
+msgid "Brain"
+msgstr "Beyin"
 
 msgid "Branch"
 msgstr "Dal"
@@ -4499,6 +4535,9 @@ msgstr "Sohbet ({unreadChats} okunmamış)"
 
 msgid "Chat closed"
 msgstr "Sohbet kapatıldı"
+
+msgid "Chat color"
+msgstr "Sohbet rengi"
 
 msgid "Chat details"
 msgstr "Sohbet ayrıntıları"
@@ -5130,6 +5169,9 @@ msgstr "Bulut ajanları bu ortamda MCP sunucusu kullanamaz."
 
 msgid "Cloud allowance used up."
 msgstr "Bulut kotası tükendi."
+
+msgid "Cloud boxes"
+msgstr "Bulut makineleri"
 
 msgid "Cloud environment setup"
 msgstr "Bulut ortamı kurulumu"
@@ -6199,6 +6241,9 @@ msgstr "Proje oluşturulamadı"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Proje oluşturulamadı. Lütfen farklı bir ad deneyin veya günlükleri kontrol edin."
 
+msgid "Could not create the bot"
+msgstr "Bot oluşturulamadı"
+
 msgid "Could not create the project. Please try again."
 msgstr "Proje oluşturulamadı. Lütfen tekrar deneyin."
 
@@ -6409,6 +6454,9 @@ msgstr "Devam ettirilemedi"
 
 msgid "Could not resume the chat"
 msgstr "Sohbete devam edilemedi"
+
+msgid "Could not save the change"
+msgstr "Değişiklik kaydedilemedi"
 
 msgid "Could not send"
 msgstr "Gönderilemedi"
@@ -6968,6 +7016,9 @@ msgstr "Hesap oluşturun"
 msgid "Create an automation from this prompt"
 msgstr "Bu istemden otomasyon oluştur"
 
+msgid "Create bot"
+msgstr "Bot oluştur"
+
 msgid "Create environment"
 msgstr "Ortam oluştur"
 
@@ -7061,6 +7112,9 @@ msgstr "Herhangi bir terminal veya betikten çalışma alanları oluşturun, aja
 
 msgid "Create your account"
 msgstr "Hesabınızı oluşturun"
+
+msgid "Create your first bot"
+msgstr "İlk botunu oluştur"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Terminal oturumları oluşturun, listeleyin, giriş gönderin, ekranını okuyun ve kapatın."
@@ -8121,6 +8175,9 @@ msgstr "Belgeler"
 msgid "Documentation"
 msgstr "Belgeler"
 
+msgid "Does"
+msgstr "Yapar"
+
 msgid "Does it run on Windows?"
 msgstr "Windows'ta çalışıyor mu?"
 
@@ -8362,8 +8419,17 @@ msgstr "örn. muhendislik"
 msgid "e.g. Engineering"
 msgstr "örn. Mühendislik"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "örn. Repo'yu ilerlet: planla, dağıt, incele, raporla."
+
 msgid "e.g. My cloud reviews"
 msgstr "ör. Bulut incelemelerim"
+
+msgid "e.g. release-boss"
+msgstr "örn. release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "örn. Repo bir monorepo; PR'dan önce bun test çalıştır."
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "Her ajan kendi Git worktree ve dalında çalışır, böylece çalışma
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Her eksen bir sonraki katman için üzerine düşeni yapıyor. Bunu sürdür, katman kendiliğinden gelir."
+
+msgid "Every change saves on its own."
+msgstr "Her değişiklik kendiliğinden kaydedilir."
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Her gün <0>09:00</0>'da"
@@ -9766,6 +9835,9 @@ msgstr "Klasör bağlantıları"
 msgid "Folder view"
 msgstr "Klasör görünümü"
 
+msgid "Folders and advanced"
+msgstr "Klasörler ve gelişmiş"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "Yeni worktree'lere checkout edilecek klasörler; her satıra bir tane, depo köküne göre. Kökteki dosyalar her zaman dahildir. Boş bırakılırsa her şey checkout edilir."
 
@@ -10394,6 +10466,9 @@ msgstr "Sert yeniden yükleme"
 
 msgid "Hardware Keyboard"
 msgstr "Donanım Klavyesi"
+
+msgid "Has a move for you"
+msgstr "Senin için bir adımı var"
 
 msgid "Has access"
 msgstr "Erişimi var"
@@ -11632,6 +11707,9 @@ msgstr "Beklemeye devam et"
 msgid "Keep working"
 msgstr "Çalışmaya devam et"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "Bu makine uyurken çalışmaya devam eder."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "Yeni dosya korundu, oluşturulduktan sonra değişti"
 
@@ -11664,6 +11742,9 @@ msgstr "Birkaç TODO'yu bitir"
 
 msgid "Knowledge"
 msgstr "Bilgi"
+
+msgid "Knows"
+msgstr "Bilir"
 
 msgid "Label"
 msgstr "Etiket"
@@ -11772,6 +11853,9 @@ msgstr "2026 sonu"
 
 msgid "Latency"
 msgstr "Gecikme"
+
+msgid "Later"
+msgstr "Sonra"
 
 msgid "Later messages are removed."
 msgstr "Sonraki mesajlar kaldırılacak."
@@ -11885,6 +11969,9 @@ msgstr "Kuruluştan ayrılınıyor..."
 
 msgid "Leaving..."
 msgstr "Ayrılınıyor..."
+
+msgid "Ledger"
+msgstr "Defter"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Dokunulmadı, bu turdan sonra değişti: {skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "Yükleniyor"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "Yükleme ve devam eden etkinlik göstergeleri"
+
+msgid "Loading bot"
+msgstr "Bot yükleniyor"
 
 msgid "Loading changes..."
 msgstr "Değişiklikler yükleniyor..."
@@ -12763,6 +12853,9 @@ msgstr "Üyeler"
 
 msgid "Members cannot modify roles"
 msgstr "Üyeler rolleri değiştiremez"
+
+msgid "Memories"
+msgstr "Anılar"
 
 msgid "Memory"
 msgstr "Bellek"
@@ -13370,6 +13463,9 @@ msgstr "Yeni otomasyon"
 
 msgid "New automation in {group}"
 msgstr "{group} grubunda yeni otomasyon"
+
+msgid "New bot"
+msgstr "Yeni bot"
 
 msgid "New Browser"
 msgstr "Yeni tarayıcı"
@@ -14256,6 +14352,9 @@ msgstr "Henüz sürüm yok"
 msgid "No versions yet."
 msgstr "Henüz sürüm yok."
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "Henüz worker yok. Bottan kod gerektiren bir şey iste, o da bir tane başlatsın. Her worker burada aşamasıyla görünür."
+
 msgid "No workspace run command configured"
 msgstr "Yapılandırılmış çalışma alanı çalıştırma komutu yok"
 
@@ -14498,6 +14597,9 @@ msgstr "Hiçbir şey kaçırılmadı"
 msgid "Nothing yet."
 msgstr "Henüz bir şey yok."
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "Henüz yok. Bot her raporun sonunda bir tane belirler."
+
 msgid "Notice"
 msgstr "Bildirim"
 
@@ -14509,6 +14611,9 @@ msgstr "Bildirim sesleri"
 
 msgid "Notifications"
 msgstr "Bildirimler"
+
+msgid "Notify me"
+msgstr "Bana bildir"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion bu ortam için yapılandırılmamış."
@@ -14790,6 +14895,9 @@ msgstr "Yorumu yalnızca yazarı değiştirebilir"
 
 msgid "Only the author can edit a comment"
 msgstr "Bir yorumu yalnızca yazarı düzenleyebilir"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "Botla yalnızca onu oluşturan kişi veya bir kuruluş yöneticisi sohbet edebilir."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Yalnızca ilk {MAX_ATTACHMENTS} dosya gönderildi"
@@ -18354,6 +18462,9 @@ msgstr "inceledi"
 msgid "Reviewed by you"
 msgstr "Sizin incelediğiniz"
 
+msgid "reviewer"
+msgstr "inceleyici"
+
 msgid "Reviewer"
 msgstr "İnceleyen"
 
@@ -18362,6 +18473,9 @@ msgstr "İnceleyen: {label}"
 
 msgid "Reviewers"
 msgstr "İnceleyiciler"
+
+msgid "Reviewing"
+msgstr "İnceleniyor"
 
 msgid "Reviews"
 msgstr "İncelemeler"
@@ -18430,6 +18544,9 @@ msgstr "Görev ortasında müdahale olmadan rutin biletler"
 msgid "Routines"
 msgstr "Rutinler"
 
+msgid "Routines, usage, apps and publish"
+msgstr "Rutinler, kullanım, uygulamalar ve yayınlama"
+
 msgid "Row actions"
 msgstr "Satır eylemleri"
 
@@ -18438,6 +18555,9 @@ msgstr "Satırlar değişti"
 
 msgid "Rows per page"
 msgstr "Sayfa başına satır"
+
+msgid "Rules"
+msgstr "Kurallar"
 
 msgid "Run"
 msgstr "Çalıştır"
@@ -18624,6 +18744,12 @@ msgstr "O cihazdaki Ultraset uygulamasının içinde çalışır; bu yüzden gü
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Çalıştırmalar bir çalışma alanına düşer. Farkı inceleyin, iyi olanı birleştirin."
 
+msgid "Runs on a cloud box"
+msgstr "Bir bulut makinesinde çalışır"
+
+msgid "Runs on this machine"
+msgstr "Bu makinede çalışır"
+
 msgid "Runs that found no host online"
 msgstr "Çevrimiçi ana makine bulamayan çalıştırmalar"
 
@@ -18692,6 +18818,9 @@ msgstr "Ortamı kaydet"
 
 msgid "Save failed: {message}"
 msgstr "Kaydedilemedi: {message}"
+
+msgid "Save instructions"
+msgstr "Talimatları kaydet"
 
 msgid "Save preferences"
 msgstr "Tercihleri kaydet"
@@ -20238,6 +20367,9 @@ msgstr "Beceriler Ultraset eklentisiyle gelir ve kullandığınız her ajanda ot
 msgid "Skills that teach agents to use Paradev."
 msgstr "Ajanlara Paradev kullanmayı öğreten beceriler."
 
+msgid "Skills, files and tables"
+msgstr "Yetenekler, dosyalar ve tablolar"
+
 msgid "Skip"
 msgstr "Atla"
 
@@ -20526,6 +20658,9 @@ msgstr "Yeni tarayıcıyla böl"
 
 msgid "Split with Sandbox Desktop"
 msgstr "Sanal alan masaüstüyle böl"
+
+msgid "Spoken replies"
+msgstr "Sesli yanıtlar"
 
 msgid "Squash & Merge"
 msgstr "Squash ve birleştir"
@@ -22199,6 +22334,9 @@ msgstr "Bu otomasyon arşivlendi. Önce geri yükleyin."
 msgid "This automation is in another organization"
 msgstr "Bu otomasyon başka bir kuruluşta"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "Bu bot artık yok veya açamazsın."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "Bu tarayıcıda Ultraset oturumu açık değil. {connectorName} ile devam etmek için oturum açın."
 
@@ -22808,6 +22946,9 @@ msgstr "Yarın"
 
 msgid "Too large to expand"
 msgstr "Genişletmek için çok büyük"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "Kaydetmek için çok uzun. 2.000 karaktere kısalt."
 
 msgid "Too many dictations. Try again later."
 msgstr "Çok fazla sesle yazma isteği. Daha sonra yeniden deneyin."
@@ -23432,6 +23573,9 @@ msgstr "Adsız sayfa"
 msgid "Untitled script"
 msgstr "Adsız betik"
 
+msgid "Untitled task"
+msgstr "Adsız görev"
+
 msgid "Untitled workspace"
 msgstr "Adsız çalışma alanı"
 
@@ -23837,6 +23981,9 @@ msgstr "kullanıcı@host, ssh://kullanıcı@host:2222 veya bir ssh yapılandırm
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "ChatGPT planınızı kullanır. Kısa bir kodu onaylarsınız."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "Buradaki repo'larını ve araçlarını kullanır. Uygulama açık olmalı."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId, çalışma alanının projesiyle eşleşmiyor"
 
@@ -24006,6 +24153,9 @@ msgstr "Görebilenler"
 
 msgid "Voice"
 msgstr "Ses"
+
+msgid "Voice conversation"
+msgstr "Sesli konuşma"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "Sesli modda bir sorun oluştu. Tekrar deneyin."
@@ -24300,6 +24450,9 @@ msgstr "Bir tetikleyici çalıştığında Mac'im çevrimdışıysa ne olur?"
 msgid "What is a workspace?"
 msgstr "Çalışma alanı nedir?"
 
+msgid "What is it for?"
+msgstr "Ne için?"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterprise nedir?"
 
@@ -24353,6 +24506,12 @@ msgstr "Ekipler neleri otomatikleştiriyor"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "Yazıldıkları öğe artık sayfada olmadığı için işaretleri yok."
+
+msgid "What this bot does, in a line"
+msgstr "Bu botun ne yaptığı, tek satırda"
+
+msgid "What this bot is for"
+msgstr "Bu bot ne için"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Bu ortamın derlemelerinde ve bulut çalışma alanlarında çalışanlar. Yoksa bulut, ana deponun .paradev/config.toml dosyasını okur."
@@ -24515,6 +24674,18 @@ msgstr "{0} dk {1} sn çalıştı"
 
 msgid "Worked for {seconds}s"
 msgstr "{seconds} sn çalıştı"
+
+msgid "Workers"
+msgstr "Worker'lar"
+
+msgid "Workers in the cloud"
+msgstr "Buluttaki worker'lar"
+
+msgid "Workers on this machine"
+msgstr "Bu makinedeki worker'lar"
+
+msgid "Workers run on"
+msgstr "Worker'ların çalıştığı yer"
 
 msgid "Workflow run completed…"
 msgstr "Workflow çalıştırması tamamlandı…"
@@ -24701,6 +24872,9 @@ msgstr "Herkesin sorduğu bölüm için belge yaz…"
 
 msgid "Write once. Runs in every agent."
 msgstr "Bir kez yazın. Her ajanda çalışır."
+
+msgid "writer"
+msgstr "yazar"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "Son ödemeniz başarısız oldu."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "Hesap kullanım veya harcama sınırına ulaştığı için model sağlayıcınız bu isteği durdurdu. Sınırın sıfırlanmasını bekleyin, sağlayıcınızdan sınırı yükseltin veya Kullanım ayarları'ndan başka bir hesaba geçin."
+
+msgid "Your move"
+msgstr "Sıra sende"
 
 msgid "Your name"
 msgstr "Adınız"

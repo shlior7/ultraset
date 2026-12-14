@@ -992,6 +992,9 @@ msgstr "{count, plural, one {Використано # джерело} few {Ви�
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {використано # інструмент} few {використано # інструменти} many {використано # інструментів} other {використано # інструмента}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "Файли понад {limit} не додано: {count}"
 
@@ -1863,6 +1866,15 @@ msgstr "У цьому сеансі використано 87,4K із 200K ток
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Кращий вбудований браузер: переглядайте свої зміни й клацайте будь-який елемент, щоб надіслати його агенту як контекст."
 
+msgid "A boss for your work"
+msgstr "Бос для вашої роботи"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "Бот планує роботу, передає код воркерам на цій машині або в хмарі, перевіряє їхні пул-реквести й залишає вам один наступний крок. Він ніколи не мержить за вас."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "Бот планує роботу, передає її воркерам і каже вам наступний крок."
+
 msgid "A build of this environment is already running"
 msgstr "Збірка цього середовища вже виконується"
 
@@ -2679,6 +2691,9 @@ msgstr "Усі виконавці"
 msgid "All authors"
 msgstr "Усі автори"
 
+msgid "All bots"
+msgstr "Усі боти"
+
 msgid "All changes saved"
 msgstr "Усі зміни збережено"
 
@@ -2898,6 +2913,9 @@ msgstr "Також: @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Завжди знайте, якому агенту ви потрібні, завдяки сповіщенням, що ведуть просто до заблокованого агента."
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "Завжди ввімкнено: передавати код воркерам, перевіряти кожен звіт, ніколи не мержити, завершувати одним наступним кроком. Ваші інструкції йдуть після."
 
 msgid "Amount"
 msgstr "Сума"
@@ -3753,6 +3771,9 @@ msgstr "Пам'ять фонових терміналів"
 msgid "Backlog"
 msgstr "Беклог"
 
+msgid "Backup models"
+msgstr "Резервні моделі"
+
 msgid "Badge"
 msgstr "Бейдж"
 
@@ -3902,6 +3923,18 @@ msgstr "За замовчуванням використовується чип 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Запозичено з того, як оцінюють безпілотні автомобілі, і застосовано до того, як створюють програмне забезпечення. Найцікавіший стрибок відбувається між F3 і F4: від агентів, яким ви доручаєте роботу, до фабрики, якою ви керуєте."
 
+msgid "Boss rules + {length} characters"
+msgstr "Правила боса + {length} символів"
+
+msgid "Boss rules only"
+msgstr "Лише правила боса"
+
+msgid "Bot memory"
+msgstr "Пам'ять бота"
+
+msgid "Bots"
+msgstr "Боти"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Нижня висувна панель, зручна для свайпів на сенсорних пристроях."
 
@@ -3910,6 +3943,9 @@ msgstr "Куплені кредити"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "Мозок"
 
 msgid "Branch"
 msgstr "Гілка"
@@ -4493,6 +4529,9 @@ msgstr "Чат (непрочитаних: {unreadChats})"
 
 msgid "Chat closed"
 msgstr "Чат закрито"
+
+msgid "Chat color"
+msgstr "Колір чату"
 
 msgid "Chat details"
 msgstr "Відомості про чат"
@@ -5124,6 +5163,9 @@ msgstr "Хмарні агенти не отримують MCP-серверів �
 
 msgid "Cloud allowance used up."
 msgstr "Хмарний обсяг вичерпано."
+
+msgid "Cloud boxes"
+msgstr "Хмарні машини"
 
 msgid "Cloud environment setup"
 msgstr "Налаштування хмарного середовища"
@@ -6193,6 +6235,9 @@ msgstr "Не вдалося створити проєкт"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Не вдалося створити проєкт. Спробуйте іншу назву або перегляньте логи."
 
+msgid "Could not create the bot"
+msgstr "Не вдалося створити бота"
+
 msgid "Could not create the project. Please try again."
 msgstr "Не вдалося створити проєкт. Спробуйте ще раз."
 
@@ -6403,6 +6448,9 @@ msgstr "Не вдалося відновити"
 
 msgid "Could not resume the chat"
 msgstr "Не вдалося відновити чат"
+
+msgid "Could not save the change"
+msgstr "Не вдалося зберегти зміну"
 
 msgid "Could not send"
 msgstr "Не вдалося надіслати"
@@ -6962,6 +7010,9 @@ msgstr "Створити обліковий запис"
 msgid "Create an automation from this prompt"
 msgstr "Створити автоматизацію з цього промпту"
 
+msgid "Create bot"
+msgstr "Створити бота"
+
 msgid "Create environment"
 msgstr "Створити середовище"
 
@@ -7055,6 +7106,9 @@ msgstr "Створюйте робочі простори, запускайте �
 
 msgid "Create your account"
 msgstr "Створіть обліковий запис"
+
+msgid "Create your first bot"
+msgstr "Створити першого бота"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Створюйте сеанси термінала, переглядайте їх список, надсилайте в них введення, читайте їхній екран і закривайте їх."
@@ -8115,6 +8169,9 @@ msgstr "Документація"
 msgid "Documentation"
 msgstr "Документація"
 
+msgid "Does"
+msgstr "Робить"
+
 msgid "Does it run on Windows?"
 msgstr "Чи працює він на Windows?"
 
@@ -8356,8 +8413,17 @@ msgstr "наприклад, engineering"
 msgid "e.g. Engineering"
 msgstr "наприклад, Розробка"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "напр. Рухати репозиторій уперед: планувати, розподіляти, перевіряти, звітувати."
+
 msgid "e.g. My cloud reviews"
 msgstr "наприклад, Мої хмарні рев'ю"
+
+msgid "e.g. release-boss"
+msgstr "напр. release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "напр. Репозиторій — монорепо; запускайте bun test перед PR."
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8708,6 +8774,9 @@ msgstr "Кожен агент працює у власному Git worktree і �
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Кожна вісь робить свій внесок у наступний рівень. Утримайте це, і рівень прийде."
+
+msgid "Every change saves on its own."
+msgstr "Кожна зміна зберігається сама."
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Щодня о <0>9:00</0>"
@@ -9760,6 +9829,9 @@ msgstr "Посилання на папки"
 msgid "Folder view"
 msgstr "Перегляд папок"
 
+msgid "Folders and advanced"
+msgstr "Папки й додаткове"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "Папки, що потрапляють у нові worktree, по одній у рядку, відносно кореня репозиторію. Файли в корені включаються завжди. Якщо поле порожнє, буде включено все."
 
@@ -10388,6 +10460,9 @@ msgstr "Жорстке перезавантаження"
 
 msgid "Hardware Keyboard"
 msgstr "Апаратна клавіатура"
+
+msgid "Has a move for you"
+msgstr "Має крок для вас"
 
 msgid "Has access"
 msgstr "Має доступ"
@@ -11626,6 +11701,9 @@ msgstr "Чекати далі"
 msgid "Keep working"
 msgstr "Продовжити роботу"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "Працює далі, коли ця машина спить."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "Новий файл збережено, він змінився після створення"
 
@@ -11658,6 +11736,9 @@ msgstr "Розберися з кількома TODO"
 
 msgid "Knowledge"
 msgstr "Знання"
+
+msgid "Knows"
+msgstr "Знає"
 
 msgid "Label"
 msgstr "Назва"
@@ -11766,6 +11847,9 @@ msgstr "Кінець 2026 року"
 
 msgid "Latency"
 msgstr "Затримка"
+
+msgid "Later"
+msgstr "Пізніше"
 
 msgid "Later messages are removed."
 msgstr "Пізніші повідомлення буде видалено."
@@ -11879,6 +11963,9 @@ msgstr "Вихід з організації..."
 
 msgid "Leaving..."
 msgstr "Вихід..."
+
+msgid "Ledger"
+msgstr "Журнал"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Залишено без змін, бо їх змінили після цього ходу: {skippedNames}"
@@ -12302,6 +12389,9 @@ msgstr "Завантаження"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "Індикатори завантаження й поточної активності"
+
+msgid "Loading bot"
+msgstr "Завантаження бота"
 
 msgid "Loading changes..."
 msgstr "Завантаження змін..."
@@ -12757,6 +12847,9 @@ msgstr "Учасники"
 
 msgid "Members cannot modify roles"
 msgstr "Учасники не можуть змінювати ролі"
+
+msgid "Memories"
+msgstr "Спогади"
 
 msgid "Memory"
 msgstr "Пам'ять"
@@ -13364,6 +13457,9 @@ msgstr "Нова автоматизація"
 
 msgid "New automation in {group}"
 msgstr "Нова автоматизація в групі {group}"
+
+msgid "New bot"
+msgstr "Новий бот"
 
 msgid "New Browser"
 msgstr "Новий браузер"
@@ -14250,6 +14346,9 @@ msgstr "Версій ще немає"
 msgid "No versions yet."
 msgstr "Версій ще немає."
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "Воркерів ще немає. Попросіть бота про щось, де потрібен код, і він запустить воркера. Кожен воркер з'явиться тут зі своїм етапом."
+
 msgid "No workspace run command configured"
 msgstr "Не налаштовано команду запуску робочого простору"
 
@@ -14492,6 +14591,9 @@ msgstr "Нічого не пропущено"
 msgid "Nothing yet."
 msgstr "Поки що нічого."
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "Поки нічого. Бот задає крок наприкінці кожного звіту."
+
 msgid "Notice"
 msgstr "Повідомлення"
 
@@ -14503,6 +14605,9 @@ msgstr "Звуки сповіщень"
 
 msgid "Notifications"
 msgstr "Сповіщення"
+
+msgid "Notify me"
+msgstr "Сповіщати мене"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion не налаштовано для цього середовища."
@@ -14784,6 +14889,9 @@ msgstr "Лише автор може змінити коментар"
 
 msgid "Only the author can edit a comment"
 msgstr "Лише автор може редагувати коментар"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "Спілкуватися з ботом може лише його автор або адмін організації."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Надіслано лише перші {MAX_ATTACHMENTS} файлів"
@@ -18348,6 +18456,9 @@ msgstr "провів(-ла) рев'ю"
 msgid "Reviewed by you"
 msgstr "Перевірено вами"
 
+msgid "reviewer"
+msgstr "рев'юер"
+
 msgid "Reviewer"
 msgstr "Рецензент"
 
@@ -18356,6 +18467,9 @@ msgstr "Рецензент: {label}"
 
 msgid "Reviewers"
 msgstr "Рев'ювери"
+
+msgid "Reviewing"
+msgstr "Перевірка"
 
 msgid "Reviews"
 msgstr "Рев'ю"
@@ -18424,6 +18538,9 @@ msgstr "Рутинні тікети без втручання під час ви
 msgid "Routines"
 msgstr "Регулярні завдання"
 
+msgid "Routines, usage, apps and publish"
+msgstr "Рутини, використання, застосунки й публікація"
+
 msgid "Row actions"
 msgstr "Дії з рядком"
 
@@ -18432,6 +18549,9 @@ msgstr "Змінені рядки"
 
 msgid "Rows per page"
 msgstr "Рядків на сторінці"
+
+msgid "Rules"
+msgstr "Правила"
 
 msgid "Run"
 msgstr "Запустити"
@@ -18618,6 +18738,12 @@ msgstr "Працює всередині застосунку Ultraset на то�
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Запуски потрапляють у робочий простір. Перегляньте diff і злийте те, що підходить."
 
+msgid "Runs on a cloud box"
+msgstr "Працює на хмарній машині"
+
+msgid "Runs on this machine"
+msgstr "Працює на цій машині"
+
 msgid "Runs that found no host online"
 msgstr "Запуски, які не знайшли хоста в мережі"
 
@@ -18686,6 +18812,9 @@ msgstr "Зберегти середовище"
 
 msgid "Save failed: {message}"
 msgstr "Не вдалося зберегти: {message}"
+
+msgid "Save instructions"
+msgstr "Зберегти інструкції"
 
 msgid "Save preferences"
 msgstr "Зберегти налаштування"
@@ -20232,6 +20361,9 @@ msgstr "Навички постачаються з плагіном Ultraset і 
 msgid "Skills that teach agents to use Paradev."
 msgstr "Навички, які вчать агентів працювати з Paradev."
 
+msgid "Skills, files and tables"
+msgstr "Навички, файли й таблиці"
+
 msgid "Skip"
 msgstr "Пропустити"
 
@@ -20520,6 +20652,9 @@ msgstr "Розділити з новим браузером"
 
 msgid "Split with Sandbox Desktop"
 msgstr "Розділити з робочим столом пісочниці"
+
+msgid "Spoken replies"
+msgstr "Голосові відповіді"
 
 msgid "Squash & Merge"
 msgstr "Squash і злити"
@@ -22193,6 +22328,9 @@ msgstr "Цю автоматизацію архівовано. Спочатку �
 msgid "This automation is in another organization"
 msgstr "Ця автоматизація в іншій організації"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "Цього бота більше немає, або ви не можете його відкрити."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "У цьому браузері не виконано вхід у Ultraset. Увійдіть, щоб перейти до {connectorName}."
 
@@ -22802,6 +22940,9 @@ msgstr "Завтра"
 
 msgid "Too large to expand"
 msgstr "Завеликий для розгортання"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "Задовго для збереження. Скоротіть до 2000 символів."
 
 msgid "Too many dictations. Try again later."
 msgstr "Забагато диктувань. Спробуйте пізніше."
@@ -23426,6 +23567,9 @@ msgstr "Сторінка без назви"
 msgid "Untitled script"
 msgstr "Скрипт без назви"
 
+msgid "Untitled task"
+msgstr "Задача без назви"
+
 msgid "Untitled workspace"
 msgstr "Робочий простір без назви"
 
@@ -23831,6 +23975,9 @@ msgstr "user@host, ssh://user@host:2222 або аліас із конфігур�
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "Використовує ваш тариф ChatGPT. Ви підтверджуєте короткий код."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "Використовує ваші репозиторії й інструменти тут. Застосунок має бути відкритим."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId не відповідає проєкту робочого простору"
 
@@ -24000,6 +24147,9 @@ msgstr "Видно для"
 
 msgid "Voice"
 msgstr "Голос"
+
+msgid "Voice conversation"
+msgstr "Голосова розмова"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "Під час роботи з голосом виникла проблема. Спробуйте ще раз."
@@ -24294,6 +24444,9 @@ msgstr "Що, як мій Mac буде офлайн, коли спрацює т�
 msgid "What is a workspace?"
 msgstr "Що таке робочий простір?"
 
+msgid "What is it for?"
+msgstr "Для чого він?"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Що таке Paradev Enterprise?"
 
@@ -24347,6 +24500,12 @@ msgstr "Що автоматизують команди"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "Того, до чого їх було написано, більше немає на сторінці, тому вони не мають прив'язки."
+
+msgid "What this bot does, in a line"
+msgstr "Що робить цей бот, одним рядком"
+
+msgid "What this bot is for"
+msgstr "Для чого цей бот"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Що запускають збірки й хмарні робочі простори цього середовища. Без неї хмара читає .paradev/config.toml основного репозиторію."
@@ -24509,6 +24668,18 @@ msgstr "Працював {0} хв {1} с"
 
 msgid "Worked for {seconds}s"
 msgstr "Працював {seconds} с"
+
+msgid "Workers"
+msgstr "Воркери"
+
+msgid "Workers in the cloud"
+msgstr "Воркери в хмарі"
+
+msgid "Workers on this machine"
+msgstr "Воркери на цій машині"
+
+msgid "Workers run on"
+msgstr "Воркери працюють на"
 
 msgid "Workflow run completed…"
 msgstr "Запуск workflow завершено…"
@@ -24695,6 +24866,9 @@ msgstr "Напиши документацію для тієї частини, п
 
 msgid "Write once. Runs in every agent."
 msgstr "Напишіть один раз. Працює в кожному агенті."
+
+msgid "writer"
+msgstr "автор"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25046,6 +25220,9 @@ msgstr "Ваш останній платіж не вдався."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "Постачальник моделі зупинив цей запит, бо обліковий запис досяг ліміту використання або витрат. Дочекайтеся скидання ліміту, збільште його в постачальника або перейдіть на інший обліковий запис у налаштуваннях використання."
+
+msgid "Your move"
+msgstr "Ваш хід"
 
 msgid "Your name"
 msgstr "Ваше ім'я"

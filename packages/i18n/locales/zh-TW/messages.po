@@ -998,6 +998,9 @@ msgstr "{count, plural, one {使用了#個來源} other {使用了#個來源}}"
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {使用了 # 個工具} other {使用了 # 個工具}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} 個檔案超過 {limit}，未新增"
 
@@ -1869,6 +1872,15 @@ msgstr "本次會話已使用87.4K/200K個token。"
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "更好用的應用程式內瀏覽器：預覽改動，點選任意元素即可作為上下文發給代理程式。"
 
+msgid "A boss for your work"
+msgstr "為你的工作配一位老闆"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "機器人負責規劃工作，把程式碼交給本機或雲端的執行者，檢查他們的拉取請求，並給你留下一個下一步。它從不替你合併。"
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "機器人規劃工作，交給執行者，並告訴你下一步。"
+
 msgid "A build of this environment is already running"
 msgstr "此環境已有建置正在執行"
 
@@ -2685,6 +2697,9 @@ msgstr "全部負責人"
 msgid "All authors"
 msgstr "所有作者"
 
+msgid "All bots"
+msgstr "所有機器人"
+
 msgid "All changes saved"
 msgstr "所有更改已儲存"
 
@@ -2904,6 +2919,9 @@ msgstr "另有：@superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "隨時知道哪個代理程式需要你，通知可直接跳轉到被阻塞的代理程式。"
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "一律生效：把程式碼交給執行者，審查每份報告，從不合併，最後給出一個下一步。你的指示接在後面。"
 
 msgid "Amount"
 msgstr "金額"
@@ -3759,6 +3777,9 @@ msgstr "背景終端記憶體"
 msgid "Backlog"
 msgstr "待規劃"
 
+msgid "Backup models"
+msgstr "備用模型"
+
 msgid "Badge"
 msgstr "徽章"
 
@@ -3908,6 +3929,18 @@ msgstr "帶邊框的chip是預設樣式（預設欄/HotkeyTooltip的樣式）；
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "借用自動駕駛汽車的分級方式，用來衡量軟體的構建方式。有意思的躍遷是F3到F4：從你委派的代理程式，變成你指揮的工廠。"
 
+msgid "Boss rules + {length} characters"
+msgstr "老闆規則 + {length} 個字元"
+
+msgid "Boss rules only"
+msgstr "僅老闆規則"
+
+msgid "Bot memory"
+msgstr "機器人記憶"
+
+msgid "Bots"
+msgstr "機器人"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "底部抽屜，在觸控螢幕裝置上便於滑動操作。"
 
@@ -3916,6 +3949,9 @@ msgstr "已購買的額度"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "大腦"
 
 msgid "Branch"
 msgstr "分支"
@@ -4499,6 +4535,9 @@ msgstr "聊天（{unreadChats} 則未讀）"
 
 msgid "Chat closed"
 msgstr "聊天已關閉"
+
+msgid "Chat color"
+msgstr "聊天顏色"
 
 msgid "Chat details"
 msgstr "聊天詳細資訊"
@@ -5130,6 +5169,9 @@ msgstr "在此環境中，雲端代理程式沒有MCP伺服器可用。"
 
 msgid "Cloud allowance used up."
 msgstr "雲端額度已用完。"
+
+msgid "Cloud boxes"
+msgstr "雲端機器"
 
 msgid "Cloud environment setup"
 msgstr "雲端環境設定"
@@ -6199,6 +6241,9 @@ msgstr "無法建立專案"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "無法建立專案。請換一個名稱，或檢視日誌。"
 
+msgid "Could not create the bot"
+msgstr "無法建立機器人"
+
 msgid "Could not create the project. Please try again."
 msgstr "無法建立專案。請再試一次。"
 
@@ -6409,6 +6454,9 @@ msgstr "無法繼續"
 
 msgid "Could not resume the chat"
 msgstr "無法繼續聊天"
+
+msgid "Could not save the change"
+msgstr "無法儲存變更"
 
 msgid "Could not send"
 msgstr "無法傳送"
@@ -6968,6 +7016,9 @@ msgstr "建立帳戶"
 msgid "Create an automation from this prompt"
 msgstr "根據此提示詞建立自動化"
 
+msgid "Create bot"
+msgstr "建立機器人"
+
 msgid "Create environment"
 msgstr "建立環境"
 
@@ -7061,6 +7112,9 @@ msgstr "在任何終端機或指令碼中建立工作區、啟動 agent 並讀�
 
 msgid "Create your account"
 msgstr "建立你的帳戶"
+
+msgid "Create your first bot"
+msgstr "建立第一個機器人"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "建立、列出終端會話，向其傳送輸入、讀取螢幕內容並關閉它們。"
@@ -8121,6 +8175,9 @@ msgstr "文件"
 msgid "Documentation"
 msgstr "文件"
 
+msgid "Does"
+msgstr "能做"
+
 msgid "Does it run on Windows?"
 msgstr "支援 Windows 嗎？"
 
@@ -8362,8 +8419,17 @@ msgstr "例如：engineering"
 msgid "e.g. Engineering"
 msgstr "例如：工程"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "例如：推動儲存庫前進：規劃、分派、審查、回報。"
+
 msgid "e.g. My cloud reviews"
 msgstr "例如：我的雲端審閱"
+
+msgid "e.g. release-boss"
+msgstr "例如：release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "例如：儲存庫是 monorepo；送出 PR 前執行 bun test。"
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "每個代理都在各自的 Git worktree 和分支中執行，讓工作�
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "每個維度都在為下一等級出力。保持住，等級自然會來。"
+
+msgid "Every change saves on its own."
+msgstr "每次變更都會自動儲存。"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "每天 <0>上午 9:00</0>"
@@ -9766,6 +9835,9 @@ msgstr "資料夾連結"
 msgid "Folder view"
 msgstr "資料夾檢視"
 
+msgid "Folders and advanced"
+msgstr "資料夾與進階"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "要檢出到新worktree的資料夾，每行一個，相對於儲存庫根目錄。根目錄下的檔案始終包含在內。留空則檢出全部。"
 
@@ -10394,6 +10466,9 @@ msgstr "強制重新載入"
 
 msgid "Hardware Keyboard"
 msgstr "硬體鍵盤"
+
+msgid "Has a move for you"
+msgstr "有一步等你處理"
 
 msgid "Has access"
 msgstr "有存取權限"
@@ -11632,6 +11707,9 @@ msgstr "繼續等待"
 msgid "Keep working"
 msgstr "繼續工作"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "本機休眠時仍會繼續工作。"
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "已保留新檔案，它在建立後發生了更改"
 
@@ -11664,6 +11742,9 @@ msgstr "清掉一些TODO"
 
 msgid "Knowledge"
 msgstr "知識"
+
+msgid "Knows"
+msgstr "了解"
 
 msgid "Label"
 msgstr "名稱"
@@ -11772,6 +11853,9 @@ msgstr "2026年末"
 
 msgid "Latency"
 msgstr "延遲"
+
+msgid "Later"
+msgstr "稍後"
 
 msgid "Later messages are removed."
 msgstr "之後的訊息將被移除。"
@@ -11885,6 +11969,9 @@ msgstr "正在退出組織..."
 
 msgid "Leaving..."
 msgstr "正在退出..."
+
+msgid "Ledger"
+msgstr "台帳"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "本輪之後又有更改，因此未撤銷：{skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "載入中"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "載入狀態與進行中活動的指示器"
+
+msgid "Loading bot"
+msgstr "正在載入機器人"
 
 msgid "Loading changes..."
 msgstr "正在載入更改..."
@@ -12763,6 +12853,9 @@ msgstr "成員"
 
 msgid "Members cannot modify roles"
 msgstr "成員不能修改角色"
+
+msgid "Memories"
+msgstr "記憶條目"
 
 msgid "Memory"
 msgstr "記憶體"
@@ -13370,6 +13463,9 @@ msgstr "新建自動化"
 
 msgid "New automation in {group}"
 msgstr "在 {group} 中新增自動化"
+
+msgid "New bot"
+msgstr "新增機器人"
 
 msgid "New Browser"
 msgstr "新建瀏覽器"
@@ -14256,6 +14352,9 @@ msgstr "還沒有版本"
 msgid "No versions yet."
 msgstr "還沒有任何版本。"
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "還沒有執行者。請機器人做一件需要寫程式的事，它就會啟動一個。每個執行者都會連同所處階段顯示在這裡。"
+
 msgid "No workspace run command configured"
 msgstr "未配置工作區執行命令"
 
@@ -14498,6 +14597,9 @@ msgstr "沒有錯過的執行"
 msgid "Nothing yet."
 msgstr "尚無內容。"
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "目前沒有。機器人會在每份報告結尾設定。"
+
 msgid "Notice"
 msgstr "提示"
 
@@ -14509,6 +14611,9 @@ msgstr "通知聲音"
 
 msgid "Notifications"
 msgstr "通知"
+
+msgid "Notify me"
+msgstr "通知我"
 
 msgid "Notion is not configured for this environment."
 msgstr "目前環境未配置Notion。"
@@ -14790,6 +14895,9 @@ msgstr "只有作者可以修改留言"
 
 msgid "Only the author can edit a comment"
 msgstr "只有作者才能編輯評論"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "只有機器人的建立者或組織管理員可以與它聊天。"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "僅傳送了前 {MAX_ATTACHMENTS} 個檔案"
@@ -18354,6 +18462,9 @@ msgstr "已審查"
 msgid "Reviewed by you"
 msgstr "你已審查"
 
+msgid "reviewer"
+msgstr "審查者"
+
 msgid "Reviewer"
 msgstr "審查者"
 
@@ -18362,6 +18473,9 @@ msgstr "審查者：{label}"
 
 msgid "Reviewers"
 msgstr "審查者"
+
+msgid "Reviewing"
+msgstr "審查中"
 
 msgid "Reviews"
 msgstr "審查"
@@ -18430,6 +18544,9 @@ msgstr "常規工單無需中途干預"
 msgid "Routines"
 msgstr "例行任務"
 
+msgid "Routines, usage, apps and publish"
+msgstr "例行工作、用量、應用程式與發布"
+
 msgid "Row actions"
 msgstr "行操作"
 
@@ -18438,6 +18555,9 @@ msgstr "行有變更"
 
 msgid "Rows per page"
 msgstr "每頁列數"
+
+msgid "Rules"
+msgstr "規則"
 
 msgid "Run"
 msgstr "執行"
@@ -18624,6 +18744,12 @@ msgstr "在該裝置的 Ultraset 應用程式內執行，因此更新它就是�
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "執行結果會落在一個工作區裡。審查差異，把合適的合併進去。"
 
+msgid "Runs on a cloud box"
+msgstr "在雲端機器上執行"
+
+msgid "Runs on this machine"
+msgstr "在本機執行"
+
 msgid "Runs that found no host online"
 msgstr "未找到線上主機的執行"
 
@@ -18692,6 +18818,9 @@ msgstr "儲存環境"
 
 msgid "Save failed: {message}"
 msgstr "儲存失敗：{message}"
+
+msgid "Save instructions"
+msgstr "儲存指示"
 
 msgid "Save preferences"
 msgstr "儲存偏好設定"
@@ -20238,6 +20367,9 @@ msgstr "技能隨Ultraset外掛一起提供，並會在你使用的每個代理�
 msgid "Skills that teach agents to use Paradev."
 msgstr "教代理使用 Paradev 的技能。"
 
+msgid "Skills, files and tables"
+msgstr "技能、檔案與表格"
+
 msgid "Skip"
 msgstr "跳過"
 
@@ -20526,6 +20658,9 @@ msgstr "拆分並新建瀏覽器"
 
 msgid "Split with Sandbox Desktop"
 msgstr "分割並開啟沙箱桌面"
+
+msgid "Spoken replies"
+msgstr "語音回覆"
 
 msgid "Squash & Merge"
 msgstr "壓縮併合併"
@@ -22199,6 +22334,9 @@ msgstr "此自動化已歸檔。請先恢復。"
 msgid "This automation is in another organization"
 msgstr "此自動化位於其他組織"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "此機器人已不存在，或你無權開啟。"
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "此瀏覽器未登入 Ultraset。請登入以繼續前往 {connectorName}。"
 
@@ -22808,6 +22946,9 @@ msgstr "明天"
 
 msgid "Too large to expand"
 msgstr "檔案過大，無法展開"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "太長，無法儲存。請縮短到 2,000 個字元以內。"
 
 msgid "Too many dictations. Try again later."
 msgstr "語音輸入次數過多，請稍後再試。"
@@ -23432,6 +23573,9 @@ msgstr "未命名頁面"
 msgid "Untitled script"
 msgstr "未命名指令碼"
 
+msgid "Untitled task"
+msgstr "未命名任務"
+
 msgid "Untitled workspace"
 msgstr "未命名工作區"
 
@@ -23837,6 +23981,9 @@ msgstr "user@host、ssh://user@host:2222 或 ssh 設定中的別名"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "使用你的 ChatGPT 方案。你只需核准一個短代碼。"
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "使用本機的儲存庫和工具。應用程式需要保持開啟。"
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId與該工作區的專案不匹配"
 
@@ -24006,6 +24153,9 @@ msgstr "可見範圍"
 
 msgid "Voice"
 msgstr "語音"
+
+msgid "Voice conversation"
+msgstr "語音對話"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "語音模式發生問題，請再試一次。"
@@ -24300,6 +24450,9 @@ msgstr "如果觸發器觸發時我的 Mac 離線怎麼辦？"
 msgid "What is a workspace?"
 msgstr "什麼是工作區？"
 
+msgid "What is it for?"
+msgstr "它是做什麼的？"
+
 msgid "What is Paradev Enterprise?"
 msgstr "什麼是Paradev Enterprise？"
 
@@ -24353,6 +24506,12 @@ msgstr "團隊都在自動化什麼"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "這些評論所針對的內容已不在頁面上，因此沒有標記。"
+
+msgid "What this bot does, in a line"
+msgstr "用一句話說明這個機器人做什麼"
+
+msgid "What this bot is for"
+msgstr "這個機器人的用途"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此環境的建置和雲端工作區執行的內容。沒有設定時，雲端讀取主要儲存庫的 .paradev/config.toml。"
@@ -24515,6 +24674,18 @@ msgstr "用時 {0} 分 {1} 秒"
 
 msgid "Worked for {seconds}s"
 msgstr "用時 {seconds} 秒"
+
+msgid "Workers"
+msgstr "執行者"
+
+msgid "Workers in the cloud"
+msgstr "雲端執行者"
+
+msgid "Workers on this machine"
+msgstr "本機執行者"
+
+msgid "Workers run on"
+msgstr "執行者執行於"
 
 msgid "Workflow run completed…"
 msgstr "工作流執行完成…"
@@ -24701,6 +24872,9 @@ msgstr "給大家最常問的那部分寫文件…"
 
 msgid "Write once. Runs in every agent."
 msgstr "撰寫一次，在每個代理程式中執行。"
+
+msgid "writer"
+msgstr "撰寫者"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "上次付款失敗。"
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "由於此帳戶已達到用量或支出上限，模型供應商停止了這個請求。請等待上限重設、向供應商提高上限，或在用量設定中切換到其他帳戶。"
+
+msgid "Your move"
+msgstr "輪到你了"
 
 msgid "Your name"
 msgstr "你的姓名"

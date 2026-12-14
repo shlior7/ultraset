@@ -998,6 +998,9 @@ msgstr "{count, plural, one {Použit # zdroj} few {Použity # zdroje} many {Pou�
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {použit # nástroj} few {použity # nástroje} many {použito # nástroje} other {použito # nástrojů}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "Soubory nad {limit} nebyly přidány: {count}"
 
@@ -1869,6 +1872,15 @@ msgstr "V této relaci využito 87,4 tis. z 200 tis. tokenů."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Lepší vestavěný prohlížeč: prohlédněte si své změny a kliknutím na libovolný prvek ho pošlete agentovi jako kontext."
 
+msgid "A boss for your work"
+msgstr "Šéf pro vaši práci"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "Bot plánuje práci, předává kód workerům na tomto počítači nebo v cloudu, kontroluje jejich pull requesty a nechá vám jeden další krok. Nikdy za vás nemerguje."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "Bot plánuje práci, předá ji workerům a řekne vám další krok."
+
 msgid "A build of this environment is already running"
 msgstr "Sestavení tohoto prostředí už probíhá"
 
@@ -2685,6 +2697,9 @@ msgstr "Všichni řešitelé"
 msgid "All authors"
 msgstr "Všichni autoři"
 
+msgid "All bots"
+msgstr "Všichni boti"
+
 msgid "All changes saved"
 msgstr "Všechny změny uloženy"
 
@@ -2904,6 +2919,9 @@ msgstr "Také: @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Vždy víte, který agent vás potřebuje — oznámení vedou přímo na zablokovaného agenta."
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "Vždy zapnuto: delegovat kód workerům, kontrolovat každou zprávu, nikdy nemergovat, skončit jedním dalším krokem. Vaše instrukce následují potom."
 
 msgid "Amount"
 msgstr "Částka"
@@ -3759,6 +3777,9 @@ msgstr "Paměť terminálů na pozadí"
 msgid "Backlog"
 msgstr "Backlog"
 
+msgid "Backup models"
+msgstr "Záložní modely"
+
 msgid "Badge"
 msgstr "Odznak"
 
@@ -3908,6 +3929,18 @@ msgstr "Výchozí je čip s okrajem (styl preset/HotkeyTooltip); šipka se zapí
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Vypůjčeno z toho, jak se známkují samořídící auta, a použito na to, jak vzniká software. Zajímavý skok je z F3 na F4: od agentů, kterým delegujete, k továrně, kterou řídíte."
 
+msgid "Boss rules + {length} characters"
+msgstr "Pravidla šéfa + {length} znaků"
+
+msgid "Boss rules only"
+msgstr "Jen pravidla šéfa"
+
+msgid "Bot memory"
+msgstr "Paměť bota"
+
+msgid "Bots"
+msgstr "Boti"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Spodní drawer, na dotykových zařízeních ovladatelný přejetím prstem."
 
@@ -3916,6 +3949,9 @@ msgstr "Zakoupené kredity"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "Mozek"
 
 msgid "Branch"
 msgstr "Větev"
@@ -4499,6 +4535,9 @@ msgstr "Chat (nepřečtené: {unreadChats})"
 
 msgid "Chat closed"
 msgstr "Chat zavřen"
+
+msgid "Chat color"
+msgstr "Barva chatu"
 
 msgid "Chat details"
 msgstr "Podrobnosti chatu"
@@ -5130,6 +5169,9 @@ msgstr "Cloudoví agenti v tomto prostředí nemají žádné MCP servery."
 
 msgid "Cloud allowance used up."
 msgstr "Zahrnuté cloudové využití je vyčerpáno."
+
+msgid "Cloud boxes"
+msgstr "Cloudové stroje"
 
 msgid "Cloud environment setup"
 msgstr "Nastavení cloudového prostředí"
@@ -6199,6 +6241,9 @@ msgstr "Projekt se nepodařilo vytvořit"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Projekt se nepodařilo vytvořit. Zkuste jiný název nebo se podívejte do logů."
 
+msgid "Could not create the bot"
+msgstr "Bota se nepodařilo vytvořit"
+
 msgid "Could not create the project. Please try again."
 msgstr "Projekt se nepodařilo vytvořit. Zkuste to znovu."
 
@@ -6409,6 +6454,9 @@ msgstr "Pokračování se nezdařilo"
 
 msgid "Could not resume the chat"
 msgstr "V chatu se nepodařilo pokračovat"
+
+msgid "Could not save the change"
+msgstr "Změnu se nepodařilo uložit"
 
 msgid "Could not send"
 msgstr "Nepodařilo se odeslat"
@@ -6968,6 +7016,9 @@ msgstr "Vytvořit účet"
 msgid "Create an automation from this prompt"
 msgstr "Vytvořit automatizaci z tohoto promptu"
 
+msgid "Create bot"
+msgstr "Vytvořit bota"
+
 msgid "Create environment"
 msgstr "Vytvořit prostředí"
 
@@ -7061,6 +7112,9 @@ msgstr "Vytvářejte pracovní prostory, spouštějte agenty a čtěte jejich v�
 
 msgid "Create your account"
 msgstr "Vytvořte si účet"
+
+msgid "Create your first bot"
+msgstr "Vytvořte prvního bota"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Vytvářet relace terminálu, vypisovat je, posílat do nich vstup, číst obrazovku a zavírat je."
@@ -8121,6 +8175,9 @@ msgstr "Dokumentace"
 msgid "Documentation"
 msgstr "Dokumentace"
 
+msgid "Does"
+msgstr "Dělá"
+
 msgid "Does it run on Windows?"
 msgstr "Běží na Windows?"
 
@@ -8362,8 +8419,17 @@ msgstr "např. engineering"
 msgid "e.g. Engineering"
 msgstr "např. Engineering"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "např. Udržet repo v pohybu: plánovat, rozdělovat, kontrolovat, hlásit."
+
 msgid "e.g. My cloud reviews"
 msgstr "např. Moje cloudové kontroly"
+
+msgid "e.g. release-boss"
+msgstr "např. release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "např. Repo je monorepo; před PR spusťte bun test."
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "Každý agent běží ve vlastním Git worktree a větvi, takže pracovn
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Každá osa táhne na další úroveň. Udržte to a úroveň přijde sama."
+
+msgid "Every change saves on its own."
+msgstr "Každá změna se uloží sama."
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Každý den v <0>9:00</0>"
@@ -9766,6 +9835,9 @@ msgstr "Odkazy na složky"
 msgid "Folder view"
 msgstr "Zobrazení složek"
 
+msgid "Folders and advanced"
+msgstr "Složky a pokročilé"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "Složky, které se mají vytáhnout do nových worktree, jedna na řádek, relativně ke kořeni repozitáře. Soubory v kořeni jsou vždy zahrnuty. Prázdné vytáhne vše."
 
@@ -10394,6 +10466,9 @@ msgstr "Vynucené načtení znovu"
 
 msgid "Hardware Keyboard"
 msgstr "Hardwarová klávesnice"
+
+msgid "Has a move for you"
+msgstr "Má pro vás krok"
 
 msgid "Has access"
 msgstr "Má přístup"
@@ -11632,6 +11707,9 @@ msgstr "Počkat dál"
 msgid "Keep working"
 msgstr "Pokračovat v práci"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "Pracuje dál, i když tento počítač spí."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "Nový soubor byl zachován, po vytvoření se změnil"
 
@@ -11664,6 +11742,9 @@ msgstr "Vyřídit pár TODO"
 
 msgid "Knowledge"
 msgstr "Znalosti"
+
+msgid "Knows"
+msgstr "Ví"
 
 msgid "Label"
 msgstr "Popisek"
@@ -11772,6 +11853,9 @@ msgstr "Konec 2026"
 
 msgid "Latency"
 msgstr "Latence"
+
+msgid "Later"
+msgstr "Později"
 
 msgid "Later messages are removed."
 msgstr "Pozdější zprávy budou odstraněny."
@@ -11885,6 +11969,9 @@ msgstr "Opouštím organizaci..."
 
 msgid "Leaving..."
 msgstr "Odcházím..."
+
+msgid "Ledger"
+msgstr "Deník"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Ponecháno beze změny, změněno od tohoto tahu: {skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "Načítání"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "Indikátory načítání a probíhající aktivity"
+
+msgid "Loading bot"
+msgstr "Načítání bota"
 
 msgid "Loading changes..."
 msgstr "Načítám změny..."
@@ -12763,6 +12853,9 @@ msgstr "Členové"
 
 msgid "Members cannot modify roles"
 msgstr "Členové nemohou měnit role"
+
+msgid "Memories"
+msgstr "Vzpomínky"
 
 msgid "Memory"
 msgstr "Paměť"
@@ -13370,6 +13463,9 @@ msgstr "Nová automatizace"
 
 msgid "New automation in {group}"
 msgstr "Nová automatizace ve skupině {group}"
+
+msgid "New bot"
+msgstr "Nový bot"
 
 msgid "New Browser"
 msgstr "Nový prohlížeč"
@@ -14256,6 +14352,9 @@ msgstr "Zatím žádné verze"
 msgid "No versions yet."
 msgstr "Zatím žádné verze."
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "Zatím žádní workeři. Požádejte bota o něco, co potřebuje kód, a on jednoho spustí. Každý worker se tu zobrazí se svou fází."
+
 msgid "No workspace run command configured"
 msgstr "Není nastavený žádný spouštěcí příkaz pracovního prostoru"
 
@@ -14498,6 +14597,9 @@ msgstr "Nic nebylo zmeškáno"
 msgid "Nothing yet."
 msgstr "Zatím nic."
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "Zatím nic. Bot ho nastaví na konci každé zprávy."
+
 msgid "Notice"
 msgstr "Upozornění"
 
@@ -14509,6 +14611,9 @@ msgstr "Zvuky oznámení"
 
 msgid "Notifications"
 msgstr "Oznámení"
+
+msgid "Notify me"
+msgstr "Upozorni mě"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion není pro toto prostředí nastavený."
@@ -14790,6 +14895,9 @@ msgstr "Komentář může upravit jen jeho autor"
 
 msgid "Only the author can edit a comment"
 msgstr "Komentář může upravit jen jeho autor"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "S botem může chatovat jen jeho autor nebo admin organizace."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Odesláno bylo jen prvních {MAX_ATTACHMENTS} souborů"
@@ -18354,6 +18462,9 @@ msgstr "zrevidoval(a)"
 msgid "Reviewed by you"
 msgstr "S vaší revizí"
 
+msgid "reviewer"
+msgstr "kontrolor"
+
 msgid "Reviewer"
 msgstr "Recenzent"
 
@@ -18362,6 +18473,9 @@ msgstr "Recenzent: {label}"
 
 msgid "Reviewers"
 msgstr "Recenzenti"
+
+msgid "Reviewing"
+msgstr "Kontroluje se"
 
 msgid "Reviews"
 msgstr "Revize"
@@ -18430,6 +18544,9 @@ msgstr "Rutinní tickety bez zásahu uprostřed úkolu"
 msgid "Routines"
 msgstr "Rutiny"
 
+msgid "Routines, usage, apps and publish"
+msgstr "Rutiny, využití, aplikace a publikování"
+
 msgid "Row actions"
 msgstr "Akce řádku"
 
@@ -18438,6 +18555,9 @@ msgstr "Změněny řádky"
 
 msgid "Rows per page"
 msgstr "Řádků na stránku"
+
+msgid "Rules"
+msgstr "Pravidla"
 
 msgid "Run"
 msgstr "Spustit"
@@ -18624,6 +18744,12 @@ msgstr "Běží uvnitř aplikace Ultraset na tom zařízení, takže aktualizace
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Běhy skončí v pracovním prostoru. Projděte rozdíly a slučte, co je dobré."
 
+msgid "Runs on a cloud box"
+msgstr "Běží na cloudovém stroji"
+
+msgid "Runs on this machine"
+msgstr "Běží na tomto počítači"
+
 msgid "Runs that found no host online"
 msgstr "Běhy, které nenašly hostitele online"
 
@@ -18692,6 +18818,9 @@ msgstr "Uložit prostředí"
 
 msgid "Save failed: {message}"
 msgstr "Uložení selhalo: {message}"
+
+msgid "Save instructions"
+msgstr "Uložit instrukce"
 
 msgid "Save preferences"
 msgstr "Uložit předvolby"
@@ -20238,6 +20367,9 @@ msgstr "Skills se dodávají s pluginem Ultraset a v každém agentovi, kterého
 msgid "Skills that teach agents to use Paradev."
 msgstr "Skills, které agenty učí používat Paradev."
 
+msgid "Skills, files and tables"
+msgstr "Skills, soubory a tabulky"
+
 msgid "Skip"
 msgstr "Přeskočit"
 
@@ -20526,6 +20658,9 @@ msgstr "Rozdělit s novým prohlížečem"
 
 msgid "Split with Sandbox Desktop"
 msgstr "Rozdělit s plochou sandboxu"
+
+msgid "Spoken replies"
+msgstr "Mluvené odpovědi"
 
 msgid "Squash & Merge"
 msgstr "Squash a sloučit"
@@ -22199,6 +22334,9 @@ msgstr "Tato automatizace je archivovaná. Nejprve ji obnovte."
 msgid "This automation is in another organization"
 msgstr "Tato automatizace je v jiné organizaci"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "Tento bot už neexistuje, nebo ho nemůžete otevřít."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "Tento prohlížeč není přihlášen do Ultrasetu. Přihlaste se a pokračujte do {connectorName}."
 
@@ -22808,6 +22946,9 @@ msgstr "Zítra"
 
 msgid "Too large to expand"
 msgstr "Příliš velký na rozbalení"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "Příliš dlouhé na uložení. Zkraťte na 2 000 znaků."
 
 msgid "Too many dictations. Try again later."
 msgstr "Příliš mnoho diktování. Zkuste to později."
@@ -23432,6 +23573,9 @@ msgstr "Stránka bez názvu"
 msgid "Untitled script"
 msgstr "Skript bez názvu"
 
+msgid "Untitled task"
+msgstr "Úkol bez názvu"
+
 msgid "Untitled workspace"
 msgstr "Pracovní prostor bez názvu"
 
@@ -23837,6 +23981,9 @@ msgstr "uživatel@host, ssh://uživatel@host:2222 nebo alias z konfigurace ssh"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "Použije váš tarif ChatGPT. Schválíte krátký kód."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "Používá vaše repozitáře a nástroje zde. Aplikace musí být otevřená."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId neodpovídá projektu pracovního prostoru"
 
@@ -24006,6 +24153,9 @@ msgstr "Viditelné pro"
 
 msgid "Voice"
 msgstr "Hlas"
+
+msgid "Voice conversation"
+msgstr "Hlasová konverzace"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "Hlasový režim narazil na problém. Zkuste to znovu."
@@ -24300,6 +24450,9 @@ msgstr "Co když je můj Mac offline, když se spouštěč spustí?"
 msgid "What is a workspace?"
 msgstr "Co je pracovní prostor?"
 
+msgid "What is it for?"
+msgstr "K čemu slouží?"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Co je Paradev Enterprise?"
 
@@ -24353,6 +24506,12 @@ msgstr "Co týmy automatizují"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "To, k čemu byly napsané, už na stránce není, takže nemají značku."
+
+msgid "What this bot does, in a line"
+msgstr "Co tento bot dělá, jedním řádkem"
+
+msgid "What this bot is for"
+msgstr "K čemu tento bot slouží"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Co spouštějí sestavení a cloudové pracovní prostory tohoto prostředí. Bez něj cloud čte .paradev/config.toml hlavního repozitáře."
@@ -24515,6 +24674,18 @@ msgstr "Pracoval {0} m {1} s"
 
 msgid "Worked for {seconds}s"
 msgstr "Pracoval {seconds} s"
+
+msgid "Workers"
+msgstr "Workeři"
+
+msgid "Workers in the cloud"
+msgstr "Workeři v cloudu"
+
+msgid "Workers on this machine"
+msgstr "Workeři na tomto počítači"
+
+msgid "Workers run on"
+msgstr "Workeři běží na"
 
 msgid "Workflow run completed…"
 msgstr "Dokončen běh workflow…"
@@ -24701,6 +24872,9 @@ msgstr "Napiš dokumentaci k části, na kterou se všichni ptají…"
 
 msgid "Write once. Runs in every agent."
 msgstr "Napište jednou. Běží v každém agentovi."
+
+msgid "writer"
+msgstr "autor"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "Poslední platba se nezdařila."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "Poskytovatel modelu zastavil tento požadavek, protože účet dosáhl limitu využití nebo útraty. Počkejte na obnovení limitu, navyšte ho u poskytovatele nebo v Nastavení využití přepněte na jiný účet."
+
+msgid "Your move"
+msgstr "Jste na tahu"
 
 msgid "Your name"
 msgstr "Vaše jméno"

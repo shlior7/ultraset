@@ -998,6 +998,9 @@ msgstr "{count, plural, one {출처 #개 사용} other {출처 #개 사용}}"
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {도구 #개 사용} other {도구 #개 사용}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "파일 {count}개가 {limit}를 넘어 추가되지 않았습니다"
 
@@ -1869,6 +1872,15 @@ msgstr "이 세션에서 200K 중 87.4K 토큰을 사용했습니다."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "더 나은 인앱 브라우저입니다. 변경 사항을 미리 보고, 아무 요소나 클릭해 에이전트에 컨텍스트로 보내세요."
 
+msgid "A boss for your work"
+msgstr "당신의 일을 맡을 보스"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "봇은 작업을 계획하고, 이 기기나 클라우드의 워커에게 코드를 맡기고, 풀 리퀘스트를 확인한 뒤 다음 할 일 하나를 남깁니다. 대신 머지하지는 않습니다."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "봇은 작업을 계획하고 워커에게 맡긴 뒤 다음 할 일을 알려줍니다."
+
 msgid "A build of this environment is already running"
 msgstr "이 환경의 빌드가 이미 실행 중입니다"
 
@@ -2685,6 +2697,9 @@ msgstr "모든 담당자"
 msgid "All authors"
 msgstr "모든 작성자"
 
+msgid "All bots"
+msgstr "모든 봇"
+
 msgid "All changes saved"
 msgstr "모든 변경 사항 저장됨"
 
@@ -2904,6 +2919,9 @@ msgstr "참고: @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "어떤 에이전트가 나를 필요로 하는지 항상 알 수 있습니다. 알림을 누르면 막힌 에이전트로 바로 이동합니다."
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "항상 적용: 코드는 워커에게 맡기고, 모든 보고를 검토하고, 머지하지 않으며, 다음 할 일 하나로 끝냅니다. 내 지시는 그 뒤에 붙습니다."
 
 msgid "Amount"
 msgstr "금액"
@@ -3759,6 +3777,9 @@ msgstr "백그라운드 터미널 메모리"
 msgid "Backlog"
 msgstr "백로그"
 
+msgid "Backup models"
+msgstr "백업 모델"
+
 msgid "Badge"
 msgstr "배지"
 
@@ -3908,6 +3929,18 @@ msgstr "테두리 칩이 기본값이며(preset/HotkeyTooltip 스타일), 화살
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "자율 주행차를 등급으로 나누는 방식을 빌려 소프트웨어를 만드는 방식에 적용했습니다. 흥미로운 도약은 F3에서 F4로, 즉 일을 맡기는 에이전트에서 방향을 지시하는 공장으로 넘어가는 지점입니다."
 
+msgid "Boss rules + {length} characters"
+msgstr "보스 규칙 + {length}자"
+
+msgid "Boss rules only"
+msgstr "보스 규칙만"
+
+msgid "Bot memory"
+msgstr "봇 메모리"
+
+msgid "Bots"
+msgstr "봇"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "하단 드로어로, 터치 기기에서 스와이프하기 좋습니다."
 
@@ -3916,6 +3949,9 @@ msgstr "구매한 크레딧"
 
 msgid "Box"
 msgstr "박스"
+
+msgid "Brain"
+msgstr "두뇌"
 
 msgid "Branch"
 msgstr "브랜치"
@@ -4499,6 +4535,9 @@ msgstr "채팅(읽지 않음 {unreadChats}개)"
 
 msgid "Chat closed"
 msgstr "채팅을 닫았습니다"
+
+msgid "Chat color"
+msgstr "채팅 색상"
 
 msgid "Chat details"
 msgstr "채팅 세부 정보"
@@ -5130,6 +5169,9 @@ msgstr "이 환경에서는 클라우드 에이전트가 MCP 서버를 사용할
 
 msgid "Cloud allowance used up."
 msgstr "클라우드 제공량을 모두 사용했습니다."
+
+msgid "Cloud boxes"
+msgstr "클라우드 머신"
 
 msgid "Cloud environment setup"
 msgstr "클라우드 환경 설정"
@@ -6199,6 +6241,9 @@ msgstr "프로젝트를 만들 수 없습니다"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "프로젝트를 만들 수 없습니다. 다른 이름을 사용하거나 로그를 확인해 주세요."
 
+msgid "Could not create the bot"
+msgstr "봇을 만들 수 없습니다"
+
 msgid "Could not create the project. Please try again."
 msgstr "프로젝트를 만들 수 없습니다. 다시 시도하세요."
 
@@ -6409,6 +6454,9 @@ msgstr "재개할 수 없습니다"
 
 msgid "Could not resume the chat"
 msgstr "채팅을 재개할 수 없습니다"
+
+msgid "Could not save the change"
+msgstr "변경 사항을 저장할 수 없습니다"
 
 msgid "Could not send"
 msgstr "보낼 수 없습니다"
@@ -6968,6 +7016,9 @@ msgstr "계정 만들기"
 msgid "Create an automation from this prompt"
 msgstr "이 프롬프트로 자동화 만들기"
 
+msgid "Create bot"
+msgstr "봇 만들기"
+
 msgid "Create environment"
 msgstr "환경 만들기"
 
@@ -7061,6 +7112,9 @@ msgstr "어떤 터미널이나 스크립트에서든 워크스페이스를 만�
 
 msgid "Create your account"
 msgstr "계정을 만드세요"
+
+msgid "Create your first bot"
+msgstr "첫 봇 만들기"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "터미널 세션을 만들고, 나열하고, 입력을 보내고, 화면을 읽고, 닫습니다."
@@ -8121,6 +8175,9 @@ msgstr "문서"
 msgid "Documentation"
 msgstr "문서"
 
+msgid "Does"
+msgstr "하는 일"
+
 msgid "Does it run on Windows?"
 msgstr "Windows에서 실행되나요?"
 
@@ -8362,8 +8419,17 @@ msgstr "예: engineering"
 msgid "e.g. Engineering"
 msgstr "예: Engineering"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "예: 저장소를 계속 진행시키기: 계획, 배분, 검토, 보고."
+
 msgid "e.g. My cloud reviews"
 msgstr "예: 내 클라우드 리뷰"
+
+msgid "e.g. release-boss"
+msgstr "예: release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "예: 저장소는 모노레포입니다. PR 전에 bun test를 실행하세요."
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "각 에이전트는 자체 Git worktree와 브랜치에서 실행되어 
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "모든 축이 다음 등급을 향해 제 몫을 하고 있습니다. 이대로 유지하면 등급은 따라옵니다."
+
+msgid "Every change saves on its own."
+msgstr "변경 사항은 자동으로 저장됩니다."
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "매일 <0>오전 9:00</0>"
@@ -9766,6 +9835,9 @@ msgstr "폴더 링크"
 msgid "Folder view"
 msgstr "폴더 보기"
 
+msgid "Folders and advanced"
+msgstr "폴더 및 고급"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "새 worktree에 체크아웃할 폴더를 리포지토리 루트 기준으로 한 줄에 하나씩 적습니다. 루트에 있는 파일은 항상 포함됩니다. 비워 두면 전체를 체크아웃합니다."
 
@@ -10394,6 +10466,9 @@ msgstr "강제 다시 로드"
 
 msgid "Hardware Keyboard"
 msgstr "하드웨어 키보드"
+
+msgid "Has a move for you"
+msgstr "할 일이 있습니다"
 
 msgid "Has access"
 msgstr "접근 권한 있음"
@@ -11632,6 +11707,9 @@ msgstr "계속 기다리기"
 msgid "Keep working"
 msgstr "계속 작업"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "이 기기가 잠자기 상태여도 계속 작업합니다."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "새 파일을 유지했습니다, 생성 후 내용이 바뀌었습니다"
 
@@ -11664,6 +11742,9 @@ msgstr "TODO 몇 개 해치우기"
 
 msgid "Knowledge"
 msgstr "지식"
+
+msgid "Knows"
+msgstr "아는 것"
 
 msgid "Label"
 msgstr "레이블"
@@ -11772,6 +11853,9 @@ msgstr "2026년 말"
 
 msgid "Latency"
 msgstr "지연 시간"
+
+msgid "Later"
+msgstr "나중에"
 
 msgid "Later messages are removed."
 msgstr "이후 메시지가 삭제됩니다."
@@ -11885,6 +11969,9 @@ msgstr "조직에서 나가는 중..."
 
 msgid "Leaving..."
 msgstr "나가는 중..."
+
+msgid "Ledger"
+msgstr "원장"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "그대로 둠, 이 턴 이후 변경됨: {skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "불러오는 중"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "로딩 및 진행 중 활동 표시기"
+
+msgid "Loading bot"
+msgstr "봇 불러오는 중"
 
 msgid "Loading changes..."
 msgstr "변경 사항을 불러오는 중..."
@@ -12763,6 +12853,9 @@ msgstr "멤버"
 
 msgid "Members cannot modify roles"
 msgstr "멤버는 역할을 변경할 수 없습니다"
+
+msgid "Memories"
+msgstr "기억"
 
 msgid "Memory"
 msgstr "메모리"
@@ -13370,6 +13463,9 @@ msgstr "새 자동화"
 
 msgid "New automation in {group}"
 msgstr "{group}에 새 자동화"
+
+msgid "New bot"
+msgstr "새 봇"
 
 msgid "New Browser"
 msgstr "새 브라우저"
@@ -14256,6 +14352,9 @@ msgstr "아직 버전이 없습니다"
 msgid "No versions yet."
 msgstr "아직 버전이 없습니다."
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "아직 워커가 없습니다. 코드가 필요한 일을 봇에게 요청하면 워커를 시작합니다. 각 워커는 단계와 함께 여기에 표시됩니다."
+
 msgid "No workspace run command configured"
 msgstr "설정된 워크스페이스 실행 명령이 없습니다"
 
@@ -14498,6 +14597,9 @@ msgstr "놓친 실행이 없습니다"
 msgid "Nothing yet."
 msgstr "아직 없습니다."
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "아직 없습니다. 봇이 보고할 때마다 마지막에 정합니다."
+
 msgid "Notice"
 msgstr "알림"
 
@@ -14509,6 +14611,9 @@ msgstr "알림 소리"
 
 msgid "Notifications"
 msgstr "알림"
+
+msgid "Notify me"
+msgstr "알림 받기"
 
 msgid "Notion is not configured for this environment."
 msgstr "이 환경에는 Notion이 설정되어 있지 않습니다."
@@ -14790,6 +14895,9 @@ msgstr "작성자만 댓글을 변경할 수 있습니다"
 
 msgid "Only the author can edit a comment"
 msgstr "작성자만 코멘트를 수정할 수 있습니다"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "봇을 만든 사람이나 조직 관리자만 봇과 채팅할 수 있습니다."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "처음 {MAX_ATTACHMENTS}개 파일만 전송되었습니다"
@@ -18354,6 +18462,9 @@ msgstr "리뷰함"
 msgid "Reviewed by you"
 msgstr "내가 리뷰함"
 
+msgid "reviewer"
+msgstr "리뷰어"
+
 msgid "Reviewer"
 msgstr "리뷰어"
 
@@ -18362,6 +18473,9 @@ msgstr "리뷰어: {label}"
 
 msgid "Reviewers"
 msgstr "리뷰어"
+
+msgid "Reviewing"
+msgstr "검토 중"
 
 msgid "Reviews"
 msgstr "리뷰"
@@ -18430,6 +18544,9 @@ msgstr "작업 중간 개입 없는 일상적인 티켓"
 msgid "Routines"
 msgstr "루틴"
 
+msgid "Routines, usage, apps and publish"
+msgstr "루틴, 사용량, 앱 및 게시"
+
 msgid "Row actions"
 msgstr "행 작업"
 
@@ -18438,6 +18555,9 @@ msgstr "행 변경됨"
 
 msgid "Rows per page"
 msgstr "페이지당 행 수"
+
+msgid "Rules"
+msgstr "규칙"
 
 msgid "Run"
 msgstr "실행"
@@ -18624,6 +18744,12 @@ msgstr "해당 기기의 Ultraset 앱 안에서 실행되므로, 업데이트하
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "실행 결과는 워크스페이스에 도착합니다. 차이를 검토하고 괜찮은 것만 머지하세요."
 
+msgid "Runs on a cloud box"
+msgstr "클라우드 머신에서 실행"
+
+msgid "Runs on this machine"
+msgstr "이 기기에서 실행"
+
 msgid "Runs that found no host online"
 msgstr "온라인 호스트를 찾지 못한 실행"
 
@@ -18692,6 +18818,9 @@ msgstr "환경 저장"
 
 msgid "Save failed: {message}"
 msgstr "저장 실패: {message}"
+
+msgid "Save instructions"
+msgstr "지시 저장"
 
 msgid "Save preferences"
 msgstr "환경설정 저장"
@@ -20238,6 +20367,9 @@ msgstr "스킬은 Ultraset 플러그인에 포함되어 있으며 사용하는 �
 msgid "Skills that teach agents to use Paradev."
 msgstr "에이전트에게 Paradev 사용법을 알려 주는 스킬."
 
+msgid "Skills, files and tables"
+msgstr "스킬, 파일 및 테이블"
+
 msgid "Skip"
 msgstr "건너뛰기"
 
@@ -20526,6 +20658,9 @@ msgstr "새 브라우저로 분할"
 
 msgid "Split with Sandbox Desktop"
 msgstr "샌드박스 데스크톱으로 분할"
+
+msgid "Spoken replies"
+msgstr "음성 답변"
 
 msgid "Squash & Merge"
 msgstr "스쿼시 후 머지"
@@ -22199,6 +22334,9 @@ msgstr "이 자동화는 보관되었습니다. 먼저 복원하세요."
 msgid "This automation is in another organization"
 msgstr "이 자동화는 다른 조직에 있습니다"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "이 봇은 없거나 열 수 없습니다."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "이 브라우저는 Ultraset에 로그인되어 있지 않습니다. 로그인하여 {connectorName}(으)로 계속하세요."
 
@@ -22808,6 +22946,9 @@ msgstr "내일"
 
 msgid "Too large to expand"
 msgstr "너무 커서 펼칠 수 없음"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "너무 길어서 저장할 수 없습니다. 2,000자 이내로 줄이세요."
 
 msgid "Too many dictations. Try again later."
 msgstr "받아쓰기 요청이 너무 많습니다. 나중에 다시 시도하세요."
@@ -23432,6 +23573,9 @@ msgstr "제목 없는 페이지"
 msgid "Untitled script"
 msgstr "제목 없는 스크립트"
 
+msgid "Untitled task"
+msgstr "제목 없는 작업"
+
 msgid "Untitled workspace"
 msgstr "제목 없는 워크스페이스"
 
@@ -23837,6 +23981,9 @@ msgstr "user@host, ssh://user@host:2222 또는 ssh 설정 별칭"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "ChatGPT 요금제를 사용합니다. 짧은 코드를 승인하면 됩니다."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "이 기기의 저장소와 도구를 사용합니다. 앱이 열려 있어야 합니다."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId가 워크스페이스의 프로젝트와 일치하지 않습니다"
 
@@ -24006,6 +24153,9 @@ msgstr "공개 대상"
 
 msgid "Voice"
 msgstr "음성"
+
+msgid "Voice conversation"
+msgstr "음성 대화"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "음성 모드에 문제가 발생했습니다. 다시 시도해 주세요."
@@ -24300,6 +24450,9 @@ msgstr "트리거가 실행될 때 Mac이 오프라인이면 어떻게 되나요
 msgid "What is a workspace?"
 msgstr "워크스페이스란 무엇인가요?"
 
+msgid "What is it for?"
+msgstr "무엇을 위한 봇인가요?"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterprise란 무엇인가요?"
 
@@ -24353,6 +24506,12 @@ msgstr "팀이 자동화하는 일"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "작성 기준이 된 대상이 페이지에 더 이상 없어 핀이 없습니다."
+
+msgid "What this bot does, in a line"
+msgstr "이 봇이 하는 일을 한 줄로"
+
+msgid "What this bot is for"
+msgstr "이 봇의 용도"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "이 환경의 빌드와 클라우드 워크스페이스에서 실행되는 내용입니다. 설정이 없으면 클라우드는 기본 리포지토리의 .paradev/config.toml을 읽습니다."
@@ -24515,6 +24674,18 @@ msgstr "{0}분 {1}초 동안 작업함"
 
 msgid "Worked for {seconds}s"
 msgstr "{seconds}초 동안 작업함"
+
+msgid "Workers"
+msgstr "워커"
+
+msgid "Workers in the cloud"
+msgstr "클라우드 워커"
+
+msgid "Workers on this machine"
+msgstr "이 기기의 워커"
+
+msgid "Workers run on"
+msgstr "워커 실행 위치"
 
 msgid "Workflow run completed…"
 msgstr "워크플로 실행 완료…"
@@ -24701,6 +24872,9 @@ msgstr "모두가 궁금해하는 부분에 문서 작성…"
 
 msgid "Write once. Runs in every agent."
 msgstr "한 번 작성하면 모든 에이전트에서 실행됩니다."
+
+msgid "writer"
+msgstr "작성자"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "최근 결제에 실패했습니다."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "계정이 사용량 또는 지출 한도에 도달하여 모델 제공업체가 이 요청을 중지했습니다. 한도가 재설정될 때까지 기다리거나, 제공업체에서 한도를 높이거나, 사용량 설정에서 다른 계정으로 전환하세요."
+
+msgid "Your move"
+msgstr "내 차례"
 
 msgid "Your name"
 msgstr "이름"

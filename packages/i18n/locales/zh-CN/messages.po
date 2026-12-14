@@ -998,6 +998,9 @@ msgstr "{count, plural, one {使用了#个来源} other {使用了#个来源}}"
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {使用了 # 个工具} other {使用了 # 个工具}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} 个文件超过 {limit}，未添加"
 
@@ -1869,6 +1872,15 @@ msgstr "本次会话已使用87.4K/200K个token。"
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "更好用的应用内浏览器：预览改动，点击任意元素即可作为上下文发给智能体。"
 
+msgid "A boss for your work"
+msgstr "为你的工作配一位老板"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "机器人负责规划工作，把代码交给本机或云端的执行者，检查他们的拉取请求，并给你留下一个下一步。它从不替你合并。"
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "机器人规划工作，交给执行者，并告诉你下一步。"
+
 msgid "A build of this environment is already running"
 msgstr "此环境已有构建正在运行"
 
@@ -2685,6 +2697,9 @@ msgstr "全部负责人"
 msgid "All authors"
 msgstr "所有作者"
 
+msgid "All bots"
+msgstr "全部机器人"
+
 msgid "All changes saved"
 msgstr "所有更改已保存"
 
@@ -2904,6 +2919,9 @@ msgstr "另有：@superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "随时知道哪个智能体需要你，通知可直接跳转到被阻塞的智能体。"
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "始终生效：把代码交给执行者，审查每份报告，从不合并，最后给出一个下一步。你的指令接在后面。"
 
 msgid "Amount"
 msgstr "金额"
@@ -3759,6 +3777,9 @@ msgstr "后台终端内存"
 msgid "Backlog"
 msgstr "待规划"
 
+msgid "Backup models"
+msgstr "备用模型"
+
 msgid "Badge"
 msgstr "徽章"
 
@@ -3908,6 +3929,18 @@ msgstr "带边框的chip是默认样式（预设栏/HotkeyTooltip的样式）；
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "借用自动驾驶汽车的分级方式，用来衡量软件的构建方式。有意思的跃迁是F3到F4：从你委派的智能体，变成你指挥的工厂。"
 
+msgid "Boss rules + {length} characters"
+msgstr "老板规则 + {length} 个字符"
+
+msgid "Boss rules only"
+msgstr "仅老板规则"
+
+msgid "Bot memory"
+msgstr "机器人记忆"
+
+msgid "Bots"
+msgstr "机器人"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "底部抽屉，在触屏设备上便于滑动操作。"
 
@@ -3916,6 +3949,9 @@ msgstr "已购买的额度"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "大脑"
 
 msgid "Branch"
 msgstr "分支"
@@ -4499,6 +4535,9 @@ msgstr "聊天（{unreadChats} 条未读）"
 
 msgid "Chat closed"
 msgstr "聊天已关闭"
+
+msgid "Chat color"
+msgstr "聊天颜色"
 
 msgid "Chat details"
 msgstr "聊天详情"
@@ -5130,6 +5169,9 @@ msgstr "在此环境中，云端智能体没有MCP服务器可用。"
 
 msgid "Cloud allowance used up."
 msgstr "云端额度已用完。"
+
+msgid "Cloud boxes"
+msgstr "云端机器"
 
 msgid "Cloud environment setup"
 msgstr "云环境设置"
@@ -6199,6 +6241,9 @@ msgstr "无法创建项目"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "无法创建项目。请换一个名称，或查看日志。"
 
+msgid "Could not create the bot"
+msgstr "无法创建机器人"
+
 msgid "Could not create the project. Please try again."
 msgstr "无法创建项目。请重试。"
 
@@ -6409,6 +6454,9 @@ msgstr "无法继续"
 
 msgid "Could not resume the chat"
 msgstr "无法继续聊天"
+
+msgid "Could not save the change"
+msgstr "无法保存更改"
 
 msgid "Could not send"
 msgstr "无法发送"
@@ -6968,6 +7016,9 @@ msgstr "创建账户"
 msgid "Create an automation from this prompt"
 msgstr "根据此提示词创建自动化"
 
+msgid "Create bot"
+msgstr "创建机器人"
+
 msgid "Create environment"
 msgstr "创建环境"
 
@@ -7061,6 +7112,9 @@ msgstr "在任意终端或脚本中创建工作区、启动智能体并读取其
 
 msgid "Create your account"
 msgstr "创建你的账户"
+
+msgid "Create your first bot"
+msgstr "创建第一个机器人"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "创建、列出终端会话，向其发送输入、读取屏幕内容并关闭它们。"
@@ -8121,6 +8175,9 @@ msgstr "文档"
 msgid "Documentation"
 msgstr "文档"
 
+msgid "Does"
+msgstr "能做"
+
 msgid "Does it run on Windows?"
 msgstr "支持 Windows 吗？"
 
@@ -8362,8 +8419,17 @@ msgstr "例如：engineering"
 msgid "e.g. Engineering"
 msgstr "例如：工程"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "例如：推动仓库前进：规划、分派、审查、汇报。"
+
 msgid "e.g. My cloud reviews"
 msgstr "例如：我的云端评审"
+
+msgid "e.g. release-boss"
+msgstr "例如：release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "例如：仓库是 monorepo；提 PR 前运行 bun test。"
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "每个智能体都在各自的 Git worktree 和分支中运行，使工�
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "每个维度都在为下一等级出力。保持住，等级自然会来。"
+
+msgid "Every change saves on its own."
+msgstr "每次更改都会自动保存。"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "每天 <0>上午 9:00</0>"
@@ -9766,6 +9835,9 @@ msgstr "文件夹链接"
 msgid "Folder view"
 msgstr "文件夹视图"
 
+msgid "Folders and advanced"
+msgstr "文件夹和高级"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "要检出到新worktree的文件夹，每行一个，相对于仓库根目录。根目录下的文件始终包含在内。留空则检出全部。"
 
@@ -10394,6 +10466,9 @@ msgstr "强制重新加载"
 
 msgid "Hardware Keyboard"
 msgstr "硬件键盘"
+
+msgid "Has a move for you"
+msgstr "有一步等你处理"
 
 msgid "Has access"
 msgstr "有访问权限"
@@ -11632,6 +11707,9 @@ msgstr "继续等待"
 msgid "Keep working"
 msgstr "继续工作"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "本机休眠时仍会继续工作。"
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "已保留新文件，它在创建后发生了更改"
 
@@ -11664,6 +11742,9 @@ msgstr "清掉一些TODO"
 
 msgid "Knowledge"
 msgstr "知识"
+
+msgid "Knows"
+msgstr "了解"
 
 msgid "Label"
 msgstr "名称"
@@ -11772,6 +11853,9 @@ msgstr "2026年末"
 
 msgid "Latency"
 msgstr "延迟"
+
+msgid "Later"
+msgstr "以后"
 
 msgid "Later messages are removed."
 msgstr "之后的消息将被移除。"
@@ -11885,6 +11969,9 @@ msgstr "正在退出组织..."
 
 msgid "Leaving..."
 msgstr "正在退出..."
+
+msgid "Ledger"
+msgstr "台账"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "本轮之后又有更改，因此未撤销：{skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "加载中"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "加载状态与进行中活动的指示器"
+
+msgid "Loading bot"
+msgstr "正在加载机器人"
 
 msgid "Loading changes..."
 msgstr "正在加载更改..."
@@ -12763,6 +12853,9 @@ msgstr "成员"
 
 msgid "Members cannot modify roles"
 msgstr "成员不能修改角色"
+
+msgid "Memories"
+msgstr "记忆条目"
 
 msgid "Memory"
 msgstr "内存"
@@ -13370,6 +13463,9 @@ msgstr "新建自动化"
 
 msgid "New automation in {group}"
 msgstr "在 {group} 中新建自动化"
+
+msgid "New bot"
+msgstr "新建机器人"
 
 msgid "New Browser"
 msgstr "新建浏览器"
@@ -14256,6 +14352,9 @@ msgstr "还没有版本"
 msgid "No versions yet."
 msgstr "还没有任何版本。"
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "还没有执行者。让机器人做一件需要写代码的事，它就会启动一个。每个执行者都会带着所处阶段显示在这里。"
+
 msgid "No workspace run command configured"
 msgstr "未配置工作区运行命令"
 
@@ -14498,6 +14597,9 @@ msgstr "没有错过的运行"
 msgid "Nothing yet."
 msgstr "暂无内容。"
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "暂无。机器人会在每份报告末尾设定。"
+
 msgid "Notice"
 msgstr "提示"
 
@@ -14509,6 +14611,9 @@ msgstr "通知声音"
 
 msgid "Notifications"
 msgstr "通知"
+
+msgid "Notify me"
+msgstr "通知我"
 
 msgid "Notion is not configured for this environment."
 msgstr "当前环境未配置Notion。"
@@ -14790,6 +14895,9 @@ msgstr "只有作者可以修改评论"
 
 msgid "Only the author can edit a comment"
 msgstr "只有作者才能编辑评论"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "只有机器人的创建者或组织管理员可以与它聊天。"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "仅发送了前 {MAX_ATTACHMENTS} 个文件"
@@ -18354,6 +18462,9 @@ msgstr "进行了评审"
 msgid "Reviewed by you"
 msgstr "你已审查"
 
+msgid "reviewer"
+msgstr "审查者"
+
 msgid "Reviewer"
 msgstr "审查者"
 
@@ -18362,6 +18473,9 @@ msgstr "审查者：{label}"
 
 msgid "Reviewers"
 msgstr "审查者"
+
+msgid "Reviewing"
+msgstr "审查中"
 
 msgid "Reviews"
 msgstr "审查"
@@ -18430,6 +18544,9 @@ msgstr "常规工单无需中途干预"
 msgid "Routines"
 msgstr "例行任务"
 
+msgid "Routines, usage, apps and publish"
+msgstr "例行任务、用量、应用和发布"
+
 msgid "Row actions"
 msgstr "行操作"
 
@@ -18438,6 +18555,9 @@ msgstr "行有变更"
 
 msgid "Rows per page"
 msgstr "每页行数"
+
+msgid "Rules"
+msgstr "规则"
 
 msgid "Run"
 msgstr "运行"
@@ -18624,6 +18744,12 @@ msgstr "运行在该设备的 Ultraset 应用内，因此更新它意味着更�
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "运行结果会落在一个工作区里。审查差异，把合适的合并进去。"
 
+msgid "Runs on a cloud box"
+msgstr "在云端机器上运行"
+
+msgid "Runs on this machine"
+msgstr "在本机运行"
+
 msgid "Runs that found no host online"
 msgstr "未找到在线主机的运行"
 
@@ -18692,6 +18818,9 @@ msgstr "保存环境"
 
 msgid "Save failed: {message}"
 msgstr "保存失败：{message}"
+
+msgid "Save instructions"
+msgstr "保存指令"
 
 msgid "Save preferences"
 msgstr "保存偏好设置"
@@ -20238,6 +20367,9 @@ msgstr "技能随Ultraset插件一起提供，并会在你使用的每个智能�
 msgid "Skills that teach agents to use Paradev."
 msgstr "教代理使用 Paradev 的技能。"
 
+msgid "Skills, files and tables"
+msgstr "技能、文件和表格"
+
 msgid "Skip"
 msgstr "跳过"
 
@@ -20526,6 +20658,9 @@ msgstr "拆分并新建浏览器"
 
 msgid "Split with Sandbox Desktop"
 msgstr "拆分并打开沙盒桌面"
+
+msgid "Spoken replies"
+msgstr "语音回复"
 
 msgid "Squash & Merge"
 msgstr "压缩并合并"
@@ -22199,6 +22334,9 @@ msgstr "此自动化已归档。请先恢复。"
 msgid "This automation is in another organization"
 msgstr "此自动化位于其他组织"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "此机器人已不存在，或你无权打开。"
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "此浏览器未登录 Ultraset。请登录以继续前往 {connectorName}。"
 
@@ -22808,6 +22946,9 @@ msgstr "明天"
 
 msgid "Too large to expand"
 msgstr "文件过大，无法展开"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "太长，无法保存。请缩短到 2,000 个字符以内。"
 
 msgid "Too many dictations. Try again later."
 msgstr "语音输入次数过多，请稍后再试。"
@@ -23432,6 +23573,9 @@ msgstr "未命名页面"
 msgid "Untitled script"
 msgstr "未命名脚本"
 
+msgid "Untitled task"
+msgstr "未命名任务"
+
 msgid "Untitled workspace"
 msgstr "未命名工作区"
 
@@ -23837,6 +23981,9 @@ msgstr "user@host、ssh://user@host:2222 或 ssh 配置中的别名"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "使用你的 ChatGPT 套餐。你只需批准一个短代码。"
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "使用本机的仓库和工具。应用需要保持打开。"
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId与该工作区的项目不匹配"
 
@@ -24006,6 +24153,9 @@ msgstr "可见范围"
 
 msgid "Voice"
 msgstr "语音"
+
+msgid "Voice conversation"
+msgstr "语音对话"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "语音模式出现问题，请重试。"
@@ -24300,6 +24450,9 @@ msgstr "如果触发器触发时我的 Mac 离线怎么办？"
 msgid "What is a workspace?"
 msgstr "什么是工作区？"
 
+msgid "What is it for?"
+msgstr "它是做什么的？"
+
 msgid "What is Paradev Enterprise?"
 msgstr "什么是Paradev Enterprise？"
 
@@ -24353,6 +24506,12 @@ msgstr "团队都在自动化什么"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "这些评论所针对的内容已不在页面上，因此没有标记。"
+
+msgid "What this bot does, in a line"
+msgstr "用一句话说明这个机器人做什么"
+
+msgid "What this bot is for"
+msgstr "这个机器人的用途"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此环境的构建和云端工作区运行的内容。没有配置时，云端读取主仓库的 .paradev/config.toml。"
@@ -24515,6 +24674,18 @@ msgstr "用时 {0} 分 {1} 秒"
 
 msgid "Worked for {seconds}s"
 msgstr "用时 {seconds} 秒"
+
+msgid "Workers"
+msgstr "执行者"
+
+msgid "Workers in the cloud"
+msgstr "云端执行者"
+
+msgid "Workers on this machine"
+msgstr "本机执行者"
+
+msgid "Workers run on"
+msgstr "执行者运行于"
 
 msgid "Workflow run completed…"
 msgstr "工作流运行完成…"
@@ -24701,6 +24872,9 @@ msgstr "给大家最常问的那部分写文档…"
 
 msgid "Write once. Runs in every agent."
 msgstr "编写一次，在每个智能体中运行。"
+
+msgid "writer"
+msgstr "编写者"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "上次付款失败。"
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "由于该账户已达到用量或支出上限，模型提供商停止了此请求。请等待上限重置、在提供商处提高上限，或在用量设置中切换到其他账户。"
+
+msgid "Your move"
+msgstr "轮到你了"
 
 msgid "Your name"
 msgstr "你的姓名"

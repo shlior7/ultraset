@@ -998,6 +998,9 @@ msgstr "{count, plural, one {# source utilisée} other {# sources utilisées}}"
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {# outil utilisé} other {# outils utilisés}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} fichiers dépassent {limit} et n’ont pas été ajoutés"
 
@@ -1869,6 +1872,15 @@ msgstr "87,4 K tokens sur 200 K utilisés dans cette session."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Un meilleur navigateur intégré : prévisualisez vos changements et cliquez sur n'importe quel élément pour l'envoyer à l'agent comme contexte."
 
+msgid "A boss for your work"
+msgstr "Un boss pour votre travail"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "Un bot planifie le travail, confie le code à des workers sur cette machine ou dans le cloud, vérifie leurs pull requests et vous laisse une prochaine action. Il ne fusionne jamais à votre place."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "Un bot planifie le travail, le confie à des workers et vous indique la prochaine action."
+
 msgid "A build of this environment is already running"
 msgstr "Une compilation de cet environnement est déjà en cours"
 
@@ -2685,6 +2697,9 @@ msgstr "Tous les assignés"
 msgid "All authors"
 msgstr "Tous les auteurs"
 
+msgid "All bots"
+msgstr "Tous les bots"
+
 msgid "All changes saved"
 msgstr "Toutes les modifications sont enregistrées"
 
@@ -2904,6 +2919,9 @@ msgstr "Également : @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Sachez toujours quel agent a besoin de vous, grâce à des notifications qui mènent directement à l'agent bloqué."
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "Toujours actif : déléguer le code aux workers, relire chaque rapport, ne jamais fusionner, finir par une prochaine action. Vos instructions viennent ensuite."
 
 msgid "Amount"
 msgstr "Montant"
@@ -3759,6 +3777,9 @@ msgstr "Mémoire des terminaux en arrière-plan"
 msgid "Backlog"
 msgstr "Backlog"
 
+msgid "Backup models"
+msgstr "Modèles de secours"
+
 msgid "Badge"
 msgstr "Badge"
 
@@ -3908,6 +3929,18 @@ msgstr "La puce bordée est la valeur par défaut (le style preset/HotkeyTooltip
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Empruntée à la façon dont on note les voitures autonomes, appliquée à la façon dont on fabrique du logiciel. Le saut intéressant est F3 vers F4 : des agents à qui l'on délègue à une usine que l'on dirige."
 
+msgid "Boss rules + {length} characters"
+msgstr "Règles du boss + {length} caractères"
+
+msgid "Boss rules only"
+msgstr "Règles du boss uniquement"
+
+msgid "Bot memory"
+msgstr "Mémoire du bot"
+
+msgid "Bots"
+msgstr "Bots"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Tiroir inférieur, adapté au balayage sur les appareils tactiles."
 
@@ -3916,6 +3949,9 @@ msgstr "Crédits achetés"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "Cerveau"
 
 msgid "Branch"
 msgstr "Branche"
@@ -4499,6 +4535,9 @@ msgstr "Chat ({unreadChats} non lus)"
 
 msgid "Chat closed"
 msgstr "Chat fermé"
+
+msgid "Chat color"
+msgstr "Couleur du chat"
 
 msgid "Chat details"
 msgstr "Détails de la discussion"
@@ -5130,6 +5169,9 @@ msgstr "Les agents cloud n'ont aucun serveur MCP dans cet environnement."
 
 msgid "Cloud allowance used up."
 msgstr "Quota cloud épuisé."
+
+msgid "Cloud boxes"
+msgstr "Machines cloud"
 
 msgid "Cloud environment setup"
 msgstr "Configuration de l'environnement cloud"
@@ -6199,6 +6241,9 @@ msgstr "Impossible de créer le projet"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Impossible de créer le projet. Essayez un autre nom ou consultez les logs."
 
+msgid "Could not create the bot"
+msgstr "Impossible de créer le bot"
+
 msgid "Could not create the project. Please try again."
 msgstr "Impossible de créer le projet. Veuillez réessayer."
 
@@ -6409,6 +6454,9 @@ msgstr "Impossible de reprendre"
 
 msgid "Could not resume the chat"
 msgstr "Impossible de reprendre la discussion"
+
+msgid "Could not save the change"
+msgstr "Impossible d'enregistrer la modification"
 
 msgid "Could not send"
 msgstr "Échec de l'envoi"
@@ -6968,6 +7016,9 @@ msgstr "Créer un compte"
 msgid "Create an automation from this prompt"
 msgstr "Créer une automatisation à partir de ce prompt"
 
+msgid "Create bot"
+msgstr "Créer le bot"
+
 msgid "Create environment"
 msgstr "Créer un environnement"
 
@@ -7061,6 +7112,9 @@ msgstr "Créez des espaces de travail, lancez des agents et lisez leur sortie de
 
 msgid "Create your account"
 msgstr "Créez votre compte"
+
+msgid "Create your first bot"
+msgstr "Créer votre premier bot"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Créer, lister, alimenter en entrée, lire l'écran et fermer des sessions de terminal."
@@ -8121,6 +8175,9 @@ msgstr "Docs"
 msgid "Documentation"
 msgstr "Documentation"
 
+msgid "Does"
+msgstr "Fait"
+
 msgid "Does it run on Windows?"
 msgstr "Est-ce que ça fonctionne sous Windows ?"
 
@@ -8362,8 +8419,17 @@ msgstr "par ex. ingenierie"
 msgid "e.g. Engineering"
 msgstr "par ex. Ingénierie"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "ex. Faire avancer le dépôt : planifier, répartir, relire, rendre compte."
+
 msgid "e.g. My cloud reviews"
 msgstr "p. ex. Mes revues cloud"
+
+msgid "e.g. release-boss"
+msgstr "ex. release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "ex. Le dépôt est un monorepo ; lancer bun test avant une PR."
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "Chaque agent fonctionne dans son propre worktree et sa propre branche Gi
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Chaque axe tire son poids pour le palier suivant. Tenez-le et le palier suivra."
+
+msgid "Every change saves on its own."
+msgstr "Chaque modification s'enregistre automatiquement."
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Tous les jours à <0>9 h 00</0>"
@@ -9766,6 +9835,9 @@ msgstr "Liens vers des dossiers"
 msgid "Folder view"
 msgstr "Vue par dossiers"
 
+msgid "Folders and advanced"
+msgstr "Dossiers et options avancées"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "Dossiers à extraire dans les nouveaux worktrees, un par ligne, relatifs à la racine du dépôt. Les fichiers à la racine sont toujours inclus. Vide, tout est extrait."
 
@@ -10394,6 +10466,9 @@ msgstr "Rechargement forcé"
 
 msgid "Hardware Keyboard"
 msgstr "Clavier physique"
+
+msgid "Has a move for you"
+msgstr "A une action pour vous"
 
 msgid "Has access"
 msgstr "A accès"
@@ -11632,6 +11707,9 @@ msgstr "Continuer à attendre"
 msgid "Keep working"
 msgstr "Continuer à travailler"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "Continue de travailler quand cette machine est en veille."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "Nouveau fichier conservé, il a changé après sa création"
 
@@ -11664,6 +11742,9 @@ msgstr "Éliminer quelques TODO"
 
 msgid "Knowledge"
 msgstr "Connaissances"
+
+msgid "Knows"
+msgstr "Sait"
 
 msgid "Label"
 msgstr "Libellé"
@@ -11772,6 +11853,9 @@ msgstr "Fin 2026"
 
 msgid "Latency"
 msgstr "Latence"
+
+msgid "Later"
+msgstr "Plus tard"
 
 msgid "Later messages are removed."
 msgstr "Les messages suivants seront supprimés."
@@ -11885,6 +11969,9 @@ msgstr "Départ de l'organisation..."
 
 msgid "Leaving..."
 msgstr "Sortie..."
+
+msgid "Ledger"
+msgstr "Registre"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Laissés tels quels, modifiés depuis ce tour : {skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "Chargement"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "Indicateurs de chargement et d'activité en cours"
+
+msgid "Loading bot"
+msgstr "Chargement du bot"
 
 msgid "Loading changes..."
 msgstr "Chargement des modifications..."
@@ -12763,6 +12853,9 @@ msgstr "Membres"
 
 msgid "Members cannot modify roles"
 msgstr "Les membres ne peuvent pas modifier les rôles"
+
+msgid "Memories"
+msgstr "Souvenirs"
 
 msgid "Memory"
 msgstr "Mémoire"
@@ -13370,6 +13463,9 @@ msgstr "Nouvelle automatisation"
 
 msgid "New automation in {group}"
 msgstr "Nouvelle automatisation dans {group}"
+
+msgid "New bot"
+msgstr "Nouveau bot"
 
 msgid "New Browser"
 msgstr "Nouveau navigateur"
@@ -14256,6 +14352,9 @@ msgstr "Aucune version pour l'instant"
 msgid "No versions yet."
 msgstr "Aucune version pour l'instant."
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "Aucun worker pour l'instant. Demandez au bot quelque chose qui demande du code, et il en lance un. Chaque worker apparaît ici avec son étape."
+
 msgid "No workspace run command configured"
 msgstr "Aucune commande d'exécution configurée pour l'espace de travail"
 
@@ -14498,6 +14597,9 @@ msgstr "Rien n'a été manqué"
 msgid "Nothing yet."
 msgstr "Rien pour l'instant."
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "Rien pour l'instant. Le bot en fixe une à la fin de chaque rapport."
+
 msgid "Notice"
 msgstr "Avis"
 
@@ -14509,6 +14611,9 @@ msgstr "Sons de notification"
 
 msgid "Notifications"
 msgstr "Notifications"
+
+msgid "Notify me"
+msgstr "Me notifier"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion n'est pas configuré pour cet environnement."
@@ -14790,6 +14895,9 @@ msgstr "Seul l’auteur peut modifier un commentaire"
 
 msgid "Only the author can edit a comment"
 msgstr "Seul l'auteur peut modifier un commentaire"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "Seul le créateur du bot ou un admin de l'organisation peut discuter avec lui."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Seuls les {MAX_ATTACHMENTS} premiers fichiers ont été envoyés"
@@ -18354,6 +18462,9 @@ msgstr "a relu"
 msgid "Reviewed by you"
 msgstr "Revues par vous"
 
+msgid "reviewer"
+msgstr "relecteur"
+
 msgid "Reviewer"
 msgstr "Relecteur"
 
@@ -18362,6 +18473,9 @@ msgstr "Relecteur : {label}"
 
 msgid "Reviewers"
 msgstr "Relecteurs"
+
+msgid "Reviewing"
+msgstr "Relecture"
 
 msgid "Reviews"
 msgstr "Revues"
@@ -18430,6 +18544,9 @@ msgstr "Tickets courants sans intervention en cours de tâche"
 msgid "Routines"
 msgstr "Routines"
 
+msgid "Routines, usage, apps and publish"
+msgstr "Routines, usage, apps et publication"
+
 msgid "Row actions"
 msgstr "Actions de la ligne"
 
@@ -18438,6 +18555,9 @@ msgstr "Lignes modifiées"
 
 msgid "Rows per page"
 msgstr "Lignes par page"
+
+msgid "Rules"
+msgstr "Règles"
 
 msgid "Run"
 msgstr "Exécuter"
@@ -18624,6 +18744,12 @@ msgstr "S'exécute dans l'application Ultraset de cet appareil ; le mettre à jo
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Les exécutions arrivent dans un espace de travail. Passez le diff en revue, fusionnez ce qui convient."
 
+msgid "Runs on a cloud box"
+msgstr "S'exécute sur une machine cloud"
+
+msgid "Runs on this machine"
+msgstr "S'exécute sur cette machine"
+
 msgid "Runs that found no host online"
 msgstr "Exécutions qui n'ont trouvé aucun hôte en ligne"
 
@@ -18692,6 +18818,9 @@ msgstr "Enregistrer l’environnement"
 
 msgid "Save failed: {message}"
 msgstr "Échec de l'enregistrement : {message}"
+
+msgid "Save instructions"
+msgstr "Enregistrer les instructions"
 
 msgid "Save preferences"
 msgstr "Enregistrer les préférences"
@@ -20238,6 +20367,9 @@ msgstr "Les compétences sont fournies avec le plugin Ultraset et sont tenues à
 msgid "Skills that teach agents to use Paradev."
 msgstr "Des compétences qui apprennent aux agents à utiliser Paradev."
 
+msgid "Skills, files and tables"
+msgstr "Skills, fichiers et tables"
+
 msgid "Skip"
 msgstr "Passer"
 
@@ -20526,6 +20658,9 @@ msgstr "Fractionner avec un navigateur"
 
 msgid "Split with Sandbox Desktop"
 msgstr "Diviser avec le bureau du bac à sable"
+
+msgid "Spoken replies"
+msgstr "Réponses parlées"
 
 msgid "Squash & Merge"
 msgstr "Squasher et fusionner"
@@ -22199,6 +22334,9 @@ msgstr "Cette automatisation est archivée. Restaurez-la d'abord."
 msgid "This automation is in another organization"
 msgstr "Cette automatisation se trouve dans une autre organisation"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "Ce bot n'existe plus, ou vous ne pouvez pas l'ouvrir."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "Ce navigateur n’est pas connecté à Ultraset. Connectez-vous pour continuer vers {connectorName}."
 
@@ -22808,6 +22946,9 @@ msgstr "Demain"
 
 msgid "Too large to expand"
 msgstr "Trop volumineux pour être développé"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "Trop long pour être enregistré. Réduisez à 2 000 caractères."
 
 msgid "Too many dictations. Try again later."
 msgstr "Trop de dictées. Réessayez plus tard."
@@ -23432,6 +23573,9 @@ msgstr "Page sans titre"
 msgid "Untitled script"
 msgstr "Script sans titre"
 
+msgid "Untitled task"
+msgstr "Tâche sans titre"
+
 msgid "Untitled workspace"
 msgstr "Espace de travail sans titre"
 
@@ -23837,6 +23981,9 @@ msgstr "user@hôte, ssh://user@hôte:2222 ou un alias de configuration ssh"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "Utilise votre forfait ChatGPT. Vous approuvez un code court."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "Utilise vos dépôts et outils ici. L'app doit rester ouverte."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId ne correspond pas au projet de l'espace de travail"
 
@@ -24006,6 +24153,9 @@ msgstr "Visible par"
 
 msgid "Voice"
 msgstr "Voix"
+
+msgid "Voice conversation"
+msgstr "Conversation vocale"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "Le mode vocal a rencontré un problème. Réessayez."
@@ -24300,6 +24450,9 @@ msgstr "Que se passe-t-il si mon Mac est hors ligne quand un déclencheur se pro
 msgid "What is a workspace?"
 msgstr "Qu'est-ce qu'un espace de travail ?"
 
+msgid "What is it for?"
+msgstr "À quoi sert-il ?"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Qu'est-ce que Paradev Enterprise ?"
 
@@ -24353,6 +24506,12 @@ msgstr "Ce que les équipes automatisent"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "Ce à quoi ils se rapportaient ne figure plus sur la page, ils n’ont donc pas de repère."
+
+msgid "What this bot does, in a line"
+msgstr "Ce que fait ce bot, en une ligne"
+
+msgid "What this bot is for"
+msgstr "À quoi sert ce bot"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Ce qu'exécutent les compilations et les espaces de travail cloud de cet environnement. Sans elle, le cloud lit le .paradev/config.toml du dépôt principal."
@@ -24515,6 +24674,18 @@ msgstr "A travaillé {0} min {1} s"
 
 msgid "Worked for {seconds}s"
 msgstr "A travaillé {seconds} s"
+
+msgid "Workers"
+msgstr "Workers"
+
+msgid "Workers in the cloud"
+msgstr "Workers dans le cloud"
+
+msgid "Workers on this machine"
+msgstr "Workers sur cette machine"
+
+msgid "Workers run on"
+msgstr "Les workers tournent sur"
 
 msgid "Workflow run completed…"
 msgstr "Exécution de workflow terminée…"
@@ -24701,6 +24872,9 @@ msgstr "Rédige la documentation de la partie sur laquelle tout le monde pose de
 
 msgid "Write once. Runs in every agent."
 msgstr "Écrivez une fois. Fonctionne dans chaque agent."
+
+msgid "writer"
+msgstr "rédacteur"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "Votre dernier paiement a échoué."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "Votre fournisseur de modèle a arrêté cette requête, car le compte a atteint sa limite d'utilisation ou de dépenses. Attendez la réinitialisation de la limite, augmentez-la auprès de votre fournisseur ou passez à un autre compte dans les Paramètres d'utilisation."
+
+msgid "Your move"
+msgstr "À vous de jouer"
 
 msgid "Your name"
 msgstr "Votre nom"

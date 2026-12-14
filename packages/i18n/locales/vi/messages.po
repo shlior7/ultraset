@@ -998,6 +998,9 @@ msgstr "{count, plural, one {Đã dùng # nguồn} other {Đã dùng # nguồn}}
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {đã dùng # công cụ} other {đã dùng # công cụ}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} tệp vượt quá {limit} và không được thêm"
 
@@ -1869,6 +1872,15 @@ msgstr "Đã dùng 87.4K trên 200K token trong phiên này."
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "Trình duyệt trong ứng dụng tốt hơn: xem trước thay đổi và nhấp vào bất kỳ phần tử nào để gửi cho agent làm ngữ cảnh."
 
+msgid "A boss for your work"
+msgstr "Một sếp cho công việc của bạn"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "Bot lên kế hoạch, giao code cho worker trên máy này hoặc trên đám mây, kiểm tra pull request của họ và để lại cho bạn một bước tiếp theo. Bot không bao giờ merge thay bạn."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "Bot lên kế hoạch, giao việc cho worker và cho bạn biết bước tiếp theo."
+
 msgid "A build of this environment is already running"
 msgstr "Một bản build của environment này đang chạy"
 
@@ -2685,6 +2697,9 @@ msgstr "Tất cả người phụ trách"
 msgid "All authors"
 msgstr "Tất cả tác giả"
 
+msgid "All bots"
+msgstr "Tất cả bot"
+
 msgid "All changes saved"
 msgstr "Đã lưu mọi thay đổi"
 
@@ -2904,6 +2919,9 @@ msgstr "Ngoài ra: @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Luôn biết agent nào cần bạn, với thông báo dẫn thẳng tới agent đang bị chặn."
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "Luôn bật: giao code cho worker, xem xét mọi báo cáo, không bao giờ merge, kết thúc bằng một bước tiếp theo. Hướng dẫn của bạn đến sau."
 
 msgid "Amount"
 msgstr "Số tiền"
@@ -3759,6 +3777,9 @@ msgstr "Bộ nhớ terminal chạy nền"
 msgid "Backlog"
 msgstr "Backlog"
 
+msgid "Backup models"
+msgstr "Mô hình dự phòng"
+
 msgid "Badge"
 msgstr "Badge"
 
@@ -3908,6 +3929,18 @@ msgstr "Chip có viền là mặc định (kiểu của preset/HotkeyTooltip); m
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Mượn từ cách chấm mức tự lái của ô tô, áp vào cách phần mềm được xây. Bước nhảy đáng chú ý là F3 sang F4: từ những agent bạn giao việc, sang một nhà máy bạn chỉ đạo."
 
+msgid "Boss rules + {length} characters"
+msgstr "Quy tắc sếp + {length} ký tự"
+
+msgid "Boss rules only"
+msgstr "Chỉ quy tắc sếp"
+
+msgid "Bot memory"
+msgstr "Bộ nhớ bot"
+
+msgid "Bots"
+msgstr "Bot"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Ngăn kéo dưới đáy, vuốt tiện trên thiết bị cảm ứng."
 
@@ -3916,6 +3949,9 @@ msgstr "Tín dụng đã mua"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "Bộ não"
 
 msgid "Branch"
 msgstr "Nhánh"
@@ -4499,6 +4535,9 @@ msgstr "Trò chuyện ({unreadChats} chưa đọc)"
 
 msgid "Chat closed"
 msgstr "Đã đóng cuộc trò chuyện"
+
+msgid "Chat color"
+msgstr "Màu trò chuyện"
 
 msgid "Chat details"
 msgstr "Chi tiết cuộc trò chuyện"
@@ -5130,6 +5169,9 @@ msgstr "Agent cloud không có server MCP trong môi trường này."
 
 msgid "Cloud allowance used up."
 msgstr "Đã dùng hết hạn mức đám mây."
+
+msgid "Cloud boxes"
+msgstr "Máy đám mây"
 
 msgid "Cloud environment setup"
 msgstr "Thiết lập environment đám mây"
@@ -6199,6 +6241,9 @@ msgstr "Không thể tạo dự án"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Không thể tạo dự án. Hãy thử tên khác hoặc xem log."
 
+msgid "Could not create the bot"
+msgstr "Không thể tạo bot"
+
 msgid "Could not create the project. Please try again."
 msgstr "Không thể tạo dự án. Vui lòng thử lại."
 
@@ -6409,6 +6454,9 @@ msgstr "Không thể tiếp tục"
 
 msgid "Could not resume the chat"
 msgstr "Không thể tiếp tục cuộc trò chuyện"
+
+msgid "Could not save the change"
+msgstr "Không thể lưu thay đổi"
 
 msgid "Could not send"
 msgstr "Không thể gửi"
@@ -6968,6 +7016,9 @@ msgstr "Tạo tài khoản"
 msgid "Create an automation from this prompt"
 msgstr "Tạo tự động hóa từ prompt này"
 
+msgid "Create bot"
+msgstr "Tạo bot"
+
 msgid "Create environment"
 msgstr "Tạo môi trường"
 
@@ -7061,6 +7112,9 @@ msgstr "Tạo workspace, khởi chạy agent và đọc kết quả của chúng
 
 msgid "Create your account"
 msgstr "Tạo tài khoản của bạn"
+
+msgid "Create your first bot"
+msgstr "Tạo bot đầu tiên"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "Tạo, liệt kê, gửi input, đọc màn hình và đóng các phiên terminal."
@@ -8121,6 +8175,9 @@ msgstr "Tài liệu"
 msgid "Documentation"
 msgstr "Tài liệu"
 
+msgid "Does"
+msgstr "Làm"
+
 msgid "Does it run on Windows?"
 msgstr "Có chạy trên Windows không?"
 
@@ -8362,8 +8419,17 @@ msgstr "ví dụ engineering"
 msgid "e.g. Engineering"
 msgstr "ví dụ Engineering"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "vd. Giữ repo tiến lên: lên kế hoạch, phân việc, xem xét, báo cáo."
+
 msgid "e.g. My cloud reviews"
 msgstr "vd: Đánh giá cloud của tôi"
+
+msgid "e.g. release-boss"
+msgstr "vd. release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "vd. Repo là monorepo; chạy bun test trước khi tạo PR."
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "Mỗi tác tử chạy trong worktree và nhánh Git riêng, giữ các 
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Mọi trục đều đang góp sức cho hạng tiếp theo. Giữ được như vậy thì hạng sẽ tới."
+
+msgid "Every change saves on its own."
+msgstr "Mọi thay đổi tự lưu."
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Mỗi ngày lúc <0>9:00 sáng</0>"
@@ -9766,6 +9835,9 @@ msgstr "Liên kết thư mục"
 msgid "Folder view"
 msgstr "Xem theo thư mục"
 
+msgid "Folders and advanced"
+msgstr "Thư mục và nâng cao"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "Các thư mục sẽ được checkout vào worktree mới, mỗi dòng một thư mục, tính từ gốc repo. Tệp ở gốc luôn được đưa vào. Để trống sẽ checkout tất cả."
 
@@ -10394,6 +10466,9 @@ msgstr "Tải lại cứng"
 
 msgid "Hardware Keyboard"
 msgstr "Bàn phím cứng"
+
+msgid "Has a move for you"
+msgstr "Có một bước cho bạn"
 
 msgid "Has access"
 msgstr "Có quyền truy cập"
@@ -11632,6 +11707,9 @@ msgstr "Tiếp tục chờ"
 msgid "Keep working"
 msgstr "Tiếp tục làm"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "Vẫn làm việc khi máy này ngủ."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "Đã giữ tệp mới, nó đã thay đổi sau khi được tạo"
 
@@ -11664,6 +11742,9 @@ msgstr "Xử lý bớt vài TODO"
 
 msgid "Knowledge"
 msgstr "Tri thức"
+
+msgid "Knows"
+msgstr "Biết"
 
 msgid "Label"
 msgstr "Nhãn"
@@ -11772,6 +11853,9 @@ msgstr "Cuối 2026"
 
 msgid "Latency"
 msgstr "Độ trễ"
+
+msgid "Later"
+msgstr "Để sau"
 
 msgid "Later messages are removed."
 msgstr "Các tin nhắn sau sẽ bị xóa."
@@ -11885,6 +11969,9 @@ msgstr "Đang rời tổ chức..."
 
 msgid "Leaving..."
 msgstr "Đang rời..."
+
+msgid "Ledger"
+msgstr "Sổ cái"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Giữ nguyên, đã thay đổi kể từ lượt này: {skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "Đang tải"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "Chỉ báo đang tải và hoạt động đang diễn ra"
+
+msgid "Loading bot"
+msgstr "Đang tải bot"
 
 msgid "Loading changes..."
 msgstr "Đang tải thay đổi..."
@@ -12763,6 +12853,9 @@ msgstr "Thành viên"
 
 msgid "Members cannot modify roles"
 msgstr "Thành viên không thể thay đổi vai trò"
+
+msgid "Memories"
+msgstr "Ký ức"
 
 msgid "Memory"
 msgstr "Bộ nhớ"
@@ -13370,6 +13463,9 @@ msgstr "Tự động hóa mới"
 
 msgid "New automation in {group}"
 msgstr "Tự động hóa mới trong {group}"
+
+msgid "New bot"
+msgstr "Bot mới"
 
 msgid "New Browser"
 msgstr "Trình duyệt mới"
@@ -14256,6 +14352,9 @@ msgstr "Chưa có phiên bản nào"
 msgid "No versions yet."
 msgstr "Chưa có phiên bản nào."
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "Chưa có worker. Hãy nhờ bot việc cần code, bot sẽ khởi động một worker. Mỗi worker hiện ở đây cùng giai đoạn của nó."
+
 msgid "No workspace run command configured"
 msgstr "Chưa cấu hình lệnh chạy cho workspace"
 
@@ -14498,6 +14597,9 @@ msgstr "Không có lần chạy nào bị bỏ lỡ"
 msgid "Nothing yet."
 msgstr "Chưa có gì."
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "Chưa có. Bot đặt bước này ở cuối mỗi báo cáo."
+
 msgid "Notice"
 msgstr "Thông báo"
 
@@ -14509,6 +14611,9 @@ msgstr "Âm báo thông báo"
 
 msgid "Notifications"
 msgstr "Thông báo"
+
+msgid "Notify me"
+msgstr "Thông báo cho tôi"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion chưa được cấu hình cho môi trường này."
@@ -14790,6 +14895,9 @@ msgstr "Chỉ tác giả mới có thể sửa bình luận"
 
 msgid "Only the author can edit a comment"
 msgstr "Chỉ tác giả mới sửa được bình luận"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "Chỉ người tạo bot hoặc quản trị viên tổ chức mới trò chuyện được với bot."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Chỉ {MAX_ATTACHMENTS} tệp đầu tiên được gửi"
@@ -18354,6 +18462,9 @@ msgstr "đã review"
 msgid "Reviewed by you"
 msgstr "Bạn đã review"
 
+msgid "reviewer"
+msgstr "người xem xét"
+
 msgid "Reviewer"
 msgstr "Người review"
 
@@ -18362,6 +18473,9 @@ msgstr "Người review: {label}"
 
 msgid "Reviewers"
 msgstr "Người review"
+
+msgid "Reviewing"
+msgstr "Đang xem xét"
 
 msgid "Reviews"
 msgstr "Review"
@@ -18430,6 +18544,9 @@ msgstr "Ticket thường ngày không cần can thiệp giữa chừng"
 msgid "Routines"
 msgstr "Tác vụ định kỳ"
 
+msgid "Routines, usage, apps and publish"
+msgstr "Quy trình, mức dùng, ứng dụng và xuất bản"
+
 msgid "Row actions"
 msgstr "Hành động hàng"
 
@@ -18438,6 +18555,9 @@ msgstr "Hàng thay đổi"
 
 msgid "Rows per page"
 msgstr "Số hàng mỗi trang"
+
+msgid "Rules"
+msgstr "Quy tắc"
 
 msgid "Run"
 msgstr "Chạy"
@@ -18624,6 +18744,12 @@ msgstr "Chạy bên trong ứng dụng Ultraset trên thiết bị đó, nên c�
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Kết quả chạy nằm trong một workspace. Xem diff, merge những gì tốt."
 
+msgid "Runs on a cloud box"
+msgstr "Chạy trên máy đám mây"
+
+msgid "Runs on this machine"
+msgstr "Chạy trên máy này"
+
 msgid "Runs that found no host online"
 msgstr "Các lượt chạy không tìm được host trực tuyến"
 
@@ -18692,6 +18818,9 @@ msgstr "Lưu môi trường"
 
 msgid "Save failed: {message}"
 msgstr "Lưu thất bại: {message}"
+
+msgid "Save instructions"
+msgstr "Lưu hướng dẫn"
 
 msgid "Save preferences"
 msgstr "Lưu tùy chọn"
@@ -20238,6 +20367,9 @@ msgstr "Skill đi kèm plugin Ultraset và được tự động cập nhật tr
 msgid "Skills that teach agents to use Paradev."
 msgstr "Các skill dạy agent cách dùng Paradev."
 
+msgid "Skills, files and tables"
+msgstr "Kỹ năng, tệp và bảng"
+
 msgid "Skip"
 msgstr "Bỏ qua"
 
@@ -20526,6 +20658,9 @@ msgstr "Chia kèm trình duyệt mới"
 
 msgid "Split with Sandbox Desktop"
 msgstr "Chia với Màn hình nền sandbox"
+
+msgid "Spoken replies"
+msgstr "Trả lời bằng giọng nói"
 
 msgid "Squash & Merge"
 msgstr "Squash & merge"
@@ -22199,6 +22334,9 @@ msgstr "Tự động hóa này đã được lưu trữ. Hãy khôi phục nó t
 msgid "This automation is in another organization"
 msgstr "Tự động hóa này nằm trong một tổ chức khác"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "Bot này không còn, hoặc bạn không mở được."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "Trình duyệt này chưa đăng nhập vào Ultraset. Hãy đăng nhập để tiếp tục đến {connectorName}."
 
@@ -22808,6 +22946,9 @@ msgstr "Ngày mai"
 
 msgid "Too large to expand"
 msgstr "Quá lớn để mở rộng"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "Quá dài để lưu. Rút xuống 2.000 ký tự."
 
 msgid "Too many dictations. Try again later."
 msgstr "Quá nhiều lượt đọc chính tả. Hãy thử lại sau."
@@ -23432,6 +23573,9 @@ msgstr "Trang chưa đặt tên"
 msgid "Untitled script"
 msgstr "Script chưa đặt tên"
 
+msgid "Untitled task"
+msgstr "Tác vụ chưa đặt tên"
+
 msgid "Untitled workspace"
 msgstr "Workspace không tên"
 
@@ -23837,6 +23981,9 @@ msgstr "user@host, ssh://user@host:2222 hoặc một bí danh trong cấu hình 
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "Dùng gói ChatGPT của bạn. Bạn chỉ cần phê duyệt một mã ngắn."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "Dùng repo và công cụ của bạn ở đây. Ứng dụng phải đang mở."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId không khớp với dự án của workspace"
 
@@ -24006,6 +24153,9 @@ msgstr "Hiển thị với"
 
 msgid "Voice"
 msgstr "Giọng nói"
+
+msgid "Voice conversation"
+msgstr "Trò chuyện bằng giọng nói"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "Chế độ giọng nói gặp sự cố. Hãy thử lại."
@@ -24300,6 +24450,9 @@ msgstr "Nếu Mac của tôi ngoại tuyến khi trigger kích hoạt thì sao?"
 msgid "What is a workspace?"
 msgstr "Workspace là gì?"
 
+msgid "What is it for?"
+msgstr "Dùng để làm gì?"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterprise là gì?"
 
@@ -24353,6 +24506,12 @@ msgstr "Các nhóm tự động hóa những gì"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "Nội dung mà chúng được viết cho đã không còn trên trang, nên chúng không có ghim."
+
+msgid "What this bot does, in a line"
+msgstr "Bot này làm gì, trong một dòng"
+
+msgid "What this bot is for"
+msgstr "Bot này dùng để làm gì"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Những gì các bản build và workspace cloud của environment này chạy. Nếu không có, cloud đọc tệp .paradev/config.toml của repository chính."
@@ -24515,6 +24674,18 @@ msgstr "Đã chạy {0} phút {1} giây"
 
 msgid "Worked for {seconds}s"
 msgstr "Đã chạy {seconds} giây"
+
+msgid "Workers"
+msgstr "Worker"
+
+msgid "Workers in the cloud"
+msgstr "Worker trên đám mây"
+
+msgid "Workers on this machine"
+msgstr "Worker trên máy này"
+
+msgid "Workers run on"
+msgstr "Worker chạy trên"
 
 msgid "Workflow run completed…"
 msgstr "Workflow chạy xong…"
@@ -24701,6 +24872,9 @@ msgstr "Viết tài liệu cho phần ai cũng hỏi…"
 
 msgid "Write once. Runs in every agent."
 msgstr "Viết một lần. Chạy trong mọi agent."
+
+msgid "writer"
+msgstr "người viết"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "Lần thanh toán gần nhất không thành công."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "Nhà cung cấp mô hình đã dừng yêu cầu này vì tài khoản đã đạt giới hạn sử dụng hoặc chi tiêu. Hãy chờ giới hạn được đặt lại, tăng giới hạn với nhà cung cấp, hoặc chuyển sang tài khoản khác trong Cài đặt sử dụng."
+
+msgid "Your move"
+msgstr "Đến lượt bạn"
 
 msgid "Your name"
 msgstr "Tên của bạn"

@@ -998,6 +998,9 @@ msgstr "{count, plural, one {#件のソースを使用} other {#件のソース�
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {#件のツールを使用} other {#件のツールを使用}}"
 
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
+
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} 件のファイルが {limit} を超えているため追加されませんでした"
 
@@ -1869,6 +1872,15 @@ msgstr "このセッションで200Kトークン中87.4Kを使用しました。
 msgid "A better in-app browser: preview your changes and click any element to send it to the agent as context."
 msgstr "アプリ内ブラウザを改良します。変更をプレビューし、任意の要素をクリックしてコンテキストとしてエージェントに送れます。"
 
+msgid "A boss for your work"
+msgstr "あなたの仕事のボス"
+
+msgid "A bot plans the work, hands code to workers on this machine or in the cloud, checks their pull requests and leaves you one next move. It never merges for you."
+msgstr "ボットは作業を計画し、このマシンかクラウドのワーカーにコードを任せ、プルリクエストを確認して、次の一手をひとつ残します。あなたの代わりにマージすることはありません。"
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "ボットは作業を計画し、ワーカーに任せて、次の一手を伝えます。"
+
 msgid "A build of this environment is already running"
 msgstr "この環境のビルドはすでに実行中です"
 
@@ -2685,6 +2697,9 @@ msgstr "すべての担当者"
 msgid "All authors"
 msgstr "すべての作成者"
 
+msgid "All bots"
+msgstr "すべてのボット"
+
 msgid "All changes saved"
 msgstr "すべての変更を保存しました"
 
@@ -2904,6 +2919,9 @@ msgstr "その他: @superset/ui/spinner"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "どのエージェントがあなたを必要としているかが常に分かります。通知からブロック中のエージェントへ直接ジャンプできます。"
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "常に有効：コードはワーカーに任せ、すべての報告を確認し、マージはせず、最後に次の一手をひとつ示す。あなたの指示はその後に続きます。"
 
 msgid "Amount"
 msgstr "金額"
@@ -3759,6 +3777,9 @@ msgstr "バックグラウンドターミナルのメモリ"
 msgid "Backlog"
 msgstr "バックログ"
 
+msgid "Backup models"
+msgstr "予備モデル"
+
 msgid "Badge"
 msgstr "Badge"
 
@@ -3908,6 +3929,18 @@ msgstr "枠線付きチップがデフォルト(プリセット/HotkeyTooltipの
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "自動運転車の等級付けを借りて、ソフトウェアの作られ方に当てはめました。面白いのはF3からF4への飛躍です。仕事を任せるエージェントから、指揮する工場へ。"
 
+msgid "Boss rules + {length} characters"
+msgstr "ボスのルール + {length} 文字"
+
+msgid "Boss rules only"
+msgstr "ボスのルールのみ"
+
+msgid "Bot memory"
+msgstr "ボットのメモリ"
+
+msgid "Bots"
+msgstr "ボット"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "下部ドロワー。タッチデバイスではスワイプで操作できます。"
 
@@ -3916,6 +3949,9 @@ msgstr "購入したクレジット"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "頭脳"
 
 msgid "Branch"
 msgstr "ブランチ"
@@ -4499,6 +4535,9 @@ msgstr "チャット（未読 {unreadChats} 件）"
 
 msgid "Chat closed"
 msgstr "チャットを閉じました"
+
+msgid "Chat color"
+msgstr "チャットの色"
 
 msgid "Chat details"
 msgstr "チャットの詳細"
@@ -5130,6 +5169,9 @@ msgstr "この環境ではクラウドエージェントはMCPサーバーを使
 
 msgid "Cloud allowance used up."
 msgstr "クラウドの利用枠を使い切りました。"
+
+msgid "Cloud boxes"
+msgstr "クラウドマシン"
 
 msgid "Cloud environment setup"
 msgstr "クラウド環境のセットアップ"
@@ -6199,6 +6241,9 @@ msgstr "プロジェクトを作成できませんでした"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "プロジェクトを作成できませんでした。別の名前を試すか、ログを確認してください。"
 
+msgid "Could not create the bot"
+msgstr "ボットを作成できませんでした"
+
 msgid "Could not create the project. Please try again."
 msgstr "プロジェクトを作成できませんでした。もう一度お試しください。"
 
@@ -6409,6 +6454,9 @@ msgstr "再開できませんでした"
 
 msgid "Could not resume the chat"
 msgstr "チャットを再開できませんでした"
+
+msgid "Could not save the change"
+msgstr "変更を保存できませんでした"
 
 msgid "Could not send"
 msgstr "送信できませんでした"
@@ -6968,6 +7016,9 @@ msgstr "アカウントを作成"
 msgid "Create an automation from this prompt"
 msgstr "このプロンプトからオートメーションを作成"
 
+msgid "Create bot"
+msgstr "ボットを作成"
+
 msgid "Create environment"
 msgstr "環境を作成"
 
@@ -7061,6 +7112,9 @@ msgstr "任意のターミナルやスクリプトから、ワークスペース
 
 msgid "Create your account"
 msgstr "アカウントを作成しましょう"
+
+msgid "Create your first bot"
+msgstr "最初のボットを作成"
 
 msgid "Create, list, send input to, read the screen of, and close terminal sessions."
 msgstr "ターミナルセッションの作成、一覧、入力の送信、画面の読み取り、終了ができます。"
@@ -8121,6 +8175,9 @@ msgstr "ドキュメント"
 msgid "Documentation"
 msgstr "ドキュメント"
 
+msgid "Does"
+msgstr "できること"
+
 msgid "Does it run on Windows?"
 msgstr "Windows で動きますか？"
 
@@ -8362,8 +8419,17 @@ msgstr "例: engineering"
 msgid "e.g. Engineering"
 msgstr "例: Engineering"
 
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "例：リポジトリを前に進める：計画、割り振り、確認、報告。"
+
 msgid "e.g. My cloud reviews"
 msgstr "例: クラウドのレビュー"
+
+msgid "e.g. release-boss"
+msgstr "例：release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "例：リポジトリはモノレポです。PR の前に bun test を実行してください。"
 
 #. placeholder {0}: formatNumber(MAX_ATTACHMENT_BYTES / 1024 / 1024)
 msgid "Each attachment is at most {0} MB."
@@ -8714,6 +8780,9 @@ msgstr "各エージェントは専用の Git worktree とブランチで動作�
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "すべての軸が次のティアのために働いています。これを維持すればティアは付いてきます。"
+
+msgid "Every change saves on its own."
+msgstr "変更は自動で保存されます。"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "毎日 <0>午前9:00</0>"
@@ -9766,6 +9835,9 @@ msgstr "フォルダリンク"
 msgid "Folder view"
 msgstr "フォルダ表示"
 
+msgid "Folders and advanced"
+msgstr "フォルダーと詳細設定"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "新しいワークツリーにチェックアウトするフォルダを、リポジトリルートからの相対パスで1行に1つずつ。ルートのファイルは常に含まれます。空欄ですべてをチェックアウトします。"
 
@@ -10394,6 +10466,9 @@ msgstr "ハードリロード"
 
 msgid "Hardware Keyboard"
 msgstr "ハードウェアキーボード"
+
+msgid "Has a move for you"
+msgstr "あなたへの一手があります"
 
 msgid "Has access"
 msgstr "アクセス権あり"
@@ -11632,6 +11707,9 @@ msgstr "待ち続ける"
 msgid "Keep working"
 msgstr "作業を続ける"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "このマシンがスリープしても動き続けます。"
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "新しいファイルを保持しました、作成後に変更されています"
 
@@ -11664,6 +11742,9 @@ msgstr "TODOを片付ける"
 
 msgid "Knowledge"
 msgstr "ナレッジ"
+
+msgid "Knows"
+msgstr "知っていること"
 
 msgid "Label"
 msgstr "ラベル"
@@ -11772,6 +11853,9 @@ msgstr "2026年後半"
 
 msgid "Latency"
 msgstr "レイテンシ"
+
+msgid "Later"
+msgstr "後で"
 
 msgid "Later messages are removed."
 msgstr "以降のメッセージは削除されます。"
@@ -11885,6 +11969,9 @@ msgstr "組織から退出中..."
 
 msgid "Leaving..."
 msgstr "退出中..."
+
+msgid "Ledger"
+msgstr "台帳"
 
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "このターンの後に変更されたため、そのままにしました: {skippedNames}"
@@ -12308,6 +12395,9 @@ msgstr "読み込み中"
 
 msgid "Loading and in-flight activity indicators"
 msgstr "読み込みと実行中の活動を示すインジケーター"
+
+msgid "Loading bot"
+msgstr "ボットを読み込み中"
 
 msgid "Loading changes..."
 msgstr "変更を読み込み中..."
@@ -12763,6 +12853,9 @@ msgstr "メンバー"
 
 msgid "Members cannot modify roles"
 msgstr "メンバーはロールを変更できません"
+
+msgid "Memories"
+msgstr "記憶"
 
 msgid "Memory"
 msgstr "メモリ"
@@ -13370,6 +13463,9 @@ msgstr "新規オートメーション"
 
 msgid "New automation in {group}"
 msgstr "{group} に新しいオートメーション"
+
+msgid "New bot"
+msgstr "新しいボット"
 
 msgid "New Browser"
 msgstr "新規ブラウザ"
@@ -14256,6 +14352,9 @@ msgstr "バージョンはまだありません"
 msgid "No versions yet."
 msgstr "バージョンはまだありません。"
 
+msgid "No workers yet. Ask the bot for something that needs code, and it starts one. Each worker shows up here with its stage."
+msgstr "ワーカーはまだいません。コードが必要なことをボットに頼むと、ワーカーを起動します。各ワーカーは段階とともにここに表示されます。"
+
 msgid "No workspace run command configured"
 msgstr "ワークスペース実行コマンドが設定されていません"
 
@@ -14498,6 +14597,9 @@ msgstr "未実行はありません"
 msgid "Nothing yet."
 msgstr "まだ何もありません。"
 
+msgid "Nothing yet. The bot sets one at the end of each report."
+msgstr "まだありません。ボットは各報告の最後に設定します。"
+
 msgid "Notice"
 msgstr "お知らせ"
 
@@ -14508,6 +14610,9 @@ msgid "Notification sounds"
 msgstr "通知サウンド"
 
 msgid "Notifications"
+msgstr "通知"
+
+msgid "Notify me"
 msgstr "通知"
 
 msgid "Notion is not configured for this environment."
@@ -14790,6 +14895,9 @@ msgstr "コメントを変更できるのは作成者だけです"
 
 msgid "Only the author can edit a comment"
 msgstr "コメントを編集できるのは投稿者のみです"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "このボットとチャットできるのは作成者か組織の管理者だけです。"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "最初の {MAX_ATTACHMENTS} 件のファイルのみ送信されました"
@@ -18354,6 +18462,9 @@ msgstr "がレビューしました"
 msgid "Reviewed by you"
 msgstr "自分がレビュー済み"
 
+msgid "reviewer"
+msgstr "レビュー担当"
+
 msgid "Reviewer"
 msgstr "レビュアー"
 
@@ -18362,6 +18473,9 @@ msgstr "レビュアー: {label}"
 
 msgid "Reviewers"
 msgstr "レビュアー"
+
+msgid "Reviewing"
+msgstr "レビュー中"
 
 msgid "Reviews"
 msgstr "レビュー"
@@ -18430,6 +18544,9 @@ msgstr "途中の介入なしで完了する定型チケット"
 msgid "Routines"
 msgstr "ルーチン"
 
+msgid "Routines, usage, apps and publish"
+msgstr "ルーティン、使用量、アプリ、公開"
+
 msgid "Row actions"
 msgstr "行の操作"
 
@@ -18438,6 +18555,9 @@ msgstr "行の変更"
 
 msgid "Rows per page"
 msgstr "1 ページの行数"
+
+msgid "Rules"
+msgstr "ルール"
 
 msgid "Run"
 msgstr "実行"
@@ -18624,6 +18744,12 @@ msgstr "そのデバイスのUltrasetアプリ内で動作しているため、�
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "実行結果はワークスペースに入ります。差分を確認し、良いものをマージしてください。"
 
+msgid "Runs on a cloud box"
+msgstr "クラウドマシンで実行"
+
+msgid "Runs on this machine"
+msgstr "このマシンで実行"
+
 msgid "Runs that found no host online"
 msgstr "オンラインのホストが見つからなかった実行"
 
@@ -18692,6 +18818,9 @@ msgstr "環境を保存"
 
 msgid "Save failed: {message}"
 msgstr "保存に失敗しました: {message}"
+
+msgid "Save instructions"
+msgstr "指示を保存"
 
 msgid "Save preferences"
 msgstr "設定を保存"
@@ -20238,6 +20367,9 @@ msgstr "スキルはUltrasetプラグインに同梱され、使用するすべ�
 msgid "Skills that teach agents to use Paradev."
 msgstr "エージェントに Paradev の使い方を教えるスキル。"
 
+msgid "Skills, files and tables"
+msgstr "スキル、ファイル、テーブル"
+
 msgid "Skip"
 msgstr "スキップ"
 
@@ -20526,6 +20658,9 @@ msgstr "新規ブラウザで分割"
 
 msgid "Split with Sandbox Desktop"
 msgstr "サンドボックスのデスクトップで分割"
+
+msgid "Spoken replies"
+msgstr "音声での返答"
 
 msgid "Squash & Merge"
 msgstr "スカッシュしてマージ"
@@ -22199,6 +22334,9 @@ msgstr "このオートメーションはアーカイブ済みです。先に復
 msgid "This automation is in another organization"
 msgstr "このオートメーションは別の組織にあります"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "このボットは存在しないか、開く権限がありません。"
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "このブラウザは Ultraset にサインインしていません。サインインして {connectorName} に進んでください。"
 
@@ -22808,6 +22946,9 @@ msgstr "明日"
 
 msgid "Too large to expand"
 msgstr "大きすぎて展開できません"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "長すぎて保存できません。2,000 文字以内にしてください。"
 
 msgid "Too many dictations. Try again later."
 msgstr "音声入力の回数が多すぎます。しばらくしてからもう一度お試しください。"
@@ -23432,6 +23573,9 @@ msgstr "無題のページ"
 msgid "Untitled script"
 msgstr "無題のスクリプト"
 
+msgid "Untitled task"
+msgstr "無題のタスク"
+
 msgid "Untitled workspace"
 msgstr "無題のワークスペース"
 
@@ -23837,6 +23981,9 @@ msgstr "user@host、ssh://user@host:2222、または ssh config のエイリア�
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "ChatGPT のプランを使用します。短いコードを承認します。"
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "このマシンのリポジトリとツールを使います。アプリを開いておく必要があります。"
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectIdがワークスペースのプロジェクトと一致しません"
 
@@ -24006,6 +24153,9 @@ msgstr "公開範囲"
 
 msgid "Voice"
 msgstr "音声"
+
+msgid "Voice conversation"
+msgstr "音声会話"
 
 msgid "Voice ran into a problem. Try again."
 msgstr "音声モードで問題が発生しました。もう一度お試しください。"
@@ -24300,6 +24450,9 @@ msgstr "トリガーが発火したときにMacがオフラインだったら？
 msgid "What is a workspace?"
 msgstr "ワークスペースとは?"
 
+msgid "What is it for?"
+msgstr "何のためのボット？"
+
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterpriseとは何ですか?"
 
@@ -24353,6 +24506,12 @@ msgstr "チームが自動化していること"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "これらが書かれた対象はページ上に存在しないため、ピンがありません。"
+
+msgid "What this bot does, in a line"
+msgstr "このボットの役割を一行で"
+
+msgid "What this bot is for"
+msgstr "このボットの目的"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "この環境のビルドとクラウドワークスペースで実行される内容です。設定がない場合、クラウドはメインのリポジトリの .paradev/config.toml を読み込みます。"
@@ -24515,6 +24674,18 @@ msgstr "作業時間 {0}分{1}秒"
 
 msgid "Worked for {seconds}s"
 msgstr "作業時間 {seconds}秒"
+
+msgid "Workers"
+msgstr "ワーカー"
+
+msgid "Workers in the cloud"
+msgstr "クラウドのワーカー"
+
+msgid "Workers on this machine"
+msgstr "このマシンのワーカー"
+
+msgid "Workers run on"
+msgstr "ワーカーの実行場所"
 
 msgid "Workflow run completed…"
 msgstr "ワークフロー実行完了…"
@@ -24701,6 +24872,9 @@ msgstr "よく質問される部分のドキュメントを書く…"
 
 msgid "Write once. Runs in every agent."
 msgstr "一度書けば、すべてのエージェントで動きます。"
+
+msgid "writer"
+msgstr "作成担当"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -25052,6 +25226,9 @@ msgstr "前回の支払いに失敗しました。"
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "モデルプロバイダーは、アカウントが使用量または支出の上限に達したため、このリクエストを停止しました。上限のリセットを待つか、プロバイダーで上限を引き上げるか、使用量の設定で別のアカウントに切り替えてください。"
+
+msgid "Your move"
+msgstr "あなたの番"
 
 msgid "Your name"
 msgstr "あなたの名前"
