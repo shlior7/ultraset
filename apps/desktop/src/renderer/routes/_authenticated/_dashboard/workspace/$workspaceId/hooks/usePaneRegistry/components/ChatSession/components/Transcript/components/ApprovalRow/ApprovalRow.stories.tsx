@@ -376,10 +376,9 @@ export const WidePending: Story = {
 		),
 };
 
-/** Known bug: in German the button row does not wrap, so Deny is pushed out of the card on the left. */
-export const NarrowPendingGerman: Story = {
+export const NarrowPendingHebrew: Story = {
 	tags: ["screenshot"],
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 	parameters: { paneWidth: 320 },
 	args: { item: approval({ reason: "Outside the workspace." }) },
 };

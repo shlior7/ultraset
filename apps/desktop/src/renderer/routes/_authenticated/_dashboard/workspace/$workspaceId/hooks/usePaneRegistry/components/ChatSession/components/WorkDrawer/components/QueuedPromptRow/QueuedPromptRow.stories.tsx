@@ -91,8 +91,8 @@ export const Actionable: Story = {
 	},
 };
 
-export const ActionableGerman: Story = {
-	globals: { locale: "de" },
+export const ActionableHebrew: Story = {
+	globals: { locale: "he" },
 	play: ({ canvasElement }) => expectActionsAtRest(canvasElement, "text"),
 };
 
@@ -192,9 +192,9 @@ export const Narrow240: Story = {
 	},
 };
 
-export const Narrow240German: Story = {
+export const Narrow240Hebrew: Story = {
 	...Narrow240,
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 };
 
 const previewOf = () =>

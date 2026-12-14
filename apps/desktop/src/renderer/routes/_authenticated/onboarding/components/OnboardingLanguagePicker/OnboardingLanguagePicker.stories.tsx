@@ -49,7 +49,7 @@ export const ChosenLanguage: Story = {
 	decorators: [
 		(Story) => (
 			<StoryElectronTrpcProvider
-				answers={{ "settings.getLanguage": () => "ja" }}
+				answers={{ "settings.getLanguage": () => "he" }}
 			>
 				<Story />
 			</StoryElectronTrpcProvider>
@@ -61,7 +61,7 @@ export const ChosenLanguage: Story = {
 				within(canvasElement).getByRole("combobox", {
 					name: "App display language",
 				}),
-			).toHaveTextContent("日本語"),
+			).toHaveTextContent("עברית"),
 		);
 	},
 };

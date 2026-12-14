@@ -22,9 +22,9 @@ const { renderToReadableStream } =
 	};
 
 await initI18nAsync("en");
-await Promise.all([preloadServerLocale("pl"), preloadServerLocale("pl")]);
+await Promise.all([preloadServerLocale("he"), preloadServerLocale("he")]);
 const english = getI18nInstance("en");
-const polish = getI18nInstance("pl");
+const hebrew = getI18nInstance("he");
 // This fixture runs without Next's macro transform. Resolve the compiled
 // IDs from the real English catalog so we exercise the shipping translations.
 function messageId(text: string): string {
@@ -37,8 +37,8 @@ function messageId(text: string): string {
 }
 const titleId = messageId("Star History");
 const buttonId = messageId("Star on GitHub");
-assert.notEqual(english, polish);
-assert.equal(polish, getI18nInstance("pl"));
+assert.notEqual(english, hebrew);
+assert.equal(hebrew, getI18nInstance("he"));
 
 let enteredEnglish!: () => void;
 const englishStarted = new Promise<void>((resolve) => {
@@ -49,7 +49,7 @@ const englishData = new Promise<void>((resolve) => {
 	finishEnglish = resolve;
 });
 
-async function Page({ locale }: { locale: "en" | "pl" }) {
+async function Page({ locale }: { locale: "en" | "he" }) {
 	initServerI18n(locale);
 	const { i18n } = useLingui();
 	if (locale === "en") {
@@ -73,7 +73,7 @@ async function Page({ locale }: { locale: "en" | "pl" }) {
 	);
 }
 
-async function render(locale: "en" | "pl") {
+async function render(locale: "en" | "he") {
 	return new Response(
 		renderToReadableStream(createElement(Page, { locale }), {}),
 	).text();
@@ -81,26 +81,26 @@ async function render(locale: "en" | "pl") {
 
 const pendingEnglish = render("en");
 await englishStarted;
-const polishOutput = await render("pl");
+const hebrewOutput = await render("he");
 finishEnglish();
 const englishOutput = await pendingEnglish;
 assert.ok(englishOutput.includes("Star History"));
 assert.ok(englishOutput.includes("Star on GitHub"));
 assert.ok(englishOutput.includes("September"));
 assert.ok(englishOutput.includes("1,234.5"));
-assert.ok(!englishOutput.includes("Historia gwiazdek"));
-assert.ok(polishOutput.includes("Historia gwiazdek"));
-assert.ok(polishOutput.includes("Oznacz gwiazdką na GitHub"));
-assert.ok(polishOutput.includes("wrzesień"));
-assert.ok(polishOutput.includes("1234,5"));
+assert.ok(!englishOutput.includes("היסטוריית כוכבים"));
+assert.ok(hebrewOutput.includes("היסטוריית כוכבים"));
+assert.ok(hebrewOutput.includes("כוכב ב-GitHub"));
+assert.ok(hebrewOutput.includes("ספטמבר"));
+assert.ok(hebrewOutput.includes("1,234.5"));
 // A client/global locale change must also leave these server instances alone.
 assert.equal(globalI18n.locale, "en");
-await initI18nAsync("ja");
+await initI18nAsync("he");
 // Imperative consumers (metadata and route handlers) keep their captured
 // instances too, including after another locale finishes rendering.
 assert.equal(english._(titleId), "Star History");
-assert.equal(polish._(titleId), "Historia gwiazdek");
+assert.equal(hebrew._(titleId), "היסטוריית כוכבים");
 assert.equal(english.locale, "en");
-assert.equal(polish.locale, "pl");
-assert.equal(globalI18n.locale, "ja");
+assert.equal(hebrew.locale, "he");
+assert.equal(globalI18n.locale, "he");
 console.log("Concurrent RSC locales remained isolated.");

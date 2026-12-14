@@ -130,10 +130,10 @@ export const LargeWindow: Story = {
 
 export const RequestLocaleProvider: Story = {
 	args: { open: true },
-	loaders: [async () => ({ messages: await getLocaleMessages("fr") })],
+	loaders: [async () => ({ messages: await getLocaleMessages("he") })],
 	decorators: [
 		(Story, { loaded }) => (
-			<I18nProvider locale="fr" initialMessages={loaded.messages}>
+			<I18nProvider locale="he" initialMessages={loaded.messages}>
 				<Story />
 			</I18nProvider>
 		),
@@ -141,6 +141,6 @@ export const RequestLocaleProvider: Story = {
 	play: async () => {
 		await expect(
 			await within(document.body).findByRole("progressbar"),
-		).toHaveAccessibleName("Fenêtre de contexte");
+		).toHaveAccessibleName("חלון הקשר");
 	},
 };

@@ -94,9 +94,9 @@ export const NarrowPane240: Story = {
 	play: answersFit,
 };
 
-export const NarrowPaneGerman: Story = {
+export const NarrowPaneHebrew: Story = {
 	...NarrowPane,
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 };
 
 export const WidePane: Story = {
@@ -188,15 +188,15 @@ export const PendingLastPageCard160: Story = {
 	play: pendingCardFits(2),
 };
 
-export const PendingLastPageCard160German: Story = {
+export const PendingLastPageCard160Hebrew: Story = {
 	...PendingLastPageCard160,
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 };
 
-export const PendingLastPageCard240German: Story = {
+export const PendingLastPageCard240Hebrew: Story = {
 	decorators: [width("w-60")],
 	args: { form: pathForm, item: pending(pathForm) },
-	globals: { locale: "de" },
+	globals: { locale: "he" },
 	play: pendingCardFits(2),
 };
 

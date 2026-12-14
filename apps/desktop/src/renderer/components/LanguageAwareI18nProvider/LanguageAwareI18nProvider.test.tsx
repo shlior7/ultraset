@@ -77,7 +77,7 @@ afterEach(async () => {
 });
 describe("LanguageAwareI18nProvider", () => {
 	test("retries a failed first read instead of settling on no preference (#7415)", async () => {
-		setNavigatorLanguages(["ja-JP"]);
+		setNavigatorLanguages(["he-IL"]);
 		const { view, attempts } = renderProvider((attempt) =>
 			attempt === 1 ? failRead() : "en",
 		);
@@ -88,27 +88,27 @@ describe("LanguageAwareI18nProvider", () => {
 	});
 
 	test("stays deferred while the read is pending, even after a failed attempt", async () => {
-		setNavigatorLanguages(["ja-JP"]);
+		setNavigatorLanguages(["he-IL"]);
 		const { view, attempts } = renderProvider((attempt) =>
 			attempt === 1 ? failRead() : NEVER,
 		);
 
 		await waitFor(() => expect(attempts()).toBe(2));
 		expect(view.queryByTestId("marker")).toBeNull();
-		expect(document.documentElement.lang).not.toBe("ja");
+		expect(document.documentElement.lang).not.toBe("he");
 	});
 
 	test("falls back to the inferred locale once retries are exhausted, instead of staying blank forever", async () => {
-		setNavigatorLanguages(["ja-JP"]);
+		setNavigatorLanguages(["he-IL"]);
 		const { view, attempts } = renderProvider(failRead);
 
 		await view.findByTestId("marker");
 		expect(attempts()).toBe(4);
-		expect(document.documentElement.lang).toBe("ja");
+		expect(document.documentElement.lang).toBe("he");
 	});
 
 	test("activates the persisted locale once the read succeeds", async () => {
-		setNavigatorLanguages(["ja-JP"]);
+		setNavigatorLanguages(["he-IL"]);
 		const { view } = renderProvider(() => "en");
 
 		await view.findByTestId("marker");
@@ -116,10 +116,10 @@ describe("LanguageAwareI18nProvider", () => {
 	});
 
 	test("infers the OS locale only once the read resolves to no preference", async () => {
-		setNavigatorLanguages(["ja-JP"]);
+		setNavigatorLanguages(["he-IL"]);
 		const { view } = renderProvider(() => null);
 
 		await view.findByTestId("marker");
-		expect(document.documentElement.lang).toBe("ja");
+		expect(document.documentElement.lang).toBe("he");
 	});
 });

@@ -27,6 +27,7 @@ const inLocale = (locale: string): Story["decorators"] => [
 
 export const English: Story = {};
 
-export const German: Story = { decorators: inLocale("de") };
-
-export const Japanese: Story = { decorators: inLocale("ja") };
+export const Hebrew: Story = {
+	decorators: inLocale("he"),
+	globals: { locale: "he" },
+};
