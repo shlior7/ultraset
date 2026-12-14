@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { formatCompactRelativeTime } from "@superset/i18n/format";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -23,7 +24,13 @@ export function DashboardSidebarBotRow({
 	active,
 	indented,
 }: {
-	bot: BotAvatarBot & { nextMove?: string | null };
+	bot: BotAvatarBot & {
+		title?: string | null;
+		description?: string | null;
+		nextMove?: string | null;
+		nextMoveAt?: string | Date | null;
+		createdAt: string | Date;
+	};
 	organizationId: string;
 	active: boolean;
 	indented: boolean;
@@ -42,24 +49,44 @@ export function DashboardSidebarBotRow({
 		<li>
 			<div
 				className={cn(
-					"group flex h-10 items-center gap-2 pr-1 text-sm text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground",
-					indented ? "pl-6" : "pl-2",
-					active && "bg-sidebar-accent text-foreground",
+					"group flex items-center gap-1 pr-1 transition-colors hover:bg-fill-hover",
+					indented ? "pl-5" : "pl-2",
+					active && "bg-sidebar-accent",
 				)}
 			>
 				<Link
 					to="/bots/$botId"
 					params={{ botId: bot.id }}
-					className="flex min-w-0 flex-1 items-center gap-2"
+					className="flex min-w-0 flex-1 items-center gap-2.5 py-2"
 				>
-					<BotAvatar bot={bot} size="nav" />
-					<span className="min-w-0 flex-1 truncate">{bot.name}</span>
-					{bot.nextMove && (
+					<BotAvatar bot={bot} size="list" badge={bot.nextMove ? 1 : 0} />
+					<span className="flex min-w-0 flex-1 flex-col gap-0.5">
+						<span className="flex min-w-0 items-center gap-1.5">
+							<span className="max-w-[65%] shrink-0 truncate text-sm font-medium text-foreground">
+								{bot.name}
+							</span>
+							{bot.title && (
+								<span className="min-w-0 max-w-32 shrink truncate rounded bg-muted px-1.5 text-[11px] leading-[18px] text-muted-foreground">
+									{bot.title}
+								</span>
+							)}
+							<span className="ml-auto shrink-0 pl-1 text-[11px] text-muted-foreground tabular-nums">
+								{formatCompactRelativeTime(
+									new Date(bot.nextMoveAt ?? bot.createdAt),
+								)}
+							</span>
+						</span>
 						<span
-							className="size-1.5 shrink-0 rounded-full bg-amber-400"
-							title={t({ message: "Has a move for you" })}
-						/>
-					)}
+							className={cn(
+								"truncate text-xs",
+								bot.nextMove ? "text-foreground/80" : "text-muted-foreground",
+							)}
+						>
+							{bot.nextMove ??
+								bot.description ??
+								t({ message: "No messages yet" })}
+						</span>
+					</span>
 				</Link>
 				{workers.length > 0 && (
 					<button
@@ -72,7 +99,7 @@ export function DashboardSidebarBotRow({
 						}
 						onClick={() => setExpanded((open) => !open)}
 						className={cn(
-							"flex h-5 shrink-0 items-center gap-1 rounded px-1 text-xs tabular-nums hover:bg-fill-hover hover:text-foreground",
+							"flex h-6 shrink-0 items-center gap-1 self-start mt-2 rounded px-1 text-xs text-muted-foreground tabular-nums hover:bg-fill-hover hover:text-foreground",
 							expanded && "text-foreground",
 						)}
 					>
