@@ -13,6 +13,8 @@ export interface TurnCredentials {
 		name: string;
 		description: string | null;
 		instructions: string | null;
+		/** `provider/model` the Dev was set to; overrides the worker's default. */
+		model?: string | null;
 	};
 	session?: { kind: string; role: string | null; title: string | null };
 	/** The Dev-tools MCP server a main session works through. */

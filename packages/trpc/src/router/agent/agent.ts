@@ -12,6 +12,7 @@ import {
 	channels,
 	members,
 	tasks,
+	v2UsersHosts,
 } from "@superset/db/schema";
 import { findOrgMembership } from "@superset/db/utils";
 import {
@@ -20,7 +21,7 @@ import {
 	randomDevAvatar,
 } from "@superset/shared/dev-avatar";
 import { signAgentSessionTicket } from "@superset/shared/usercontent";
-import type { TRPCRouterRecord } from "@trpc/server";
+import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import {
 	and,
 	asc,
@@ -40,18 +41,37 @@ import { personProcedure } from "../../trpc";
 import { agentNotFound, loadAgentAccess, loadManagedAgent } from "./access";
 import { announceAgentChanged } from "./agents-changed";
 import { ensureDirectMessage } from "./direct-message";
-import { eventText, submitPrompt } from "./turns";
+import { ensureMainSession, eventText, submitPrompt } from "./turns";
 
 const agentIdSchema = z.object({ agentId: z.string().uuid() });
 const ACTIVITY_PAGE_SIZE = 50;
 const avatarSchema = z.custom<DevAvatar>(isDevAvatar, "Invalid avatar");
 const nameSchema = z.string().trim().min(1).max(80);
+const descriptionSchema = z.string().trim().max(2000).nullish();
+const botFieldsSchema = z.object({
+	title: z.string().trim().max(120).nullish(),
+	model: z.string().trim().max(200).nullish(),
+	effort: z.string().trim().max(40).nullish(),
+	chatColor: z.string().trim().max(32).nullish(),
+	localHostId: z.string().trim().min(1).max(200).nullish(),
+	localProjectId: z.string().uuid().nullish(),
+});
 
 const listColumns = {
 	id: agents.id,
 	name: agents.name,
 	description: agents.description,
 	avatar: agents.avatar,
+	title: agents.title,
+	model: agents.model,
+	effort: agents.effort,
+	chatColor: agents.chatColor,
+	nextMove: agents.nextMove,
+	nextMoveReason: agents.nextMoveReason,
+	nextMoveAt: agents.nextMoveAt,
+	localHostId: agents.localHostId,
+	localProjectId: agents.localProjectId,
+	mainSessionId: agents.mainSessionId,
 	pausedAt: agents.pausedAt,
 	createdByUserId: agents.createdByUserId,
 	createdAt: agents.createdAt,
@@ -225,11 +245,12 @@ export const agentRouter = {
 
 	create: personProcedure
 		.input(
-			z.object({
+			botFieldsSchema.extend({
 				organizationId: z.string().uuid(),
 				name: nameSchema,
-				description: z.string().trim().max(500).nullish(),
+				description: descriptionSchema,
 				avatar: avatarSchema.optional(),
+				instructions: z.string().max(8000).nullish(),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
@@ -238,6 +259,13 @@ export const agentRouter = {
 				organizationId: input.organizationId,
 			});
 			if (!membership) throw agentNotFound();
+			if (input.localHostId) {
+				await assertOwnHost(
+					ctx.session.user.id,
+					input.organizationId,
+					input.localHostId,
+				);
+			}
 			const [agent] = await db
 				.insert(agents)
 				.values({
@@ -245,6 +273,13 @@ export const agentRouter = {
 					name: input.name,
 					description: input.description ?? null,
 					avatar: input.avatar ?? randomDevAvatar(),
+					instructions: input.instructions ?? null,
+					title: input.title ?? null,
+					model: input.model ?? null,
+					effort: input.effort ?? null,
+					chatColor: input.chatColor ?? null,
+					localHostId: input.localHostId ?? null,
+					localProjectId: input.localProjectId ?? null,
 					createdByUserId: ctx.session.user.id,
 				})
 				.returning();
@@ -255,15 +290,22 @@ export const agentRouter = {
 
 	update: personProcedure
 		.input(
-			agentIdSchema.extend({
+			agentIdSchema.merge(botFieldsSchema).extend({
 				name: nameSchema.optional(),
-				description: z.string().trim().max(500).nullish(),
+				description: descriptionSchema,
 				avatar: avatarSchema.optional(),
 				instructions: z.string().max(8000).nullish(),
 			}),
 		)
 		.mutation(async ({ ctx, input: { agentId, ...changes } }) => {
 			const agent = await loadManagedAgent(ctx.session.user.id, agentId);
+			if (changes.localHostId) {
+				await assertOwnHost(
+					ctx.session.user.id,
+					agent.organizationId,
+					changes.localHostId,
+				);
+			}
 			const [updated] = await db
 				.update(agents)
 				.set(changes)
@@ -378,6 +420,7 @@ export const agentRouter = {
 			z.object({
 				organizationId: z.string().uuid().optional(),
 				cloudWorkspaceId: z.string().uuid().optional(),
+				agentId: z.string().uuid().optional(),
 			}),
 		)
 		.query(async ({ ctx, input }) => {
@@ -391,6 +434,11 @@ export const agentRouter = {
 					title: tasks.title,
 					taskStatus: agentSessions.taskStatus,
 					cloudWorkspaceId: agentSessions.cloudWorkspaceId,
+					hostId: agentSessions.hostId,
+					hostWorkspaceId: agentSessions.hostWorkspaceId,
+					role: agentSessions.role,
+					taskId: agentSessions.taskId,
+					createdAt: agentSessions.createdAt,
 					lastActivityAt: agentSessions.lastActivityAt,
 					running: sql<boolean>`exists (select 1 from ${agentTurns} where ${agentTurns.sessionId} = ${agentSessions.id} and ${agentTurns.status} = 'running')`,
 				})
@@ -418,9 +466,20 @@ export const agentRouter = {
 						input.cloudWorkspaceId
 							? eq(agentSessions.cloudWorkspaceId, input.cloudWorkspaceId)
 							: undefined,
+						input.agentId
+							? eq(agentSessions.agentId, input.agentId)
+							: undefined,
 					),
 				)
 				.orderBy(desc(agentSessions.lastActivityAt));
+		}),
+
+	/** The Dev's main session, made on first use, for people who manage it to chat in. */
+	mainSession: personProcedure
+		.input(agentIdSchema)
+		.mutation(async ({ ctx, input }) => {
+			const agent = await loadManagedAgent(ctx.session.user.id, input.agentId);
+			return { sessionId: await ensureMainSession(agent) };
 		}),
 
 	/** A message in a session the person already has open, as chat sends it. */
@@ -457,6 +516,31 @@ export const agentRouter = {
 			return { sessionId: session.id, ...turn };
 		}),
 } satisfies TRPCRouterRecord;
+
+/** Local workers run code on a machine, so only a host the person themselves uses may be chosen. */
+async function assertOwnHost(
+	userId: string,
+	organizationId: string,
+	hostId: string,
+) {
+	const [own] = await db
+		.select({ hostId: v2UsersHosts.hostId })
+		.from(v2UsersHosts)
+		.where(
+			and(
+				eq(v2UsersHosts.userId, userId),
+				eq(v2UsersHosts.organizationId, organizationId),
+				eq(v2UsersHosts.hostId, hostId),
+			),
+		)
+		.limit(1);
+	if (!own) {
+		throw new TRPCError({
+			code: "FORBIDDEN",
+			message: "Pick one of your own machines for local workers.",
+		});
+	}
+}
 
 /** A Dev's main or task session, for the people who manage the Dev; anything else reads as not found. */
 async function loadViewableSession(userId: string, sessionId: string) {

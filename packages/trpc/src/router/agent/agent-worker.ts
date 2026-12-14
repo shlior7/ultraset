@@ -20,6 +20,7 @@ import {
 import { posthog } from "../../lib/analytics";
 import { workerProcedure } from "../../trpc";
 import { announceAgentChanged } from "./agents-changed";
+import { localTurnHost } from "./local-host";
 import { reconcileDevs } from "./reconcile";
 import { fireDueRoutines } from "./routines";
 import { afterTaskTurn } from "./tasks";
@@ -150,12 +151,15 @@ export const agentWorkerRouter = {
 					organizationId: agentTurns.organizationId,
 					actingUserId: agentTurns.actingUserId,
 					cloudWorkspaceId: agentSessions.cloudWorkspaceId,
+					hostId: agentSessions.hostId,
+					hostWorkspaceId: agentSessions.hostWorkspaceId,
 					kind: agentSessions.kind,
 					role: agentSessions.role,
 					title: tasks.title,
 					devName: agents.name,
 					devDescription: agents.description,
 					devInstructions: agents.instructions,
+					devModel: agents.model,
 					triggerMessageId: agentTurns.triggerMessageId,
 				})
 				.from(agentTurns)
@@ -179,6 +183,15 @@ export const agentWorkerRouter = {
 						cloudWorkspaceId: turn.cloudWorkspaceId,
 					})
 				: null;
+			const localHost =
+				!access && turn.hostId && turn.hostWorkspaceId
+					? await localTurnHost({
+							organizationId: turn.organizationId,
+							userId: actingUserId,
+							hostId: turn.hostId,
+							workspaceId: turn.hostWorkspaceId,
+						})
+					: null;
 			const identity = {
 				turnId: turn.turnId,
 				sessionId: turn.sessionId,
@@ -189,7 +202,7 @@ export const agentWorkerRouter = {
 			return {
 				sessionStore: await sessionStoreFor(turn.sessionId),
 				organizationId: turn.organizationId,
-				host: access?.host ?? null,
+				host: access?.host ?? localHost,
 				model: access ? { headers: access.modelHeaders } : null,
 				room:
 					turn.kind === "main" && turn.triggerMessageId
@@ -199,6 +212,7 @@ export const agentWorkerRouter = {
 					name: turn.devName,
 					description: turn.devDescription,
 					instructions: turn.devInstructions,
+					model: turn.devModel,
 				},
 				session: { kind: turn.kind, role: turn.role, title: turn.title },
 				tools:

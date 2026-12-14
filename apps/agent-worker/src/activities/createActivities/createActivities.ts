@@ -249,9 +249,9 @@ export function createActivities(deps: ActivityDeps) {
 			const idleFor = isMain
 				? Math.min(settleIdleMs, MAIN_SETTLE_IDLE_MS)
 				: settleIdleMs;
-			const model = isMain
-				? (deps.pdev.mainModel ?? deps.pdev.model)
-				: deps.pdev.model;
+			const model =
+				credentials.dev?.model ||
+				(isMain ? (deps.pdev.mainModel ?? deps.pdev.model) : deps.pdev.model);
 			await writeAgentSettings({
 				agentDir,
 				model,
@@ -561,7 +561,9 @@ If a task cannot start or fails, do not start it again unchanged: tell the perso
 
 When someone wants something later, on a schedule, or whenever something happens, set up a routine with routine_update; its runs arrive as <routine> blocks with their own reply_to.
 
-Answer questions about your work from list_work and read_task. Keep notes with remember and recall. Keep each turn short: decide, delegate, reply.${team}`;
+Answer questions about your work from list_work and read_task. Keep notes with remember and recall. Keep each turn short: decide, delegate, reply.
+
+You are the boss of this work, not a builder. Never merge or close a pull request, push to a base branch, delete anything, or spend money: those are your people's calls, so ask. Check every report before you call it done: the pull request exists, its checks pass, and what was asked is what was built; say what you did not check. End every report with set_next_move: the one action you need from your people next, as a full sentence, with its reason.${team}`;
 	}
 	if (credentials.session?.role === "reviewer") {
 		return `You are reviewing work for ${name}: ${title}. Check out the pull request, read the change against what was asked, and run the relevant tests. Do not push changes. End with a verdict line, APPROVE or CHANGES REQUESTED, and a short list of concrete problems. Your report goes to ${name}, not to people.${team}`;
