@@ -8,14 +8,13 @@ describe("canonicalPathname", () => {
 	});
 
 	test("restores the canonical casing of a locale", () => {
-		expect(canonicalPathname("/zh-cn/Careers")).toBe("/zh-CN/careers");
-		expect(canonicalPathname("/JA/pricing")).toBe("/ja/pricing");
-		expect(canonicalPathname("/pt-BR/team")).toBe("/pt-BR/team");
+		expect(canonicalPathname("/HE/Careers")).toBe("/he/careers");
+		expect(canonicalPathname("/zh-CN/careers")).toBe("/zh-cn/careers");
 	});
 
 	test("leaves canonical paths and percent-encoded bytes unchanged", () => {
 		expect(canonicalPathname("/")).toBe("/");
-		expect(canonicalPathname("/zh-TW/careers")).toBe("/zh-TW/careers");
+		expect(canonicalPathname("/he/careers")).toBe("/he/careers");
 		expect(canonicalPathname("/blog/%E3%81%82")).toBe("/blog/%E3%81%82");
 	});
 });

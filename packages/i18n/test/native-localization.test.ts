@@ -41,3 +41,14 @@ for (const locale of SUPPORTED_LOCALES) {
 		}
 	});
 }
+
+test("native modules bundle only the shipped locales' resources", async () => {
+	for (const podspec of [
+		"composer/ios/Composer.podspec",
+		"attachments-sheet/ios/AttachmentsSheet.podspec",
+	]) {
+		const source = await Bun.file(`${mobile}/modules/${podspec}`).text();
+		const bundled = source.match(/Resources\/\{([^}]+)\}\.lproj/)?.[1];
+		expect(bundled?.split(",").sort()).toEqual([...SUPPORTED_LOCALES].sort());
+	}
+});

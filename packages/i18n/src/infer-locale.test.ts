@@ -25,21 +25,21 @@ afterEach(() => {
 
 describe("inferLocaleWithSource", () => {
 	test("a switcher cookie wins and reports as cookie", () => {
-		g.document = { cookie: "other=1; superset_locale=ja" };
-		setNavigator({ languages: ["fr-FR", "fr"] });
-		expect(inferLocaleWithSource()).toEqual({ locale: "ja", source: "cookie" });
+		g.document = { cookie: "other=1; superset_locale=he" };
+		setNavigator({ languages: ["en-US", "en"] });
+		expect(inferLocaleWithSource()).toEqual({ locale: "he", source: "cookie" });
 	});
 
 	test("browser languages report as system", () => {
 		g.document = { cookie: "" };
-		setNavigator({ languages: ["fr-FR", "fr"] });
-		expect(inferLocaleWithSource()).toEqual({ locale: "fr", source: "system" });
+		setNavigator({ languages: ["he-IL", "he"] });
+		expect(inferLocaleWithSource()).toEqual({ locale: "he", source: "system" });
 	});
 
 	test("an unsupported cookie value falls through to the browser", () => {
 		g.document = { cookie: "superset_locale=xx" };
-		setNavigator({ languages: ["de-DE"] });
-		expect(inferLocaleWithSource()).toEqual({ locale: "de", source: "system" });
+		setNavigator({ languages: ["he-IL"] });
+		expect(inferLocaleWithSource()).toEqual({ locale: "he", source: "system" });
 	});
 
 	test("no preferences at all is the default locale, from the system", () => {

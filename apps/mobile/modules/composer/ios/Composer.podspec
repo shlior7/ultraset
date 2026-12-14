@@ -22,7 +22,7 @@ Pod::Spec.new do |s|
     'DEFINES_MODULE' => 'YES'
   }
 
-  s.resource_bundles = { 'ComposerResources' => ['Resources/**/*.{strings,stringsdict}'] }
+  s.resource_bundles = { 'ComposerResources' => ['Resources/{en,he}.lproj/*.{strings,stringsdict}'] }
 
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"
 end
