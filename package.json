@@ -27,8 +27,6 @@
 		"dev:all": "turbo dev --concurrency=15",
 		"predev:desktop": "bun scripts/check-dev-ports.ts",
 		"dev:desktop": "turbo run dev --filter=@superset/api --filter=@superset/desktop --filter=@superset/relay --filter=//",
-		"dev:docs": "turbo dev --filter=@superset/docs",
-		"dev:marketing": "turbo dev --filter=@superset/marketing --filter=@superset/docs",
 		"dev:relay": "turbo dev --filter=@superset/relay",
 		"dev:realtime": "bash apps/realtime/scripts/dev-local.sh",
 		"cli:dev": "bun scripts/dev-cli.ts",

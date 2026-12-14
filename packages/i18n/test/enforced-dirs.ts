@@ -72,14 +72,4 @@ export const ENFORCED_DIRS: readonly string[] = [
 	// ("GitHub", "OpenAI", …) as SVG <title> text, which the glossary keeps
 	// untranslated and this scan cannot tell apart from prose.
 	"packages/chat-ui/src",
-	// batch 5: marketing routes that are fully converted. The component
-	// directories stay out — their mockups deliberately render fake CLI output
-	// and brand names, which the scanner cannot tell from real copy.
-	"apps/marketing/src/app/[lang]/careers",
-	"apps/marketing/src/app/[lang]/contact",
-	"apps/marketing/src/app/[lang]/enterprise",
-	"apps/marketing/src/app/[lang]/mcp-install",
-	"apps/marketing/src/app/[lang]/pricing",
-	"apps/marketing/src/app/[lang]/roadmap",
-	"apps/marketing/src/app/[lang]/stats",
 ];

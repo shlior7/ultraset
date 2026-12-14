@@ -1,1 +1,0 @@
-export { DownloadCta } from "./DownloadCta";

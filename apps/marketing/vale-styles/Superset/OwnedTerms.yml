@@ -1,7 +1,0 @@
-extends: existence
-message: "'%s' is another product's branding (GitHub owns 'mission control', herdr owns 'herding'); rephrase."
-level: warning
-ignorecase: true
-tokens:
-  - 'mission control'
-  - 'herding'
