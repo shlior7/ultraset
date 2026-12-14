@@ -1,0 +1,1 @@
+export { botInstructionsWithSkills } from "./botInstructionsWithSkills";

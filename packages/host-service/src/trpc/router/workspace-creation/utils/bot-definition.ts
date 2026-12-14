@@ -129,7 +129,10 @@ export async function generateBotDefinition({
 	definition: string;
 	signal?: AbortSignal;
 }): Promise<GeneratedBotDefinition> {
-	const command = agent ? resolveNonInteractiveCommand(db, agent) : null;
+	// The launch agent may have no headless CLI (a chat-only agent); claude usually does.
+	const command =
+		(agent ? resolveNonInteractiveCommand(db, agent) : null) ??
+		resolveNonInteractiveCommand(db, "claude");
 	if (command) {
 		const output = await runAgentCliPrompt(
 			command,
