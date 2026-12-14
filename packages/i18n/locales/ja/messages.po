@@ -1884,6 +1884,9 @@ msgstr "ボットが使えるのはここに登録したシークレットだけ
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "ボットは作業を計画し、ワーカーに任せて、次の一手を伝えます。"
 
+msgid "A bot that runs and coordinates agents for you"
+msgstr "エージェントを実行・調整してくれるボット"
+
 msgid "A build of this environment is already running"
 msgstr "この環境のビルドはすでに実行中です"
 
@@ -3940,6 +3943,9 @@ msgstr "ボスのルール + {length} 文字"
 
 msgid "Boss rules only"
 msgstr "ボスのルールのみ"
+
+msgid "Bot"
+msgstr "ボット"
 
 msgid "Bot memory"
 msgstr "ボットのメモリ"
@@ -6552,6 +6558,9 @@ msgstr "ブランチを更新できませんでした"
 msgid "serverError.plugins.credentialUnverified"
 msgstr "認証情報を確認できませんでした: {reason}"
 
+msgid "Could not write the bot"
+msgstr "ボットを作成できませんでした"
+
 msgid "Couldn't add them to the group"
 msgstr "グループに追加できませんでした"
 
@@ -7815,6 +7824,12 @@ msgstr "深さ · セッションあたりのトークン数"
 msgid "descending"
 msgstr "降順"
 
+msgid "Describe the bot you want first."
+msgstr "まず、作りたいボットを説明してください。"
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "ボットを説明してください：担当すること、進め方、確認してほしいタイミング"
+
 msgid "Describe the change."
 msgstr "変更内容を伝えます。"
 
@@ -8427,6 +8442,9 @@ msgstr "例: engineering"
 
 msgid "e.g. Engineering"
 msgstr "例: Engineering"
+
+msgid "e.g. github, linear, code review"
+msgstr "例: github, linear, code review"
 
 msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
 msgstr "例：リポジトリを前に進める：計画、割り振り、確認、報告。"
@@ -20405,6 +20423,9 @@ msgstr "スキル"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "エージェント向けのスキルとMCPツール。自分のプラグインも送信できます。"
 
+msgid "Skills and tools"
+msgstr "スキルとツール"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "スキルはUltrasetプラグインに同梱され、使用するすべてのエージェントで自動的に最新の状態に保たれます。クリックしてプレビューできます。"
 
@@ -21770,6 +21791,9 @@ msgstr "エージェントが同じペインでクリックや入力をして変
 
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "エージェントが会話を複製し、分岐は新しいタブで開きます"
+
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "エージェントがこのボットを作成できなかったため、入力したテキストがそのまま指示になります。作成する前に編集してください。"
 
 msgid "The agent crashed"
 msgstr "エージェントがクラッシュしました"
@@ -24941,6 +24965,9 @@ msgstr "エンジニアの時間はもうコードを書くことには費やさ
 
 msgid "Writing file..."
 msgstr "ファイルを書き込み中..."
+
+msgid "Writing your bot…"
+msgstr "ボットを作成中…"
 
 msgid "Wrote"
 msgstr "書き込み"

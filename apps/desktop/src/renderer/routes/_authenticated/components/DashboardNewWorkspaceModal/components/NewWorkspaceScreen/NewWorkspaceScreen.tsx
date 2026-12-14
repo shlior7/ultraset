@@ -46,6 +46,7 @@ import { useSelectedHostProjectIds } from "renderer/hooks/useSelectedHostProject
 import { track } from "renderer/lib/analytics";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unavailable";
+import { BotModelPicker } from "renderer/routes/_authenticated/_dashboard/bots/$botId/components/BotView/components/BotHeader/components/BotModelPicker";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { AgentComposer } from "renderer/routes/_authenticated/components/AgentComposer";
 import {
@@ -95,12 +96,14 @@ import {
 	MODEL_STORAGE_KEY,
 	type WorkspaceCreateAgent,
 } from "../DashboardNewWorkspaceForm/PromptGroup/types";
+import { BotLaunchReviewCard } from "./components/BotLaunchReviewCard";
 import { CloudOnboardingModal } from "./components/CloudOnboardingModal";
 import { CloudSetupHint } from "./components/CloudSetupHint";
 import { SamplePrompts } from "./components/SamplePrompts";
 import { PROMPT_PLACEHOLDERS } from "./components/SamplePrompts/constants";
 import { SupersetIcon } from "./components/SupersetIcon";
 import { useBaseBranchReset } from "./hooks/useBaseBranchReset";
+import { useBotLaunch } from "./hooks/useBotLaunch";
 import { useCloudOnboardingGate } from "./hooks/useCloudOnboardingGate";
 import { useConsumeHostIntent } from "./hooks/useConsumeHostIntent";
 import { useCreateProjectEnvironment } from "./hooks/useCreateProjectEnvironment";
@@ -1030,10 +1033,31 @@ export function NewWorkspaceScreen({
 		],
 	);
 
-	const isStarting = isCreating || isCreatingProjectEnvironment;
+	const isBotLaunch =
+		draft.checkout === "bot" && !isSession && !isCloudHost && !linkedPR;
+	const botLaunch = useBotLaunch({
+		projectId: projectId ?? null,
+		onCreated: closeAndResetDraft,
+	});
+	const isStarting =
+		isCreating ||
+		isCreatingProjectEnvironment ||
+		botLaunch.phase === "generating";
 	const handleSubmit = useCallback(
 		({ fromOnboarding = false } = {}) => {
 			if (isStarting) return;
+			if (isBotLaunch) {
+				const definition = draftText(draft.promptDraft);
+				if (!definition.trim()) {
+					toast(t({ message: "Describe the bot you want first." }));
+					return;
+				}
+				void botLaunch.start(
+					definition,
+					selectedAgent === "none" ? null : selectedAgent,
+				);
+				return;
+			}
 			if (needsSetup) {
 				handleGoToSetup();
 				return;
@@ -1086,6 +1110,8 @@ export function NewWorkspaceScreen({
 		},
 		[
 			activeHostUrl,
+			botLaunch.start,
+			isBotLaunch,
 			isCloudHost,
 			cloudEnabled,
 			cloudNotOnPlan,
@@ -1351,7 +1377,7 @@ export function NewWorkspaceScreen({
 					<CheckoutPickerPill
 						checkout={draft.checkout}
 						onSelectCheckout={(checkout) => {
-							setCheckoutDefault(checkout);
+							if (checkout !== "bot") setCheckoutDefault(checkout);
 							updateDraft({ checkout });
 						}}
 					/>
@@ -1393,6 +1419,29 @@ export function NewWorkspaceScreen({
 			<Trans>Set up project…</Trans>
 		</Button>
 	);
+
+	const botCard =
+		isBotLaunch && botLaunch.phase !== "idle" ? (
+			<BotLaunchReviewCard
+				draft={botLaunch.draft}
+				creating={botLaunch.creating}
+				onChange={botLaunch.update}
+				onBack={botLaunch.back}
+				onCreate={() => void botLaunch.create()}
+				modelPicker={
+					botLaunch.draft && (
+						<BotModelPicker
+							settings={botLaunch.draft}
+							runsLocally={botLaunch.runsLocally}
+							onChange={botLaunch.update}
+						/>
+					)
+				}
+			/>
+		) : null;
+	const botPlaceholder = t({
+		message: "Describe the bot: what it owns, how it works, when it asks you",
+	});
 
 	if (isNewPage) {
 		return (
@@ -1455,30 +1504,36 @@ export function NewWorkspaceScreen({
 							</div>
 							{devicePicker}
 						</div>
-						<AgentComposer
-							layout="inline"
-							allowEmptySubmit
-							autoFocus
-							draft={{
-								segments: draft.promptDraft,
-								attachments: draft.promptAttachments,
-							}}
-							disabled={needsSetup}
-							key={`${resetKey}-${promptSeed}`}
-							onDraftChange={({ segments, attachments }) =>
-								updateDraft({
-									promptDraft: segments,
-									promptAttachments: attachments,
-								})
-							}
-							onSubmit={() => {
-								handleSubmit();
-								return false;
-							}}
-							mentionProviders={mentionProviders}
-							pending={isStarting}
-							placeholder={t({ message: "Do anything in Ultraset" })}
-						/>
+						{botCard ?? (
+							<AgentComposer
+								layout="inline"
+								allowEmptySubmit
+								autoFocus
+								draft={{
+									segments: draft.promptDraft,
+									attachments: draft.promptAttachments,
+								}}
+								disabled={needsSetup}
+								key={`${resetKey}-${promptSeed}`}
+								onDraftChange={({ segments, attachments }) =>
+									updateDraft({
+										promptDraft: segments,
+										promptAttachments: attachments,
+									})
+								}
+								onSubmit={() => {
+									handleSubmit();
+									return false;
+								}}
+								mentionProviders={mentionProviders}
+								pending={isStarting}
+								placeholder={
+									isBotLaunch
+										? botPlaceholder
+										: t({ message: "Do anything in Ultraset" })
+								}
+							/>
+						)}
 						<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
 							<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
 								{modePicker}
@@ -1555,41 +1610,43 @@ export function NewWorkspaceScreen({
 					{setUpEnvironmentButton && (
 						<div className="mb-2 flex">{setUpEnvironmentButton}</div>
 					)}
-					<AgentComposer
-						allowEmptySubmit
-						autoFocus
-						draft={{
-							segments: draft.promptDraft,
-							attachments: draft.promptAttachments,
-						}}
-						disabled={needsSetup}
-						key={`${resetKey}-${promptSeed}-${placeholderRoll}`}
-						onDraftChange={({ segments, attachments }) =>
-							updateDraft({
-								promptDraft: segments,
-								promptAttachments: attachments,
-							})
-						}
-						onSubmit={() => {
-							handleSubmit();
-							return false;
-						}}
-						mentionProviders={mentionProviders}
-						pending={isStarting}
-						placeholder={promptPlaceholder}
-						toolbar={modePicker}
-						toolbarEnd={
-							agentSwitcher && (
-								<ModelPicker
-									agentSwitcher={agentSwitcher}
-									configOptions={launchOptions}
-									onOpenChange={setModelPickerOpen}
-									onSelect={selectLaunchOption}
-									open={modelPickerOpen}
-								/>
-							)
-						}
-					/>
+					{botCard ?? (
+						<AgentComposer
+							allowEmptySubmit
+							autoFocus
+							draft={{
+								segments: draft.promptDraft,
+								attachments: draft.promptAttachments,
+							}}
+							disabled={needsSetup}
+							key={`${resetKey}-${promptSeed}-${placeholderRoll}`}
+							onDraftChange={({ segments, attachments }) =>
+								updateDraft({
+									promptDraft: segments,
+									promptAttachments: attachments,
+								})
+							}
+							onSubmit={() => {
+								handleSubmit();
+								return false;
+							}}
+							mentionProviders={mentionProviders}
+							pending={isStarting}
+							placeholder={isBotLaunch ? botPlaceholder : promptPlaceholder}
+							toolbar={modePicker}
+							toolbarEnd={
+								agentSwitcher && (
+									<ModelPicker
+										agentSwitcher={agentSwitcher}
+										configOptions={launchOptions}
+										onOpenChange={setModelPickerOpen}
+										onSelect={selectLaunchOption}
+										open={modelPickerOpen}
+									/>
+								)
+							}
+						/>
+					)}
 					<div className="mt-2 flex items-center justify-between gap-2">
 						<div className="flex min-w-0 flex-1 items-center gap-2">
 							{devicePicker}

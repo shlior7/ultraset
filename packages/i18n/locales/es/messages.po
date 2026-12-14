@@ -1884,6 +1884,9 @@ msgstr "Un bot solo puede usar los secretos de esta lista, y solo en sus sitios.
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Un bot planifica el trabajo, lo reparte entre workers y te dice el siguiente paso."
 
+msgid "A bot that runs and coordinates agents for you"
+msgstr "Un bot que ejecuta y coordina agentes por ti"
+
 msgid "A build of this environment is already running"
 msgstr "Ya hay una compilación de este entorno en curso"
 
@@ -3940,6 +3943,9 @@ msgstr "Reglas de jefe + {length} caracteres"
 
 msgid "Boss rules only"
 msgstr "Solo reglas de jefe"
+
+msgid "Bot"
+msgstr "Bot"
 
 msgid "Bot memory"
 msgstr "Memoria del bot"
@@ -6552,6 +6558,9 @@ msgstr "No se pudo actualizar la rama"
 msgid "serverError.plugins.credentialUnverified"
 msgstr "No se pudo verificar la credencial: {reason}"
 
+msgid "Could not write the bot"
+msgstr "No se pudo escribir el bot"
+
 msgid "Couldn't add them to the group"
 msgstr "No se pudieron añadir al grupo"
 
@@ -7815,6 +7824,12 @@ msgstr "Profundidad · tokens por sesión"
 msgid "descending"
 msgstr "descendente"
 
+msgid "Describe the bot you want first."
+msgstr "Primero describe el bot que quieres."
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "Describe el bot: de qué se encarga, cómo trabaja y cuándo te pregunta"
+
 msgid "Describe the change."
 msgstr "Describe el cambio."
 
@@ -8427,6 +8442,9 @@ msgstr "p. ej. ingenieria"
 
 msgid "e.g. Engineering"
 msgstr "p. ej. Ingeniería"
+
+msgid "e.g. github, linear, code review"
+msgstr "p. ej., github, linear, code review"
 
 msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
 msgstr "p. ej. Mantener el repo en marcha: planificar, repartir, revisar, informar."
@@ -20405,6 +20423,9 @@ msgstr "Skills"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "Skills y herramientas MCP para tus agentes. Envía el tuyo."
 
+msgid "Skills and tools"
+msgstr "Habilidades y herramientas"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "Las skills vienen con el plugin de Ultraset y se mantienen actualizadas automáticamente en cada agente que uses. Haz clic en una para verla."
 
@@ -21770,6 +21791,9 @@ msgstr "El agente hace clic y escribe en el mismo panel para probar el cambio. T
 
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "El agente copia la conversación; la rama se abre en una pestaña nueva"
+
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "El agente no pudo escribir este bot, así que tu texto son sus instrucciones. Edítalas antes de crearlo."
 
 msgid "The agent crashed"
 msgstr "El agente se cerró inesperadamente"
@@ -24941,6 +24965,9 @@ msgstr "Escribir código ya no es donde se van las horas de ingeniería. Leerlo,
 
 msgid "Writing file..."
 msgstr "Escribiendo archivo..."
+
+msgid "Writing your bot…"
+msgstr "Escribiendo tu bot…"
 
 msgid "Wrote"
 msgstr "Escrito"

@@ -1884,6 +1884,9 @@ msgstr "机器人只能使用此处列出的密钥，且只能在对应网站上
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "机器人规划工作，交给执行者，并告诉你下一步。"
 
+msgid "A bot that runs and coordinates agents for you"
+msgstr "为你运行并协调智能体的机器人"
+
 msgid "A build of this environment is already running"
 msgstr "此环境已有构建正在运行"
 
@@ -3940,6 +3943,9 @@ msgstr "老板规则 + {length} 个字符"
 
 msgid "Boss rules only"
 msgstr "仅老板规则"
+
+msgid "Bot"
+msgstr "机器人"
 
 msgid "Bot memory"
 msgstr "机器人记忆"
@@ -6552,6 +6558,9 @@ msgstr "无法更新分支"
 msgid "serverError.plugins.credentialUnverified"
 msgstr "无法验证凭据：{reason}"
 
+msgid "Could not write the bot"
+msgstr "无法编写机器人"
+
 msgid "Couldn't add them to the group"
 msgstr "无法将他们加入群组"
 
@@ -7815,6 +7824,12 @@ msgstr "深度 · 每次会话的令牌数"
 msgid "descending"
 msgstr "降序"
 
+msgid "Describe the bot you want first."
+msgstr "请先描述你想要的机器人。"
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "描述机器人：负责什么、如何工作、何时询问你"
+
 msgid "Describe the change."
 msgstr "描述改动。"
 
@@ -8427,6 +8442,9 @@ msgstr "例如：engineering"
 
 msgid "e.g. Engineering"
 msgstr "例如：工程"
+
+msgid "e.g. github, linear, code review"
+msgstr "例如：github, linear, code review"
 
 msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
 msgstr "例如：推动仓库前进：规划、分派、审查、汇报。"
@@ -20405,6 +20423,9 @@ msgstr "技能"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "为你的智能体提供技能和 MCP 工具。提交你自己的插件。"
 
+msgid "Skills and tools"
+msgstr "技能和工具"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "技能随Ultraset插件一起提供，并会在你使用的每个智能体中自动保持最新。点击一个即可预览。"
 
@@ -21770,6 +21791,9 @@ msgstr "智能体在同一个窗格中点击和输入来测试修改。你可以
 
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "智能体复制该对话，分支在新标签页中打开"
+
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "智能体无法编写此机器人，因此你的文本将作为它的指令。创建前请先编辑。"
 
 msgid "The agent crashed"
 msgstr "智能体崩溃了"
@@ -24941,6 +24965,9 @@ msgstr "工程师的时间不再花在写代码上，而是花在读代码上。
 
 msgid "Writing file..."
 msgstr "正在写入文件..."
+
+msgid "Writing your bot…"
+msgstr "正在编写你的机器人…"
 
 msgid "Wrote"
 msgstr "已写入"

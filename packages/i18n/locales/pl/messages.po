@@ -1884,6 +1884,9 @@ msgstr "Bot może używać tylko sekretów z tej listy i tylko na ich stronach. 
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot planuje pracę, przekazuje ją workerom i podaje ci następny krok."
 
+msgid "A bot that runs and coordinates agents for you"
+msgstr "Bot, który uruchamia i koordynuje agentów za Ciebie"
+
 msgid "A build of this environment is already running"
 msgstr "Kompilacja tego środowiska już trwa"
 
@@ -3940,6 +3943,9 @@ msgstr "Zasady szefa + {length} znaków"
 
 msgid "Boss rules only"
 msgstr "Tylko zasady szefa"
+
+msgid "Bot"
+msgstr "Bot"
 
 msgid "Bot memory"
 msgstr "Pamięć bota"
@@ -6552,6 +6558,9 @@ msgstr "Nie udało się zaktualizować gałęzi"
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Nie udało się zweryfikować poświadczeń: {reason}"
 
+msgid "Could not write the bot"
+msgstr "Nie udało się napisać bota"
+
 msgid "Couldn't add them to the group"
 msgstr "Nie udało się dodać ich do grupy"
 
@@ -7815,6 +7824,12 @@ msgstr "Głębokość · tokeny na sesję"
 msgid "descending"
 msgstr "malejąco"
 
+msgid "Describe the bot you want first."
+msgstr "Najpierw opisz bota, którego chcesz."
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "Opisz bota: za co odpowiada, jak pracuje, kiedy Cię pyta"
+
 msgid "Describe the change."
 msgstr "Opisz zmianę."
 
@@ -8427,6 +8442,9 @@ msgstr "np. engineering"
 
 msgid "e.g. Engineering"
 msgstr "np. Engineering"
+
+msgid "e.g. github, linear, code review"
+msgstr "np. github, linear, code review"
 
 msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
 msgstr "np. Utrzymuj repo w ruchu: planuj, rozdzielaj, sprawdzaj, raportuj."
@@ -20405,6 +20423,9 @@ msgstr "Umiejętności"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "Umiejętności i narzędzia MCP dla Twoich agentów. Zgłoś własną wtyczkę."
 
+msgid "Skills and tools"
+msgstr "Umiejętności i narzędzia"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "Umiejętności są dostarczane z wtyczką Ultraset i automatycznie aktualizowane w każdym używanym agencie. Kliknij, aby wyświetlić podgląd."
 
@@ -21770,6 +21791,9 @@ msgstr "Agent klika i pisze w tym samym panelu, aby przetestować zmianę. Ty to
 
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "Agent kopiuje rozmowę; gałąź otworzy się w nowej karcie"
+
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "Agent nie mógł napisać tego bota, więc Twój tekst jest jego instrukcją. Edytuj ją przed utworzeniem."
 
 msgid "The agent crashed"
 msgstr "Agent uległ awarii"
@@ -24941,6 +24965,9 @@ msgstr "Pisanie kodu przestaje pochłaniać godziny inżynierów. Pochłania je 
 
 msgid "Writing file..."
 msgstr "Zapisywanie pliku..."
+
+msgid "Writing your bot…"
+msgstr "Piszę Twojego bota…"
 
 msgid "Wrote"
 msgstr "Zapisano"

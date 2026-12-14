@@ -26,8 +26,11 @@ export type LinkedPR = {
 
 export type BaseBranchSource = "local" | "remote-tracking";
 
-/** Worktree: its own checkout and branch. Local: the project's checkout as is. */
-export type WorkspaceCheckout = "worktree" | "local";
+/**
+ * Worktree: its own checkout and branch. Local: the project's checkout as is.
+ * Bot: the prompt defines a new bot instead of a workspace.
+ */
+export type WorkspaceCheckout = "worktree" | "local" | "bot";
 
 export interface NewWorkspaceDraft {
 	selectedProjectId: string | null;

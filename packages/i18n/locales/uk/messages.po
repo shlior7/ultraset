@@ -1878,6 +1878,9 @@ msgstr "Бот може використовувати лише переліче
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Бот планує роботу, передає її воркерам і каже вам наступний крок."
 
+msgid "A bot that runs and coordinates agents for you"
+msgstr "Бот, який запускає та координує агентів за вас"
+
 msgid "A build of this environment is already running"
 msgstr "Збірка цього середовища вже виконується"
 
@@ -3934,6 +3937,9 @@ msgstr "Правила боса + {length} символів"
 
 msgid "Boss rules only"
 msgstr "Лише правила боса"
+
+msgid "Bot"
+msgstr "Бот"
 
 msgid "Bot memory"
 msgstr "Пам'ять бота"
@@ -6546,6 +6552,9 @@ msgstr "Не вдалося оновити гілку"
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Не вдалося перевірити облікові дані: {reason}"
 
+msgid "Could not write the bot"
+msgstr "Не вдалося написати бота"
+
 msgid "Couldn't add them to the group"
 msgstr "Не вдалося додати їх до групи"
 
@@ -7809,6 +7818,12 @@ msgstr "Глибина · токенів за сеанс"
 msgid "descending"
 msgstr "за спаданням"
 
+msgid "Describe the bot you want first."
+msgstr "Спершу опишіть бота, якого хочете."
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "Опишіть бота: за що відповідає, як працює, коли вас питає"
+
 msgid "Describe the change."
 msgstr "Опишіть зміну."
 
@@ -8421,6 +8436,9 @@ msgstr "наприклад, engineering"
 
 msgid "e.g. Engineering"
 msgstr "наприклад, Розробка"
+
+msgid "e.g. github, linear, code review"
+msgstr "наприклад: github, linear, code review"
 
 msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
 msgstr "напр. Рухати репозиторій уперед: планувати, розподіляти, перевіряти, звітувати."
@@ -20399,6 +20417,9 @@ msgstr "Навички"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "Навички та інструменти MCP для ваших агентів. Надішліть власний плагін."
 
+msgid "Skills and tools"
+msgstr "Навички та інструменти"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "Навички постачаються з плагіном Ultraset і автоматично оновлюються в усіх агентах, якими ви користуєтеся. Натисніть навичку, щоб переглянути її."
 
@@ -21764,6 +21785,9 @@ msgstr "Агент клацає й вводить текст у тій самі�
 
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "Агент копіює розмову; гілка відкривається в новій вкладці"
+
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "Агент не зміг написати цього бота, тому ваш текст став його інструкціями. Відредагуйте їх перед створенням."
 
 msgid "The agent crashed"
 msgstr "Агент аварійно завершив роботу"
@@ -24935,6 +24959,9 @@ msgstr "Години інженерів більше не йдуть на нап
 
 msgid "Writing file..."
 msgstr "Запис файлу..."
+
+msgid "Writing your bot…"
+msgstr "Пишемо вашого бота…"
 
 msgid "Wrote"
 msgstr "Записано"

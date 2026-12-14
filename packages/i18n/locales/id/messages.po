@@ -1884,6 +1884,9 @@ msgstr "Bot hanya dapat memakai rahasia yang tercantum di sini, dan hanya di sit
 msgid "A bot plans the work, hands it to workers and tells you the next move."
 msgstr "Bot merencanakan pekerjaan, menyerahkannya ke worker, dan memberi tahu langkah berikutnya."
 
+msgid "A bot that runs and coordinates agents for you"
+msgstr "Bot yang menjalankan dan mengoordinasikan agen untuk Anda"
+
 msgid "A build of this environment is already running"
 msgstr "Build environment ini sedang berjalan"
 
@@ -3940,6 +3943,9 @@ msgstr "Aturan bos + {length} karakter"
 
 msgid "Boss rules only"
 msgstr "Hanya aturan bos"
+
+msgid "Bot"
+msgstr "Bot"
 
 msgid "Bot memory"
 msgstr "Memori bot"
@@ -6552,6 +6558,9 @@ msgstr "Tidak bisa memperbarui branch"
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Tidak dapat memverifikasi kredensial: {reason}"
 
+msgid "Could not write the bot"
+msgstr "Tidak dapat menulis bot"
+
 msgid "Couldn't add them to the group"
 msgstr "Tidak dapat menambahkan mereka ke grup"
 
@@ -7815,6 +7824,12 @@ msgstr "Kedalaman · token per sesi"
 msgid "descending"
 msgstr "menurun"
 
+msgid "Describe the bot you want first."
+msgstr "Jelaskan dulu bot yang Anda inginkan."
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "Jelaskan bot: apa tanggung jawabnya, cara kerjanya, kapan ia bertanya kepada Anda"
+
 msgid "Describe the change."
 msgstr "Jelaskan perubahannya."
 
@@ -8427,6 +8442,9 @@ msgstr "mis. engineering"
 
 msgid "e.g. Engineering"
 msgstr "mis. Engineering"
+
+msgid "e.g. github, linear, code review"
+msgstr "mis. github, linear, code review"
 
 msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
 msgstr "mis. Jaga repo tetap bergerak: rencanakan, bagikan, tinjau, laporkan."
@@ -20405,6 +20423,9 @@ msgstr "Skill"
 msgid "Skills and MCP tools for your agents. Submit your own."
 msgstr "Skill dan alat MCP untuk agen Anda. Kirimkan milik Anda sendiri."
 
+msgid "Skills and tools"
+msgstr "Keterampilan dan alat"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "Skill hadir bersama plugin Ultraset dan selalu diperbarui otomatis di setiap agen yang Anda pakai. Klik salah satu untuk melihat pratinjaunya."
 
@@ -21770,6 +21791,9 @@ msgstr "Agen mengklik dan mengetik di panel yang sama untuk menguji perubahan. A
 
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "Agen menyalin percakapan; cabang terbuka di tab baru"
+
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "Agen tidak dapat menulis bot ini, jadi teks Anda menjadi instruksinya. Edit sebelum Anda membuatnya."
 
 msgid "The agent crashed"
 msgstr "Agen mengalami crash"
@@ -24941,6 +24965,9 @@ msgstr "Menulis kode bukan lagi tempat jam kerja engineer habis. Membacanya yang
 
 msgid "Writing file..."
 msgstr "Menulis file..."
+
+msgid "Writing your bot…"
+msgstr "Menulis bot Anda…"
 
 msgid "Wrote"
 msgstr "Menulis"
