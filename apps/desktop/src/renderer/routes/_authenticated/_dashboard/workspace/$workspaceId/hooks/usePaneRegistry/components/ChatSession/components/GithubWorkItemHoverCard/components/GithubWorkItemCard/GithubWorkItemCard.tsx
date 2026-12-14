@@ -156,7 +156,7 @@ export function GithubWorkItemCard({
 			? { base: item.baseRefName, head: item.headRefName }
 			: null;
 	return (
-		<div className="min-w-0 p-3.5 text-left font-sans text-foreground">
+		<div className="min-w-0 p-3.5 text-start font-sans text-foreground">
 			<div className="flex min-w-0 items-center gap-2 text-[11px]">
 				<status.Icon
 					aria-hidden="true"
@@ -171,7 +171,7 @@ export function GithubWorkItemCard({
 				</span>
 				<span
 					className={cn(
-						"ml-auto shrink-0 rounded-full bg-foreground/[0.07] px-2 py-0.5 font-medium",
+						"ms-auto shrink-0 rounded-full bg-foreground/[0.07] px-2 py-0.5 font-medium",
 						status.className,
 					)}
 				>

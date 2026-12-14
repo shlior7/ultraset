@@ -144,7 +144,7 @@ export function EnvironmentsSettings({
 							key={environment.id}
 						>
 							<button
-								className="flex items-center gap-3 min-w-0 flex-1 text-left"
+								className="flex items-center gap-3 min-w-0 flex-1 text-start"
 								onClick={() =>
 									navigate({
 										to: "/settings/environments/$environmentId",

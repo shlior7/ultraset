@@ -1178,10 +1178,10 @@ export function ComposerBody({
 						className={cn(
 							"pointer-events-none absolute text-sm leading-[1.625]",
 							inline
-								? "top-[3px] left-0 text-muted-foreground"
+								? "top-[3px] start-0 text-muted-foreground"
 								: field
-									? "top-2 right-3 left-3 line-clamp-2 text-muted-foreground"
-									: "top-3.5 right-4 left-4 line-clamp-2 text-muted-foreground/70",
+									? "top-2 end-3 start-3 line-clamp-2 text-muted-foreground"
+									: "top-3.5 end-4 start-4 line-clamp-2 text-muted-foreground/70",
 						)}
 					>
 						{placeholder}
@@ -1347,7 +1347,7 @@ export function ComposerBody({
 	const dictationControls =
 		dictationSession.status === "error" ? (
 			<>
-				<span className="min-w-0 flex-1 truncate pl-1 text-sm text-muted-foreground">
+				<span className="min-w-0 flex-1 truncate ps-1 text-sm text-muted-foreground">
 					{dictationSession.error?.message}
 				</span>
 				<button

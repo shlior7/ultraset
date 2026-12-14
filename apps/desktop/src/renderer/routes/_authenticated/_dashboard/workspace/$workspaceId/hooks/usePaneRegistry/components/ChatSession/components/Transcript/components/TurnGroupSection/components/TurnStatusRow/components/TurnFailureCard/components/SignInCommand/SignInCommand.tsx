@@ -15,7 +15,7 @@ export function SignInCommand({ command }: { command: string | undefined }) {
 			<p className="text-muted-foreground">
 				<Trans>Run this in a terminal, then continue:</Trans>
 			</p>
-			<div className="flex min-w-0 items-center gap-1 rounded-md border bg-background/60 py-1 pr-1 pl-2 font-mono text-[12px]">
+			<div className="flex min-w-0 items-center gap-1 rounded-md border bg-background/60 py-1 pe-1 ps-2 font-mono text-[12px]">
 				<code className="min-w-0 flex-1 select-all wrap-anywhere">
 					{command}
 				</code>

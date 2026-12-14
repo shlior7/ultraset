@@ -320,7 +320,7 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 						</span>
 						<LuChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
 					</button>
-					<div className="drag flex h-full flex-1 basis-0 items-center justify-end gap-1 pr-2">
+					<div className="drag flex h-full flex-1 basis-0 items-center justify-end gap-1 pe-2">
 						<button
 							type="button"
 							onClick={() =>
@@ -383,7 +383,7 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 					{typing && (
 						<div
 							aria-live="polite"
-							className="pointer-events-none absolute bottom-full left-6 mb-1 rounded-lg bg-popover px-1.5 py-0.5 text-xs text-muted-foreground shadow-sm"
+							className="pointer-events-none absolute bottom-full start-6 mb-1 rounded-lg bg-popover px-1.5 py-0.5 text-xs text-muted-foreground shadow-sm"
 						>
 							{typing}
 						</div>

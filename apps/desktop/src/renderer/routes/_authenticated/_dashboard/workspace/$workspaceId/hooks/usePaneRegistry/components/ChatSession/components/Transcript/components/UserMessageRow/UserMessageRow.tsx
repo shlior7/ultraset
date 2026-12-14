@@ -114,7 +114,7 @@ export function UserMessageRow({
 		.filter(Boolean)
 		.join("\n\n");
 	const quoteBlocks = quotes.length > 0 && (
-		<div className="ml-auto flex w-full flex-col items-end gap-1.5">
+		<div className="ms-auto flex w-full flex-col items-end gap-1.5">
 			{quotes.map((quote, index) => (
 				<QuotedReplyBlock key={`${index}:${quote}`} text={quote} />
 			))}
@@ -130,7 +130,7 @@ export function UserMessageRow({
 		imageParts.length === 0;
 	if (editing && editable) {
 		return (
-			<Message className="pt-1.5 pb-5 pl-10" from="user">
+			<Message className="pt-1.5 pb-5 ps-10" from="user">
 				{quoteBlocks}
 				<UserMessageEditor
 					initialText={text}
@@ -145,7 +145,7 @@ export function UserMessageRow({
 	}
 	return (
 		<Message
-			className={cn("group/message pt-1.5 pl-10", copyable ? "pb-0" : "pb-5")}
+			className={cn("group/message pt-1.5 ps-10", copyable ? "pb-0" : "pb-5")}
 			from="user"
 		>
 			{sender && (
@@ -154,7 +154,7 @@ export function UserMessageRow({
 				</span>
 			)}
 			{(images.length > 0 || imageParts.length > 0) && (
-				<div className="ml-auto flex max-w-[min(100%,36rem)] flex-wrap justify-end gap-2">
+				<div className="ms-auto flex max-w-[min(100%,36rem)] flex-wrap justify-end gap-2">
 					{images.map((image) => (
 						<AttachmentImage
 							key={image.path}
@@ -170,7 +170,7 @@ export function UserMessageRow({
 				</div>
 			)}
 			{files.length > 0 && (
-				<div className="ml-auto flex max-w-[min(100%,36rem)] flex-wrap justify-end gap-2">
+				<div className="ms-auto flex max-w-[min(100%,36rem)] flex-wrap justify-end gap-2">
 					{files.map((file) => (
 						<AttachmentFileCard
 							className="w-auto min-w-40 max-w-72"
@@ -182,7 +182,7 @@ export function UserMessageRow({
 				</div>
 			)}
 			{pastedTexts.length > 0 && (
-				<div className="ml-auto flex w-full flex-col items-end gap-1.5">
+				<div className="ms-auto flex w-full flex-col items-end gap-1.5">
 					{pastedTexts.map((pasted, index) => (
 						// biome-ignore lint/suspicious/noArrayIndexKey: pastes have no identity beyond their order
 						<PastedTextBlock key={index} text={pasted} />

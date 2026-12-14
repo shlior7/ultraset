@@ -208,7 +208,7 @@ export function DashboardSidebarHeader({
 								{myFailedCount > 0 && (
 									<span
 										aria-hidden="true"
-										className="absolute right-1 top-1 size-1.5 rounded-full bg-red-500"
+										className="absolute end-1 top-1 size-1.5 rounded-full bg-red-500"
 									/>
 								)}
 							</button>
@@ -375,7 +375,7 @@ export function DashboardSidebarHeader({
 				// Window-drag regions live on the empty spacer + filler leaves, never
 				// on this row: `no-drag` carve-outs under a `drag` ancestor are lost
 				// inside zoomed wrappers like ZoomStable, deadening the controls.
-				className="-mx-2 mb-3 flex h-8 items-center pr-3"
+				className="-mx-2 mb-3 flex h-8 items-center pe-3"
 				style={
 					isMac
 						? { height: `${WINDOW_CONTROLS_ROW_HEIGHT / zoomFactor}px` }
@@ -423,7 +423,7 @@ export function DashboardSidebarHeader({
 					className="size-4 shrink-0 text-muted-foreground"
 					strokeWidth={1.5}
 				/>
-				<span {...recordingUnmaskProps} className="flex-1 text-left">
+				<span {...recordingUnmaskProps} className="flex-1 text-start">
 					<Trans>Workspaces</Trans>
 				</span>
 			</button>
@@ -443,7 +443,7 @@ export function DashboardSidebarHeader({
 				)}
 			>
 				<LuInbox className="size-4 shrink-0 text-muted-foreground" />
-				<span {...recordingUnmaskProps} className="flex-1 text-left">
+				<span {...recordingUnmaskProps} className="flex-1 text-start">
 					<Trans>Digest</Trans>
 				</span>
 			</button>
@@ -463,7 +463,7 @@ export function DashboardSidebarHeader({
 						className="size-4 shrink-0 text-muted-foreground"
 						strokeWidth={1.5}
 					/>
-					<span {...recordingUnmaskProps} className="flex-1 text-left">
+					<span {...recordingUnmaskProps} className="flex-1 text-start">
 						<Trans>Automations</Trans>
 					</span>
 				</button>
@@ -474,7 +474,7 @@ export function DashboardSidebarHeader({
 						title={t({
 							message: `${myFailedCount} of your automations failed their last run`,
 						})}
-						className="absolute right-2 top-1/2 flex h-4 min-w-4 -translate-y-1/2 items-center justify-center rounded-full bg-red-500/15 px-1 text-[10px] font-medium tabular-nums text-red-600 transition-colors hover:bg-red-500/25 dark:text-red-400"
+						className="absolute end-2 top-1/2 flex h-4 min-w-4 -translate-y-1/2 items-center justify-center rounded-full bg-red-500/15 px-1 text-[10px] font-medium tabular-nums text-red-600 transition-colors hover:bg-red-500/25 dark:text-red-400"
 					>
 						{myFailedCount > 9 ? "9+" : myFailedCount}
 					</button>
@@ -496,7 +496,7 @@ export function DashboardSidebarHeader({
 				)}
 			>
 				<HiOutlineClipboardDocumentList className="size-4 shrink-0 text-muted-foreground" />
-				<span {...recordingUnmaskProps} className="flex-1 text-left">
+				<span {...recordingUnmaskProps} className="flex-1 text-start">
 					<Trans>Tasks</Trans>
 				</span>
 			</button>
@@ -516,7 +516,7 @@ export function DashboardSidebarHeader({
 				)}
 			>
 				<GoGitPullRequest className="size-4 shrink-0 text-muted-foreground" />
-				<span {...recordingUnmaskProps} className="flex-1 text-left">
+				<span {...recordingUnmaskProps} className="flex-1 text-start">
 					<Trans>Pull requests</Trans>
 				</span>
 			</button>
@@ -539,7 +539,7 @@ export function DashboardSidebarHeader({
 					className="size-4 shrink-0 text-muted-foreground"
 					strokeWidth={1.5}
 				/>
-				<span {...recordingUnmaskProps} className="flex-1 text-left">
+				<span {...recordingUnmaskProps} className="flex-1 text-start">
 					<Trans>Pages</Trans>
 				</span>
 			</button>
@@ -563,7 +563,7 @@ export function DashboardSidebarHeader({
 						className="size-4 shrink-0 text-muted-foreground"
 						strokeWidth={1.5}
 					/>
-					<span {...recordingUnmaskProps} className="flex-1 text-left">
+					<span {...recordingUnmaskProps} className="flex-1 text-start">
 						<Trans>Plugins</Trans>
 					</span>
 				</button>

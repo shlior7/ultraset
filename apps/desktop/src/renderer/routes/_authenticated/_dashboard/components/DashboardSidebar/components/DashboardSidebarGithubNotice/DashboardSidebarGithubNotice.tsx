@@ -47,7 +47,7 @@ export function DashboardSidebarGithubNotice({
 						"flex h-7 shrink-0 cursor-default items-center gap-2 rounded-md text-[13px] font-medium text-amber-600 dark:text-amber-400",
 						isCollapsed
 							? "mx-auto mt-1 w-8 justify-center"
-							: "mx-2 mt-1 w-[calc(100%-1rem)] px-2 text-left",
+							: "mx-2 mt-1 w-[calc(100%-1rem)] px-2 text-start",
 					)}
 				>
 					<LuTriangleAlert className="size-4 shrink-0" strokeWidth={1.5} />

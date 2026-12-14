@@ -59,7 +59,7 @@ export function TaskTimeline({
 					);
 				}
 				return (
-					<div key={item.event.id} className="pl-[13px]">
+					<div key={item.event.id} className="ps-[13px]">
 						<TaskTimelineEvent
 							event={item.event}
 							isLast={!next || next.kind === "thread"}

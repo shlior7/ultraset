@@ -66,12 +66,12 @@ export function LinkCard({
 					)
 				)}
 				{item.status === "stale" && (
-					<Badge className={cn(!afterTarget && "ml-auto")} variant="outline">
+					<Badge className={cn(!afterTarget && "ms-auto")} variant="outline">
 						<Trans>Expired</Trans>
 					</Badge>
 				)}
 				{item.status === "answered" && (
-					<Badge className={cn(!afterTarget && "ml-auto")} variant="secondary">
+					<Badge className={cn(!afterTarget && "ms-auto")} variant="secondary">
 						<AnsweredLabel decision={item.decision} />
 					</Badge>
 				)}

@@ -156,7 +156,7 @@ export function ToolCallRow({ item }: { item: ToolCall }) {
 			</div>
 			{hasBody && (
 				<CollapsibleContent>
-					<div className="mt-1 mb-2 ml-[7px] flex flex-col gap-2 border-border/60 border-l pl-3">
+					<div className="mt-1 mb-2 ms-[7px] flex flex-col gap-2 border-border/60 border-s ps-3">
 						{intentCommand && (
 							<div className="whitespace-pre-wrap break-words font-mono text-muted-foreground text-xs">
 								$ {unwrapShellCommand(intentCommand)}

@@ -159,7 +159,7 @@ export function TurnChangesCard({
 
 	return (
 		<div className="@container/turn-card mt-1 mb-2 overflow-hidden rounded-lg border border-border/60 text-[13px]">
-			<div className="flex min-w-0 items-center gap-2 border-border/50 border-b bg-foreground/[0.03] py-1 pr-1.5 pl-3">
+			<div className="flex min-w-0 items-center gap-2 border-border/50 border-b bg-foreground/[0.03] py-1 pe-1.5 ps-3">
 				<FileDiff className="size-3.5 shrink-0 text-muted-foreground" />
 				<Tooltip>
 					<TooltipTrigger asChild>
@@ -212,7 +212,7 @@ export function TurnChangesCard({
 						deletions={totals.deletions}
 					/>
 				</span>
-				<div className="ml-auto flex shrink-0 items-center gap-2">
+				<div className="ms-auto flex shrink-0 items-center gap-2">
 					{canUndo && (
 						<Button
 							className="h-6 shrink-0 gap-1 px-2 text-muted-foreground text-xs"
@@ -244,7 +244,7 @@ export function TurnChangesCard({
 			{fileCount > MAX_UNFOLDED_FILES && (
 				<button
 					aria-expanded={expanded}
-					className="flex w-full items-center gap-1.5 border-border/50 border-t px-3 py-1 text-left text-muted-foreground text-xs transition-colors hover:text-foreground"
+					className="flex w-full items-center gap-1.5 border-border/50 border-t px-3 py-1 text-start text-muted-foreground text-xs transition-colors hover:text-foreground"
 					onClick={() => setExpanded((value) => !value)}
 					type="button"
 				>
@@ -266,7 +266,7 @@ export function TurnChangesCard({
 				<>
 					<button
 						aria-expanded={othersOpen}
-						className="flex w-full items-center gap-1.5 border-border/50 border-t px-3 py-1 text-left text-muted-foreground text-xs transition-colors hover:text-foreground"
+						className="flex w-full items-center gap-1.5 border-border/50 border-t px-3 py-1 text-start text-muted-foreground text-xs transition-colors hover:text-foreground"
 						onClick={() => setOthersOpen((value) => !value)}
 						type="button"
 					>

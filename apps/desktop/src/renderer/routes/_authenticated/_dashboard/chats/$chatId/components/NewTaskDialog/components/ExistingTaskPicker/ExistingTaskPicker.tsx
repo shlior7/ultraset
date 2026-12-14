@@ -62,7 +62,7 @@ export function ExistingTaskPicker({
 						type="button"
 						disabled={isAdding}
 						onClick={() => onPick(row.task.id)}
-						className="flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2 text-left text-sm hover:bg-fill-hover disabled:opacity-60"
+						className="flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2 text-start text-sm hover:bg-fill-hover disabled:opacity-60"
 					>
 						<span className="w-20 shrink-0 truncate text-muted-foreground text-xs tabular-nums">
 							{row.task.slug}

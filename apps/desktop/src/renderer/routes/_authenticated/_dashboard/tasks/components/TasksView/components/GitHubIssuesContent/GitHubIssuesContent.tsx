@@ -244,7 +244,7 @@ export function GitHubIssuesContent({
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					className="ml-auto"
+					className="ms-auto"
 					title={t({
 						message: "Refresh",
 					})}

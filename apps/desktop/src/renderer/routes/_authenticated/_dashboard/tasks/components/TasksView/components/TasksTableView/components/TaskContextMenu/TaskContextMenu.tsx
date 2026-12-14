@@ -96,7 +96,7 @@ export function TaskContextMenu({
 			<ContextMenuContent className="w-64">
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>
-						<ActiveIcon className="mr-2" />
+						<ActiveIcon className="me-2" />
 						<span>
 							<Trans>Status</Trans>
 						</span>
@@ -116,7 +116,7 @@ export function TaskContextMenu({
 				{/* Assignee submenu */}
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>
-						<HiOutlineUserCircle className="mr-2 size-4" />
+						<HiOutlineUserCircle className="me-2 size-4" />
 						<span>
 							<Trans>Assignee</Trans>
 						</span>
@@ -135,7 +135,7 @@ export function TaskContextMenu({
 				{/* Priority submenu */}
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>
-						<PriorityMenuIcon className="mr-1" />
+						<PriorityMenuIcon className="me-1" />
 						<span>
 							<Trans>Priority</Trans>
 						</span>
@@ -155,7 +155,7 @@ export function TaskContextMenu({
 				{/* Copy submenu */}
 				<ContextMenuSub>
 					<ContextMenuSubTrigger>
-						<HiOutlineDocumentDuplicate className="mr-2 size-4" />
+						<HiOutlineDocumentDuplicate className="me-2 size-4" />
 						<span>
 							<Trans>Copy</Trans>
 						</span>

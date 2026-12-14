@@ -116,7 +116,7 @@ export function ApprovalRow({
 					)
 				)}
 				{item.status === "stale" && (
-					<Badge className={cn(!afterTarget && "ml-auto")} variant="outline">
+					<Badge className={cn(!afterTarget && "ms-auto")} variant="outline">
 						<Trans>Expired</Trans>
 					</Badge>
 				)}
@@ -124,7 +124,7 @@ export function ApprovalRow({
 					<Badge
 						className={cn(
 							"min-w-0 max-w-[50%] shrink",
-							!afterTarget && "ml-auto",
+							!afterTarget && "ms-auto",
 						)}
 						title={decisionLabel(item.decision, options)}
 						variant="secondary"

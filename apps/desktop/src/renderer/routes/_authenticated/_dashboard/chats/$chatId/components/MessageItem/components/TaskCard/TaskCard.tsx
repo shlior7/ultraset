@@ -40,7 +40,7 @@ export function TaskCard({ state, task, onOpen, onToggle }: TaskCardProps) {
 				if (event.target === event.currentTarget && event.key === "Enter")
 					onOpen();
 			}}
-			className="flex w-72 max-w-full cursor-pointer items-start gap-2.5 py-0.5 text-left"
+			className="flex w-72 max-w-full cursor-pointer items-start gap-2.5 py-0.5 text-start"
 		>
 			<TaskStatusRing
 				status={task.status}

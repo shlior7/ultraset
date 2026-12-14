@@ -94,7 +94,7 @@ export function HtmlPreviewFrame({
 			style={fill ? undefined : { height }}
 		>
 			<iframe
-				className="absolute top-0 left-0 border-0 bg-white"
+				className="absolute top-0 start-0 border-0 bg-white"
 				loading="lazy"
 				ref={frameRef}
 				referrerPolicy="no-referrer"

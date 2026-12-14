@@ -34,7 +34,7 @@ export function CardFrame({
 			<div className="flex items-center gap-3">
 				<button
 					type="button"
-					className="flex flex-1 min-w-0 items-center gap-3 text-left"
+					className="flex flex-1 min-w-0 items-center gap-3 text-start"
 					aria-expanded={!collapsed}
 					aria-label={
 						collapsed

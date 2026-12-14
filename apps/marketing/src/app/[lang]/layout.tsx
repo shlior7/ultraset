@@ -1,5 +1,9 @@
 import { msg } from "@lingui/core/macro";
-import { DEFAULT_LOCALE, getLocaleMessages } from "@superset/i18n";
+import {
+	DEFAULT_LOCALE,
+	getLocaleMessages,
+	localeDirection,
+} from "@superset/i18n";
 import { getI18nInstance } from "@superset/i18n/server";
 import { BRAND } from "@superset/shared/brand";
 import { COMPANY, SOCIAL } from "@superset/shared/constants";
@@ -135,6 +139,7 @@ export default async function RootLayout({
 	return (
 		<html
 			lang={locale}
+			dir={localeDirection(locale)}
 			style={{ colorScheme: "dark" }}
 			className={`dark overscroll-none ${geistMono.variable} ${geist.variable}`}
 			suppressHydrationWarning

@@ -106,7 +106,7 @@ export function ChatDetailsPanel({
 			.finally(() => setAddingId(null));
 	};
 	return (
-		<aside className="flex h-full w-80 shrink-0 flex-col border-l border-border">
+		<aside className="flex h-full w-80 shrink-0 flex-col border-s border-border">
 			<div className="flex h-12 shrink-0 items-center justify-end px-3">
 				<button
 					type="button"
@@ -166,8 +166,8 @@ export function ChatDetailsPanel({
 								onClick={() => onOpenTask(task.id)}
 								className={
 									task.status === "done"
-										? "min-w-0 flex-1 truncate text-left text-muted-foreground text-sm line-through decoration-1"
-										: "min-w-0 flex-1 truncate text-left text-sm"
+										? "min-w-0 flex-1 truncate text-start text-muted-foreground text-sm line-through decoration-1"
+										: "min-w-0 flex-1 truncate text-start text-sm"
 								}
 							>
 								{task.title}
@@ -272,7 +272,7 @@ export function ChatDetailsPanel({
 							<Button
 								size="xs"
 								variant="outline"
-								className="ml-1 self-start"
+								className="ms-1 self-start"
 								onClick={() => setMemoryOfId(agent.id)}
 							>
 								<Trans>View</Trans>

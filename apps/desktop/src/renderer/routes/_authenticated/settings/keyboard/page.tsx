@@ -302,7 +302,7 @@ function KeyboardShortcutsPage() {
 
 			{/* Search */}
 			<div className="relative mb-6">
-				<HiMagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+				<HiMagnifyingGlass className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
 				<Input
 					type="text"
 					placeholder={t({
@@ -310,7 +310,7 @@ function KeyboardShortcutsPage() {
 					})}
 					value={searchQuery}
 					onChange={(e) => setSearchQuery(e.target.value)}
-					className="pl-9 bg-accent/30 border-transparent focus:border-accent"
+					className="ps-9 bg-accent/30 border-transparent focus:border-accent"
 				/>
 			</div>
 

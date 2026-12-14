@@ -55,7 +55,7 @@ export function AskToolItem({
 				</span>
 				<ToolStatusIcon tool={tool} />
 			</div>
-			<div className="ml-2 flex flex-col gap-1 border-border border-l-2 pl-3">
+			<div className="ms-2 flex flex-col gap-1 border-border border-s-2 ps-3">
 				{streamed && nested ? (
 					<TurnBlocks state={state} live={live} turn={nested} />
 				) : running ? (

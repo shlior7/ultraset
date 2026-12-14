@@ -30,8 +30,8 @@ interface DashboardSidebarWorkspaceIconProps {
 }
 
 const OVERLAY_POSITION = {
-	collapsed: "top-1 right-1",
-	expanded: "-top-0.5 -right-0.5",
+	collapsed: "top-1 end-1",
+	expanded: "-top-0.5 -end-0.5",
 } as const;
 
 export const PR_ICON_BY_STATE = {

@@ -53,7 +53,7 @@ export function MermaidBlock({ fence, text }: { fence: Fence; text: string }) {
 	if (view === "diagram" && drawn !== null) {
 		return (
 			<div className="mb-2" data-chat-code-block="mermaid">
-				<div className="flex items-center justify-end gap-1 pr-1.5">
+				<div className="flex items-center justify-end gap-1 pe-1.5">
 					<FenceButton
 						icon={CodeXml}
 						label={t({ message: "Show code" })}

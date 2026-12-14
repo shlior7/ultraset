@@ -89,7 +89,7 @@ export function AgentsSettingsSidebar({
 				<button
 					type="button"
 					disabled={isAdding}
-					className={settingsListItemClass(false, "gap-2 w-full text-left")}
+					className={settingsListItemClass(false, "gap-2 w-full text-start")}
 				>
 					<Plus className="size-3.5 shrink-0" />
 					<span className="truncate flex-1">
@@ -209,7 +209,7 @@ function AgentSidebarRow({ row, isActive, onSelect }: AgentSidebarRowProps) {
 			<button
 				type="button"
 				onClick={onSelect}
-				className={settingsListItemClass(isActive, "gap-2 w-full text-left")}
+				className={settingsListItemClass(isActive, "gap-2 w-full text-start")}
 			>
 				<AgentIcon
 					iconId={row.iconId}
@@ -230,7 +230,7 @@ function AgentSidebarRow({ row, isActive, onSelect }: AgentSidebarRowProps) {
 				{...attributes}
 				{...listeners}
 				className={cn(
-					"absolute right-1 top-1/2 -translate-y-1/2 p-0.5 rounded text-muted-foreground/60 hover:text-foreground hover:bg-accent cursor-grab active:cursor-grabbing",
+					"absolute end-1 top-1/2 -translate-y-1/2 p-0.5 rounded text-muted-foreground/60 hover:text-foreground hover:bg-accent cursor-grab active:cursor-grabbing",
 					"opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 transition-opacity",
 					isDragging && "opacity-100",
 				)}

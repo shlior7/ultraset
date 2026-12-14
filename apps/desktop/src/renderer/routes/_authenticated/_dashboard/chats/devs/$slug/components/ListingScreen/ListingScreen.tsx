@@ -197,7 +197,7 @@ export function ListingScreen({ slug, groupId }: ListingScreenProps) {
 											<Button
 												variant="ghost"
 												size="sm"
-												className="mt-2 -ml-2"
+												className="mt-2 -ms-2"
 												aria-expanded={showsAll}
 												onClick={() => setShowsAll((shown) => !shown)}
 											>
@@ -234,7 +234,7 @@ export function ListingScreen({ slug, groupId }: ListingScreenProps) {
 															</span>
 														)}
 														{need.isOptional && (
-															<span className="ml-1.5 font-normal text-muted-foreground text-xs">
+															<span className="ms-1.5 font-normal text-muted-foreground text-xs">
 																<Trans>optional</Trans>
 															</span>
 														)}

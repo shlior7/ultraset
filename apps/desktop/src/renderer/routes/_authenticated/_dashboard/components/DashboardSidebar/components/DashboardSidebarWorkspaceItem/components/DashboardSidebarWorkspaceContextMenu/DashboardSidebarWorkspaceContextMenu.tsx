@@ -107,12 +107,12 @@ export function DashboardSidebarWorkspaceContextMenu({
 								<>
 									<ContextMenuSeparator />
 									<ContextMenuItem onSelect={onCreateSection}>
-										<LuFolderPlus className="size-4 mr-2" />
+										<LuFolderPlus className="size-4 me-2" />
 										<Trans>New group from workspace</Trans>
 									</ContextMenuItem>
 									<ContextMenuSub>
 										<ContextMenuSubTrigger>
-											<LuFolderSymlink className="size-4 mr-2" />
+											<LuFolderSymlink className="size-4 me-2" />
 											<Trans>Move to group</Trans>
 										</ContextMenuSubTrigger>
 										<ContextMenuSubContent>
@@ -121,14 +121,14 @@ export function DashboardSidebarWorkspaceContextMenu({
 												onMoveToSection={onMoveToSection}
 											/>
 											<ContextMenuItem onSelect={onCreateSection}>
-												<LuFolderPlus className="size-4 mr-2" />
+												<LuFolderPlus className="size-4 me-2" />
 												<Trans>Create new group</Trans>
 											</ContextMenuItem>
 										</ContextMenuSubContent>
 									</ContextMenuSub>
 									{isInSection && (
 										<ContextMenuItem onSelect={() => onMoveToSection(null)}>
-											<LuArrowUp className="size-4 mr-2" />
+											<LuArrowUp className="size-4 me-2" />
 											<Trans>Ungroup</Trans>
 										</ContextMenuItem>
 									)}
@@ -143,7 +143,7 @@ export function DashboardSidebarWorkspaceContextMenu({
 								<ContextMenuSeparator />
 								<ContextMenuSub>
 									<ContextMenuSubTrigger>
-										<LuCpu className="size-4 mr-2" />
+										<LuCpu className="size-4 me-2" />
 										<Trans>Machine size</Trans>
 									</ContextMenuSubTrigger>
 									<ContextMenuSubContent className="min-w-64">

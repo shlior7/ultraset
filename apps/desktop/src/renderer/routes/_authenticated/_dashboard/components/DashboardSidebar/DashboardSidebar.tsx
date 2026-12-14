@@ -472,7 +472,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 									)
 								) : (
 									<div
-										className="flex h-full flex-col border-r border-border bg-sidebar dark:bg-muted/35"
+										className="flex h-full flex-col border-e border-border bg-sidebar dark:bg-muted/35"
 										data-workspace-selection-surface
 									>
 										<DashboardSidebarHeader isCollapsed={isCollapsed} />

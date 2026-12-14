@@ -58,7 +58,7 @@ export function WebsitePreviewCard({
 	const banner = image && image.width / image.height >= BANNER_MIN_RATIO;
 	const thumbnail = image && !banner ? image : null;
 	return (
-		<div className="min-w-0 text-left font-sans text-foreground">
+		<div className="min-w-0 text-start font-sans text-foreground">
 			{banner && (
 				<img
 					alt=""

@@ -280,12 +280,12 @@ export function TypographySurfaceCard({
 								if (event.key === "Enter") event.currentTarget.blur();
 							}}
 							disabled={isLoading}
-							className="pr-7"
+							className="pe-7"
 							aria-label={t({
 								message: `${configTitle} font size`,
 							})}
 						/>
-						<span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-muted-foreground">
+						<span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[11px] text-muted-foreground">
 							<Trans>px</Trans>
 						</span>
 					</div>

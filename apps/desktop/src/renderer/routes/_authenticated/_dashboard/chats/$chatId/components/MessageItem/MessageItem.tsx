@@ -146,7 +146,7 @@ export const MessageItem = memo(function MessageItem({
 			)}
 		>
 			{showsSender && (
-				<div className="mr-2 flex w-6 shrink-0 items-end">
+				<div className="me-2 flex w-6 shrink-0 items-end">
 					{last &&
 						(agent ? (
 							<DevFace devId={agent.id} size={24} />
@@ -182,7 +182,7 @@ export const MessageItem = memo(function MessageItem({
 							onClick={() =>
 								message.replyTo && actions.jumpTo(message.replyTo.id)
 							}
-							className="mb-1 block max-w-full border-l-2 border-highlight/60 pl-2 text-left text-xs text-muted-foreground hover:text-foreground"
+							className="mb-1 block max-w-full border-s-2 border-highlight/60 ps-2 text-start text-xs text-muted-foreground hover:text-foreground"
 						>
 							<span className="block font-medium">
 								{message.replyTo.authorName}
@@ -248,7 +248,7 @@ export const MessageItem = memo(function MessageItem({
 						className={cn(
 							"pointer-events-none absolute z-10 flex items-center gap-0.5 whitespace-nowrap opacity-0 transition-opacity duration-100 group-hover/msg:pointer-events-auto group-hover/msg:opacity-100",
 							showsSender && first ? "top-[26px]" : "top-1.5",
-							mine ? "right-full mr-1.5 flex-row-reverse" : "left-full ml-1.5",
+							mine ? "end-full me-1.5 flex-row-reverse" : "start-full ms-1.5",
 						)}
 					>
 						<Tooltip delayDuration={500}>

@@ -31,7 +31,10 @@ export function NavigationControls() {
 						disabled={!canGoBack}
 						className={buttonClassName}
 					>
-						<LuArrowLeft className="size-4" strokeWidth={strokeWidth} />
+						<LuArrowLeft
+							className="size-4 rtl:-scale-x-100"
+							strokeWidth={strokeWidth}
+						/>
 					</button>
 				</TooltipTrigger>
 				<TooltipContent side="bottom">
@@ -47,7 +50,10 @@ export function NavigationControls() {
 						disabled={!canGoForward}
 						className={buttonClassName}
 					>
-						<LuArrowRight className="size-4" strokeWidth={strokeWidth} />
+						<LuArrowRight
+							className="size-4 rtl:-scale-x-100"
+							strokeWidth={strokeWidth}
+						/>
 					</button>
 				</TooltipTrigger>
 				<TooltipContent side="bottom">

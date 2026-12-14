@@ -42,7 +42,7 @@ export function WorkspaceLinkChip({
 				if (preview) preview.openWorkspace(workspaceId);
 				else void navigateToWorkspace(workspaceId, navigate);
 			}}
-			className="my-0.5 inline-flex max-w-full items-center gap-2 rounded-lg bg-background/50 py-1 pr-2.5 pl-1.5 align-middle text-sm text-foreground no-underline transition-colors hover:bg-background/80"
+			className="my-0.5 inline-flex max-w-full items-center gap-2 rounded-lg bg-background/50 py-1 pe-2.5 ps-1.5 align-middle text-sm text-foreground no-underline transition-colors hover:bg-background/80"
 		>
 			{devId ? (
 				<DevFace devId={devId} size={20} />

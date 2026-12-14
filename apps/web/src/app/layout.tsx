@@ -1,4 +1,5 @@
 import { msg } from "@lingui/core/macro";
+import { localeDirection } from "@superset/i18n/locales";
 import { Toaster } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import type { Metadata, Viewport } from "next";
@@ -53,7 +54,11 @@ export default async function RootLayout({
 }) {
 	const i18n = await initServerI18n();
 	return (
-		<html lang={i18n.locale} suppressHydrationWarning>
+		<html
+			lang={i18n.locale}
+			dir={localeDirection(i18n.locale)}
+			suppressHydrationWarning
+		>
 			<body
 				className={cn(
 					"bg-background text-foreground min-h-screen font-sans antialiased",

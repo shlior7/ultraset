@@ -73,14 +73,14 @@ export function TaskActivityItem({ state, entry, now }: TaskActivityItemProps) {
 			<div className="flex min-w-0 flex-1 flex-col gap-1">
 				<div className="flex items-baseline gap-2 text-sm">
 					<span className="font-medium">{who?.name}</span>
-					<span className="ml-auto">{time}</span>
+					<span className="ms-auto">{time}</span>
 				</div>
 				<div
 					className={cn(
 						"text-sm [&_p]:my-0.5",
 						line.tone === "comment"
 							? "rounded-lg bg-fill-selected px-3 py-2"
-							: "border-border border-l-2 pl-3",
+							: "border-border border-s-2 ps-3",
 					)}
 				>
 					<ChatMarkdown>{line.text}</ChatMarkdown>

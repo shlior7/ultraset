@@ -39,7 +39,7 @@ export function SettingsSidebar() {
 		: null;
 
 	return (
-		<div className="w-56 flex flex-col pb-3 overflow-hidden border-r border-border bg-sidebar dark:bg-muted/35">
+		<div className="w-56 flex flex-col pb-3 overflow-hidden border-e border-border bg-sidebar dark:bg-muted/35">
 			<div className="mb-1 flex h-12 shrink-0 items-center">
 				{isMac ? (
 					<div className="drag h-full shrink-0" style={{ width: 96 }} />
@@ -71,7 +71,7 @@ export function SettingsSidebar() {
 				to={originRoute}
 				className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-1"
 			>
-				<HiArrowLeft className="h-4 w-4" />
+				<HiArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
 				<span {...recordingUnmaskProps}>
 					<Trans>Back</Trans>
 				</span>
@@ -84,7 +84,7 @@ export function SettingsSidebar() {
 
 			{/* Search input */}
 			<div className="relative px-3 mb-4">
-				<HiMagnifyingGlass className="absolute left-6 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+				<HiMagnifyingGlass className="absolute start-6 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
 				<input
 					type="text"
 					placeholder={t({
@@ -92,13 +92,13 @@ export function SettingsSidebar() {
 					})}
 					value={searchQuery}
 					onChange={(e) => setSearchQuery(e.target.value)}
-					className="w-full h-8 pl-8 pr-8 text-sm bg-accent/50 rounded-md border-0 outline-none focus:bg-accent placeholder:text-muted-foreground"
+					className="w-full h-8 ps-8 pe-8 text-sm bg-accent/50 rounded-md border-0 outline-none focus:bg-accent placeholder:text-muted-foreground"
 				/>
 				{searchQuery && (
 					<button
 						type="button"
 						onClick={() => setSearchQuery("")}
-						className="absolute right-6 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+						className="absolute end-6 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
 					>
 						<HiXMark className="h-4 w-4" />
 					</button>

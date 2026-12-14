@@ -164,7 +164,7 @@ export function useTasksTable({
 												row.getIsExpanded() ? "rotate-90" : ""
 											}`}
 										/>
-										<div className="flex items-center gap-2 pl-4">
+										<div className="flex items-center gap-2 ps-4">
 											<StatusIcon
 												type={status.type as StatusType}
 												color={status.color}

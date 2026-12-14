@@ -27,7 +27,7 @@ export function ListingRow({
 			<button
 				type="button"
 				onClick={() => onOpen(card)}
-				className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left"
+				className="group flex min-w-0 flex-1 items-center gap-3 rounded-lg text-start"
 			>
 				<FaceAvatar face={listingFace(card.slug)} size={44} />
 				<span className="flex min-w-0 flex-col">

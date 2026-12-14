@@ -62,7 +62,7 @@ export function QuestionPage({
 						<button
 							aria-pressed={picked}
 							className={cn(
-								"group flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-left text-sm outline-none transition-colors",
+								"group flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-start text-sm outline-none transition-colors",
 								"focus-visible:ring-2 focus-visible:ring-ring/50",
 								picked
 									? "border-foreground/25 bg-foreground/[0.07]"

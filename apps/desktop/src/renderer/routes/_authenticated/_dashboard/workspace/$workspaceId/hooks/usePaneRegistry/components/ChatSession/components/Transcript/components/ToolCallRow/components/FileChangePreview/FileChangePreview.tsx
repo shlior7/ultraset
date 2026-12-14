@@ -39,9 +39,9 @@ function PreviewLineRow({ line }: { line: PreviewLine }) {
 			data-preview-line={line.kind}
 		>
 			{tone && (
-				<span className={cn("absolute inset-y-0 left-0 w-0.5", tone.bar)} />
+				<span className={cn("absolute inset-y-0 start-0 w-0.5", tone.bar)} />
 			)}
-			<span className="w-8 shrink-0 pr-1.5 text-right text-[10px] text-foreground/35 tabular-nums">
+			<span className="w-8 shrink-0 pe-1.5 text-end text-[10px] text-foreground/35 tabular-nums">
 				{line.number}
 			</span>
 			<span
@@ -54,7 +54,7 @@ function PreviewLineRow({ line }: { line: PreviewLine }) {
 			</span>
 			<span
 				className={cn(
-					"whitespace-pre pr-3",
+					"whitespace-pre pe-3",
 					line.kind === "context" ? "text-foreground/55" : "text-foreground/80",
 				)}
 			>
@@ -120,7 +120,7 @@ export function FileChangePreview({
 		>
 			<HoverCardTrigger asChild>
 				<button
-					className="pointer-events-auto min-w-0 cursor-pointer truncate rounded bg-foreground/[0.06] px-1 py-0.5 text-left font-mono text-[13px] text-foreground/70 transition-colors hover:bg-foreground/[0.12] hover:text-foreground/90"
+					className="pointer-events-auto min-w-0 cursor-pointer truncate rounded bg-foreground/[0.06] px-1 py-0.5 text-start font-mono text-[13px] text-foreground/70 transition-colors hover:bg-foreground/[0.12] hover:text-foreground/90"
 					onBlur={() => {
 						pointerDown.current = false;
 					}}
@@ -172,7 +172,7 @@ export function FileChangePreview({
 						</TruncateStart>
 					)}
 					{stats && (
-						<span className="ml-auto shrink-0 whitespace-nowrap font-mono tabular-nums">
+						<span className="ms-auto shrink-0 whitespace-nowrap font-mono tabular-nums">
 							<DiffStatText
 								additions={stats.additions}
 								deletions={stats.deletions}

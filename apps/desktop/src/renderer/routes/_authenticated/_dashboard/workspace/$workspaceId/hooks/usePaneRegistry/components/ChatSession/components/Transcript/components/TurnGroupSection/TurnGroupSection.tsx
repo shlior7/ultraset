@@ -55,7 +55,7 @@ function toolImages(tools: readonly ToolCall[]): RailImage[] {
 function imageRail(tools: readonly ToolCall[]): ReactNode {
 	const images = toolImages(tools);
 	return images.length > 0 ? (
-		<AttachmentRail className="mt-1 mb-2 pl-5" images={images} />
+		<AttachmentRail className="mt-1 mb-2 ps-5" images={images} />
 	) : null;
 }
 

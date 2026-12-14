@@ -95,13 +95,13 @@ export function DevDirectory({ groupId }: DevDirectoryProps) {
 							<Trans>Devs</Trans>
 						</h1>
 						<div className="relative w-60 shrink-0">
-							<LuSearch className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+							<LuSearch className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
 							<Input
 								aria-label={t({ message: "Search Devs" })}
 								placeholder={t({ message: "Search Devs" })}
 								value={query}
 								onChange={(event) => setQuery(event.target.value)}
-								className="pl-8 text-sm"
+								className="ps-8 text-sm"
 							/>
 						</div>
 					</div>

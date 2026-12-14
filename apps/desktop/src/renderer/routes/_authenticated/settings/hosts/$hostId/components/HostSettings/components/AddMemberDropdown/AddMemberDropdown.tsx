@@ -30,7 +30,7 @@ export function AddMemberDropdown({
 	if (candidates.length === 0 && !inviteMember) {
 		return (
 			<Button size="sm" variant="outline" disabled>
-				<HiOutlinePlus className="h-4 w-4 mr-1" />
+				<HiOutlinePlus className="h-4 w-4 me-1" />
 				<Trans>Add member</Trans>
 			</Button>
 		);
@@ -40,7 +40,7 @@ export function AddMemberDropdown({
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
 				<Button size="sm" variant="outline">
-					<HiOutlinePlus className="h-4 w-4 mr-1" />
+					<HiOutlinePlus className="h-4 w-4 me-1" />
 					<Trans>Add member</Trans>
 				</Button>
 			</DropdownMenuTrigger>

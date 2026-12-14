@@ -12,7 +12,7 @@ export function FenceHeader({
 	actions: ReactNode;
 }) {
 	return (
-		<div className="flex h-9 items-center justify-between gap-2 pr-1.5 pl-3">
+		<div className="flex h-9 items-center justify-between gap-2 pe-1.5 ps-3">
 			{fence.file ? (
 				<FenceFilePath file={fence.file} />
 			) : (

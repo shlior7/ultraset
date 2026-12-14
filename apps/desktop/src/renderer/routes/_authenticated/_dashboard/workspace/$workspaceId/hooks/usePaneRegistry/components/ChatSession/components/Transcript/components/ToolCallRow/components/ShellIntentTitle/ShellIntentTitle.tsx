@@ -11,7 +11,7 @@ import {
 } from "../../../../utils/shellIntent";
 
 const CHIP_CLASSNAME =
-	"flex min-w-0 max-w-full items-center gap-1 rounded bg-foreground/[0.06] px-1 py-0.5 text-left font-mono text-[13px] text-foreground/70";
+	"flex min-w-0 max-w-full items-center gap-1 rounded bg-foreground/[0.06] px-1 py-0.5 text-start font-mono text-[13px] text-foreground/70";
 const OPENABLE_CLASSNAME =
 	"pointer-events-auto cursor-pointer transition-colors hover:bg-foreground/[0.12] hover:text-link-hover";
 

@@ -5,7 +5,7 @@ import { FileIcon } from "renderer/lib/fileIcons";
 import type { LinkUnfurl } from "../../../../utils/linkUnfurl";
 
 const ICON_CLASSNAME =
-	"mr-1 inline-block size-[1.05em] object-contain align-[-0.15em]";
+	"me-1 inline-block size-[1.05em] object-contain align-[-0.15em]";
 
 export function LinkUnfurlIcon({ icon }: { icon: LinkUnfurl["icon"] }) {
 	const isDark = useIsDarkTheme();

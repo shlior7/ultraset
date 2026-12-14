@@ -15,17 +15,17 @@ export function UsageModelTable({ history }: { history: UsageHistory }) {
 	return (
 		<table className="w-full whitespace-nowrap text-[11px]">
 			<thead>
-				<tr className="border-b text-left text-muted-foreground">
-					<th className="py-1 pr-2 font-medium">
+				<tr className="border-b text-start text-muted-foreground">
+					<th className="py-1 pe-2 font-medium">
 						<Trans>Model</Trans>
 					</th>
-					<th className="py-1 pr-2 text-right font-medium">
+					<th className="py-1 pe-2 text-end font-medium">
 						<Trans>Cost</Trans>
 					</th>
-					<th className="py-1 pr-2 text-right font-medium">
+					<th className="py-1 pe-2 text-end font-medium">
 						<Trans>Share</Trans>
 					</th>
-					<th className="py-1 text-right font-medium">
+					<th className="py-1 text-end font-medium">
 						<Trans>Tokens</Trans>
 					</th>
 				</tr>
@@ -42,7 +42,7 @@ export function UsageModelTable({ history }: { history: UsageHistory }) {
 							})
 						}
 					>
-						<td className="w-full max-w-0 py-1 pr-2">
+						<td className="w-full max-w-0 py-1 pe-2">
 							<div className="flex items-center gap-1.5">
 								<span
 									className="size-1.5 shrink-0 rounded-[2px]"
@@ -55,16 +55,16 @@ export function UsageModelTable({ history }: { history: UsageHistory }) {
 								</span>
 							</div>
 						</td>
-						<td className="py-1 pr-2 text-right tabular-nums">
+						<td className="py-1 pe-2 text-end tabular-nums">
 							{row.approximate ? "~" : ""}
 							{formatUsd(row.usd)}
 						</td>
-						<td className="py-1 pr-2 text-right tabular-nums text-muted-foreground">
+						<td className="py-1 pe-2 text-end tabular-nums text-muted-foreground">
 							{totalUsd > 0
 								? `${Math.round((100 * row.usd) / totalUsd)}%`
 								: "—"}
 						</td>
-						<td className="py-1 text-right tabular-nums text-muted-foreground">
+						<td className="py-1 text-end tabular-nums text-muted-foreground">
 							{formatTokens(row.tokens)}
 						</td>
 					</tr>
@@ -72,17 +72,17 @@ export function UsageModelTable({ history }: { history: UsageHistory }) {
 			</tbody>
 			<tfoot>
 				<tr className="border-t font-medium">
-					<td className="py-1 pr-2">
+					<td className="py-1 pe-2">
 						<Trans>Total</Trans>
 					</td>
-					<td className="py-1 pr-2 text-right tabular-nums">
+					<td className="py-1 pe-2 text-end tabular-nums">
 						{history.totals.approximate ? "~" : ""}
 						{formatUsd(totalUsd)}
 					</td>
-					<td className="py-1 pr-2 text-right tabular-nums text-muted-foreground">
+					<td className="py-1 pe-2 text-end tabular-nums text-muted-foreground">
 						100%
 					</td>
-					<td className="py-1 text-right tabular-nums text-muted-foreground">
+					<td className="py-1 text-end tabular-nums text-muted-foreground">
 						{formatTokens(history.totals.tokens)}
 					</td>
 				</tr>

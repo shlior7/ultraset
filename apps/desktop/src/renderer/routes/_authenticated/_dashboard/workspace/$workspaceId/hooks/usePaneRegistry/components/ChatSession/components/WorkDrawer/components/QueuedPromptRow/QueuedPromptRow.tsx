@@ -79,7 +79,7 @@ export function QueuedPromptRow({
 		<div
 			aria-label={files ? `${label}, ${files}` : label}
 			aria-selected={tabbable}
-			className="@container flex min-h-7 items-center gap-2 rounded-md pr-1 pl-2 text-sm transition-colors focus-within:bg-muted hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px]"
+			className="@container flex min-h-7 items-center gap-2 rounded-md pe-1 ps-2 text-sm transition-colors focus-within:bg-muted hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px]"
 			data-drawer-stop={rowKey}
 			onBlur={(event) => {
 				const next = event.relatedTarget;
@@ -149,7 +149,7 @@ export function QueuedPromptRow({
 			)}
 			{actionable && !editing && (
 				<div
-					className="flex shrink-0 items-center gap-0.5 @max-[10.5rem]:-ml-1.5 @max-[10.5rem]:gap-0"
+					className="flex shrink-0 items-center gap-0.5 @max-[10.5rem]:-ms-1.5 @max-[10.5rem]:gap-0"
 					data-row-actions
 				>
 					<RowAction

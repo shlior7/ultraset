@@ -68,7 +68,7 @@ export function DashboardSidebarAgentHoverRow({
 				<button
 					type="button"
 					onClick={handleOpen}
-					className="flex min-w-0 flex-1 items-center gap-1.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+					className="flex min-w-0 flex-1 items-center gap-1.5 text-start focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 				>
 					<DashboardSidebarAgentAvatar agent={agent} />
 					<span className="min-w-0 truncate text-xs">{agent.label}</span>
@@ -88,13 +88,13 @@ export function DashboardSidebarAgentHoverRow({
 				</span>
 			</div>
 			{agent.subagents.length > 0 && (
-				<div className="mb-1 ml-[15px] border-l border-border pl-2">
+				<div className="mb-1 ms-[15px] border-s border-border ps-2">
 					{agent.subagents.map((subagent) => (
 						<button
 							key={subagent.id}
 							type="button"
 							onClick={() => handleOpenSubagent(subagent)}
-							className="flex w-full items-center gap-1.5 rounded-sm px-1.5 py-0.5 text-left text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+							className="flex w-full items-center gap-1.5 rounded-sm px-1.5 py-0.5 text-start text-muted-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 						>
 							<span className="min-w-0 flex-1 truncate text-xs">
 								{subagent.agentType ?? agent.label}

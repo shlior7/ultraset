@@ -349,11 +349,11 @@ export function ApiKeysSettings({ visibleItems }: ApiKeysSettingsProps) {
 					</DialogHeader>
 					<div className="space-y-2 py-2">
 						<div className="relative">
-							<Input readOnly value={newKeyValue} className="font-mono pr-10" />
+							<Input readOnly value={newKeyValue} className="font-mono pe-10" />
 							<Button
 								variant="ghost"
 								size="icon"
-								className="absolute right-1 top-1 h-7 w-7"
+								className="absolute end-1 top-1 h-7 w-7"
 								onClick={handleCopyKey}
 								aria-label={t({
 									message: "Copy key",

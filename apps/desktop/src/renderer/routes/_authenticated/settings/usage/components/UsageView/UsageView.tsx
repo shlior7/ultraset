@@ -48,7 +48,7 @@ export function UsageView({
 		<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col gap-3 px-6 py-4">
 			<LeaderboardCard hostUrl={hostUrl} />
 			<div className="flex items-center gap-2">
-				<span className="ml-auto text-[10px] text-muted-foreground">
+				<span className="ms-auto text-[10px] text-muted-foreground">
 					<Trans>Official quota · refreshes every 5 min</Trans>
 				</span>
 				<Button
@@ -122,7 +122,7 @@ export function UsageView({
 								<Link
 									to="/settings/agents/$agentId"
 									params={{ agentId: agent }}
-									className="ml-auto text-[11px] text-muted-foreground hover:text-foreground hover:underline"
+									className="ms-auto text-[11px] text-muted-foreground hover:text-foreground hover:underline"
 								>
 									<Trans>Manage accounts</Trans>
 								</Link>

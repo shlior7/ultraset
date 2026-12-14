@@ -74,7 +74,7 @@ export function HostsSettingsSidebar({
 					<button
 						type="button"
 						onClick={() => setSshDialogOpen(true)}
-						className={settingsListItemClass(false, "gap-2 w-full text-left")}
+						className={settingsListItemClass(false, "gap-2 w-full text-start")}
 					>
 						<Plus className="size-3.5 shrink-0" />
 						<span className="truncate flex-1">

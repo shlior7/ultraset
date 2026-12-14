@@ -29,7 +29,7 @@ export function PastedTextCard({
 	return (
 		<div
 			className={cn(
-				"relative inline-flex max-w-[16rem] select-none items-center gap-2 rounded-lg border-[0.5px] border-border bg-foreground/[0.03] py-1 pl-1",
+				"relative inline-flex max-w-[16rem] select-none items-center gap-2 rounded-lg border-[0.5px] border-border bg-foreground/[0.03] py-1 ps-1",
 				onRemove ? "pr-7" : "pr-2.5",
 				className,
 			)}
@@ -64,7 +64,7 @@ export function PastedTextCard({
 				<button
 					type="button"
 					aria-label={t({ message: "Remove pasted text" })}
-					className="absolute top-1/2 right-1 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+					className="absolute top-1/2 end-1 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
 					onClick={onRemove}
 				>
 					<XIcon className="size-3" />

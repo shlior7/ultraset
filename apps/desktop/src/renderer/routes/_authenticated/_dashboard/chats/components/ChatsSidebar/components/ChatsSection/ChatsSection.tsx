@@ -29,7 +29,7 @@ export function ChatsSection({
 }: ChatsSectionProps) {
 	return (
 		<section className="mt-3 first:mt-1">
-			<div className="flex h-7 items-center justify-between pr-2 pl-4 text-[10px] font-semibold tracking-[0.075em] text-muted-foreground uppercase">
+			<div className="flex h-7 items-center justify-between pe-2 ps-4 text-[10px] font-semibold tracking-[0.075em] text-muted-foreground uppercase">
 				{label}
 				{more?.length ? (
 					<DropdownMenu>

@@ -40,7 +40,7 @@ export function ChatPageCard({
 	return (
 		<button
 			className={cn(
-				"flex h-[68px] w-full max-w-md shrink-0 overflow-hidden rounded-lg border border-border bg-card text-left font-sans transition-colors hover:border-muted-foreground/30",
+				"flex h-[68px] w-full max-w-md shrink-0 overflow-hidden rounded-lg border border-border bg-card text-start font-sans transition-colors hover:border-muted-foreground/30",
 				className,
 			)}
 			data-find-skip
@@ -51,7 +51,7 @@ export function ChatPageCard({
 				<img
 					alt=""
 					aria-hidden="true"
-					className="h-full shrink-0 border-border/60 border-r bg-muted/40 object-cover object-top"
+					className="h-full shrink-0 border-border/60 border-e bg-muted/40 object-cover object-top"
 					decoding="async"
 					onError={() => setFailedThumbnail(thumbnail)}
 					src={thumbnail}

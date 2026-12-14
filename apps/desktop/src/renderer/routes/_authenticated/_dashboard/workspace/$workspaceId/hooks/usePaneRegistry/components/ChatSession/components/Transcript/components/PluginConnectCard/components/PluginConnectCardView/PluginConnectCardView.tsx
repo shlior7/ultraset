@@ -57,7 +57,7 @@ export function PluginConnectCardView({
 						pluginName={request.plugin}
 					/>
 					{done && (
-						<CircleCheck className="-bottom-1 -right-1 absolute size-4 rounded-full bg-background text-success" />
+						<CircleCheck className="-bottom-1 -end-1 absolute size-4 rounded-full bg-background text-success" />
 					)}
 				</div>
 				<div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -81,7 +81,7 @@ export function PluginConnectCardView({
 								</Badge>
 							)}
 						{phase === "continued" && (
-							<Badge className="ml-auto shrink-0" variant="secondary">
+							<Badge className="ms-auto shrink-0" variant="secondary">
 								<Trans>Continued</Trans>
 							</Badge>
 						)}
@@ -123,7 +123,7 @@ export function PluginConnectCardView({
 							)}
 						</span>
 					</span>
-					<div className="ml-auto flex items-center gap-2">
+					<div className="ms-auto flex items-center gap-2">
 						{phase === "needed" && (
 							<Button onClick={onConnect} size="sm">
 								<ActionLabel
@@ -133,7 +133,7 @@ export function PluginConnectCardView({
 									step={step}
 								/>
 								{step === "connect" && (
-									<ExternalLink className="ml-1.5 size-3.5" />
+									<ExternalLink className="ms-1.5 size-3.5" />
 								)}
 							</Button>
 						)}
@@ -146,7 +146,7 @@ export function PluginConnectCardView({
 								)}
 								<Button disabled size="sm" variant="outline">
 									<SpinningIcon className="size-3.5" icon={Loader2} />
-									<span className="ml-1.5">
+									<span className="ms-1.5">
 										{step === "connect" && <Trans>Waiting for {account}</Trans>}
 										{step === "install" && <Trans>Installing</Trans>}
 										{step === "turn_on" && <Trans>Turning on</Trans>}
@@ -157,7 +157,7 @@ export function PluginConnectCardView({
 						{phase === "connected" && canContinue && (
 							<Button onClick={onContinue} size="sm">
 								<Trans>Continue</Trans>
-								<ArrowRight className="ml-1.5 size-3.5" />
+								<ArrowRight className="ms-1.5 size-3.5" />
 							</Button>
 						)}
 					</div>

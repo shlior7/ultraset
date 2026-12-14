@@ -41,7 +41,7 @@ export function ToolbarButton({
 			<TooltipContent side="top">
 				{label}
 				{shortcut && (
-					<span className="ml-2 text-muted-foreground">{shortcut}</span>
+					<span className="ms-2 text-muted-foreground">{shortcut}</span>
 				)}
 			</TooltipContent>
 		</Tooltip>

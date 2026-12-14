@@ -57,19 +57,19 @@ export function SettingsListSidebar<T>({
 	const showFilter = !(hideFilterWhenEmpty && isEmpty);
 
 	return (
-		<div className="w-64 shrink-0 border-r overflow-y-auto">
+		<div className="w-64 shrink-0 border-e overflow-y-auto">
 			<div className="p-3 space-y-3">
 				{showFilter && (
 					<div className="flex items-center gap-1.5">
 						<div className="relative flex-1 min-w-0">
-							<HiMagnifyingGlass className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+							<HiMagnifyingGlass className="absolute start-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
 							<input
 								type="text"
 								aria-label={searchAriaLabel}
 								placeholder={searchPlaceholder}
 								value={filter}
 								onChange={(e) => setFilter(e.target.value)}
-								className="w-full h-8 pl-8 pr-2 text-sm bg-accent/50 rounded-md border-0 outline-none focus:bg-accent placeholder:text-muted-foreground"
+								className="w-full h-8 ps-8 pe-2 text-sm bg-accent/50 rounded-md border-0 outline-none focus:bg-accent placeholder:text-muted-foreground"
 							/>
 						</div>
 						{toolbar}

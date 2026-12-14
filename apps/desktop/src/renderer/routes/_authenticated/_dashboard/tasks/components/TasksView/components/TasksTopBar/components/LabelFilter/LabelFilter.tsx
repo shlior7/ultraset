@@ -86,7 +86,7 @@ export function LabelFilter({ value, onChange }: LabelFilterProps) {
 								<span className="text-sm">
 									<Trans>All labels</Trans>
 								</span>
-								{value === null && <HiCheck className="ml-auto size-3.5" />}
+								{value === null && <HiCheck className="ms-auto size-3.5" />}
 							</CommandItem>
 						</CommandGroup>
 						{visible.length === 0 ? (
@@ -117,7 +117,7 @@ export function LabelFilter({ value, onChange }: LabelFilterProps) {
 												</span>
 											</span>
 											{label.name === value && (
-												<HiCheck className="ml-auto size-3.5 shrink-0" />
+												<HiCheck className="ms-auto size-3.5 shrink-0" />
 											)}
 										</CommandItem>
 									))}

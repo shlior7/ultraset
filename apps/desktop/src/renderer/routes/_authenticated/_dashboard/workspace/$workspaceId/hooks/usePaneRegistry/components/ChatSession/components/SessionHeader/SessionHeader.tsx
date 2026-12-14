@@ -64,7 +64,7 @@ export function SessionHeader({
 			)}
 			<span
 				className={cn(
-					"ml-auto flex items-center gap-1.5",
+					"ms-auto flex items-center gap-1.5",
 					connection === "open" && "text-emerald-600 dark:text-emerald-400",
 					connection === "connecting" && "text-muted-foreground",
 					connection === "closed" && "text-destructive",

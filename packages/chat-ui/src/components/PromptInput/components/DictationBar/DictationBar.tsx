@@ -23,7 +23,7 @@ export function DictationBar({
 }: DictationBarProps) {
 	const transcribing = status === "transcribing";
 	return (
-		<div className="flex min-w-0 flex-1 items-center gap-3 pl-1">
+		<div className="flex min-w-0 flex-1 items-center gap-3 ps-1">
 			{transcribing ? (
 				<Spinner aria-hidden className="size-3.5 text-muted-foreground" />
 			) : (
