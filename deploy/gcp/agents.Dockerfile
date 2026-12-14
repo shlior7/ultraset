@@ -8,6 +8,8 @@ FROM oven/bun:${BUN_VERSION} AS bun
 
 FROM node:24-bookworm AS build
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+# scripts/build-web.ts runs `bunx expo export`.
+RUN ln -s bun /usr/local/bin/bunx
 ARG EXPO_PUBLIC_API_URL
 ARG EXPO_PUBLIC_WEB_URL
 ARG EXPO_PUBLIC_RELAY_URL

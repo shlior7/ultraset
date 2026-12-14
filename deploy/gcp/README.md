@@ -34,6 +34,18 @@ run.app URL in `deploy.sh`) both as a build arg, which builds in the
 rewrites `/agents` with the agents CSP. The template's localhost value never
 reaches an image. `ultraset-agents` has no database or secrets and scales to zero.
 
+The deploy workflow cannot create `ultraset-agents`: a public service needs
+`run.services.setIamPolicy`, which `ultraset-deploy` (`run.developer`) lacks.
+An owner creates it once, with Google's sample image; the next deploy replaces it:
+
+```bash
+gcloud run deploy ultraset-agents --project epox-ultraset --region europe-west1 \
+  --image us-docker.pkg.dev/cloudrun/container/hello \
+  --service-account ultraset-run@epox-ultraset.iam.gserviceaccount.com \
+  --port 8080 --cpu 1 --memory 256Mi --min-instances 0 --max-instances 2 \
+  --cpu-throttling --no-invoker-iam-check
+```
+
 ## Domains
 
 Both apps use Cloud Run domain mappings in `europe-west1`. Each name is a CNAME
