@@ -53,6 +53,7 @@ const CLI_ONLY = new Set([
 	"integrations github disconnect",
 	"integrations github status",
 	"mcp call-tool",
+	"mcp serve",
 	"mcp tools",
 	"notifications show",
 	"organization list",

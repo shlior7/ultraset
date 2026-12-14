@@ -717,6 +717,388 @@
 				}
 			]
 		},
+		"bots": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"bots create": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "agent",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "description",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "effort",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host-id",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "instructions",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "model",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "title",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"bots get": {
+			"runnable": true,
+			"options": [],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots interrupt": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "session",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots list": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "active",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"bots memories": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"bots memories add": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "content",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots memories search": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "query",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots reply": {
+			"runnable": true,
+			"options": [],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				},
+				{
+					"name": "turnId",
+					"required": true
+				}
+			]
+		},
+		"bots routines": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"bots routines create": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "paused",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "prompt",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "repeat",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "start",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "timezone",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "title",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots routines list": {
+			"runnable": true,
+			"options": [],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots routines update": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "disable",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "enable",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "prompt",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "repeat",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "start",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "timezone",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "title",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				},
+				{
+					"name": "routineId",
+					"required": true
+				}
+			]
+		},
+		"bots send": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "prompt-id",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "text",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
+		"bots update": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "agent",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "description",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "effort",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host-id",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "instructions",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "model",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "pause",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "resume",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "title",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "botId",
+					"required": true
+				}
+			]
+		},
 		"browser": {
 			"runnable": false,
 			"options": [],
@@ -1863,6 +2245,18 @@
 				},
 				{
 					"name": "arguments",
+					"required": false
+				}
+			]
+		},
+		"mcp serve": {
+			"runnable": true,
+			"hidden": true,
+			"sandbox": false,
+			"options": [],
+			"args": [
+				{
+					"name": "url",
 					"required": false
 				}
 			]
