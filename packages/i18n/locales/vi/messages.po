@@ -17775,6 +17775,9 @@ msgstr "Tổ chức này đã thanh toán bằng thẻ. Hãy hủy gói đó tr�
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Tổ chức này không có kỳ thanh toán nào. Hãy chọn một khoảng thời gian."
 
+msgid "This organization has no cloud host"
+msgstr "Tổ chức này không có máy chủ đám mây"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Tổ chức này đã được liên kết với một gói đăng ký AWS Marketplace khác."
 
