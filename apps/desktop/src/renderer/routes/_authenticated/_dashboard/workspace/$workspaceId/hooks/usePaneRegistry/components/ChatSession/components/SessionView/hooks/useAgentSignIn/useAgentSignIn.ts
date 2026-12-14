@@ -5,7 +5,7 @@ import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
-import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
+import { useOptionalWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import type { AgentSignIn } from "../../../../providers/TurnFailureActionsProvider";
 import { manualSignInFor } from "./manualSignInFor";
@@ -31,11 +31,14 @@ export function useAgentSignIn(presetId: string | undefined): {
 			),
 		[navigate, presetId],
 	);
-	const { workspace, hostUrl } = useWorkspace();
+	const current = useOptionalWorkspace();
+	const hostUrl = current?.hostUrl;
 	const { activeHostUrl } = useLocalHostService();
 	const { workspaces } = useCloudWorkspaces();
 	const { data: session } = authClient.useSession();
-	const box = workspaces?.find((row) => row.id === workspace.hostId);
+	const box = current
+		? workspaces?.find((row) => row.id === current.workspace.hostId)
+		: undefined;
 	const userId = session?.user?.id;
 	const ownBox = Boolean(box && userId && box.createdBy?.userId === userId);
 	const credentials = cloudTrpc.agentCredential.list.useQuery(undefined, {
@@ -60,8 +63,10 @@ export function useAgentSignIn(presetId: string | undefined): {
 		if (!ownBox || !activeHostUrl) return undefined;
 		const accounts = getHostServiceClientByUrl(activeHostUrl).agentRouter;
 		// The box reads its accounts again, so the restarted agent finds the new one.
-		const refreshBox = () =>
-			getHostServiceClientByUrl(hostUrl).agentRouter.accounts.query();
+		const refreshBox = async () => {
+			if (hostUrl)
+				await getHostServiceClientByUrl(hostUrl).agentRouter.accounts.query();
+		};
 		const saveApiKey = async (key: string) => {
 			await accounts.addApiKey.mutate({
 				agent: presetId === "claude" ? "claude" : "codex",
