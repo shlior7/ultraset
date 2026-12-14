@@ -17775,6 +17775,9 @@ msgstr "Bu kuruluş zaten kartla ödeme yapıyor. Önce o planı iptal edin veya
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Bu kuruluşun faturalama dönemi yok. Bunun yerine bir zaman aralığı seçin."
 
+msgid "This organization has no cloud host"
+msgstr "Bu kuruluşun bulut ana bilgisayarı yok"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Bu kuruluş zaten başka bir AWS Marketplace aboneliğine bağlı."
 

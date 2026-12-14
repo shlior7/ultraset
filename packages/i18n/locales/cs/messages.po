@@ -17775,6 +17775,9 @@ msgstr "Tato organizace už platí kartou. Nejdřív tento tarif zrušte, nebo v
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Tato organizace nemá žádná fakturační období. Zvolte místo toho časový rozsah."
 
+msgid "This organization has no cloud host"
+msgstr "Tato organizace nemá cloudový hostitel"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Tato organizace je už propojena s jiným předplatným AWS Marketplace."
 

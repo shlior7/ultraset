@@ -17769,6 +17769,9 @@ msgstr "Ця організація вже платить карткою. Спе
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Ця організація не має розрахункових періодів. Виберіть часовий діапазон."
 
+msgid "This organization has no cloud host"
+msgstr "У цієї організації немає хмарного хоста"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Ця організація вже прив’язана до іншої підписки AWS Marketplace."
 

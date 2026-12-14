@@ -17775,6 +17775,9 @@ msgstr "Organisasi ini sudah membayar dengan kartu. Batalkan paket tersebut terl
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Organisasi ini tidak memiliki periode penagihan. Pilih rentang waktu sebagai gantinya."
 
+msgid "This organization has no cloud host"
+msgstr "Organisasi ini tidak memiliki host cloud"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Organisasi ini sudah terhubung ke langganan AWS Marketplace lain."
 

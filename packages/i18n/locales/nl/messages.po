@@ -17775,6 +17775,9 @@ msgstr "Deze organisatie betaalt al met een kaart. Zeg dat abonnement eerst op o
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "Deze organisatie heeft geen factuurperiodes. Kies in plaats daarvan een tijdsbereik."
 
+msgid "This organization has no cloud host"
+msgstr "Deze organisatie heeft geen cloudhost"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "Deze organisatie is al gekoppeld aan een ander AWS Marketplace-abonnement."
 
