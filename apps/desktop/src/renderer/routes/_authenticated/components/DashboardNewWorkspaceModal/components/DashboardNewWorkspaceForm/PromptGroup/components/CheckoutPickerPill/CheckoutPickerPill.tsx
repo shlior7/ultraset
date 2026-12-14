@@ -7,7 +7,7 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { CgLaptop } from "react-icons/cg";
 import { HiCheck } from "react-icons/hi2";
-import { LuGitFork } from "react-icons/lu";
+import { LuBot, LuGitFork } from "react-icons/lu";
 import {
 	FORM_PICKER_MENU_CLASS,
 	FormPickerTrigger,
@@ -26,7 +26,7 @@ interface CheckoutPickerPillProps {
 /**
  * Worktree or Local: where the new workspace's files live. Separate from the
  * device picker on purpose — the host is where work runs, the checkout is
- * whether it gets its own copy of the repo.
+ * whether it gets its own copy of the repo. Bot makes a bot from the prompt.
  */
 export function CheckoutPickerPill({
 	checkout,
@@ -35,9 +35,12 @@ export function CheckoutPickerPill({
 }: CheckoutPickerPillProps) {
 	const { t } = useLingui();
 	const isNewPage = useNewWorkspacePageEnabled();
-	const label =
-		checkout === "local" ? t({ message: "Local" }) : t({ message: "Worktree" });
-	const Icon = checkout === "local" ? CgLaptop : LuGitFork;
+	const label = {
+		worktree: t({ message: "Worktree" }),
+		local: t({ message: "Local" }),
+		bot: t({ message: "Bot" }),
+	}[checkout];
+	const Icon = { worktree: LuGitFork, local: CgLaptop, bot: LuBot }[checkout];
 
 	return (
 		<DropdownMenu>
@@ -97,6 +100,21 @@ export function CheckoutPickerPill({
 					{checkout === "local" && (
 						<HiCheck className="mt-0.5 size-4 shrink-0" />
 					)}
+				</DropdownMenuItem>
+				<DropdownMenuItem
+					onSelect={() => onSelectCheckout("bot")}
+					className="items-start gap-2"
+				>
+					<LuBot className="mt-0.5 size-4 shrink-0" />
+					<span className="flex min-w-0 flex-1 flex-col">
+						<span>
+							<Trans>Bot</Trans>
+						</span>
+						<span className="text-xs text-muted-foreground">
+							<Trans>A bot that runs and coordinates agents for you</Trans>
+						</span>
+					</span>
+					{checkout === "bot" && <HiCheck className="mt-0.5 size-4 shrink-0" />}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>

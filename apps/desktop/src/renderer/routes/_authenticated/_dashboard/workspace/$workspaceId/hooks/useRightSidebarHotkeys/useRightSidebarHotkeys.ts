@@ -1,8 +1,8 @@
 import type { WorkspaceStore } from "@superset/panes";
 import { type MutableRefObject, useCallback, useEffect, useRef } from "react";
 import { useHotkey } from "renderer/hotkeys";
+import type { PaneArea } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceSplitLayout";
 import type { StoreApi } from "zustand/vanilla";
-import type { PaneArea } from "../../components/WorkspaceSplitLayout";
 import type { PaneViewerData } from "../../types";
 import { cycleActiveTab } from "../../utils/cycleActiveTab";
 

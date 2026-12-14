@@ -727,6 +727,9 @@ msgstr "{count, plural, one {טרמינל אחד נשאר בסביבת העבו�
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {טרמינל אחד נעצר ולא הצליח לעלות שוב.} other {# טרמינלים נעצרו ולא הצליחו לעלות שוב.}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, one {עובד אחד} other {# עובדים}}"
+
 msgid "{count, plural, one {# worktree in this repository has no workspace. It will be imported as a workspace.} other {# worktrees in this repository have no workspace. They will be imported as workspaces.}}"
 msgstr "{count, plural, one {ל-worktree אחד במאגר הזה אין סביבת עבודה. הוא ייובא כסביבת עבודה.} other {ל-# worktrees במאגר הזה אין סביבת עבודה. הם ייובאו כסביבות עבודה.}}"
 
@@ -804,6 +807,9 @@ msgstr "{count, plural, one {השתמש במקור אחד} other {השתמש ב-
 
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {השתמש בכלי אחד} other {השתמש ב-# כלים}}"
+
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
 
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} קבצים גדולים מ-{limit} ולא נוספו"
@@ -1389,6 +1395,9 @@ msgstr "עוגייה אחת · שכחת האתר הזה"
 msgid "1 file is over {limit} and was not added"
 msgstr "קובץ אחד גדול מ-{limit} ולא נוסף"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 סוכנים · 14 קבצים השתנו"
 
@@ -1422,6 +1431,15 @@ msgstr "7:1 (AAA)"
 
 msgid "87.4K of 200K tokens used in this session."
 msgstr "נוצלו 87.4K מתוך 200K טוקנים בסשן הזה."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "בוט יכול להשתמש רק בסודות שמופיעים כאן, ורק באתרים שלהם. האפליקציה מקלידה אותם; הבוט אף פעם לא רואה ערך."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "בוט מתכנן את העבודה, מעביר אותה לעובדים ומציג את הצעד הבא."
+
+msgid "A bot that runs and coordinates agents for you"
+msgstr "בוט שמפעיל ומתאם סוכנים בשבילך"
 
 msgid "A build of this environment is already running"
 msgstr "בנייה של הסביבה הזו כבר רצה"
@@ -1792,6 +1810,9 @@ msgstr "הוספת מאגר"
 
 msgid "Add script"
 msgstr "הוספת סקריפט"
+
+msgid "Add secret"
+msgstr "הוספת סוד"
 
 msgid "Add stack to merge queue"
 msgstr "הוספת המחסנית לתור המיזוג"
@@ -2178,6 +2199,9 @@ msgstr "מאושר לסשן הזה"
 msgid "Allowed plugins"
 msgstr "תוספים מאושרים"
 
+msgid "Allowed sites"
+msgstr "אתרים מורשים"
+
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "כבר הועבר לארגון אחר. יש לעבור אליו כדי לראות את הפרויקט הזה."
 
@@ -2219,6 +2243,9 @@ msgstr "ראו גם: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "ראו גם: @superset/ui/spinner"
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "תמיד פעיל: העברת קוד לעובדים, בדיקת כל דיווח, אף פעם בלי מיזוג, וסיום עם צעד הבא אחד. ההוראות שלך באות אחר כך."
 
 msgid "Amount"
 msgstr "סכום"
@@ -2919,6 +2946,9 @@ msgstr "זיכרון טרמינל ברקע"
 msgid "Backlog"
 msgstr "Backlog"
 
+msgid "Backup models"
+msgstr "מודלים חלופיים"
+
 msgid "Badge"
 msgstr "תג"
 
@@ -3047,6 +3077,24 @@ msgstr "אתחולים"
 msgid "Bordered chip is the default (the preset/HotkeyTooltip style); arrow is opt-in via showArrow"
 msgstr "chip עם גבול הוא ברירת המחדל (סגנון preset/HotkeyTooltip); חץ מופעל לפי בחירה דרך showArrow"
 
+msgid "Boss rules + {length} characters"
+msgstr "כללי הבוס + {length} תווים"
+
+msgid "Boss rules only"
+msgstr "כללי הבוס בלבד"
+
+msgid "Bot"
+msgstr "בוט"
+
+msgid "Bot memory"
+msgstr "זיכרון הבוט"
+
+msgid "Bot settings"
+msgstr "הגדרות הבוט"
+
+msgid "Bots"
+msgstr "בוטים"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "מגירה תחתונה, נוחה להחלקה במכשירי מגע."
 
@@ -3055,6 +3103,9 @@ msgstr "קרדיטים שנרכשו"
 
 msgid "Box"
 msgstr "תיבה"
+
+msgid "Brain"
+msgstr "מוח"
 
 msgid "Branch"
 msgstr "ענף"
@@ -3505,6 +3556,9 @@ msgstr "צ׳אט ({unreadChats} שלא נקראו)"
 msgid "Chat closed"
 msgstr "הצ׳אט נסגר"
 
+msgid "Chat color"
+msgstr "צבע הצ׳אט"
+
 msgid "Chat details"
 msgstr "פרטי הצ׳אט"
 
@@ -3558,6 +3612,9 @@ msgstr "בדיקת משאבים"
 
 msgid "Check Resources"
 msgstr "בדיקת משאבים"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "יש לבדוק את השם, ההפניה והאתרים. שמות באותיות קטנות וייחודיים."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "אפשר לבדוק את ההרשאות בהגדרות > אבטחה במכשיר הזה."
@@ -4013,6 +4070,9 @@ msgstr "סוכנים בענן לא מקבלים שרתי MCP בסביבה הזו
 
 msgid "Cloud allowance used up."
 msgstr "מכסת הענן נוצלה."
+
+msgid "Cloud boxes"
+msgstr "מכונות ענן"
 
 msgid "Cloud environment setup"
 msgstr "הגדרת סביבת ענן"
@@ -4879,6 +4939,9 @@ msgstr "לא ניתן היה ליצור פרויקט"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "לא ניתן היה ליצור פרויקט. אפשר לנסות שם אחר או לבדוק את הלוגים."
 
+msgid "Could not create the bot"
+msgstr "לא ניתן ליצור את הבוט"
+
 msgid "Could not create the project. Please try again."
 msgstr "לא ניתן היה ליצור את הפרויקט. אפשר לנסות שוב."
 
@@ -5017,6 +5080,9 @@ msgstr "לא ניתן היה לשלוח שוב את ההזמנה"
 msgid "Could not restart the host service"
 msgstr "לא ניתן היה להפעיל מחדש את שירות המארח"
 
+msgid "Could not save the change"
+msgstr "לא ניתן לשמור את השינוי"
+
 msgid "Could not set icon"
 msgstr "לא ניתן היה להגדיר סמל"
 
@@ -5074,6 +5140,9 @@ msgstr "לא ניתן היה לעדכן את הסקיל"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "לא ניתן לאמת את פרטי ההתחברות: {reason}"
+
+msgid "Could not write the bot"
+msgstr "לא ניתן לכתוב את הבוט"
 
 msgid "Couldn't add them to the group"
 msgstr "לא ניתן היה להוסיף אותם לקבוצה"
@@ -5512,6 +5581,9 @@ msgstr "יצירת חשבון"
 msgid "Create an automation from this prompt"
 msgstr "יצירת אוטומציה מהפרומפט הזה"
 
+msgid "Create bot"
+msgstr "יצירת בוט"
+
 msgid "Create environment"
 msgstr "יצירת סביבה"
 
@@ -5893,6 +5965,9 @@ msgstr "ענף ברירת מחדל"
 msgid "Default location for new worktree workspaces on this host."
 msgstr "מיקום ברירת המחדל לסביבות עבודה חדשות מסוג worktree במארח הזה."
 
+msgid "Default model"
+msgstr "מודל ברירת מחדל"
+
 msgid "Default team for new tasks"
 msgstr "צוות ברירת מחדל למשימות חדשות"
 
@@ -6185,6 +6260,12 @@ msgstr "דחייה"
 
 msgid "descending"
 msgstr "יורד"
+
+msgid "Describe the bot you want first."
+msgstr "יש לתאר קודם את הבוט הרצוי."
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "תיאור הבוט: על מה הוא אחראי, איך הוא עובד, ומתי הוא שואל אותך"
 
 msgid "Describe the change…"
 msgstr "תיאור השינוי…"
@@ -6495,6 +6576,9 @@ msgstr "תיעוד"
 msgid "Documentation"
 msgstr "תיעוד"
 
+msgid "Does"
+msgstr "עושה"
+
 msgid "Don't allow"
 msgstr "לא לאפשר"
 
@@ -6667,8 +6751,20 @@ msgstr "לדוגמה engineering"
 msgid "e.g. Engineering"
 msgstr "לדוגמה הנדסה"
 
+msgid "e.g. github, linear, code review"
+msgstr "למשל github, linear, סקירת קוד"
+
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "למשל לקדם את המאגר: תכנון, חלוקה, סקירה, דיווח."
+
 msgid "e.g. My cloud reviews"
 msgstr "לדוגמה הסקירות שלי בענן"
+
+msgid "e.g. release-boss"
+msgstr "למשל release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "למשל המאגר הוא מונורפו; יש להריץ bun test לפני PR."
 
 msgid "Each in its own new tab"
 msgstr "כל אחד בכרטיסייה חדשה משלו"
@@ -6942,6 +7038,9 @@ msgstr "כל {day}"
 
 msgid "Every {day} at {time}"
 msgstr "כל {day} בשעה {time}"
+
+msgid "Every change saves on its own."
+msgstr "כל שינוי נשמר מעצמו."
 
 msgid "Every file changed again since this turn, so nothing was undone."
 msgstr "כל הקבצים השתנו שוב מאז התור הזה, ולכן שום דבר לא בוטל."
@@ -7848,6 +7947,9 @@ msgstr "קישורי תיקיות"
 msgid "Folder view"
 msgstr "תצוגת תיקיות"
 
+msgid "Folders and advanced"
+msgstr "תיקיות ומתקדם"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "תיקיות שייכללו ב-worktrees חדשים, אחת בכל שורה, ביחס לשורש המאגר. קבצים בשורש תמיד נכללים. אם ריק, הכול נכלל."
 
@@ -8176,6 +8278,9 @@ msgstr "כדאי לתת למפתח שם תיאורי כדי לזכור איפה 
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "אפשר לתת לארגון תוספים משלו ממאגר GitHub. אתם בוחרים מי מקבל כל אחד מהם."
 
+msgid "Glass"
+msgstr "זכוכית"
+
 msgid "Globe"
 msgstr "גלובוס"
 
@@ -8229,6 +8334,9 @@ msgstr "מעבר לסביבת העבודה"
 
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google לא העניקה גישה קבועה. יש להסיר את Ultraset מהגישה של צד שלישי בחשבון Google ולנסות שוב."
+
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
 
 msgid "Got it"
 msgstr "הבנתי"
@@ -8402,6 +8510,9 @@ msgstr "הסתרת הטרמינל"
 
 msgid "Hide text"
 msgstr "הסתרת הטקסט"
+
+msgid "Hide worker threads"
+msgstr "הסתרת שרשורי העובדים"
 
 msgid "Hide workspace activity"
 msgstr "הסתרת הפעילות בסביבת העבודה"
@@ -8673,6 +8784,9 @@ msgstr "ייבוא מקובץ"
 
 msgid "Import from v1"
 msgstr "ייבוא מ-v1"
+
+msgid "Import JSON"
+msgstr "ייבוא JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "הייבוא מעביר worktree לענף חדש בקומיט הנוכחי שלו, כדי שאפשר יהיה להעביר אותו. הקבצים שלך לא משתנים."
@@ -9210,6 +9324,9 @@ msgstr "המשך המתנה"
 msgid "Keep working"
 msgstr "המשך עבודה"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "ממשיך לעבוד גם כשהמחשב הזה במצב שינה."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "הקובץ החדש נשמר כי הוא השתנה אחרי שנוצר"
 
@@ -9239,6 +9356,9 @@ msgstr "סגור כמה TODOs"
 
 msgid "Knowledge"
 msgstr "ידע"
+
+msgid "Knows"
+msgstr "יודע"
 
 msgid "Label"
 msgstr "תווית"
@@ -9333,6 +9453,9 @@ msgstr "שימוש אחרון"
 msgid "Latency"
 msgstr "זמן תגובה"
 
+msgid "Later"
+msgstr "אחר כך"
+
 msgid "Later messages are removed."
 msgstr "ההודעות שאחריה יימחקו."
 
@@ -9422,6 +9545,9 @@ msgstr "עוזב את הארגון..."
 msgid "Leaving..."
 msgstr "עוזב..."
 
+msgid "Ledger"
+msgstr "יומן"
+
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "לא נגענו, השתנו מאז התור הזה: {skippedNames}"
 
@@ -9433,6 +9559,13 @@ msgstr "עזבת את הצוות"
 
 msgid "less than a minute ago"
 msgstr "לפני פחות מדקה"
+
+msgid "Let a bot {action}?"
+msgstr "לאפשר לבוט {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "לאפשר לבוט להתחבר ל-{origin} עם ״{0}״?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "לאפשר לסוכן להשתמש בהתחברויות שלך ב-{browserName}?"
@@ -9785,6 +9918,9 @@ msgstr "טוען"
 msgid "Loading and in-flight activity indicators"
 msgstr "מחווני טעינה ופעילות בתהליך"
 
+msgid "Loading bot"
+msgstr "טוען בוט"
+
 msgid "Loading changes..."
 msgstr "טוען שינויים..."
 
@@ -10090,6 +10226,12 @@ msgstr "התאם לדפוסים הקיימים"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "התאמת קיצורי המקלדת לתוויות שעל המקלדת (למשל ⌘Z תמיד מופעל במקש שמסומן \"Z\" — המקש הפיזי KeyY ב-QWERTZ). כשהאפשרות כבויה, קיצורי המקלדת מעוגנים למיקום הפיזי של המקשים ומתעלמים ממקור הקלט הנוכחי."
 
+msgid "Material"
+msgstr "חומר"
+
+msgid "Matte"
+msgstr "מט"
+
 msgid "Max"
 msgstr "מקס׳"
 
@@ -10148,6 +10290,9 @@ msgstr "חברי צוות"
 
 msgid "Members cannot modify roles"
 msgstr "חברי צוות לא יכולים לשנות תפקידים"
+
+msgid "Memories"
+msgstr "זיכרונות"
 
 msgid "Memory"
 msgstr "זיכרון"
@@ -10393,6 +10538,9 @@ msgstr "עוד אפשרויות"
 msgid "More pages"
 msgstr "עוד עמודים"
 
+msgid "More shapes"
+msgstr "צורות נוספות"
+
 #. js-lingui-explicit-id
 msgid "serverError.plugins.ambiguousConnection"
 msgstr "יותר מחיבור {connector} אחד מתאים; יש לנתק את זה שלא צריך."
@@ -10611,6 +10759,9 @@ msgstr "אוטומציה חדשה"
 
 msgid "New automation in {group}"
 msgstr "אוטומציה חדשה ב-{group}"
+
+msgid "New bot"
+msgstr "בוט חדש"
 
 msgid "New Browser"
 msgstr "דפדפן חדש"
@@ -11355,6 +11506,9 @@ msgstr "אין עדיין גרסאות"
 msgid "No versions yet."
 msgstr "אין עדיין גרסאות."
 
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "אין עדיין עובדים. הבוט מפעיל עובד כשמשימה דורשת קוד."
+
 msgid "No workspace run command configured"
 msgstr "לא הוגדרה פקודת הרצה לסביבת העבודה"
 
@@ -11518,6 +11672,9 @@ msgstr "עדיין אין כאן כלום."
 msgid "Nothing here."
 msgstr "אין כאן כלום."
 
+msgid "Nothing needed from you yet."
+msgstr "עדיין לא נדרש ממך דבר."
+
 msgid "Nothing needs a retry"
 msgstr "אין מה לנסות שוב"
 
@@ -11556,6 +11713,9 @@ msgstr "צלילי התראה"
 
 msgid "Notifications"
 msgstr "התראות"
+
+msgid "Notify me"
+msgstr "התראות אליי"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion לא מוגדר בסביבה הזו."
@@ -11609,6 +11769,9 @@ msgstr "פועל"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "ב-{offScopeHostName}, לא ירוץ כאן"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "ב-{origin}. ייתכן שאי אפשר לבטל את זה."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "ב-Mac, Git מגיע עם Command Line Tools של Apple."
@@ -11732,6 +11895,9 @@ msgstr "רק מי שכתב את התגובה יכול לשנות אותה"
 
 msgid "Only the author can edit a comment"
 msgstr "רק מי שכתב את התגובה יכול לערוך אותה"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "רק יוצר הבוט או מנהל בארגון יכולים לשוחח איתו."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "נשלחו רק {MAX_ATTACHMENTS} הקבצים הראשונים"
@@ -12532,6 +12698,9 @@ msgstr "הדבקת טוקן הגדרה"
 
 msgid "Paste an API key instead"
 msgstr "הדבקת מפתח API במקום"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "הדבקת הגדרת open-bot-avatar"
 
 msgid "Paste this into Ultraset CLI:"
 msgstr "יש להדביק את זה ב-Ultraset CLI:"
@@ -13645,6 +13814,9 @@ msgstr "Ref {ref} · נתיב {path}"
 msgid "Refactor to shared helper"
 msgstr "ריפקטור לפונקציית עזר משותפת"
 
+msgid "Reference"
+msgstr "הפניה"
+
 msgid "Referenced, not demoed"
 msgstr "מוזכר, בלי הדגמה"
 
@@ -13782,6 +13954,7 @@ msgid "Remove"
 msgstr "הסרה"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "הסרת {0}"
@@ -14547,6 +14720,9 @@ msgstr "סוקר"
 msgid "Reviewer: {label}"
 msgstr "סוקר: {label}"
 
+msgid "Reviewing"
+msgstr "בסקירה"
+
 msgid "Reviews"
 msgstr "סקירות"
 
@@ -14592,6 +14768,9 @@ msgstr "סיבוב המכשיר"
 msgid "Routine not found"
 msgstr "השגרה לא נמצאה"
 
+msgid "Routines, usage, apps and publish"
+msgstr "שגרות, שימוש, אפליקציות ופרסום"
+
 msgid "Row actions"
 msgstr "פעולות על השורה"
 
@@ -14600,6 +14779,9 @@ msgstr "שורות שהשתנו"
 
 msgid "Rows per page"
 msgstr "שורות בעמוד"
+
+msgid "Rules"
+msgstr "כללים"
 
 msgid "Run"
 msgstr "הרצה"
@@ -14805,6 +14987,9 @@ msgstr "שמירת הסביבה"
 
 msgid "Save failed: {message}"
 msgstr "השמירה נכשלה: {message}"
+
+msgid "Save instructions"
+msgstr "שמירת ההוראות"
 
 msgid "Save preferences"
 msgstr "שמירת ההעדפות"
@@ -15135,6 +15320,9 @@ msgstr "משני"
 
 msgid "Secret Shift Lead"
 msgstr "ראש משמרת סודי"
+
+msgid "Secrets"
+msgstr "סודות"
 
 msgid "Section"
 msgstr "מקטע"
@@ -15583,6 +15771,9 @@ msgstr "תוכן מיני"
 msgid "shadcn/ui tooltip recipe"
 msgstr "מתכון ל-tooltip של shadcn/ui"
 
+msgid "Shape"
+msgstr "צורה"
+
 msgid "Share"
 msgstr "שיתוף"
 
@@ -15809,6 +16000,9 @@ msgstr "הצגת הכפתור בסרגל הצד שמקשר ל-Mobile, Cloud, ה-
 msgid "Show the triggering payload"
 msgstr "הצגת ה-payload שהפעיל את הטריגר"
 
+msgid "Show worker threads"
+msgstr "הצגת שרשורי העובדים"
+
 msgid "Show workspace activity"
 msgstr "הצגת הפעילות בסביבת העבודה"
 
@@ -16034,8 +16228,14 @@ msgstr "סקיל"
 msgid "Skills"
 msgstr "סקילים"
 
+msgid "Skills and tools"
+msgstr "מיומנויות וכלים"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "הסקילים מגיעים עם התוסף של Ultraset ומתעדכנים אוטומטית בכל סוכן שבו משתמשים. אפשר ללחוץ על סקיל כדי לראות תצוגה מקדימה."
+
+msgid "Skills, files and tables"
+msgstr "מיומנויות, קבצים וטבלאות"
 
 msgid "Skip"
 msgstr "דילוג"
@@ -16112,6 +16312,9 @@ msgstr "כך שגבול בשני צדדים של הריבוע המסובב תמ�
 
 msgid "SOC 2 Type II report"
 msgstr "דוח SOC 2 Type II"
+
+msgid "Soft"
+msgstr "רך"
 
 msgid "Some chat history could not be loaded."
 msgstr "לא ניתן היה לטעון חלק מהיסטוריית הצ׳אט."
@@ -16288,6 +16491,9 @@ msgstr "פיצול עם דפדפן חדש"
 
 msgid "Split with Sandbox Desktop"
 msgstr "פיצול עם שולחן העבודה של ארגז החול"
+
+msgid "Spoken replies"
+msgstr "תשובות קוליות"
 
 msgid "Squash and merge"
 msgstr "Squash ומיזוג"
@@ -17118,6 +17324,9 @@ msgstr "הסוכן יכול להשתמש עכשיו ב-{displayName}."
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "הסוכן מעתיק את השיחה; הענף נפתח בכרטיסייה חדשה"
 
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "הסוכן לא הצליח לכתוב את הבוט, ולכן הטקסט שלך הוא ההוראות שלו. אפשר לערוך אותן לפני היצירה."
+
 msgid "The agent crashed"
 msgstr "הסוכן קרס"
 
@@ -17150,6 +17359,9 @@ msgstr "הסוכן שהאוטומציה הוגדרה להריץ כבר לא קי
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "האפליקציה בגרסה {appVersion}, אבל היא מחוברת ל-host service שהופעל ממקום אחר, כנראה CLI ישן יותר או גרסת Ultraset אחרת. הפעלה מחדש תחליף אותו בעותק של האפליקציה הזו."
+
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "האפליקציה קוראת את הסוד ומקלידה אותו בדף. הבוט אף פעם לא רואה את הערך. השאלה תופיע פעם אחת לכל אתר עד שהאפליקציה תופעל מחדש."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "האוטומציה והיסטוריית ההרצות שלה יוסרו. אי אפשר לבטל את הפעולה."
@@ -17590,6 +17802,9 @@ msgstr "האוטומציה הזו בארכיון. יש לשחזר אותה קו�
 msgid "This automation is in another organization"
 msgstr "האוטומציה הזו נמצאת בארגון אחר"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "הבוט הזה כבר לא קיים, או שאין לך הרשאה לפתוח אותו."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "הדפדפן הזה לא מחובר ל-Ultraset. יש להתחבר כדי להמשיך ל-{connectorName}."
 
@@ -17712,6 +17927,9 @@ msgstr "ההזמנה הזו כבר התקבלה."
 msgid "This invitation link is invalid or has expired."
 msgstr "קישור ההזמנה הזה לא תקין או שפג תוקפו."
 
+msgid "This is not a valid avatar definition."
+msgstr "זו לא הגדרת אווטאר תקינה."
+
 msgid "This is taking longer than expected."
 msgstr "זה לוקח יותר זמן מהצפוי."
 
@@ -17747,6 +17965,9 @@ msgstr "ה-Mac הזה"
 
 msgid "This machine"
 msgstr "המחשב הזה"
+
+msgid "This machine is not connected to your organization."
+msgstr "המחשב הזה לא מחובר לארגון שלך."
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "גודל המכונה הזה לא זמין לארגון שלך. יש לבחור גודל אחר"
@@ -17980,6 +18201,9 @@ msgstr "הפעולה תוציא מ-stage ותבטל את כל השינויים �
 msgid "This window updates when you approve."
 msgstr "החלון הזה יתעדכן אחרי האישור."
 
+msgid "This worker has not written anything yet."
+msgstr "העובד הזה עדיין לא כתב דבר."
+
 msgid "This workspace"
 msgstr "סביבת העבודה הזו"
 
@@ -18136,6 +18360,9 @@ msgstr "מחר"
 
 msgid "Too large to expand"
 msgstr "גדול מדי להרחבה"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "ארוך מדי לשמירה. יש לקצר ל-2,000 תווים."
 
 msgid "Too many dictations. Try again later."
 msgstr "יותר מדי הכתבות. אפשר לנסות שוב מאוחר יותר."
@@ -18641,6 +18868,9 @@ msgstr "דף ללא שם"
 msgid "Untitled script"
 msgstr "סקריפט ללא שם"
 
+msgid "Untitled task"
+msgstr "משימה ללא שם"
+
 msgid "Untitled workspace"
 msgstr "סביבת עבודה ללא שם"
 
@@ -18925,6 +19155,9 @@ msgstr "שימוש בתיקייה הזו"
 msgid "Use this repo"
 msgstr "שימוש במאגר הזה"
 
+msgid "Use this shape"
+msgstr "שימוש בצורה הזו"
+
 msgid "Use this when calling the Ultraset API."
 msgstr "יש להשתמש בזה בקריאות ל-API של Ultraset."
 
@@ -18992,6 +19225,9 @@ msgstr "user@host, ssh://user@host:2222, או כינוי מתצורת ssh"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "משתמש בתוכנית ה-ChatGPT שלך. צריך לאשר קוד קצר."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "משתמש במאגרים ובכלים שלך כאן. דורש שהאפליקציה תהיה פתוחה."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId לא תואם לפרויקט של סביבת העבודה"
 
@@ -19000,6 +19236,9 @@ msgstr "ערך"
 
 msgid "Variables"
 msgstr "משתנים"
+
+msgid "Vault"
+msgstr "כספת"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway דחה את המפתח הזה."
@@ -19113,6 +19352,12 @@ msgstr "אלימות או הטרדה"
 
 msgid "Visible to"
 msgstr "גלוי ל-"
+
+msgid "Voice"
+msgstr "קול"
+
+msgid "Voice conversation"
+msgstr "שיחה קולית"
 
 msgid "VoiceOver"
 msgstr "VoiceOver"
@@ -19305,6 +19550,9 @@ msgstr "מה הגישה הכללית מאפשרת"
 msgid "What is a workspace?"
 msgstr "מהי סביבת עבודה?"
 
+msgid "What is it for?"
+msgstr "למה הוא משמש?"
+
 msgid "What is wrong?"
 msgstr "מה הבעיה?"
 
@@ -19340,6 +19588,12 @@ msgstr "מה כדאי שנבנה בהמשך?"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "מה שעליו הן נכתבו כבר לא מופיע בעמוד, ולכן אין להן נעיצה."
+
+msgid "What this bot does, in a line"
+msgstr "מה הבוט הזה עושה, בשורה אחת"
+
+msgid "What this bot is for"
+msgstr "למה הבוט הזה משמש"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "מה מריצים ה-builds וסביבות העבודה בענן של הסביבה הזו. בלי זה, הענן קורא את .paradev/config.toml מהמאגר הראשי."
@@ -19424,6 +19678,12 @@ msgstr "עבד {0} דק׳ {1} שנ׳"
 
 msgid "Worked for {seconds}s"
 msgstr "עבד {seconds} שנ׳"
+
+msgid "Workers"
+msgstr "עובדים"
+
+msgid "Workers run on"
+msgstr "העובדים רצים על"
 
 msgid "Workflow run completed…"
 msgstr "הרצת ה-workflow הושלמה…"
@@ -19574,6 +19834,9 @@ msgstr "כתוב תיעוד לחלק שכולם שואלים עליו…"
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "כותב"
+
+msgid "Writing your bot…"
+msgstr "כותב את הבוט שלך…"
 
 msgctxt "shell intent"
 msgid "Wrote"
@@ -19806,6 +20069,9 @@ msgstr "התשלום האחרון שלך נכשל."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "ספק המודל עצר את הבקשה כי החשבון הגיע למגבלת השימוש או ההוצאה שלו. אפשר לחכות לאיפוס המגבלה, להעלות אותה אצל הספק, או לעבור לחשבון אחר בהגדרות השימוש."
+
+msgid "Your move"
+msgstr "התור שלך"
 
 msgid "Your name"
 msgstr "השם שלך"

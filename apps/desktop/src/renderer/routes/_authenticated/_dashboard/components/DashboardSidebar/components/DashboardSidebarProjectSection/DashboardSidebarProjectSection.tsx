@@ -153,6 +153,7 @@ export function DashboardSidebarProjectSection({
 				onRename={startRename}
 			>
 				<DashboardSidebarProjectRow
+					projectId={project.id}
 					projectName={project.name}
 					iconUrl={project.iconUrl}
 					projectColor={project.color}

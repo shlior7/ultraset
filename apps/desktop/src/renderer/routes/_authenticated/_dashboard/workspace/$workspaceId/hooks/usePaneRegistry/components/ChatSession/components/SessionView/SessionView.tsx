@@ -119,6 +119,8 @@ export function SessionView({
 	client,
 	draftKey,
 	headerLeft,
+	emptyState,
+	readOnly = false,
 	held,
 	storedSnapshot,
 	isActive,
@@ -154,6 +156,10 @@ export function SessionView({
 	workspaceId: string;
 	terminalId?: string;
 	headerLeft?: ReactNode;
+	/** Shown over an empty, loaded transcript. */
+	emptyState?: ReactNode;
+	/** Shows the transcript only: no composer, for a session someone else drives. */
+	readOnly?: boolean;
 	held?: {
 		queued: UserContent[][];
 		onQueue: (content: UserContent[]) => void;
@@ -868,6 +874,15 @@ export function SessionView({
 								</NestedItemsProvider>
 							</TranscriptPluginsProvider>
 						</SessionModeProvider>
+						{emptyState &&
+							!focusedSubagentId &&
+							loaded &&
+							timeline.length === 0 &&
+							transcriptOutbox.length === 0 && (
+								<div className="pointer-events-none absolute inset-0 grid place-items-center p-6">
+									{emptyState}
+								</div>
+							)}
 						{!focusedSubagentId && (
 							<TranscriptLoadState
 								empty={timeline.length === 0 && transcriptOutbox.length === 0}
@@ -898,71 +913,77 @@ export function SessionView({
 						terminalId={terminalId}
 					/>
 				)}
-				{subagent.target === undefined && (
+				{!readOnly && subagent.target === undefined && (
 					<EnvironmentSetupNotice
 						workspaceId={workspaceId}
 						onSetUp={insertSetupPrompt}
 					/>
 				)}
-				<WorkDrawer
-					notice={
-						subagentNotice || usageLimitNotice ? (
-							<>
-								{subagentNotice}
-								{usageLimitNotice && (
-									<div
-										className={cn(
-											subagentNotice && "border-border/60 border-t",
-										)}
-									>
-										{usageLimitNotice}
-									</div>
-								)}
-							</>
-						) : undefined
-					}
-					onExit={returnToComposer}
-					paneRef={paneRef}
-					queue={drawerQueue}
-					ref={drawerRef}
-				/>
-				<Composer
-					presetId={presetId}
-					sessionId={client.sessionId}
-					agentSwitcher={agentSwitcher}
-					availableCommands={sessionState?.availableCommands ?? NO_COMMANDS}
-					configOptions={sessionState?.configOptions ?? NO_CONFIG_OPTIONS}
-					onSetConfigOption={onSetConfigOption}
-					onModelPickerOpenChange={onModelPickerOpenChange}
-					modes={sessionState?.availableModes}
-					currentModeId={sessionState?.modeId}
-					onSetMode={onSetMode}
-					draftKey={subagent.draftKey}
-					draftPersisted={subagent.target === undefined}
-					inputRef={composerRef}
-					history={history}
-					isActive={isActive}
-					onCancelTurn={onCancelTurn}
-					escapeGoesBack={focusedSubagentId !== null}
-					onEnterDrawer={enterDrawer}
-					onSteerQueued={subagent.target ? undefined : steerFirstQueued}
-					onSend={subagent.onSend}
-					target={subagent.target}
-					onDraftBlocked={subagent.target ? onSubagentDraftBlocked : undefined}
-					onOpenHistory={onOpenHistory}
-					sessionUsage={sessionUsage}
-					turnRunning={runningTurnId !== null}
-					promptPending={heldOutbox.length > 0}
-					awaitingBackground={awaitingBackground}
-					terminalId={terminalId}
-					agentLabel={agentLabel}
-					onNewChat={onNewChat}
-					onFork={onFork ? forkWithTranscript : undefined}
-					canForkToWorktree={canForkToWorktree}
-					onOpenFind={focusedSubagentId ? undefined : openFind}
-					usageLimited={!held && usageLimit !== undefined}
-					workspaceId={workspaceId}
-				/>
+				{!readOnly && (
+					<WorkDrawer
+						notice={
+							subagentNotice || usageLimitNotice ? (
+								<>
+									{subagentNotice}
+									{usageLimitNotice && (
+										<div
+											className={cn(
+												subagentNotice && "border-border/60 border-t",
+											)}
+										>
+											{usageLimitNotice}
+										</div>
+									)}
+								</>
+							) : undefined
+						}
+						onExit={returnToComposer}
+						paneRef={paneRef}
+						queue={drawerQueue}
+						ref={drawerRef}
+					/>
+				)}
+				{!readOnly && (
+					<Composer
+						presetId={presetId}
+						sessionId={client.sessionId}
+						agentSwitcher={agentSwitcher}
+						availableCommands={sessionState?.availableCommands ?? NO_COMMANDS}
+						configOptions={sessionState?.configOptions ?? NO_CONFIG_OPTIONS}
+						onSetConfigOption={onSetConfigOption}
+						onModelPickerOpenChange={onModelPickerOpenChange}
+						modes={sessionState?.availableModes}
+						currentModeId={sessionState?.modeId}
+						onSetMode={onSetMode}
+						draftKey={subagent.draftKey}
+						draftPersisted={subagent.target === undefined}
+						inputRef={composerRef}
+						history={history}
+						isActive={isActive}
+						onCancelTurn={onCancelTurn}
+						escapeGoesBack={focusedSubagentId !== null}
+						onEnterDrawer={enterDrawer}
+						onSteerQueued={subagent.target ? undefined : steerFirstQueued}
+						onSend={subagent.onSend}
+						target={subagent.target}
+						onDraftBlocked={
+							subagent.target ? onSubagentDraftBlocked : undefined
+						}
+						onOpenHistory={onOpenHistory}
+						sessionUsage={sessionUsage}
+						turnRunning={runningTurnId !== null}
+						promptPending={heldOutbox.length > 0}
+						awaitingBackground={awaitingBackground}
+						terminalId={terminalId}
+						agentLabel={agentLabel}
+						onNewChat={onNewChat}
+						onFork={onFork ? forkWithTranscript : undefined}
+						canForkToWorktree={canForkToWorktree}
+						onOpenFind={focusedSubagentId ? undefined : openFind}
+						usageLimited={!held && usageLimit !== undefined}
+						workspaceId={workspaceId}
+					/>
+				)}
 			</ComposerDropZone>
 		</ChatPaneActionsProvider>
 	);

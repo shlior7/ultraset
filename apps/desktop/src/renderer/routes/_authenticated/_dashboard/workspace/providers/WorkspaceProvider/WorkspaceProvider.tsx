@@ -89,8 +89,13 @@ export function WorkspaceProvider({
 	);
 }
 
+/** Null outside a workspace, for views that also render on their own (a bot's chat). */
+export function useOptionalWorkspace(): WorkspaceContextValue | null {
+	return useContext(WorkspaceContext);
+}
+
 export function useWorkspace(): WorkspaceContextValue {
-	const ctx = useContext(WorkspaceContext);
+	const ctx = useOptionalWorkspace();
 	if (!ctx) {
 		throw new Error("useWorkspace must be used within WorkspaceProvider");
 	}

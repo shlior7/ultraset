@@ -7,6 +7,10 @@ import {
 	channels,
 	tasks,
 } from "@superset/db/schema";
+import {
+	botSecretsInstructions,
+	parseBotSecrets,
+} from "@superset/shared/bot-secrets";
 import { signAgentSessionTicket } from "@superset/shared/usercontent";
 import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
 import { and, eq, isNull, sql } from "drizzle-orm";
@@ -20,6 +24,7 @@ import {
 import { posthog } from "../../lib/analytics";
 import { workerProcedure } from "../../trpc";
 import { announceAgentChanged } from "./agents-changed";
+import { createLocalTaskWorkspace, localTurnHost } from "./local-host";
 import { reconcileDevs } from "./reconcile";
 import { fireDueRoutines } from "./routines";
 import { afterTaskTurn } from "./tasks";
@@ -150,12 +155,20 @@ export const agentWorkerRouter = {
 					organizationId: agentTurns.organizationId,
 					actingUserId: agentTurns.actingUserId,
 					cloudWorkspaceId: agentSessions.cloudWorkspaceId,
+					hostId: agentSessions.hostId,
+					hostWorkspaceId: agentSessions.hostWorkspaceId,
 					kind: agentSessions.kind,
 					role: agentSessions.role,
 					title: tasks.title,
 					devName: agents.name,
 					devDescription: agents.description,
 					devInstructions: agents.instructions,
+					devSecrets: agents.botSecrets,
+					devModel: agents.model,
+					devEffort: agents.effort,
+					devPresetId: agents.presetId,
+					devLocalHostId: agents.localHostId,
+					devProjectId: agents.projectId,
 					triggerMessageId: agentTurns.triggerMessageId,
 				})
 				.from(agentTurns)
@@ -179,6 +192,36 @@ export const agentWorkerRouter = {
 						cloudWorkspaceId: turn.cloudWorkspaceId,
 					})
 				: null;
+			// A main thread on a registry agent needs a workspace on the bot's host to run in.
+			if (
+				turn.devPresetId &&
+				turn.kind === "main" &&
+				turn.devLocalHostId &&
+				!turn.hostWorkspaceId
+			) {
+				const { workspaceId } = await createLocalTaskWorkspace({
+					organizationId: turn.organizationId,
+					userId: actingUserId,
+					hostId: turn.devLocalHostId,
+					projectId: turn.devProjectId,
+					name: turn.devName,
+				});
+				await db
+					.update(agentSessions)
+					.set({ hostId: turn.devLocalHostId, hostWorkspaceId: workspaceId })
+					.where(eq(agentSessions.id, turn.sessionId));
+				turn.hostId = turn.devLocalHostId;
+				turn.hostWorkspaceId = workspaceId;
+			}
+			const localHost =
+				!access && turn.hostId && turn.hostWorkspaceId
+					? await localTurnHost({
+							organizationId: turn.organizationId,
+							userId: actingUserId,
+							hostId: turn.hostId,
+							workspaceId: turn.hostWorkspaceId,
+						})
+					: null;
 			const identity = {
 				turnId: turn.turnId,
 				sessionId: turn.sessionId,
@@ -189,7 +232,7 @@ export const agentWorkerRouter = {
 			return {
 				sessionStore: await sessionStoreFor(turn.sessionId),
 				organizationId: turn.organizationId,
-				host: access?.host ?? null,
+				host: access?.host ?? localHost,
 				model: access ? { headers: access.modelHeaders } : null,
 				room:
 					turn.kind === "main" && turn.triggerMessageId
@@ -198,7 +241,19 @@ export const agentWorkerRouter = {
 				dev: {
 					name: turn.devName,
 					description: turn.devDescription,
-					instructions: turn.devInstructions,
+					instructions:
+						[
+							turn.devInstructions,
+							botSecretsInstructions(
+								turn.agentId,
+								parseBotSecrets(turn.devSecrets ?? []) ?? [],
+							),
+						]
+							.filter(Boolean)
+							.join("\n\n") || null,
+					model: turn.devModel,
+					effort: turn.devEffort,
+					presetId: turn.devPresetId,
 				},
 				session: { kind: turn.kind, role: turn.role, title: turn.title },
 				tools:

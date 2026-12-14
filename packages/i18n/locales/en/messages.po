@@ -727,6 +727,9 @@ msgstr "{count, plural, one {# terminal stayed in the old workspace.} other {# t
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 
+msgid "{count, plural, one {# worker} other {# workers}}"
+msgstr "{count, plural, one {# worker} other {# workers}}"
+
 msgid "{count, plural, one {# worktree in this repository has no workspace. It will be imported as a workspace.} other {# worktrees in this repository have no workspace. They will be imported as workspaces.}}"
 msgstr "{count, plural, one {# worktree in this repository has no workspace. It will be imported as a workspace.} other {# worktrees in this repository have no workspace. They will be imported as workspaces.}}"
 
@@ -804,6 +807,9 @@ msgstr "{count, plural, one {Used # source} other {Used # sources}}"
 
 msgid "{count, plural, one {used # tool} other {used # tools}}"
 msgstr "{count, plural, one {used # tool} other {used # tools}}"
+
+msgid "{count} / {max}"
+msgstr "{count} / {max}"
 
 msgid "{count} files are over {limit} and were not added"
 msgstr "{count} files are over {limit} and were not added"
@@ -1389,6 +1395,9 @@ msgstr "1 cookie · Forget this site"
 msgid "1 file is over {limit} and was not added"
 msgstr "1 file is over {limit} and was not added"
 
+msgid "1Password"
+msgstr "1Password"
+
 msgid "2 agents · 14 files changed"
 msgstr "2 agents · 14 files changed"
 
@@ -1422,6 +1431,15 @@ msgstr "7:1 (AAA)"
 
 msgid "87.4K of 200K tokens used in this session."
 msgstr "87.4K of 200K tokens used in this session."
+
+msgid "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+msgstr "A bot can use only the secrets listed here, and only on their sites. The app types them in; the bot never sees a value."
+
+msgid "A bot plans the work, hands it to workers and tells you the next move."
+msgstr "A bot plans the work, hands it to workers and tells you the next move."
+
+msgid "A bot that runs and coordinates agents for you"
+msgstr "A bot that runs and coordinates agents for you"
 
 msgid "A build of this environment is already running"
 msgstr "A build of this environment is already running"
@@ -1792,6 +1810,9 @@ msgstr "Add repository"
 
 msgid "Add script"
 msgstr "Add script"
+
+msgid "Add secret"
+msgstr "Add secret"
 
 msgid "Add stack to merge queue"
 msgstr "Add stack to merge queue"
@@ -2178,6 +2199,9 @@ msgstr "Allowed for session"
 msgid "Allowed plugins"
 msgstr "Allowed plugins"
 
+msgid "Allowed sites"
+msgstr "Allowed sites"
+
 msgid "Already brought over to another organization. Switch to it to see this project."
 msgstr "Already brought over to another organization. Switch to it to see this project."
 
@@ -2219,6 +2243,9 @@ msgstr "Also: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Also: @superset/ui/spinner"
+
+msgid "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
+msgstr "Always on: delegate code to workers, review every report, never merge, end with one next move. Your instructions come after."
 
 msgid "Amount"
 msgstr "Amount"
@@ -2919,6 +2946,9 @@ msgstr "Background terminal memory"
 msgid "Backlog"
 msgstr "Backlog"
 
+msgid "Backup models"
+msgstr "Backup models"
+
 msgid "Badge"
 msgstr "Badge"
 
@@ -3047,6 +3077,24 @@ msgstr "Boots"
 msgid "Bordered chip is the default (the preset/HotkeyTooltip style); arrow is opt-in via showArrow"
 msgstr "Bordered chip is the default (the preset/HotkeyTooltip style); arrow is opt-in via showArrow"
 
+msgid "Boss rules + {length} characters"
+msgstr "Boss rules + {length} characters"
+
+msgid "Boss rules only"
+msgstr "Boss rules only"
+
+msgid "Bot"
+msgstr "Bot"
+
+msgid "Bot memory"
+msgstr "Bot memory"
+
+msgid "Bot settings"
+msgstr "Bot settings"
+
+msgid "Bots"
+msgstr "Bots"
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Bottom drawer, swipe-friendly on touch devices."
 
@@ -3055,6 +3103,9 @@ msgstr "Bought credits"
 
 msgid "Box"
 msgstr "Box"
+
+msgid "Brain"
+msgstr "Brain"
 
 msgid "Branch"
 msgstr "Branch"
@@ -3505,6 +3556,9 @@ msgstr "Chat ({unreadChats} unread)"
 msgid "Chat closed"
 msgstr "Chat closed"
 
+msgid "Chat color"
+msgstr "Chat color"
+
 msgid "Chat details"
 msgstr "Chat details"
 
@@ -3558,6 +3612,9 @@ msgstr "Check resources"
 
 msgid "Check Resources"
 msgstr "Check Resources"
+
+msgid "Check the name, reference and sites. Names are lowercase and unique."
+msgstr "Check the name, reference and sites. Names are lowercase and unique."
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Check your access under Settings > Security on that device."
@@ -4013,6 +4070,9 @@ msgstr "Cloud agents get no MCP servers in this environment."
 
 msgid "Cloud allowance used up."
 msgstr "Cloud allowance used up."
+
+msgid "Cloud boxes"
+msgstr "Cloud boxes"
 
 msgid "Cloud environment setup"
 msgstr "Cloud environment setup"
@@ -4879,6 +4939,9 @@ msgstr "Could not create project"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Could not create project. Please try a different name or check the logs."
 
+msgid "Could not create the bot"
+msgstr "Could not create the bot"
+
 msgid "Could not create the project. Please try again."
 msgstr "Could not create the project. Please try again."
 
@@ -5017,6 +5080,9 @@ msgstr "Could not resend the invite"
 msgid "Could not restart the host service"
 msgstr "Could not restart the host service"
 
+msgid "Could not save the change"
+msgstr "Could not save the change"
+
 msgid "Could not set icon"
 msgstr "Could not set icon"
 
@@ -5074,6 +5140,9 @@ msgstr "Could not update skill"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.credentialUnverified"
 msgstr "Could not verify the credential: {reason}"
+
+msgid "Could not write the bot"
+msgstr "Could not write the bot"
 
 msgid "Couldn't add them to the group"
 msgstr "Couldn't add them to the group"
@@ -5512,6 +5581,9 @@ msgstr "Create an account"
 msgid "Create an automation from this prompt"
 msgstr "Create an automation from this prompt"
 
+msgid "Create bot"
+msgstr "Create bot"
+
 msgid "Create environment"
 msgstr "Create environment"
 
@@ -5893,6 +5965,9 @@ msgstr "Default branch"
 msgid "Default location for new worktree workspaces on this host."
 msgstr "Default location for new worktree workspaces on this host."
 
+msgid "Default model"
+msgstr "Default model"
+
 msgid "Default team for new tasks"
 msgstr "Default team for new tasks"
 
@@ -6185,6 +6260,12 @@ msgstr "Deny"
 
 msgid "descending"
 msgstr "descending"
+
+msgid "Describe the bot you want first."
+msgstr "Describe the bot you want first."
+
+msgid "Describe the bot: what it owns, how it works, when it asks you"
+msgstr "Describe the bot: what it owns, how it works, when it asks you"
 
 msgid "Describe the change…"
 msgstr "Describe the change…"
@@ -6495,6 +6576,9 @@ msgstr "Docs"
 msgid "Documentation"
 msgstr "Documentation"
 
+msgid "Does"
+msgstr "Does"
+
 msgid "Don't allow"
 msgstr "Don't allow"
 
@@ -6667,8 +6751,20 @@ msgstr "e.g. engineering"
 msgid "e.g. Engineering"
 msgstr "e.g. Engineering"
 
+msgid "e.g. github, linear, code review"
+msgstr "e.g. github, linear, code review"
+
+msgid "e.g. Keep the repo moving: plan, dispatch, review, report."
+msgstr "e.g. Keep the repo moving: plan, dispatch, review, report."
+
 msgid "e.g. My cloud reviews"
 msgstr "e.g. My cloud reviews"
+
+msgid "e.g. release-boss"
+msgstr "e.g. release-boss"
+
+msgid "e.g. The repo is a monorepo; run bun test before a PR."
+msgstr "e.g. The repo is a monorepo; run bun test before a PR."
 
 msgid "Each in its own new tab"
 msgstr "Each in its own new tab"
@@ -6942,6 +7038,9 @@ msgstr "Every {day}"
 
 msgid "Every {day} at {time}"
 msgstr "Every {day} at {time}"
+
+msgid "Every change saves on its own."
+msgstr "Every change saves on its own."
 
 msgid "Every file changed again since this turn, so nothing was undone."
 msgstr "Every file changed again since this turn, so nothing was undone."
@@ -7848,6 +7947,9 @@ msgstr "Folder links"
 msgid "Folder view"
 msgstr "Folder view"
 
+msgid "Folders and advanced"
+msgstr "Folders and advanced"
+
 msgid "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 msgstr "Folders to check out into new worktrees, one per line, relative to the repo root. Files at the root are always included. Empty checks out everything."
 
@@ -8176,6 +8278,9 @@ msgstr "Give your key a descriptive name to remember where it's used."
 msgid "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 msgstr "Give your organization its own plugins from a GitHub repository. You choose who gets each one."
 
+msgid "Glass"
+msgstr "Glass"
+
 msgid "Globe"
 msgstr "Globe"
 
@@ -8229,6 +8334,9 @@ msgstr "Go to workspace"
 
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
+
+msgid "Google Secret Manager"
+msgstr "Google Secret Manager"
 
 msgid "Got it"
 msgstr "Got it"
@@ -8402,6 +8510,9 @@ msgstr "Hide terminal"
 
 msgid "Hide text"
 msgstr "Hide text"
+
+msgid "Hide worker threads"
+msgstr "Hide worker threads"
 
 msgid "Hide workspace activity"
 msgstr "Hide workspace activity"
@@ -8673,6 +8784,9 @@ msgstr "Import from file"
 
 msgid "Import from v1"
 msgstr "Import from v1"
+
+msgid "Import JSON"
+msgstr "Import JSON"
 
 msgid "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
 msgstr "Import puts a worktree on a new branch at its current commit, so it can come over. Your files do not change."
@@ -9210,6 +9324,9 @@ msgstr "Keep waiting"
 msgid "Keep working"
 msgstr "Keep working"
 
+msgid "Keeps working when this machine sleeps."
+msgstr "Keeps working when this machine sleeps."
+
 msgid "Kept the new file because it changed after it was created"
 msgstr "Kept the new file because it changed after it was created"
 
@@ -9239,6 +9356,9 @@ msgstr "Knock out some TODOs"
 
 msgid "Knowledge"
 msgstr "Knowledge"
+
+msgid "Knows"
+msgstr "Knows"
 
 msgid "Label"
 msgstr "Label"
@@ -9333,6 +9453,9 @@ msgstr "Last used"
 msgid "Latency"
 msgstr "Latency"
 
+msgid "Later"
+msgstr "Later"
+
 msgid "Later messages are removed."
 msgstr "Later messages are removed."
 
@@ -9422,6 +9545,9 @@ msgstr "Leaving organization..."
 msgid "Leaving..."
 msgstr "Leaving..."
 
+msgid "Ledger"
+msgstr "Ledger"
+
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Left alone, changed since this turn: {skippedNames}"
 
@@ -9433,6 +9559,13 @@ msgstr "Left team"
 
 msgid "less than a minute ago"
 msgstr "less than a minute ago"
+
+msgid "Let a bot {action}?"
+msgstr "Let a bot {action}?"
+
+#. placeholder {0}: secret.name
+msgid "Let a bot sign in to {origin} with \"{0}\"?"
+msgstr "Let a bot sign in to {origin} with \"{0}\"?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Let an agent use your {browserName} logins?"
@@ -9785,6 +9918,9 @@ msgstr "Loading"
 msgid "Loading and in-flight activity indicators"
 msgstr "Loading and in-flight activity indicators"
 
+msgid "Loading bot"
+msgstr "Loading bot"
+
 msgid "Loading changes..."
 msgstr "Loading changes..."
 
@@ -10090,6 +10226,12 @@ msgstr "Match existing patterns"
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 
+msgid "Material"
+msgstr "Material"
+
+msgid "Matte"
+msgstr "Matte"
+
 msgid "Max"
 msgstr "Max"
 
@@ -10148,6 +10290,9 @@ msgstr "Members"
 
 msgid "Members cannot modify roles"
 msgstr "Members cannot modify roles"
+
+msgid "Memories"
+msgstr "Memories"
 
 msgid "Memory"
 msgstr "Memory"
@@ -10393,6 +10538,9 @@ msgstr "More options"
 msgid "More pages"
 msgstr "More pages"
 
+msgid "More shapes"
+msgstr "More shapes"
+
 #. js-lingui-explicit-id
 msgid "serverError.plugins.ambiguousConnection"
 msgstr "More than one {connector} connection matches; disconnect the one you do not want."
@@ -10611,6 +10759,9 @@ msgstr "New automation"
 
 msgid "New automation in {group}"
 msgstr "New automation in {group}"
+
+msgid "New bot"
+msgstr "New bot"
 
 msgid "New Browser"
 msgstr "New Browser"
@@ -11355,6 +11506,9 @@ msgstr "No versions yet"
 msgid "No versions yet."
 msgstr "No versions yet."
 
+msgid "No workers yet. The bot starts one when a task needs code."
+msgstr "No workers yet. The bot starts one when a task needs code."
+
 msgid "No workspace run command configured"
 msgstr "No workspace run command configured"
 
@@ -11518,6 +11672,9 @@ msgstr "Nothing here yet."
 msgid "Nothing here."
 msgstr "Nothing here."
 
+msgid "Nothing needed from you yet."
+msgstr "Nothing needed from you yet."
+
 msgid "Nothing needs a retry"
 msgstr "Nothing needs a retry"
 
@@ -11556,6 +11713,9 @@ msgstr "Notification sounds"
 
 msgid "Notifications"
 msgstr "Notifications"
+
+msgid "Notify me"
+msgstr "Notify me"
 
 msgid "Notion is not configured for this environment."
 msgstr "Notion is not configured for this environment."
@@ -11609,6 +11769,9 @@ msgstr "On"
 
 msgid "on {offScopeHostName}, won't run here"
 msgstr "on {offScopeHostName}, won't run here"
+
+msgid "On {origin}. This may not be undoable."
+msgstr "On {origin}. This may not be undoable."
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "On a Mac, Git comes with Apple's Command Line Tools."
@@ -11732,6 +11895,9 @@ msgstr "Only the author can change a comment"
 
 msgid "Only the author can edit a comment"
 msgstr "Only the author can edit a comment"
+
+msgid "Only the bot's creator or an org admin can chat with it."
+msgstr "Only the bot's creator or an org admin can chat with it."
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Only the first {MAX_ATTACHMENTS} files were sent"
@@ -12532,6 +12698,9 @@ msgstr "Paste a setup token"
 
 msgid "Paste an API key instead"
 msgstr "Paste an API key instead"
+
+msgid "Paste an open-bot-avatar definition"
+msgstr "Paste an open-bot-avatar definition"
 
 msgid "Paste this into Ultraset CLI:"
 msgstr "Paste this into Ultraset CLI:"
@@ -13645,6 +13814,9 @@ msgstr "Ref {ref} · Path {path}"
 msgid "Refactor to shared helper"
 msgstr "Refactor to shared helper"
 
+msgid "Reference"
+msgstr "Reference"
+
 msgid "Referenced, not demoed"
 msgstr "Referenced, not demoed"
 
@@ -13782,6 +13954,7 @@ msgid "Remove"
 msgstr "Remove"
 
 #. placeholder {0}: member.name
+#. placeholder {0}: secret.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
 msgstr "Remove {0}"
@@ -14547,6 +14720,9 @@ msgstr "Reviewer"
 msgid "Reviewer: {label}"
 msgstr "Reviewer: {label}"
 
+msgid "Reviewing"
+msgstr "Reviewing"
+
 msgid "Reviews"
 msgstr "Reviews"
 
@@ -14592,6 +14768,9 @@ msgstr "Rotate device"
 msgid "Routine not found"
 msgstr "Routine not found"
 
+msgid "Routines, usage, apps and publish"
+msgstr "Routines, usage, apps and publish"
+
 msgid "Row actions"
 msgstr "Row actions"
 
@@ -14600,6 +14779,9 @@ msgstr "Rows changed"
 
 msgid "Rows per page"
 msgstr "Rows per page"
+
+msgid "Rules"
+msgstr "Rules"
 
 msgid "Run"
 msgstr "Run"
@@ -14805,6 +14987,9 @@ msgstr "Save environment"
 
 msgid "Save failed: {message}"
 msgstr "Save failed: {message}"
+
+msgid "Save instructions"
+msgstr "Save instructions"
 
 msgid "Save preferences"
 msgstr "Save preferences"
@@ -15135,6 +15320,9 @@ msgstr "Secondary"
 
 msgid "Secret Shift Lead"
 msgstr "Secret Shift Lead"
+
+msgid "Secrets"
+msgstr "Secrets"
 
 msgid "Section"
 msgstr "Section"
@@ -15583,6 +15771,9 @@ msgstr "Sexual content"
 msgid "shadcn/ui tooltip recipe"
 msgstr "shadcn/ui tooltip recipe"
 
+msgid "Shape"
+msgstr "Shape"
+
 msgid "Share"
 msgstr "Share"
 
@@ -15809,6 +16000,9 @@ msgstr "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-ho
 msgid "Show the triggering payload"
 msgstr "Show the triggering payload"
 
+msgid "Show worker threads"
+msgstr "Show worker threads"
+
 msgid "Show workspace activity"
 msgstr "Show workspace activity"
 
@@ -16034,8 +16228,14 @@ msgstr "Skill"
 msgid "Skills"
 msgstr "Skills"
 
+msgid "Skills and tools"
+msgstr "Skills and tools"
+
 msgid "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
 msgstr "Skills ship with the Ultraset plugin and are kept up to date automatically in every agent you use. Click one to preview it."
+
+msgid "Skills, files and tables"
+msgstr "Skills, files and tables"
 
 msgid "Skip"
 msgstr "Skip"
@@ -16112,6 +16312,9 @@ msgstr "so a border on two edges of the rotated square always faces outward."
 
 msgid "SOC 2 Type II report"
 msgstr "SOC 2 Type II report"
+
+msgid "Soft"
+msgstr "Soft"
 
 msgid "Some chat history could not be loaded."
 msgstr "Some chat history could not be loaded."
@@ -16288,6 +16491,9 @@ msgstr "Split with New Browser"
 
 msgid "Split with Sandbox Desktop"
 msgstr "Split with Sandbox Desktop"
+
+msgid "Spoken replies"
+msgstr "Spoken replies"
 
 msgid "Squash and merge"
 msgstr "Squash and merge"
@@ -17118,6 +17324,9 @@ msgstr "The agent can use {displayName} now."
 msgid "The agent copies the conversation; the branch opens in a new tab"
 msgstr "The agent copies the conversation; the branch opens in a new tab"
 
+msgid "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+msgstr "The agent could not write this bot, so your text is its instructions. Edit them before you create it."
+
 msgid "The agent crashed"
 msgstr "The agent crashed"
 
@@ -17150,6 +17359,9 @@ msgstr "The agent this automation was set to run no longer exists on its host. T
 
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
 msgstr "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Ultraset build. Restarting replaces it with this app's copy."
+
+msgid "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
+msgstr "The app reads the secret and types it into the page. The bot never sees the value. You are asked once per site until the app restarts."
 
 msgid "The automation and its run history are removed. This can't be undone."
 msgstr "The automation and its run history are removed. This can't be undone."
@@ -17590,6 +17802,9 @@ msgstr "This automation is archived. Restore it first."
 msgid "This automation is in another organization"
 msgstr "This automation is in another organization"
 
+msgid "This bot is gone, or you cannot open it."
+msgstr "This bot is gone, or you cannot open it."
+
 msgid "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 msgstr "This browser is not signed in to Ultraset. Sign in to continue to {connectorName}."
 
@@ -17712,6 +17927,9 @@ msgstr "This invitation has already been accepted."
 msgid "This invitation link is invalid or has expired."
 msgstr "This invitation link is invalid or has expired."
 
+msgid "This is not a valid avatar definition."
+msgstr "This is not a valid avatar definition."
+
 msgid "This is taking longer than expected."
 msgstr "This is taking longer than expected."
 
@@ -17747,6 +17965,9 @@ msgstr "This Mac"
 
 msgid "This machine"
 msgstr "This machine"
+
+msgid "This machine is not connected to your organization."
+msgstr "This machine is not connected to your organization."
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "This machine size is not available for your organization. Pick another size"
@@ -17980,6 +18201,9 @@ msgstr "This will unstage and revert all staged changes. Staged new files will b
 msgid "This window updates when you approve."
 msgstr "This window updates when you approve."
 
+msgid "This worker has not written anything yet."
+msgstr "This worker has not written anything yet."
+
 msgid "This workspace"
 msgstr "This workspace"
 
@@ -18136,6 +18360,9 @@ msgstr "Tomorrow"
 
 msgid "Too large to expand"
 msgstr "Too large to expand"
+
+msgid "Too long to save. Shorten it to 2,000 characters."
+msgstr "Too long to save. Shorten it to 2,000 characters."
 
 msgid "Too many dictations. Try again later."
 msgstr "Too many dictations. Try again later."
@@ -18641,6 +18868,9 @@ msgstr "Untitled Page"
 msgid "Untitled script"
 msgstr "Untitled script"
 
+msgid "Untitled task"
+msgstr "Untitled task"
+
 msgid "Untitled workspace"
 msgstr "Untitled workspace"
 
@@ -18925,6 +19155,9 @@ msgstr "Use this folder"
 msgid "Use this repo"
 msgstr "Use this repo"
 
+msgid "Use this shape"
+msgstr "Use this shape"
+
 msgid "Use this when calling the Ultraset API."
 msgstr "Use this when calling the Ultraset API."
 
@@ -18992,6 +19225,9 @@ msgstr "user@host, ssh://user@host:2222, or an ssh config alias"
 msgid "Uses your ChatGPT plan. You approve a short code."
 msgstr "Uses your ChatGPT plan. You approve a short code."
 
+msgid "Uses your repos and tools here. Needs the app open."
+msgstr "Uses your repos and tools here. Needs the app open."
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId does not match the workspace's project"
 
@@ -19000,6 +19236,9 @@ msgstr "Value"
 
 msgid "Variables"
 msgstr "Variables"
+
+msgid "Vault"
+msgstr "Vault"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway rejected this key."
@@ -19113,6 +19352,12 @@ msgstr "Violence or harassment"
 
 msgid "Visible to"
 msgstr "Visible to"
+
+msgid "Voice"
+msgstr "Voice"
+
+msgid "Voice conversation"
+msgstr "Voice conversation"
 
 msgid "VoiceOver"
 msgstr "VoiceOver"
@@ -19305,6 +19550,9 @@ msgstr "What general access allows"
 msgid "What is a workspace?"
 msgstr "What is a workspace?"
 
+msgid "What is it for?"
+msgstr "What is it for?"
+
 msgid "What is wrong?"
 msgstr "What is wrong?"
 
@@ -19340,6 +19588,12 @@ msgstr "What should we build next?"
 
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "What these were written against is no longer on the page, so they have no pin."
+
+msgid "What this bot does, in a line"
+msgstr "What this bot does, in a line"
+
+msgid "What this bot is for"
+msgstr "What this bot is for"
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
@@ -19424,6 +19678,12 @@ msgstr "Worked for {0}m {1}s"
 
 msgid "Worked for {seconds}s"
 msgstr "Worked for {seconds}s"
+
+msgid "Workers"
+msgstr "Workers"
+
+msgid "Workers run on"
+msgstr "Workers run on"
 
 msgid "Workflow run completed…"
 msgstr "Workflow run completed…"
@@ -19574,6 +19834,9 @@ msgstr "Write docs for the part everyone asks about…"
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Writing"
+
+msgid "Writing your bot…"
+msgstr "Writing your bot…"
 
 msgctxt "shell intent"
 msgid "Wrote"
@@ -19806,6 +20069,9 @@ msgstr "Your last payment failed."
 
 msgid "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
 msgstr "Your model provider stopped this request because the account reached its usage or spend limit. Wait for the limit to reset, raise it with your provider, or switch to another account in Usage settings."
+
+msgid "Your move"
+msgstr "Your move"
 
 msgid "Your name"
 msgstr "Your name"

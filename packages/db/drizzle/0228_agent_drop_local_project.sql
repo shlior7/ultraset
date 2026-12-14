@@ -1,0 +1,1 @@
+ALTER TABLE "agents" DROP COLUMN "local_project_id";

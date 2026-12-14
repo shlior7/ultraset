@@ -540,6 +540,14 @@
 			"types": "./src/chats-realtime/index.ts",
 			"default": "./src/chats-realtime/index.ts"
 		},
+		"./bot-avatar-distinct": {
+			"types": "./src/bot-avatar-distinct.ts",
+			"default": "./src/bot-avatar-distinct.ts"
+		},
+		"./bot-avatar": {
+			"types": "./src/bot-avatar.ts",
+			"default": "./src/bot-avatar.ts"
+		},
 		"./dev-avatar": {
 			"types": "./src/dev-avatar.ts",
 			"default": "./src/dev-avatar.ts"
@@ -655,6 +663,10 @@
 		"./automation-group": {
 			"types": "./src/automation-group.ts",
 			"default": "./src/automation-group.ts"
+		},
+		"./bot-secrets": {
+			"types": "./src/bot-secrets.ts",
+			"default": "./src/bot-secrets.ts"
 		}
 	},
 	"scripts": {
@@ -670,6 +682,7 @@
 		"drizzle-orm": "0.45.2",
 		"friendly-words": "1.3.1",
 		"jose": "6.2.13",
+		"open-bot-avatar": "0.5.2",
 		"rrule": "2.8.1",
 		"semver": "7.7.4",
 		"shell-quote": "1.11.0",

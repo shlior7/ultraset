@@ -1,6 +1,7 @@
 import { router } from "../../index";
 import {
 	adopt,
+	generateBotDefinition,
 	getPullRequestRowDetails,
 	getRepoContributors,
 	listProjectWorktrees,
@@ -13,6 +14,7 @@ import {
 export const workspaceCreationRouter = router({
 	searchBranches,
 	adopt,
+	generateBotDefinition,
 	getPullRequestRowDetails,
 	getRepoContributors,
 	listProjectWorktrees,

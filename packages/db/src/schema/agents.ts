@@ -2,6 +2,8 @@ import type {
 	RoutineSchedule,
 	RoutineTrigger,
 } from "@superset/shared/agent-routines";
+import type { BotAvatar } from "@superset/shared/bot-avatar";
+import type { BotSecret } from "@superset/shared/bot-secrets";
 import type { DevAvatar } from "@superset/shared/dev-avatar";
 import { sql } from "drizzle-orm";
 import {
@@ -54,6 +56,23 @@ export const agents = pgTable(
 			() => environments.id,
 			{ onDelete: "set null" },
 		),
+		title: text(),
+		/** The registry agent the bot runs on (`codex`, `agy`...); null runs pdev through the model router. */
+		presetId: text("preset_id"),
+		/** `provider/model` for pdev, or the agent's own model id; null uses the default. */
+		model: text(),
+		effort: text(),
+		chatColor: text("chat_color"),
+		botAvatar: jsonb("bot_avatar").$type<BotAvatar>(),
+		botSecrets: jsonb("bot_secrets").$type<BotSecret[]>(),
+		/** The one action the Dev wants from its people next, set by the Dev. */
+		nextMove: text("next_move"),
+		nextMoveReason: text("next_move_reason"),
+		nextMoveAt: timestamp("next_move_at", { withTimezone: true }),
+		/** A host project id, which a local-first project has only on its host. Null for a general Dev. */
+		projectId: text("project_id"),
+		/** Task sessions run in a workspace on this host, in `projectId`, instead of a cloud box. */
+		localHostId: text("local_host_id"),
 		pausedAt: timestamp("paused_at", { withTimezone: true }),
 		createdByUserId: uuid("created_by_user_id").references(() => users.id, {
 			onDelete: "set null",
@@ -115,6 +134,10 @@ export const agentSessions = pgTable(
 		}),
 		/** The person a DM is with. */
 		userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+		/** The host machine a local task session's workspace is on. */
+		hostId: text("host_id"),
+		/** The workspace on `hostId` the session's tools run in. */
+		hostWorkspaceId: uuid("host_workspace_id"),
 		/** The box the session's tools run on. */
 		cloudWorkspaceId: uuid("cloud_workspace_id").references(
 			() => cloudWorkspaces.id,

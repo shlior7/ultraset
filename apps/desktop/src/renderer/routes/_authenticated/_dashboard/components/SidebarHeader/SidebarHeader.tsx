@@ -3,7 +3,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { getSidebarHeaderTabButtonClassName } from "renderer/screens/main/components/WorkspaceView/RightSidebar/headerTabStyles";
-import type { SidebarTabDefinition } from "../../types";
+import type { SidebarTabDefinition } from "./types";
 
 interface SidebarHeaderProps {
 	tabs: SidebarTabDefinition[];

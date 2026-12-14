@@ -20,6 +20,7 @@ import {
 } from "../cloud-workspace/activation";
 import { startCloudWorkspace } from "../cloud-workspace/start";
 import { insertTask, moveTaskToStarted } from "../task/task";
+import { createLocalTaskWorkspace } from "./local-host";
 import { eventText, submitPrompt } from "./turns";
 
 /** Task sessions a Dev runs at once; more wait in its queue. */
@@ -55,7 +56,9 @@ export type StartTaskResult =
 export async function startTask(
 	input: StartTaskInput,
 ): Promise<StartTaskResult> {
-	const environmentId = await chooseEnvironment(input);
+	const environmentId = (await runsLocally(input.agentId))
+		? null
+		: await chooseEnvironment(input);
 	const taskId = input.taskId
 		? await ownedTask(input.organizationId, input.taskId)
 		: await newTask(input);
@@ -138,6 +141,15 @@ async function newTask(input: StartTaskInput): Promise<string> {
 	});
 	if (!task) throw new Error("task insert returned no row");
 	return task.id;
+}
+
+async function runsLocally(agentId: string): Promise<boolean> {
+	const [agent] = await db
+		.select({ localHostId: agents.localHostId })
+		.from(agents)
+		.where(eq(agents.id, agentId))
+		.limit(1);
+	return !!agent?.localHostId;
 }
 
 async function chooseEnvironment(input: StartTaskInput): Promise<string> {
@@ -343,8 +355,23 @@ async function launchTask(session: SelectAgentSession) {
 	const task = session.taskId ? await taskOf(session.taskId) : null;
 	const userId = session.requestedByUserId;
 	if (!userId) throw new Error("the person who asked for the task is gone");
-	if (!session.environmentId) throw new Error("task has no environment");
-	if (!session.cloudWorkspaceId) {
+	if (agent.localHostId) {
+		if (!session.hostWorkspaceId) {
+			const { workspaceId } = await createLocalTaskWorkspace({
+				organizationId: session.organizationId,
+				userId,
+				hostId: agent.localHostId,
+				projectId: agent.projectId,
+				name: `${agent.name}: ${task?.title ?? "task"}`,
+			});
+			await db
+				.update(agentSessions)
+				.set({ hostId: agent.localHostId, hostWorkspaceId: workspaceId })
+				.where(eq(agentSessions.id, session.id));
+		}
+	} else if (!session.environmentId) {
+		throw new Error("task has no environment");
+	} else if (!session.cloudWorkspaceId) {
 		const workspace = await startCloudWorkspace({
 			organizationId: session.organizationId,
 			userId,

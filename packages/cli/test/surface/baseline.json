@@ -746,6 +746,42 @@
 			],
 			"args": []
 		},
+		"browser click": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "consequential",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "pane",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "selector",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": []
+		},
 		"browser console": {
 			"runnable": true,
 			"options": [
@@ -892,6 +928,48 @@
 				}
 			]
 		},
+		"browser fill-secret": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "bot",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "pane",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "secret",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "selector",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": []
+		},
 		"browser import-login": {
 			"runnable": true,
 			"options": [
@@ -1029,6 +1107,42 @@
 				},
 				{
 					"name": "pane",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": []
+		},
+		"browser type": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "pane",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "selector",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "text",
 					"aliases": [],
 					"type": "string",
 					"required": true

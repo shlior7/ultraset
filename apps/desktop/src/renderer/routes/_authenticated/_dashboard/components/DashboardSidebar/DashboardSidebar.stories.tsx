@@ -88,9 +88,7 @@ export const CollapsingTheSessionsLaneHidesItsRows: Story = {
 				canvas.queryByText("Summarize the Tuesday incident"),
 			).not.toBeInTheDocument(),
 		);
-		await expect(
-			canvas.getByRole("button", { name: "New session" }),
-		).toBeVisible();
+		await expect(canvas.getByRole("button", { name: "Add" })).toBeVisible();
 	},
 };
 

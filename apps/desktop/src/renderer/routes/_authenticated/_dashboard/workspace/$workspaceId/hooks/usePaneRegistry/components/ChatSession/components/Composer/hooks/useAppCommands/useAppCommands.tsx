@@ -13,7 +13,7 @@ import { COMPANY } from "@superset/shared/constants";
 import { toast } from "@superset/ui/sonner";
 import { type RefObject, useCallback, useMemo, useState } from "react";
 import { useCreateAutomation } from "renderer/routes/_authenticated/_dashboard/hooks/useCreateAutomation";
-import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
+import { useOptionalWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { fastOption } from "renderer/routes/_authenticated/components/AgentComposer/utils/toggleOption";
 import type { ChatForkTarget } from "../../../../types";
 import { commandChip } from "../../../../utils/commandChip";
@@ -81,9 +81,8 @@ export function useAppCommands({
 	runTyped: (text: string, withAttachments: boolean) => TypedCommandOutcome;
 } {
 	const { t, i18n } = useLingui();
-	const { workspace } = useWorkspace();
+	const projectId = useOptionalWorkspace()?.workspace.projectId ?? null;
 	const { create: createAutomation } = useCreateAutomation();
-	const projectId = workspace.projectId;
 
 	const [modeBeforePlan, setModeBeforePlan] = useState(currentModeId);
 	if (

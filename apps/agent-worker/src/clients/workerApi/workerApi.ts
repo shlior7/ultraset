@@ -98,8 +98,9 @@ export function workerApi(options: WorkerApiOptions): {
 					options.local?.modelHeaders ??
 					granted.model?.headers ??
 					routerKeyHeaders(options.modelHeaders, granted.organizationId);
-				// A missing key is a deploy gap: retry, so the turn answers once it is set.
-				if (!headers)
+				// A missing key is a deploy gap: retry, so the turn answers once it is set. A registry
+				// agent signs in with its own account, so it needs no router key.
+				if (!headers && !granted.dev?.presetId)
 					throw ApplicationFailure.retryable(
 						"Turn has no model credentials",
 						"NoModelCredentials",
@@ -109,7 +110,7 @@ export function workerApi(options: WorkerApiOptions): {
 					host,
 					room: granted.room,
 					agentToken: granted.agentToken,
-					model: { ...options.model, headers },
+					model: { ...options.model, headers: headers ?? {} },
 					...(granted.dev ? { dev: granted.dev } : {}),
 					...(granted.session ? { session: granted.session } : {}),
 					tools: granted.tools ?? null,

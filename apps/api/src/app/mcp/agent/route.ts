@@ -97,6 +97,15 @@ function devToolsServer(caller: Caller): McpServer {
 		(args) => result(() => tools.stopTask(args)),
 	);
 	server.registerTool(
+		"set_next_move",
+		{
+			description:
+				"Set the one action you need from your people next, shown at the top of your page. Write a full sentence of at least 8 words that stands alone (what to do, on what), and the reason in one or two sentences. Call it at the end of every report; replace it when the move changes.",
+			inputSchema: { move: z.string(), reason: z.string().optional() },
+		},
+		(args) => result(() => tools.setNextMove(args)),
+	);
+	server.registerTool(
 		"remember",
 		{
 			description:
