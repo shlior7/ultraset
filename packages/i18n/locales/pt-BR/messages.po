@@ -10482,9 +10482,6 @@ msgstr "Recarregar do zero"
 msgid "Hardware Keyboard"
 msgstr "Teclado físico"
 
-msgid "Has a move for you"
-msgstr "Tem um passo para você"
-
 msgid "Has access"
 msgstr "Tem acesso"
 

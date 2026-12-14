@@ -10482,9 +10482,6 @@ msgstr "Vynucené načtení znovu"
 msgid "Hardware Keyboard"
 msgstr "Hardwarová klávesnice"
 
-msgid "Has a move for you"
-msgstr "Má pro vás krok"
-
 msgid "Has access"
 msgstr "Má přístup"
 

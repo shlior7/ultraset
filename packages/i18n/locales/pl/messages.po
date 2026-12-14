@@ -10482,9 +10482,6 @@ msgstr "Twarde przeładowanie"
 msgid "Hardware Keyboard"
 msgstr "Klawiatura sprzętowa"
 
-msgid "Has a move for you"
-msgstr "Ma dla ciebie krok"
-
 msgid "Has access"
 msgstr "Ma dostęp"
 

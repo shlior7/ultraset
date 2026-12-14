@@ -10482,9 +10482,6 @@ msgstr "Sert yeniden yükleme"
 msgid "Hardware Keyboard"
 msgstr "Donanım Klavyesi"
 
-msgid "Has a move for you"
-msgstr "Senin için bir adımı var"
-
 msgid "Has access"
 msgstr "Erişimi var"
 

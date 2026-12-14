@@ -10482,9 +10482,6 @@ msgstr "Rechargement forcé"
 msgid "Hardware Keyboard"
 msgstr "Clavier physique"
 
-msgid "Has a move for you"
-msgstr "A une action pour vous"
-
 msgid "Has access"
 msgstr "A accès"
 

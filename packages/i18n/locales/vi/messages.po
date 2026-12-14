@@ -10482,9 +10482,6 @@ msgstr "Tải lại cứng"
 msgid "Hardware Keyboard"
 msgstr "Bàn phím cứng"
 
-msgid "Has a move for you"
-msgstr "Có một bước cho bạn"
-
 msgid "Has access"
 msgstr "Có quyền truy cập"
 

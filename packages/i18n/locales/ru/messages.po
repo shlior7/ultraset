@@ -10482,9 +10482,6 @@ msgstr "Жёсткая перезагрузка"
 msgid "Hardware Keyboard"
 msgstr "Аппаратная клавиатура"
 
-msgid "Has a move for you"
-msgstr "Есть шаг для вас"
-
 msgid "Has access"
 msgstr "Есть доступ"
 

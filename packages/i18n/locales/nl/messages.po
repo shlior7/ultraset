@@ -10482,9 +10482,6 @@ msgstr "Hard herladen"
 msgid "Hardware Keyboard"
 msgstr "Hardwaretoetsenbord"
 
-msgid "Has a move for you"
-msgstr "Heeft een zet voor je"
-
 msgid "Has access"
 msgstr "Heeft toegang"
 

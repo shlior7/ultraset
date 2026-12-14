@@ -10482,9 +10482,6 @@ msgstr "强制重新加载"
 msgid "Hardware Keyboard"
 msgstr "硬件键盘"
 
-msgid "Has a move for you"
-msgstr "有一步等你处理"
-
 msgid "Has access"
 msgstr "有访问权限"
 

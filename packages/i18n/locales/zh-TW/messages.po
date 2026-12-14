@@ -10482,9 +10482,6 @@ msgstr "強制重新載入"
 msgid "Hardware Keyboard"
 msgstr "硬體鍵盤"
 
-msgid "Has a move for you"
-msgstr "有一步等你處理"
-
 msgid "Has access"
 msgstr "有存取權限"
 

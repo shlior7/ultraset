@@ -10482,9 +10482,6 @@ msgstr "ハードリロード"
 msgid "Hardware Keyboard"
 msgstr "ハードウェアキーボード"
 
-msgid "Has a move for you"
-msgstr "あなたへの一手があります"
-
 msgid "Has access"
 msgstr "アクセス権あり"
 

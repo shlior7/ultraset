@@ -10482,9 +10482,6 @@ msgstr "Ricarica forzata"
 msgid "Hardware Keyboard"
 msgstr "Tastiera hardware"
 
-msgid "Has a move for you"
-msgstr "Ha una mossa per te"
-
 msgid "Has access"
 msgstr "Ha accesso"
 

@@ -10482,9 +10482,6 @@ msgstr "Muat ulang paksa"
 msgid "Hardware Keyboard"
 msgstr "Keyboard Fisik"
 
-msgid "Has a move for you"
-msgstr "Punya langkah untukmu"
-
 msgid "Has access"
 msgstr "Punya akses"
 

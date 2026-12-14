@@ -10476,9 +10476,6 @@ msgstr "Жорстке перезавантаження"
 msgid "Hardware Keyboard"
 msgstr "Апаратна клавіатура"
 
-msgid "Has a move for you"
-msgstr "Має крок для вас"
-
 msgid "Has access"
 msgstr "Має доступ"
 

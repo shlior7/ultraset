@@ -10482,9 +10482,6 @@ msgstr "Hard reload"
 msgid "Hardware Keyboard"
 msgstr "Hardware Keyboard"
 
-msgid "Has a move for you"
-msgstr "Has a move for you"
-
 msgid "Has access"
 msgstr "Has access"
 
