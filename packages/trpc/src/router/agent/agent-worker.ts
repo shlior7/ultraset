@@ -24,7 +24,7 @@ import {
 import { posthog } from "../../lib/analytics";
 import { workerProcedure } from "../../trpc";
 import { announceAgentChanged } from "./agents-changed";
-import { localTurnHost } from "./local-host";
+import { createLocalTaskWorkspace, localTurnHost } from "./local-host";
 import { reconcileDevs } from "./reconcile";
 import { fireDueRoutines } from "./routines";
 import { afterTaskTurn } from "./tasks";
@@ -165,6 +165,10 @@ export const agentWorkerRouter = {
 					devInstructions: agents.instructions,
 					devSecrets: agents.botSecrets,
 					devModel: agents.model,
+					devEffort: agents.effort,
+					devPresetId: agents.presetId,
+					devLocalHostId: agents.localHostId,
+					devProjectId: agents.projectId,
 					triggerMessageId: agentTurns.triggerMessageId,
 				})
 				.from(agentTurns)
@@ -188,6 +192,27 @@ export const agentWorkerRouter = {
 						cloudWorkspaceId: turn.cloudWorkspaceId,
 					})
 				: null;
+			// A main thread on a registry agent needs a workspace on the bot's host to run in.
+			if (
+				turn.devPresetId &&
+				turn.kind === "main" &&
+				turn.devLocalHostId &&
+				!turn.hostWorkspaceId
+			) {
+				const { workspaceId } = await createLocalTaskWorkspace({
+					organizationId: turn.organizationId,
+					userId: actingUserId,
+					hostId: turn.devLocalHostId,
+					projectId: turn.devProjectId,
+					name: turn.devName,
+				});
+				await db
+					.update(agentSessions)
+					.set({ hostId: turn.devLocalHostId, hostWorkspaceId: workspaceId })
+					.where(eq(agentSessions.id, turn.sessionId));
+				turn.hostId = turn.devLocalHostId;
+				turn.hostWorkspaceId = workspaceId;
+			}
 			const localHost =
 				!access && turn.hostId && turn.hostWorkspaceId
 					? await localTurnHost({
@@ -227,6 +252,8 @@ export const agentWorkerRouter = {
 							.filter(Boolean)
 							.join("\n\n") || null,
 					model: turn.devModel,
+					effort: turn.devEffort,
+					presetId: turn.devPresetId,
 				},
 				session: { kind: turn.kind, role: turn.role, title: turn.title },
 				tools:

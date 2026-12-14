@@ -10,6 +10,7 @@ import {
 	SUPERSET_USER_ID_HEADER,
 } from "@superset/shared/host-routing";
 import { SANDBOX_PORTS } from "@superset/shared/sandbox/contract";
+import { AGENT_ACP_PATH, registerAgentAcpRoute } from "./chat-v3/agentAcpRoute";
 
 /** One frame of a 1920x1200 display is ~9 MB; this is a stalled reader, not a burst. */
 const MAX_DISPLAY_BUFFER_BYTES = 32 * 1024 * 1024;
@@ -482,6 +483,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	app.use("/browser/*", wsAuth);
 	app.use("/desktop/*", wsAuth);
 	app.use("/fwd", wsAuth);
+	app.use(AGENT_ACP_PATH, wsAuth);
 
 	// websockify listens on loopback with no credential of its own, so the
 	// check that admits a pane is this route's. Sandboxes only: on a laptop
@@ -536,6 +538,13 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		app,
 		upgradeWebSocket,
 		getBridge: () => config.browserBridge,
+	});
+	registerAgentAcpRoute({
+		app,
+		upgradeWebSocket,
+		db,
+		resolveWorkspaceRoot: (workspaceId) =>
+			filesystem.resolveWorkspaceRoot(workspaceId),
 	});
 	registerForwardMuxRoute({
 		app,
