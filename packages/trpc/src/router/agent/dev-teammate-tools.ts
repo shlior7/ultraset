@@ -185,9 +185,11 @@ export const devTeammateTools = {
 						eq(agentTurns.status, "running"),
 					),
 				);
-			const temporal = await agentTemporal();
-			for (const { sessionId } of rows) {
-				await interruptTurn(temporal, sessionId);
+			if (rows.length > 0) {
+				const temporal = await agentTemporal();
+				for (const { sessionId } of rows) {
+					await interruptTurn(temporal, sessionId);
+				}
 			}
 			return { interrupted: rows.map((row) => row.sessionId) };
 		}),

@@ -42,8 +42,10 @@ export default command({
 			});
 		};
 		upstream.onmessage = (message) => void local.send(message);
-		upstream.onerror = (error) =>
+		upstream.onerror = (error) => {
+			if (error.name === "AbortError") return;
 			process.stderr.write(`[paradev mcp serve] ${error.message}\n`);
+		};
 		await upstream.start();
 		await local.start();
 		await closed;
