@@ -17,7 +17,11 @@ import {
 	v2UsersHosts,
 } from "@superset/db/schema";
 import { findOrgMembership } from "@superset/db/utils";
-import { botAvatarFromSeed, parseBotAvatar } from "@superset/shared/bot-avatar";
+import { type BotAvatar, parseBotAvatar } from "@superset/shared/bot-avatar";
+import {
+	distinctBotAvatar,
+	hasDistinctHue,
+} from "@superset/shared/bot-avatar-distinct";
 import { parseBotSecrets } from "@superset/shared/bot-secrets";
 import {
 	type DevAvatar,
@@ -124,7 +128,7 @@ export const agentRouter = {
 				organizationId: input.organizationId,
 			});
 			if (!membership) return [];
-			return db
+			const rows = await db
 				.select(listColumns)
 				.from(agents)
 				.where(
@@ -134,6 +138,7 @@ export const agentRouter = {
 					),
 				)
 				.orderBy(asc(agents.createdAt));
+			return assignDistinctAvatars(rows);
 		}),
 
 	/** One agent with what its page shows: the channels it is in and its recent turns. */
@@ -304,7 +309,12 @@ export const agentRouter = {
 					model: input.model ?? null,
 					effort: input.effort ?? null,
 					chatColor: input.chatColor ?? null,
-					botAvatar: input.botAvatar ?? botAvatarFromSeed(randomUUID()),
+					botAvatar:
+						input.botAvatar ??
+						distinctBotAvatar(
+							randomUUID(),
+							await orgBotAvatars(input.organizationId),
+						),
 					botSecrets: input.botSecrets ?? null,
 					localHostId: input.localHostId ?? null,
 					projectId: input.projectId ?? null,
@@ -544,6 +554,43 @@ export const agentRouter = {
 			return { sessionId: session.id, ...turn };
 		}),
 } satisfies TRPCRouterRecord;
+
+async function orgBotAvatars(organizationId: string): Promise<BotAvatar[]> {
+	const rows = await db
+		.select({ botAvatar: agents.botAvatar })
+		.from(agents)
+		.where(
+			and(eq(agents.organizationId, organizationId), isNull(agents.archivedAt)),
+		);
+	return rows.flatMap((row) => parseBotAvatar(row.botAvatar) ?? []);
+}
+
+/**
+ * Gives every bot whose avatar predates the distinct hue set a stored one, oldest first, each
+ * as far from the others as the picker can. Runs once per bot: the stored avatar then passes.
+ */
+async function assignDistinctAvatars<
+	T extends { id: string; botAvatar: unknown },
+>(rows: T[]): Promise<T[]> {
+	const parsed = rows.map((row) => parseBotAvatar(row.botAvatar));
+	if (parsed.every(hasDistinctHue)) return rows;
+	const taken = parsed.filter((avatar): avatar is BotAvatar =>
+		hasDistinctHue(avatar),
+	);
+	const result: T[] = [];
+	for (const [index, row] of rows.entries()) {
+		const current = parsed[index];
+		if (hasDistinctHue(current)) {
+			result.push(row);
+			continue;
+		}
+		const botAvatar = distinctBotAvatar(row.id, taken);
+		taken.push(botAvatar);
+		await db.update(agents).set({ botAvatar }).where(eq(agents.id, row.id));
+		result.push({ ...row, botAvatar });
+	}
+	return result;
+}
 
 /** Local workers run code on a machine, so only a host the person themselves uses may be chosen. */
 async function assertOwnHost(
