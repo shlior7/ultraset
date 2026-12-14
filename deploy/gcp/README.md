@@ -38,10 +38,7 @@ off (DNS only):
 | `api.ultraset.epox.ai` | `ultraset-api` |
 
 Keep the Cloudflare proxy off on both. Google issues the certificate only after
-the name resolves to Google, so a proxied record leaves it pending. A proxy in
-front of Cloud Run also changes `Host` to the `run.app` name, and
-`domain-move` and `legacy-integration-connect` reject a request whose `Host`
-or `x-forwarded-host` differs from the public host.
+the name resolves to Google, so a proxied record leaves it pending.
 
 To map a new name:
 
