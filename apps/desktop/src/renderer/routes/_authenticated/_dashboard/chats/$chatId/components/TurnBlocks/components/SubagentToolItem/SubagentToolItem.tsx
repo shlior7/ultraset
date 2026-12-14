@@ -30,7 +30,7 @@ export function SubagentToolItem({
 				<span>{subagentsLabel(tool)}</span>
 				<ToolStatusIcon tool={tool} />
 			</div>
-			<div className="ml-[7px] flex flex-col gap-2 border-border border-l-2 pl-3">
+			<div className="ms-[7px] flex flex-col gap-2 border-border border-s-2 ps-3">
 				{(tool.subagents ?? []).map((run) => (
 					<SubagentRunItem
 						key={run.id}

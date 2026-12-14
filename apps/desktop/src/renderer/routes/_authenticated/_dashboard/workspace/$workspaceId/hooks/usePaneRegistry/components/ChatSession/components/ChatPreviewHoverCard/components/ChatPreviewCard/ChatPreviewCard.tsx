@@ -13,7 +13,7 @@ export function ChatPreviewCard({ load }: { load: ChatPreviewLoad }) {
 	const title =
 		load.status === "ready" && load.title ? load.title : t({ message: "Chat" });
 	return (
-		<div className="min-w-0 p-3.5 text-left font-sans text-foreground">
+		<div className="min-w-0 p-3.5 text-start font-sans text-foreground">
 			<div className="flex min-w-0 items-center gap-2 text-[11px]">
 				<MessageSquare
 					aria-hidden="true"

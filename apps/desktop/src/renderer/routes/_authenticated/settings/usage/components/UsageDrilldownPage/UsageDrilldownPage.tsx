@@ -139,7 +139,7 @@ export function UsageDrilldownPage({
 						<Trans>model</Trans>
 					)}
 				</span>
-				<div className="ml-auto flex items-center gap-1.5">
+				<div className="ms-auto flex items-center gap-1.5">
 					<Tabs
 						value={metric}
 						onValueChange={(value) => setMetric(value as HistoryMetric)}
@@ -240,7 +240,7 @@ export function UsageDrilldownPage({
 									<ChartTooltipContent
 										labelFormatter={(value) => formatDayLabel(String(value))}
 										formatter={(value) => (
-											<span className="ml-auto font-mono tabular-nums">
+											<span className="ms-auto font-mono tabular-nums">
 												{formatValue(Number(value))}
 											</span>
 										)}
@@ -365,7 +365,7 @@ export function UsageDrilldownPage({
 												message:
 													"Click to copy the session ID (resume with `claude --resume <id>`).",
 											})}`}
-											className="group flex flex-col gap-0.5 rounded px-1 py-0.5 text-left transition-colors hover:bg-muted/60"
+											className="group flex flex-col gap-0.5 rounded px-1 py-0.5 text-start transition-colors hover:bg-muted/60"
 										>
 											<div className="flex items-baseline justify-between gap-3 text-[11px]">
 												<span className="flex min-w-0 items-center gap-1.5">

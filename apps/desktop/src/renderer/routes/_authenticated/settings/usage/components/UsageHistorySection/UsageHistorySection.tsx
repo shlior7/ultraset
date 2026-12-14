@@ -99,7 +99,7 @@ export function UsageHistorySection({ hostUrl }: { hostUrl: string | null }) {
 						</Trans>
 					</span>
 				)}
-				<div className="ml-auto flex items-center gap-1.5">
+				<div className="ms-auto flex items-center gap-1.5">
 					<Tabs
 						value={metric}
 						onValueChange={(value) => setMetric(value as HistoryMetric)}
@@ -205,7 +205,7 @@ export function UsageHistorySection({ hostUrl }: { hostUrl: string | null }) {
 														})
 											}
 											className={cn(
-												"flex items-center gap-1.5 rounded px-1 py-0.5 text-left text-[11px] transition-colors hover:bg-muted/60",
+												"flex items-center gap-1.5 rounded px-1 py-0.5 text-start text-[11px] transition-colors hover:bg-muted/60",
 												hidden && "opacity-40",
 											)}
 										>
@@ -224,12 +224,12 @@ export function UsageHistorySection({ hostUrl }: { hostUrl: string | null }) {
 											<span className="min-w-0 truncate">
 												{AGENT_CHART_CONFIG[agent].label}
 											</span>
-											<span className="ml-auto shrink-0 tabular-nums">
+											<span className="ms-auto shrink-0 tabular-nums">
 												{metric === "usd"
 													? formatUsd(totalsFor.usd)
 													: formatTokens(totalsFor.tokens)}
 											</span>
-											<span className="w-8 shrink-0 text-right tabular-nums text-muted-foreground">
+											<span className="w-8 shrink-0 text-end tabular-nums text-muted-foreground">
 												{Math.round(100 * share)}%
 											</span>
 										</button>
@@ -244,7 +244,7 @@ export function UsageHistorySection({ hostUrl }: { hostUrl: string | null }) {
 										</span>
 										<button
 											type="button"
-											className="ml-auto rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+											className="ms-auto rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
 											onClick={() => setSelectedDay(null)}
 											aria-label={t({
 												message: "Clear selected day",
@@ -274,13 +274,13 @@ export function UsageHistorySection({ hostUrl }: { hostUrl: string | null }) {
 												<span className="text-muted-foreground">
 													{AGENT_CHART_CONFIG[agent].label}
 												</span>
-												<span className="ml-auto">
+												<span className="ms-auto">
 													{formatUsd(slot.usd)} · {formatTokens(slot.tokens)}
 												</span>
 											</div>
 										);
 									})}
-									<div className="mt-0.5 border-t pt-0.5 text-right font-medium tabular-nums">
+									<div className="mt-0.5 border-t pt-0.5 text-end font-medium tabular-nums">
 										{formatUsd(selectedBucket.usd)} ·{" "}
 										{formatTokens(selectedBucket.tokens)}
 									</div>

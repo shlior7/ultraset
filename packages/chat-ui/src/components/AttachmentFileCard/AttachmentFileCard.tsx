@@ -68,7 +68,7 @@ export function AttachmentFileCard({
 			{...(onClick ? { type: "button" as const, onClick } : {})}
 			title={name}
 			className={cn(
-				"group/attachment relative flex h-16 w-[200px] items-center gap-2.5 overflow-hidden rounded-xl border-[0.5px] border-border bg-foreground/[0.03] px-2.5 text-left",
+				"group/attachment relative flex h-16 w-[200px] items-center gap-2.5 overflow-hidden rounded-xl border-[0.5px] border-border bg-foreground/[0.03] px-2.5 text-start",
 				onClick && "cursor-pointer",
 				className,
 			)}
@@ -79,7 +79,7 @@ export function AttachmentFileCard({
 			<div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.06]">
 				{fileTypeIcon(mediaType, extension)}
 			</div>
-			<div className="min-w-0 flex-1 pr-3">
+			<div className="min-w-0 flex-1 pe-3">
 				<div className="truncate text-foreground text-xs">{stem}</div>
 				{extension && (
 					<div className="text-[10px] text-muted-foreground">{extension}</div>

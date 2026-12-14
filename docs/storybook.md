@@ -360,7 +360,7 @@ export const NarrowPending: Story = {
 Each tagged story gives two pictures, dark and light, in
 `apps/storybook/__screenshots__/linux/<Component>/<Story>-<theme>.png`. The picture is the
 desktop story frame. The test freezes the clock with `freezeTime`, stops animations, hides the
-caret and uses UTC and `en-US`. A story in another locale sets `globals: { locale: "de" }`.
+caret and uses UTC and `en-US`. A story in another locale sets `globals: { locale: "he" }`.
 Keep the set small: the step runs in about 20 seconds on CI for 21 stories.
 
 **Run it.** `bun run --cwd apps/storybook test:screenshots` (run `generate` there first on a clean

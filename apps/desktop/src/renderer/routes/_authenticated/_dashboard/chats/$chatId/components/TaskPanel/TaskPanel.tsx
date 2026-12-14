@@ -133,8 +133,8 @@ export function TaskPanel({
 			<aside className="flex h-full flex-col">
 				<div
 					className={cn(
-						"flex h-12 shrink-0 items-center gap-1.5 pr-3",
-						onBack ? "pl-3" : "pl-4",
+						"flex h-12 shrink-0 items-center gap-1.5 pe-3",
+						onBack ? "ps-3" : "ps-4",
 					)}
 				>
 					{onBack && (

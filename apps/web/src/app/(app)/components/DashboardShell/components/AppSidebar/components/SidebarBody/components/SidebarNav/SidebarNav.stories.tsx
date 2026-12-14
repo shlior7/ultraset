@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { messages as frenchMessages } from "@superset/i18n/messages/fr";
+import { messages as hebrewMessages } from "@superset/i18n/messages/he";
 import { I18nProvider } from "@superset/i18n/react";
 import { expect, within } from "storybook/test";
 import { webParameters } from "@/lib/storybook/story-context";
@@ -58,10 +58,10 @@ export const CloudUsageFlagOff: Story = {
 	},
 };
 
-export const French: Story = {
+export const Hebrew: Story = {
 	decorators: [
 		(Story) => (
-			<I18nProvider locale="fr" initialMessages={frenchMessages}>
+			<I18nProvider locale="he" initialMessages={hebrewMessages}>
 				<Story />
 			</I18nProvider>
 		),
@@ -69,7 +69,7 @@ export const French: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(
-			canvas.getByRole("link", { name: "Intégrations" }),
+			canvas.getByRole("link", { name: "אינטגרציות" }),
 		).toBeVisible();
 		await expect(
 			canvas.queryByRole("link", { name: "Integrations" }),

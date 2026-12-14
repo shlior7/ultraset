@@ -131,7 +131,7 @@ export function MentionList({
 											</>
 										)}
 										{entry.opensSubmenu && (
-											<ChevronRightIcon className="ml-auto size-4 shrink-0 text-muted-foreground" />
+											<ChevronRightIcon className="ms-auto size-4 shrink-0 text-muted-foreground" />
 										)}
 									</div>
 								);

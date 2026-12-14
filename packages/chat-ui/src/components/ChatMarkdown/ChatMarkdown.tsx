@@ -111,11 +111,11 @@ export const chatMarkdownComponents = {
 	),
 	blockquote: styled(
 		"blockquote",
-		"mb-2 border-border border-l-2 pl-3 text-muted-foreground",
+		"mb-2 border-border border-s-2 ps-3 text-muted-foreground",
 	),
 	table: Table,
 	thead: styled("thead", "bg-foreground/[0.04]"),
-	th: styled("th", "border border-border px-2 py-1 text-left font-medium"),
+	th: styled("th", "border border-border px-2 py-1 text-start font-medium"),
 	td: styled("td", "border border-border px-2 py-1"),
 	hr: Rule,
 } satisfies Components;
@@ -167,9 +167,13 @@ export const ChatMarkdown = memo(function ChatMarkdown({
 	);
 	return (
 		// The elements carry their own bottom margins, so Streamdown's
-		// `space-y-4` between root children goes.
+		// `space-y-4` between root children goes. Each paragraph takes the
+		// direction of its own first letter, so English and Hebrew mix.
 		<Streamdown
-			className={cn("space-y-0 break-words", className)}
+			className={cn(
+				"space-y-0 break-words [&_:is(p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th)]:text-start [&_:is(p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th)]:[unicode-bidi:plaintext]",
+				className,
+			)}
 			components={merged}
 			// Without `animated`, Streamdown moves every block update into a
 			// transition, even the no-op one on mount: two extra commits per

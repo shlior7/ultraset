@@ -90,7 +90,7 @@ export function LinearIssuesContent({
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					className="ml-auto"
+					className="ms-auto"
 					title={t({ message: "Refresh" })}
 					aria-label={t({ message: "Refresh Linear issues" })}
 					disabled={isFetching}

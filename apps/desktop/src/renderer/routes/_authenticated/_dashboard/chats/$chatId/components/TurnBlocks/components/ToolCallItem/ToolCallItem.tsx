@@ -57,7 +57,7 @@ export function ToolCallItem({ tool }: { tool: ToolBlock }) {
 	const took = toolDuration(tool);
 	return (
 		<Collapsible open={open} onOpenChange={setOpen} className="w-full">
-			<CollapsibleTrigger className="group/tool -ml-1.5 flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left text-muted-foreground hover:bg-fill-hover hover:text-foreground">
+			<CollapsibleTrigger className="group/tool -ms-1.5 flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-start text-muted-foreground hover:bg-fill-hover hover:text-foreground">
 				<Icon className="size-3.5 shrink-0" />
 				<span className="min-w-0 truncate font-mono text-xs">{tool.title}</span>
 				<ToolStatusIcon tool={tool} />
@@ -66,7 +66,7 @@ export function ToolCallItem({ tool }: { tool: ToolBlock }) {
 						{formatDuration(took)}
 					</span>
 				)}
-				<span className="ml-auto hidden shrink-0 group-hover/tool:inline-flex">
+				<span className="ms-auto hidden shrink-0 group-hover/tool:inline-flex">
 					{open ? (
 						<LuChevronDown className="size-3.5" />
 					) : (

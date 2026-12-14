@@ -15,7 +15,7 @@ export function PausedOnCloseRow({ latest }: { latest: boolean }) {
 			<Trans>Paused when Ultraset closed</Trans>
 			{resumable && (
 				<QueueItemAction
-					className="ml-1 gap-1 px-1.5 py-0.5 font-normal text-xs opacity-100"
+					className="ms-1 gap-1 px-1.5 py-0.5 font-normal text-xs opacity-100"
 					onClick={actions.continueTask}
 				>
 					<Play className="size-3.5" />

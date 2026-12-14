@@ -142,7 +142,7 @@ try {
 		consoleErrors.length = 0;
 		failLayout = failure === "layout" || failure === "fallback";
 		failErrorPage = failure === "fallback";
-		await initI18nAsync("fr");
+		await initI18nAsync("he");
 		const router = createRouter({
 			routeTree,
 			history: createMemoryHistory({
@@ -160,15 +160,14 @@ try {
 			render(<RendererRouter router={router} />);
 			await router.load();
 		});
-		const heading =
-			failure === "not-found" ? "Page introuvable" : "Une erreur est survenue";
+		const heading = failure === "not-found" ? "הדף לא נמצא" : "משהו השתבש";
 		await waitFor(() =>
 			check(
 				document.body.textContent?.includes(heading),
 				`${failure}: missing translated fallback`,
 			),
 		);
-		check(i18n.locale === "fr", `${failure}: fallback reset the active locale`);
+		check(i18n.locale === "he", `${failure}: fallback reset the active locale`);
 		const frame = document.querySelector<HTMLElement>(
 			"[data-desktop-failure-layout]",
 		);
@@ -271,8 +270,7 @@ try {
 	});
 	await waitFor(() =>
 		check(
-			document.querySelector("h2")?.textContent ===
-				"Cette vue a rencontré une erreur",
+			document.querySelector("h2")?.textContent === "אירעה שגיאה בתצוגה הזו",
 			"Dashboard fallback did not render",
 		),
 	);
@@ -335,11 +333,11 @@ try {
 		);
 	});
 	check(
-		document.querySelector("h1")?.textContent === "Une erreur est survenue",
+		document.querySelector("h1")?.textContent === "משהו השתבש",
 		"Provider-free fallback did not translate",
 	);
 	check(
-		document.querySelector("button")?.textContent === "Recharger",
+		document.querySelector("button")?.textContent === "טעינה מחדש",
 		"Provider-free recovery missing",
 	);
 	cleanup();
@@ -365,7 +363,7 @@ try {
 		"Boot details overflow horizontally",
 	);
 	check(
-		bootFrame.querySelector("button")?.textContent === "Recharger",
+		bootFrame.querySelector("button")?.textContent === "טעינה מחדש",
 		"Boot fallback recovery missing",
 	);
 	check(

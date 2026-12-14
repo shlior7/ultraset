@@ -17,7 +17,7 @@ export function UserMessageEditor({
 		if (text.trim()) onSubmit(text);
 	};
 	return (
-		<div className="ml-auto flex w-full max-w-[min(100%,36rem)] flex-col gap-2">
+		<div className="ms-auto flex w-full max-w-[min(100%,36rem)] flex-col gap-2">
 			<Textarea
 				autoFocus
 				className="max-h-80 rounded-xl bg-foreground/10 font-sans text-sm"
@@ -44,7 +44,7 @@ export function UserMessageEditor({
 				value={text}
 			/>
 			<div className="flex items-center justify-end gap-2">
-				<span className="mr-auto text-muted-foreground text-xs">
+				<span className="me-auto text-muted-foreground text-xs">
 					<Trans>Later messages are removed.</Trans>
 				</span>
 				<Button onClick={onCancel} size="sm" variant="ghost">

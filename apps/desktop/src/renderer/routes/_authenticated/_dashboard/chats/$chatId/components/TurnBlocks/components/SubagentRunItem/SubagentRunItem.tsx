@@ -48,7 +48,7 @@ export function SubagentRunItem({
 			onOpenChange={setOpen}
 			className="flex flex-col gap-1"
 		>
-			<CollapsibleTrigger className="group/run -ml-1.5 flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13px] hover:bg-fill-hover">
+			<CollapsibleTrigger className="group/run -ms-1.5 flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-start text-[13px] hover:bg-fill-hover">
 				<LuBot className="size-3.5 shrink-0 text-muted-foreground" />
 				<span className="font-medium capitalize">
 					{run.step ? `${run.step}. ${run.agent}` : run.agent}
@@ -70,7 +70,7 @@ export function SubagentRunItem({
 						{meta}
 					</span>
 				)}
-				<span className="ml-auto hidden shrink-0 text-muted-foreground group-hover/run:inline-flex">
+				<span className="ms-auto hidden shrink-0 text-muted-foreground group-hover/run:inline-flex">
 					{open ? (
 						<LuChevronDown className="size-3.5" />
 					) : (
@@ -78,11 +78,11 @@ export function SubagentRunItem({
 					)}
 				</span>
 			</CollapsibleTrigger>
-			<p className="line-clamp-2 pl-[22px] text-muted-foreground text-xs leading-relaxed">
+			<p className="line-clamp-2 ps-[22px] text-muted-foreground text-xs leading-relaxed">
 				{run.task}
 			</p>
 			<CollapsibleContent>
-				<div className="mt-1 ml-[7px] flex flex-col gap-1 border-border border-l-2 pl-3">
+				<div className="mt-1 ms-[7px] flex flex-col gap-1 border-border border-s-2 ps-3">
 					{run.blocks.length > 0 && (
 						<TurnBlocks
 							state={state}

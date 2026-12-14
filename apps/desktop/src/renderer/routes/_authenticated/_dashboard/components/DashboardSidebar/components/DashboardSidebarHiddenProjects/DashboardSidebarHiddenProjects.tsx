@@ -30,10 +30,10 @@ export function DashboardSidebarHiddenProjects({
 			<DropdownMenuTrigger asChild>
 				<button
 					type="button"
-					className="group mx-2 mt-1 flex h-7 w-[calc(100%-1rem)] items-center gap-2 rounded-md pl-2 pr-1 text-[13px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground data-[state=open]:bg-fill-hover data-[state=open]:text-foreground"
+					className="group mx-2 mt-1 flex h-7 w-[calc(100%-1rem)] items-center gap-2 rounded-md ps-2 pe-1 text-[13px] text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground data-[state=open]:bg-fill-hover data-[state=open]:text-foreground"
 				>
 					<LuEyeOff className="size-4 shrink-0" />
-					<span className="min-w-0 flex-1 truncate text-left">
+					<span className="min-w-0 flex-1 truncate text-start">
 						<Plural
 							value={projects.length}
 							one="# hidden project"

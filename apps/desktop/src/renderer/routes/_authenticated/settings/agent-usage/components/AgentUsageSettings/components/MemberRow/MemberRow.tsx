@@ -32,7 +32,7 @@ export function MemberRow({
 				type="button"
 				onClick={onToggle}
 				aria-expanded={open}
-				className="grid w-full grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_6rem_1rem] items-center gap-4 px-4 py-3 text-left text-sm hover:bg-muted/40"
+				className="grid w-full grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_6rem_1rem] items-center gap-4 px-4 py-3 text-start text-sm hover:bg-muted/40"
 			>
 				<div className="min-w-0">
 					<div className="truncate font-medium">{name}</div>
@@ -63,7 +63,7 @@ export function MemberRow({
 					))}
 				</div>
 				<div
-					className="text-right tabular-nums"
+					className="text-end tabular-nums"
 					title={t({
 						message: `${formatCompactNumber(payers.own)} on own accounts, ${formatCompactNumber(payers.company)} on company keys, ${formatCompactNumber(payers.paradev)} paid by Ultraset`,
 					})}

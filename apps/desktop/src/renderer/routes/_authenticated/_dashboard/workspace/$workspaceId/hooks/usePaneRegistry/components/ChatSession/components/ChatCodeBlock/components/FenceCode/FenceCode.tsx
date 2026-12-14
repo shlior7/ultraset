@@ -14,7 +14,7 @@ import {
 
 const CHAT_CODE_FONT_SIZE = 12;
 const CHAT_CODE_LINE_HEIGHT = "20px";
-/** The header's `pl-3`, so the code starts under the label. */
+/** The header's `ps-3`, so the code starts under the label. */
 const CHAT_CODE_INSET = "12px";
 
 /**

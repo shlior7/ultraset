@@ -514,7 +514,7 @@ export function MessageComposerBody({
 						/>
 					}
 					placeholder={
-						<span className="pointer-events-none absolute top-3.5 left-4 text-sm leading-[1.625] text-muted-foreground/70">
+						<span className="pointer-events-none absolute top-3.5 start-4 text-sm leading-[1.625] text-muted-foreground/70">
 							{placeholder}
 						</span>
 					}
@@ -587,7 +587,7 @@ export function MessageComposerBody({
 				<div className="flex min-h-12 items-center gap-1 px-3 pb-2.5">
 					{dictationSession.status === "error" ? (
 						<>
-							<span className="min-w-0 flex-1 truncate pl-1 text-sm text-muted-foreground">
+							<span className="min-w-0 flex-1 truncate ps-1 text-sm text-muted-foreground">
 								{dictationSession.error?.message}
 							</span>
 							<button

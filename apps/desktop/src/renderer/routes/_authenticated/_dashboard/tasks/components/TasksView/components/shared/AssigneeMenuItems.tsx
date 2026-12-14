@@ -42,7 +42,7 @@ export function AssigneeMenuItems({
 						<Trans>No assignee</Trans>
 					</span>
 					{!currentAssigneeId && (
-						<span className="ml-auto text-xs text-muted-foreground">✓</span>
+						<span className="ms-auto text-xs text-muted-foreground">✓</span>
 					)}
 				</MenuItem>
 
@@ -62,7 +62,7 @@ export function AssigneeMenuItems({
 								</span>
 							</div>
 							{isSelected && (
-								<span className="ml-auto text-xs text-muted-foreground">✓</span>
+								<span className="ms-auto text-xs text-muted-foreground">✓</span>
 							)}
 						</MenuItem>
 					);

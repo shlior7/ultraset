@@ -3,6 +3,7 @@ import { SUPPORTED_LOCALES } from "@superset/i18n";
 import { COMPANY } from "@superset/shared/constants";
 import * as blog from "@/lib/blog";
 import * as compare from "@/lib/compare";
+import { hasArticleTranslation } from "@/lib/localized-mdx";
 import { themeListings } from "@/lib/marketplace";
 import {
 	INDEXED_PROFILE_MAX_RANK,
@@ -37,14 +38,11 @@ describe("marketing sitemap", () => {
 		const urls = new Set((await sitemap()).map((entry) => entry.url));
 		for (const locale of SUPPORTED_LOCALES) {
 			const prefix = locale === "en" ? "" : `/${locale}`;
-			expect(
-				urls.has(
-					`${COMPANY.MARKETING_URL}${prefix}/compare/superset-vs-conductor`,
-				),
-			).toBe(true);
-			expect(
-				urls.has(`${COMPANY.MARKETING_URL}${prefix}/compare/superset-vs-warp`),
-			).toBe(locale === "en");
+			for (const slug of ["superset-vs-conductor", "superset-vs-warp"]) {
+				expect(
+					urls.has(`${COMPANY.MARKETING_URL}${prefix}/compare/${slug}`),
+				).toBe(hasArticleTranslation("compare", slug, locale));
+			}
 		}
 	});
 
@@ -55,7 +53,7 @@ describe("marketing sitemap", () => {
 
 		expect(entryFor("/pricing")).toBeDefined();
 		expect(entryFor("/pricing")?.lastModified).toBeUndefined();
-		expect(entryFor("/fr/pricing")?.lastModified).toBeUndefined();
+		expect(entryFor("/he/pricing")?.lastModified).toBeUndefined();
 		expect(entryFor("/undated-engineer")).toBeDefined();
 		expect(entryFor("/undated-engineer")?.lastModified).toBeUndefined();
 		expect(entryFor("/example-engineer")?.lastModified).toEqual(
@@ -130,15 +128,15 @@ describe("marketing sitemap", () => {
 		expect(urls.filter((url) => url.endsWith("/example-engineer"))).toEqual([
 			`${COMPANY.MARKETING_URL}/example-engineer`,
 		]);
-		expect(urls).toContain(`${COMPANY.MARKETING_URL}/fr`);
-		expect(urls).toContain(`${COMPANY.MARKETING_URL}/fr/pricing`);
+		expect(urls).toContain(`${COMPANY.MARKETING_URL}/he`);
+		expect(urls).toContain(`${COMPANY.MARKETING_URL}/he/pricing`);
 		expect(new Set(urls).size).toBe(urls.length);
 	});
 
 	test("lists /mobile in every locale", async () => {
 		const urls = (await sitemap()).map((entry) => entry.url);
 		expect(urls).toContain(`${COMPANY.MARKETING_URL}/mobile`);
-		expect(urls).toContain(`${COMPANY.MARKETING_URL}/fr/mobile`);
+		expect(urls).toContain(`${COMPANY.MARKETING_URL}/he/mobile`);
 	});
 });
 

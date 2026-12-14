@@ -67,7 +67,7 @@ export function SidebarLanesStory({
 	return (
 		<div
 			className={cn(
-				"flex h-[640px] flex-col overflow-y-auto border-r border-border bg-sidebar dark:bg-muted/35",
+				"flex h-[640px] flex-col overflow-y-auto border-e border-border bg-sidebar dark:bg-muted/35",
 				isCollapsed ? "w-13 py-2" : "w-72",
 			)}
 			data-workspace-selection-surface

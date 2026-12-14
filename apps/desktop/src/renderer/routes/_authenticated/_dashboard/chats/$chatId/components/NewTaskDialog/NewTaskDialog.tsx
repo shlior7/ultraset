@@ -218,7 +218,7 @@ export function NewTaskDialog({
 						aria-keyshortcuts="Meta+Enter Control+Enter"
 					>
 						<Trans>Add task</Trans>
-						<KbdGroup aria-hidden className="ml-1.5 opacity-70">
+						<KbdGroup aria-hidden className="ms-1.5 opacity-70">
 							<Kbd className="h-4 min-w-4 bg-primary-foreground/15 text-[10px] text-primary-foreground">
 								{modKey}
 							</Kbd>

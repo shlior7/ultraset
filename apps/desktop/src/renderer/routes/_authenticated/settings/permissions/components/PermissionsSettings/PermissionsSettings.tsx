@@ -65,7 +65,7 @@ function PermissionRow({
 			<div className="flex items-center gap-3 shrink-0">
 				<StatusBadge granted={granted} />
 				<Button variant="outline" size="sm" onClick={onRequest}>
-					<LuExternalLink className="h-3.5 w-3.5 mr-1.5" />
+					<LuExternalLink className="h-3.5 w-3.5 me-1.5" />
 					<Trans>Open settings</Trans>
 				</Button>
 			</div>

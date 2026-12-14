@@ -169,7 +169,7 @@ export function DiagramLightbox({
 				tabIndex={-1}
 			>
 				<div
-					className="absolute top-0 left-0 origin-top-left rounded-lg bg-background [&_svg]:!h-full [&_svg]:!w-full [&_svg]:!max-w-none"
+					className="absolute top-0 start-0 origin-top-left rounded-lg bg-background [&_svg]:!h-full [&_svg]:!w-full [&_svg]:!max-w-none"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: the renderer escapes labels and the markup passed through sanitizeSvg
 					dangerouslySetInnerHTML={{ __html: svg }}
 					data-diagram-scale={view.scale}
@@ -180,7 +180,7 @@ export function DiagramLightbox({
 					}}
 				/>
 			</div>
-			<div className="absolute top-4 right-4 flex items-center gap-2">
+			<div className="absolute top-4 end-4 flex items-center gap-2">
 				<OverlayButton
 					aria-label={t({ message: "Zoom out" })}
 					disabled={view.scale <= MIN_SCALE}

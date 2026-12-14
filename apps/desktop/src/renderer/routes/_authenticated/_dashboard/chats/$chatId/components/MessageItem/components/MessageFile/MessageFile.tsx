@@ -83,7 +83,7 @@ export function MessageFile({
 				type="button"
 				disabled={!isSent}
 				onClick={() => onOpen(file)}
-				className="flex max-w-full items-center gap-2.5 rounded-xl bg-background/50 py-2 pr-3 pl-2.5 text-left"
+				className="flex max-w-full items-center gap-2.5 rounded-xl bg-background/50 py-2 pe-3 ps-2.5 text-start"
 			>
 				<span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-foreground/10">
 					<LuFile className="size-4" />

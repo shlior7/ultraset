@@ -93,7 +93,7 @@ export function ChatsSidebar() {
 					className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-sm hover:bg-fill-hover aria-[current=page]:bg-fill-selected"
 				>
 					<LuSquareCheck className="size-4 text-muted-foreground" />
-					<span className="flex-1 text-left">
+					<span className="flex-1 text-start">
 						<Trans>All tasks</Trans>
 					</span>
 					{openTasks > 0 && (

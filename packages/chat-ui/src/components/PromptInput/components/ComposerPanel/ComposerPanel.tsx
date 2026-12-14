@@ -17,7 +17,7 @@ export function ComposerPanel({
 }: ComposerPanelProps) {
 	const { t } = useLingui();
 	return (
-		<div className="absolute bottom-full left-0 z-30 mb-2 w-full rounded-2xl bg-popover/95 p-4 shadow-xl ring-1 ring-border backdrop-blur-sm">
+		<div className="absolute bottom-full start-0 z-30 mb-2 w-full rounded-2xl bg-popover/95 p-4 shadow-xl ring-1 ring-border backdrop-blur-sm">
 			<div className="mb-3 flex items-center justify-between">
 				<p className="text-sm text-muted-foreground">{title}</p>
 				<button

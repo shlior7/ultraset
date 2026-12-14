@@ -60,7 +60,7 @@ export function TaskComment({
 						<CloudWorkspacePersonLink
 							person={author}
 							showAvatar={false}
-							className="-ml-1"
+							className="-ms-1"
 							onOpen={onOpenPerson}
 						/>
 					) : (
@@ -87,7 +87,7 @@ export function TaskComment({
 									variant="ghost"
 									size="icon-sm"
 									aria-label={t({ message: "Comment actions" })}
-									className="ml-auto size-6 text-muted-foreground opacity-0 group-hover/comment:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
+									className="ms-auto size-6 text-muted-foreground opacity-0 group-hover/comment:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
 								>
 									<LuEllipsis className="size-3.5" />
 								</Button>

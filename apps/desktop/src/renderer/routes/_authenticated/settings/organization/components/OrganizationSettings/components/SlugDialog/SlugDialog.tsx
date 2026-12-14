@@ -190,7 +190,7 @@ export function SlugDialog({
 											<Input {...field} placeholder="acme-inc" />
 											{slugStatus && (
 												<span
-													className={`absolute right-3 top-1/2 -translate-y-1/2 text-xs ${slugStatus.className}`}
+													className={`absolute end-3 top-1/2 -translate-y-1/2 text-xs ${slugStatus.className}`}
 												>
 													{slugStatus.text}
 												</span>

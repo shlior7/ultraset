@@ -28,7 +28,7 @@ function FormattedGreeting() {
 describe("server-resolved client translations", () => {
 	test("keeps formatted values with their request's language across concurrent renders", async () => {
 		initI18n("en");
-		const render = async (locale: "fr" | "de", greeting: string) => {
+		const render = async (locale: "he" | "en", greeting: string) => {
 			const stream = await renderToReadableStream(
 				<I18nProvider locale={locale} initialMessages={{ greeting }}>
 					<FormattedGreeting />
@@ -36,29 +36,24 @@ describe("server-resolved client translations", () => {
 			);
 			return (await new Response(stream).text()).replaceAll("<!-- -->", "");
 		};
-		const [french, german] = await Promise.all([
-			render("fr", "Bonjour"),
-			render("de", "Hallo"),
+		const [hebrew, english] = await Promise.all([
+			render("he", "שלום"),
+			render("en", "Hello"),
 		]);
-		expect(french).toBe("Bonjour|1\u202f234,5|septembre|A et B");
-		expect(german).toBe("Hallo|1.234,5|September|A und B");
+		const hebrewList = new Intl.ListFormat("he").format(["A", "B"]);
+		expect(hebrew).toBe(`שלום|1,234.5|ספטמבר|${hebrewList}`);
+		expect(english).toBe("Hello|1,234.5|September|A and B");
 		expect(i18n.locale).toBe("en");
 	});
 	test("renders the requested language before effects without changing another request's locale", () => {
 		initI18n("en");
-		const french = renderToStaticMarkup(
-			<I18nProvider locale="fr" initialMessages={{ greeting: "Bonjour" }}>
-				<Trans id={greetingId} />
-			</I18nProvider>,
-		);
-		const german = renderToStaticMarkup(
-			<I18nProvider locale="de" initialMessages={{ greeting: "Hallo" }}>
+		const hebrew = renderToStaticMarkup(
+			<I18nProvider locale="he" initialMessages={{ greeting: "שלום" }}>
 				<Trans id={greetingId} />
 			</I18nProvider>,
 		);
 
-		expect(french).toBe("Bonjour");
-		expect(german).toBe("Hallo");
+		expect(hebrew).toBe("שלום");
 		expect(i18n.locale).toBe("en");
 	});
 });

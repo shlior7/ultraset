@@ -207,7 +207,7 @@ export function AgentSignInDialog({
 				</DialogHeader>
 
 				{step.name === "start" && command && (
-					<div className="flex min-w-0 items-center gap-1 rounded-md border bg-muted/40 py-1 pr-1 pl-2.5 font-mono text-[13px]">
+					<div className="flex min-w-0 items-center gap-1 rounded-md border bg-muted/40 py-1 pe-1 ps-2.5 font-mono text-[13px]">
 						<code className="min-w-0 flex-1 select-all wrap-anywhere">
 							{command}
 						</code>

@@ -126,7 +126,7 @@ export function UsageAreaChart({
 											]?.label
 										}
 									</span>
-									<span className="ml-auto font-mono tabular-nums">
+									<span className="ms-auto font-mono tabular-nums">
 										{formatValue(Number(value))}
 									</span>
 								</>

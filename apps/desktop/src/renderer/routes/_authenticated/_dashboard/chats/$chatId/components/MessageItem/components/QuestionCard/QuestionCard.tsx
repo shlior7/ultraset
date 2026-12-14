@@ -78,7 +78,7 @@ export function QuestionCard({
 					type="button"
 					aria-expanded
 					onClick={() => setUnfolded(false)}
-					className="flex items-center gap-1.5 text-left text-sm"
+					className="flex items-center gap-1.5 text-start text-sm"
 				>
 					<LuCircleCheck className="size-3.5 shrink-0 text-highlight" />
 					{line}
@@ -91,7 +91,7 @@ export function QuestionCard({
 				</span>
 			)}
 			{answerLines.length > 0 && (
-				<dl className="flex flex-col gap-1 pl-5 text-sm">
+				<dl className="flex flex-col gap-1 ps-5 text-sm">
 					{answerLines.map(({ header, answer }) => (
 						<div key={header} className="flex gap-1.5">
 							<dt className="shrink-0 text-muted-foreground">{header}</dt>
@@ -110,7 +110,7 @@ export function QuestionCard({
 				type="button"
 				aria-expanded={false}
 				onClick={() => setUnfolded(true)}
-				className="flex w-fit min-w-0 max-w-full items-center gap-1.5 text-left text-muted-foreground text-xs hover:text-foreground"
+				className="flex w-fit min-w-0 max-w-full items-center gap-1.5 text-start text-muted-foreground text-xs hover:text-foreground"
 			>
 				<LuCircleCheck className="size-3.5 shrink-0 text-highlight" />
 				{asked && (

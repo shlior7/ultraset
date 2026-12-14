@@ -77,7 +77,7 @@ export function PinnedPageRow({
 					)}
 				>
 					<LuFileText className="size-4 shrink-0" strokeWidth={1.5} />
-					<span className="min-w-0 flex-1 truncate text-left">{title}</span>
+					<span className="min-w-0 flex-1 truncate text-start">{title}</span>
 				</button>
 			</ContextMenuTrigger>
 			{unpinMenu}

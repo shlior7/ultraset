@@ -139,7 +139,7 @@ export function SessionStatusContent({
 									className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm"
 								>
 									<span className="min-w-0 truncate">{quota.label}</span>
-									<span className="ml-auto min-w-0 text-muted-foreground text-xs tabular-nums">
+									<span className="ms-auto min-w-0 text-muted-foreground text-xs tabular-nums">
 										<Trans>{used} used</Trans>
 										{resetsAt && resetsAt.getTime() > limits.now.getTime()
 											? ` · ${formatResetLabel(resetsAt, limits.now)}`

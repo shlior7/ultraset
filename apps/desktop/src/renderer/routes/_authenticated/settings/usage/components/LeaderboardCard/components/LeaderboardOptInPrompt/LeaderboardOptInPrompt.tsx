@@ -61,7 +61,7 @@ export function LeaderboardOptInPrompt({
 					</Button>
 				}
 			>
-				<div className="mt-2 flex items-center justify-between gap-6 pl-7">
+				<div className="mt-2 flex items-center justify-between gap-6 ps-7">
 					<p className="text-xs text-muted-foreground">
 						{participants !== null ? (
 							<Trans>

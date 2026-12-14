@@ -76,7 +76,7 @@ export function AgentIconPicker({
 					)}
 				>
 					<AgentIcon iconId={value} presetId="custom" className="size-5" />
-					<span className="flex-1 text-left">{triggerLabel}</span>
+					<span className="flex-1 text-start">{triggerLabel}</span>
 					<ChevronDown className="size-3.5 text-muted-foreground shrink-0" />
 				</button>
 			</DropdownMenuTrigger>

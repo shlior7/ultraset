@@ -235,7 +235,7 @@ export function CreateLinearIssueDialog({
 							<Trans>Create issue</Trans>
 						)}
 						{!createMutation.isPending && (
-							<KbdGroup className="ml-1.5 opacity-70">
+							<KbdGroup className="ms-1.5 opacity-70">
 								<Kbd className="bg-primary-foreground/15 text-primary-foreground h-4 min-w-4 text-[10px]">
 									{modKey}
 								</Kbd>

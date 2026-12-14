@@ -21,7 +21,7 @@ Pod::Spec.new do |s|
     'DEFINES_MODULE' => 'YES'
   }
 
-  s.resource_bundles = { 'AttachmentsSheetResources' => ['Resources/**/*.strings'] }
+  s.resource_bundles = { 'AttachmentsSheetResources' => ['Resources/{en,he}.lproj/*.strings'] }
 
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"
 end

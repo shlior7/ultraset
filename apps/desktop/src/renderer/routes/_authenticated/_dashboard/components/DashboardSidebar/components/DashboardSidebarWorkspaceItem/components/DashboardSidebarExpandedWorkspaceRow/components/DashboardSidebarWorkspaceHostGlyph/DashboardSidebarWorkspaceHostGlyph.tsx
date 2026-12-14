@@ -40,7 +40,7 @@ export function DashboardSidebarWorkspaceHostGlyph({
 							{pressure ? (
 								<span
 									className={cn(
-										"absolute right-0.5 bottom-0.5 size-1.5 rounded-full",
+										"absolute end-0.5 bottom-0.5 size-1.5 rounded-full",
 										pressure === "critical" ? "bg-destructive" : "bg-amber-500",
 									)}
 								/>

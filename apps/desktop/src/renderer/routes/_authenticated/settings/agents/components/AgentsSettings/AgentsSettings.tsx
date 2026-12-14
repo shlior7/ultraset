@@ -426,7 +426,7 @@ export function AgentsSettings({ initialAgentId }: AgentsSettingsProps = {}) {
 
 function SidebarSkeleton() {
 	return (
-		<div className="w-64 shrink-0 border-r p-3 space-y-3">
+		<div className="w-64 shrink-0 border-e p-3 space-y-3">
 			<Skeleton className="h-8 w-full" />
 			{[0, 1, 2, 3].map((i) => (
 				<Skeleton key={i} className="h-7 w-full" />

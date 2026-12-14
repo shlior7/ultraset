@@ -59,7 +59,8 @@ Write the translations into each `locales/<locale>/messages.po` yourself. Keep
 catalog already uses, and expand ICU plurals to the branches the language needs:
 Russian, Polish, and Czech take one/few/many/other; Japanese, Chinese, Korean,
 Indonesian, Vietnamese, and Turkish have no plural inflection, so every branch
-carries the same text.
+carries the same text. Hebrew needs `one` and `other`; add `two` where the dual reads
+better (יומיים, שעתיים).
 
 CI runs the same command on a clean checkout and additionally fails if the
 regenerated catalogs differ from what was committed. Nothing on CI fills

@@ -39,7 +39,7 @@ export function FeaturedListing({
 				<button
 					type="button"
 					onClick={() => onOpen(card)}
-					className="mt-1 text-left font-semibold text-[32px] leading-[1.05] tracking-[-0.03em] hover:opacity-80"
+					className="mt-1 text-start font-semibold text-[32px] leading-[1.05] tracking-[-0.03em] hover:opacity-80"
 				>
 					{card.name}
 				</button>

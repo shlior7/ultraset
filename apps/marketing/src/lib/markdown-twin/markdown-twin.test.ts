@@ -23,8 +23,8 @@ test("maps a .md URL to the route that renders it", () => {
 	expect(markdownRewritePath("/compare/a-vs-b.md", null)).toBe(
 		"/en/md/compare/a-vs-b",
 	);
-	expect(markdownRewritePath("/nl/blog/a-post.md", BROWSER)).toBe(
-		"/nl/md/blog/a-post",
+	expect(markdownRewritePath("/he/blog/a-post.md", BROWSER)).toBe(
+		"/he/md/blog/a-post",
 	);
 	expect(markdownRewritePath("/changelog/2026-01-01-x.md", null)).toBe(
 		"/en/md/changelog/2026-01-01-x",
@@ -32,20 +32,20 @@ test("maps a .md URL to the route that renders it", () => {
 	expect(markdownRewritePath("/parallel-coding-agents.md", null)).toBe(
 		"/en/md/category/parallel-coding-agents",
 	);
-	expect(markdownRewritePath("/zh-CN/privacy.md", null)).toBe(
-		"/zh-CN/md/legal/privacy",
+	expect(markdownRewritePath("/he/privacy.md", null)).toBe(
+		"/he/md/legal/privacy",
 	);
 	expect(markdownRewritePath("/pricing.md", null)).toBe("/en/md/page/pricing");
 });
 
 test("maps a page URL to its Markdown route when the client asks for Markdown", () => {
 	expect(markdownRewritePath("/", MARKDOWN)).toBe("/index.md");
-	expect(markdownRewritePath("/ja", MARKDOWN)).toBe("/index.md");
+	expect(markdownRewritePath("/he", MARKDOWN)).toBe("/index.md");
 	expect(markdownRewritePath("/compare/a-vs-b", MARKDOWN)).toBe(
 		"/en/md/compare/a-vs-b",
 	);
-	expect(markdownRewritePath("/fr/pricing/", MARKDOWN)).toBe(
-		"/fr/md/page/pricing",
+	expect(markdownRewritePath("/he/pricing/", MARKDOWN)).toBe(
+		"/he/md/page/pricing",
 	);
 	expect(markdownRewritePath("/compare/a-vs-b", BROWSER)).toBeUndefined();
 	expect(markdownRewritePath("/compare/a-vs-b", "*/*")).toBeUndefined();
@@ -70,9 +70,9 @@ test("leaves pages without a Markdown source alone", () => {
 
 test("names the .md URL of a page that has a twin", () => {
 	expect(markdownTwinHref("/")).toBe("/index.md");
-	expect(markdownTwinHref("/de")).toBe("/index.md");
+	expect(markdownTwinHref("/he")).toBe("/index.md");
 	expect(markdownTwinHref("/compare/a-vs-b")).toBe("/compare/a-vs-b.md");
-	expect(markdownTwinHref("/nl/compare/a-vs-b")).toBe("/nl/compare/a-vs-b.md");
+	expect(markdownTwinHref("/he/compare/a-vs-b")).toBe("/he/compare/a-vs-b.md");
 	expect(markdownTwinHref("/pricing/")).toBe("/pricing.md");
 });
 

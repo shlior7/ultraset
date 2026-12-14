@@ -36,7 +36,7 @@ export function ChecksList({ checks }: ChecksListProps) {
 			</button>
 
 			{expanded && (
-				<div className="mt-1.5 space-y-1 pl-1">
+				<div className="mt-1.5 space-y-1 ps-1">
 					{relevantChecks.map((check) => (
 						<CheckItemRow key={check.name} check={check} />
 					))}

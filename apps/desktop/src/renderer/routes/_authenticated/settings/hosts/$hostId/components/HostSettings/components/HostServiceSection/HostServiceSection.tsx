@@ -311,7 +311,7 @@ export function HostServiceSection({
 							{platform ?? "—"}
 						</p>
 					</div>
-					<div className="border-t border-border/60 px-3 py-2 sm:border-l sm:border-t-0">
+					<div className="border-t border-border/60 px-3 py-2 sm:border-s sm:border-t-0">
 						<p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
 							{live?.uptime !== undefined ? (
 								<Trans>Uptime</Trans>

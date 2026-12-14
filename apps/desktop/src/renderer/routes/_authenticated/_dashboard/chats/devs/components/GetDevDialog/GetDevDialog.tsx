@@ -144,7 +144,7 @@ export function GetDevDialog({
 								disabled={candidate.unavailable !== null}
 								onClick={() => setPicked(candidate.key)}
 								className={cn(
-									"flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left disabled:opacity-50",
+									"flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-start disabled:opacity-50",
 									candidate.key === picked
 										? "bg-fill-selected"
 										: "hover:bg-fill-hover",

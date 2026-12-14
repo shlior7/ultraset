@@ -81,7 +81,10 @@ export function FontPreview({
 	} satisfies CSSProperties;
 
 	return (
-		<div className="overflow-hidden rounded-lg border bg-background text-foreground">
+		<div
+			className="overflow-hidden rounded-lg border bg-background text-foreground"
+			dir="ltr"
+		>
 			<div className="flex h-9 items-center gap-2 border-b bg-muted/50 px-3 text-[11px] text-muted-foreground">
 				{isTerminal ? (
 					<>
@@ -89,7 +92,7 @@ export function FontPreview({
 						<span>
 							<Trans>Terminal</Trans>
 						</span>
-						<span className="ml-auto">
+						<span className="ms-auto">
 							<Trans>zsh</Trans>
 						</span>
 					</>
@@ -99,7 +102,7 @@ export function FontPreview({
 						<span>
 							<Trans>settings.ts</Trans>
 						</span>
-						<span className="ml-auto">
+						<span className="ms-auto">
 							<Trans>TypeScript</Trans>
 						</span>
 					</>
@@ -150,7 +153,7 @@ export function FontPreview({
 				<div className="flex h-56 overflow-hidden">
 					<div
 						aria-hidden="true"
-						className="flex select-none flex-col border-r bg-muted/25 px-3 py-4 text-right text-muted-foreground/60"
+						className="flex select-none flex-col border-e bg-muted/25 px-3 py-4 text-end text-muted-foreground/60"
 						style={typographyStyle}
 					>
 						{CODE_LINE_NUMBERS.map((lineNumber) => (
@@ -180,7 +183,7 @@ export function FontPreview({
 				<span className="min-w-0 truncate" title={fontFamily}>
 					{fontFamily}
 				</span>
-				<span className="ml-auto shrink-0 whitespace-nowrap">
+				<span className="ms-auto shrink-0 whitespace-nowrap">
 					{fontWeight} ·{" "}
 					{ligatures ? (
 						<Trans>Ligatures on</Trans>

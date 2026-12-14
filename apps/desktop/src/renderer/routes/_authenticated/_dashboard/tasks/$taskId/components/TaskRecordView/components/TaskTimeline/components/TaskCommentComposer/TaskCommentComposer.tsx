@@ -87,7 +87,7 @@ export function TaskCommentComposer({
 				<Button
 					variant="outline"
 					size="icon-sm"
-					className="mr-auto text-muted-foreground"
+					className="me-auto text-muted-foreground"
 					aria-label={t({ message: "Attach files" })}
 					onClick={() => fileInputRef.current?.click()}
 				>

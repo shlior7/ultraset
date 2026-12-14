@@ -43,7 +43,7 @@ export function LinkedTaskSection({ taskId }: LinkedTaskSectionProps) {
 				<Link
 					to="/tasks/$taskId"
 					params={{ taskId: task.id }}
-					className="group/task flex min-w-0 flex-1 items-center gap-1.5 text-left hover:text-foreground"
+					className="group/task flex min-w-0 flex-1 items-center gap-1.5 text-start hover:text-foreground"
 					title={task.title}
 					onFocus={handleLinkFocus}
 					onBlur={handleLinkBlur}
@@ -64,7 +64,7 @@ export function LinkedTaskSection({ taskId }: LinkedTaskSectionProps) {
 						className="min-w-0 flex-1 text-xs"
 						forceActive={isFocusVisible}
 					>
-						<span className="mr-1.5 font-mono text-muted-foreground">
+						<span className="me-1.5 font-mono text-muted-foreground">
 							{task.slug}
 						</span>
 						{task.title}

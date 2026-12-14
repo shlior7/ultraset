@@ -17,7 +17,7 @@ export function SidebarNewWorkspaceButton() {
 			<div className="flex size-5 shrink-0 items-center justify-center rounded bg-fill-selected">
 				<LuPlus className="size-3" strokeWidth={STROKE_WIDTH_THICK} />
 			</div>
-			<span className="flex-1 truncate text-left whitespace-nowrap">
+			<span className="flex-1 truncate text-start whitespace-nowrap">
 				<Trans>New Workspace</Trans>
 			</span>
 			<SidebarKbdHint label={shortcutText} />

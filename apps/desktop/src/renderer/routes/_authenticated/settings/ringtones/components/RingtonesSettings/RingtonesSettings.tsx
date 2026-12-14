@@ -106,7 +106,7 @@ function RingtoneRow({
 				{isPlaying ? (
 					<HiStop className="h-3.5 w-3.5" />
 				) : (
-					<HiPlay className="h-3.5 w-3.5 ml-0.5" />
+					<HiPlay className="h-3.5 w-3.5 ms-0.5" />
 				)}
 			</button>
 		</div>
@@ -324,9 +324,9 @@ export function RingtonesSettings({ visibleItems }: RingtonesSettingsProps) {
 								disabled={importCustomRingtone.isPending}
 							>
 								{customRingtone ? (
-									<HiArrowPath className="mr-1.5 h-3.5 w-3.5" />
+									<HiArrowPath className="me-1.5 h-3.5 w-3.5" />
 								) : (
-									<HiPlus className="mr-1.5 h-3.5 w-3.5" />
+									<HiPlus className="me-1.5 h-3.5 w-3.5" />
 								)}
 								{customRingtone ? (
 									<Trans>Replace custom audio</Trans>

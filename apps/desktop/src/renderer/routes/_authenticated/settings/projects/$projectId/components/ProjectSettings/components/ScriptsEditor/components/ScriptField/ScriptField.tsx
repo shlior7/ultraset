@@ -74,7 +74,7 @@ export function ScriptField({
 					onBlur={onBlur}
 					placeholder={placeholder}
 					rows={4}
-					className="font-mono text-sm border-0 shadow-none focus-visible:ring-0 focus-visible:border-0 resize-y pb-8 pr-20"
+					className="font-mono text-sm border-0 shadow-none focus-visible:ring-0 focus-visible:border-0 resize-y pb-8 pe-20"
 				/>
 				<button
 					type="button"
@@ -82,7 +82,7 @@ export function ScriptField({
 					title={t({
 						message: "Import from file",
 					})}
-					className="absolute bottom-2 right-2 flex items-center gap-1 rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+					className="absolute bottom-2 end-2 flex items-center gap-1 rounded px-1.5 py-0.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
 				>
 					<HiDocumentArrowUp className="h-3.5 w-3.5" />
 					<Trans>Import</Trans>

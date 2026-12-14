@@ -33,7 +33,7 @@ export function SidebarDragOverlay({
 			sessions: t({ message: "Sessions" }),
 		};
 		return (
-			<div className="flex h-7 w-full items-center pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.075em] text-muted-foreground">
+			<div className="flex h-7 w-full items-center ps-4 pe-2 text-[10px] font-semibold uppercase tracking-[0.075em] text-muted-foreground">
 				<span className="min-w-0 truncate">{labels[activeItem.lane]}</span>
 			</div>
 		);
@@ -64,7 +64,7 @@ export function SidebarDragOverlay({
 					/>
 				</div>
 				{isBlock && (
-					<span className="absolute -top-1.5 right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium tabular-nums text-primary-foreground">
+					<span className="absolute -top-1.5 end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium tabular-nums text-primary-foreground">
 						{activeItem.count}
 					</span>
 				)}
@@ -84,7 +84,7 @@ export function SidebarDragOverlay({
 					: "inset 2px 0 var(--color-border)",
 			}}
 		>
-			<div className="flex min-h-8 w-full items-center gap-1.5 pl-0.5 pr-2 py-1.5 text-[11px] font-medium text-muted-foreground">
+			<div className="flex min-h-8 w-full items-center gap-1.5 ps-0.5 pe-2 py-1.5 text-[11px] font-medium text-muted-foreground">
 				<div className="flex shrink-0 items-center justify-center w-5 h-5 opacity-60">
 					<LuGripVertical className="size-3" />
 				</div>

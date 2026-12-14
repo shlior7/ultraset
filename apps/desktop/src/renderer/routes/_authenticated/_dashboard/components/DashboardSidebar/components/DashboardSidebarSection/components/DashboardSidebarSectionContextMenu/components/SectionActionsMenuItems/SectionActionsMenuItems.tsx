@@ -51,7 +51,7 @@ export function SectionActionsMenuItems({
 			value: projectColor.value,
 		})),
 	];
-	const iconClassName = kind === "context" ? "size-4 mr-2" : "size-4";
+	const iconClassName = kind === "context" ? "size-4 me-2" : "size-4";
 
 	const renderItem = ({
 		children,
@@ -116,7 +116,7 @@ export function SectionActionsMenuItems({
 					</span>
 					<span>{projectColor.name}</span>
 					{isSelected ? (
-						<HiCheck className="ml-auto size-3.5 text-muted-foreground" />
+						<HiCheck className="ms-auto size-3.5 text-muted-foreground" />
 					) : null}
 				</>
 			),
@@ -179,7 +179,7 @@ export function SectionActionsMenuItems({
 						<LuTrash2
 							className={
 								kind === "context"
-									? "size-4 mr-2 text-destructive"
+									? "size-4 me-2 text-destructive"
 									: "size-4 text-destructive"
 							}
 						/>

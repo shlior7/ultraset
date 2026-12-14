@@ -18,7 +18,7 @@ export function SidebarSearchButton() {
 				className="size-4 shrink-0 text-muted-foreground"
 				strokeWidth={1.5}
 			/>
-			<span className="flex-1 text-left">
+			<span className="flex-1 text-start">
 				<Trans>Search</Trans>
 			</span>
 			{shortcutText !== "Unassigned" && <SidebarKbdHint label={shortcutText} />}

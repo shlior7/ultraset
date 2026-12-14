@@ -35,7 +35,7 @@ export function DrawerSection({
 				<button
 					aria-controls={listId}
 					aria-expanded={expanded}
-					className="flex h-7 shrink-0 items-center gap-1.5 self-start rounded-md px-2 text-left font-sans text-muted-foreground text-xs outline-none transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+					className="flex h-7 shrink-0 items-center gap-1.5 self-start rounded-md px-2 text-start font-sans text-muted-foreground text-xs outline-none transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
 					data-drawer-stop={stopKey}
 					onClick={onToggle}
 					tabIndex={tabbable ? 0 : -1}

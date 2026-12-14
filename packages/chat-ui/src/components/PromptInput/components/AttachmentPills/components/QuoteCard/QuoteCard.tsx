@@ -16,7 +16,7 @@ export function QuoteCard({ text, onRemove }: QuoteCardProps) {
 	const lines = countLines(text.trim());
 	return (
 		<div
-			className="relative inline-flex max-w-[16rem] shrink-0 select-none items-center gap-2 rounded-lg border-[0.5px] border-border bg-foreground/[0.03] py-1 pr-7 pl-1"
+			className="relative inline-flex max-w-[16rem] shrink-0 select-none items-center gap-2 rounded-lg border-[0.5px] border-border bg-foreground/[0.03] py-1 pe-7 ps-1"
 			data-quote-card
 		>
 			<Tooltip>
@@ -56,7 +56,7 @@ export function QuoteCard({ text, onRemove }: QuoteCardProps) {
 			<button
 				type="button"
 				aria-label={t({ message: "Remove quote" })}
-				className="absolute top-1/2 right-1 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+				className="absolute top-1/2 end-1 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
 				onClick={onRemove}
 			>
 				<XIcon className="size-3" />

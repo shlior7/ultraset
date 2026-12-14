@@ -57,12 +57,12 @@ export function DashboardSidebarWorkspaceChips({
 		// biome-ignore lint/a11y/useKeyWithClickEvents: keyboard activation lives on the workspace row button; the strip click is a pointer convenience
 		<div
 			className={cn(
-				"flex h-7 items-center gap-1 pr-2",
+				"flex h-7 items-center gap-1 pe-2",
 				indentation === "top-level"
-					? "pl-[26px]"
+					? "ps-[26px]"
 					: indentation === "grouped" || isInSection
-						? "pl-[50px]"
-						: "pl-[42px]",
+						? "ps-[50px]"
+						: "ps-[42px]",
 				onClick && "cursor-pointer",
 			)}
 			onMouseDown={stopChipDragStart}

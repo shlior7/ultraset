@@ -26,7 +26,7 @@ export function MoveToGroupItems({
 				>
 					{section.color && (
 						<span
-							className="size-2 shrink-0 rounded-full mr-2"
+							className="size-2 shrink-0 rounded-full me-2"
 							style={{ backgroundColor: section.color }}
 						/>
 					)}

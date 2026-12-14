@@ -129,7 +129,7 @@ export function UsageLimitNotice({
 
 	return (
 		<div
-			className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pr-2 pl-3"
+			className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pe-2 ps-3"
 			data-usage-limit
 		>
 			<span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-400/15 text-amber-400">
@@ -146,7 +146,7 @@ export function UsageLimitNotice({
 					</div>
 				)}
 			</div>
-			<div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-0.5">
+			<div className="ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-0.5">
 				{agent && (
 					<AccountMenu
 						accounts={accounts}

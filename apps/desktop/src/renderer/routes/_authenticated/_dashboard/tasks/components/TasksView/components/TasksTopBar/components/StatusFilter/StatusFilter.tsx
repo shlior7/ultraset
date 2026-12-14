@@ -102,7 +102,7 @@ export function StatusFilter({ value, onChange }: StatusFilterProps) {
 											{optionLabels[option.value]}
 										</span>
 										{option.value === value && (
-											<HiCheck className="ml-auto size-3.5" />
+											<HiCheck className="ms-auto size-3.5" />
 										)}
 									</CommandItem>
 								);

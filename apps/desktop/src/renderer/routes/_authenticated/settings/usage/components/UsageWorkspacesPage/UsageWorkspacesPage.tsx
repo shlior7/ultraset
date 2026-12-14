@@ -173,7 +173,7 @@ export function UsageWorkspacesPage({ hostUrl }: { hostUrl: string | null }) {
 						<Trans>Workspaces</Trans>
 					)}
 				</h1>
-				<div className="ml-auto flex items-center gap-1.5">
+				<div className="ms-auto flex items-center gap-1.5">
 					<Tabs
 						value={metric}
 						onValueChange={(value) => setMetric(value as HistoryMetric)}
@@ -269,7 +269,7 @@ export function UsageWorkspacesPage({ hostUrl }: { hostUrl: string | null }) {
 						<LuX className="size-2.5" />
 					</button>
 				)}
-				<span className="ml-auto text-[11px] tabular-nums text-muted-foreground">
+				<span className="ms-auto text-[11px] tabular-nums text-muted-foreground">
 					<Trans>
 						{shownCount} shown · {formatUsd(shownUsd)} ·{" "}
 						{formatTokens(shownTokens)} tokens
@@ -309,7 +309,7 @@ export function UsageWorkspacesPage({ hostUrl }: { hostUrl: string | null }) {
 								setQuery("");
 								setView("workspaces");
 							}}
-							className="flex flex-col gap-0.5 rounded px-1 py-0.5 text-left transition-colors hover:bg-muted/60"
+							className="flex flex-col gap-0.5 rounded px-1 py-0.5 text-start transition-colors hover:bg-muted/60"
 						>
 							<div className="flex items-baseline justify-between gap-3 text-[11px]">
 								<span

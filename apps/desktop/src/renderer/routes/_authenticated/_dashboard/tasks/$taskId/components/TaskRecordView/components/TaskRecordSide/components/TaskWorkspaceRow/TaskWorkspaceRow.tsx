@@ -20,7 +20,7 @@ export function TaskWorkspaceRow({
 		<button
 			type="button"
 			onClick={onOpen}
-			className="flex h-7 w-full min-w-0 items-center gap-2 rounded-sm px-2 text-left text-xs hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:outline-none"
+			className="flex h-7 w-full min-w-0 items-center gap-2 rounded-sm px-2 text-start text-xs hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:outline-none"
 		>
 			<LuBox className="size-3.5 shrink-0 text-muted-foreground" />
 			<span className="min-w-0 flex-1 truncate">{workspace.name}</span>

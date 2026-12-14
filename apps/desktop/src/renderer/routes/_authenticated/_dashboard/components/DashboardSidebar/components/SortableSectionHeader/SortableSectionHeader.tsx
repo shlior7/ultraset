@@ -126,7 +126,7 @@ export function SortableSectionHeader({
 									setIsRenaming(false);
 								}}
 								aria-label={t({ message: "Section name" })}
-								className="-ml-1 h-5 w-full min-w-0 border-none bg-transparent px-1 py-0 text-[13px] font-medium text-muted-foreground outline-none"
+								className="-ms-1 h-5 w-full min-w-0 border-none bg-transparent px-1 py-0 text-[13px] font-medium text-muted-foreground outline-none"
 							/>
 						) : (
 							<span className="truncate">{section.name}</span>

@@ -54,8 +54,8 @@ const SORT_LABELS: Record<SortOption, MessageDescriptor> = {
 	}),
 };
 
-const CPU_COL = "w-20 shrink-0 text-right tabular-nums tracking-tight";
-const MEM_COL = "w-24 shrink-0 text-right tabular-nums tracking-tight";
+const CPU_COL = "w-20 shrink-0 text-end tabular-nums tracking-tight";
+const MEM_COL = "w-24 shrink-0 text-end tabular-nums tracking-tight";
 const BAR_COL = "hidden w-32 shrink-0 md:block";
 
 function Stat({ label, value }: { label: string; value: string }) {
@@ -307,7 +307,7 @@ export function UsageResourcesPage() {
 	return (
 		<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col gap-3 px-6 py-4">
 			<div className="flex items-center gap-2">
-				<span className="ml-auto flex items-center gap-1.5 text-[10px] text-muted-foreground">
+				<span className="ms-auto flex items-center gap-1.5 text-[10px] text-muted-foreground">
 					<span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
 					<Trans>Live · local machine · every 2 s</Trans>
 				</span>
@@ -456,7 +456,7 @@ export function UsageResourcesPage() {
 							.map(({ key, label, values }) => (
 								<div
 									key={key}
-									className="flex items-center gap-3 px-3 py-1 pl-9"
+									className="flex items-center gap-3 px-3 py-1 ps-9"
 								>
 									<div className="flex min-w-0 flex-1 items-center gap-1.5">
 										<span className="truncate text-xs text-muted-foreground">
@@ -489,7 +489,7 @@ export function UsageResourcesPage() {
 												toggleSetMember(prev, project.projectId),
 											)
 										}
-										className="group flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-foreground/[0.04]"
+										className="group flex w-full items-center gap-3 px-3 py-2 text-start transition-colors hover:bg-foreground/[0.04]"
 										aria-label={
 											isProjectCollapsed
 												? t({
@@ -543,7 +543,7 @@ export function UsageResourcesPage() {
 																		),
 																	)
 																}
-																className="ml-5 flex h-8 w-5 shrink-0 items-center justify-center text-muted-foreground/60 transition-colors hover:text-muted-foreground"
+																className="ms-5 flex h-8 w-5 shrink-0 items-center justify-center text-muted-foreground/60 transition-colors hover:text-muted-foreground"
 																aria-label={
 																	isCollapsed
 																		? t({
@@ -561,14 +561,14 @@ export function UsageResourcesPage() {
 																)}
 															</button>
 														) : (
-															<span className="ml-5 h-8 w-5 shrink-0" />
+															<span className="ms-5 h-8 w-5 shrink-0" />
 														)}
 														<button
 															type="button"
 															onClick={() =>
 																navigateToWorkspace(workspace.workspaceId)
 															}
-															className="flex min-w-0 flex-1 items-center gap-3 py-1.5 pl-1 pr-3 text-left"
+															className="flex min-w-0 flex-1 items-center gap-3 py-1.5 ps-1 pe-3 text-start"
 														>
 															<div className="flex min-w-0 flex-1 items-center gap-1.5">
 																<span className="min-w-0 truncate text-[13px]">
@@ -600,7 +600,7 @@ export function UsageResourcesPage() {
 																		session.paneId,
 																	)
 																}
-																className="flex w-full items-center gap-3 py-1 pl-12 pr-3 text-left transition-colors hover:bg-foreground/[0.04]"
+																className="flex w-full items-center gap-3 py-1 ps-12 pe-3 text-start transition-colors hover:bg-foreground/[0.04]"
 															>
 																<div className="flex min-w-0 flex-1 items-center gap-1.5">
 																	<span className="h-1 w-1 shrink-0 rounded-full bg-muted-foreground/40" />

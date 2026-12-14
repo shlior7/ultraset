@@ -236,7 +236,7 @@ export function QuestionForm({
 				<span className="min-w-0 flex-1 truncate font-medium uppercase tracking-wider text-muted-foreground">
 					{page?.field.title ?? <Trans>Question</Trans>}
 					{page?.field.required && (
-						<span className="ml-1.5 normal-case tracking-normal text-muted-foreground/70">
+						<span className="ms-1.5 normal-case tracking-normal text-muted-foreground/70">
 							<Trans>Required</Trans>
 						</span>
 					)}
@@ -269,14 +269,14 @@ export function QuestionForm({
 			)}
 			<div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border/60 pt-3">
 				<Button
-					className="-ml-2 text-muted-foreground"
+					className="-ms-2 text-muted-foreground"
 					onClick={() => onRespond(item.id, { type: "decline" })}
 					size="sm"
 					variant="ghost"
 				>
 					<Trans>Skip</Trans>
 				</Button>
-				<div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
+				<div className="ms-auto flex flex-wrap items-center justify-end gap-1.5">
 					{index > 0 && (
 						<Button onClick={() => goTo(index - 1)} size="sm" variant="ghost">
 							<ArrowLeft className="size-3.5" />

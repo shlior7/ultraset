@@ -47,7 +47,7 @@ export function MemberAccount({ account }: { account: Account }) {
 				</Badge>
 			</div>
 			{account.quota.length > 0 && (
-				<div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 pl-6 text-xs text-muted-foreground tabular-nums">
+				<div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 ps-6 text-xs text-muted-foreground tabular-nums">
 					{account.quota.map((window) => (
 						<span key={window.id}>
 							{window.label}{" "}
@@ -58,7 +58,7 @@ export function MemberAccount({ account }: { account: Account }) {
 					))}
 				</div>
 			)}
-			<div className="mt-2 pl-6 text-xs text-muted-foreground">
+			<div className="mt-2 ps-6 text-xs text-muted-foreground">
 				<Trans>{calls} calls in 30 days</Trans>
 			</div>
 		</div>

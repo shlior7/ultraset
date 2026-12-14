@@ -77,9 +77,9 @@ describe("legacy redirects", () => {
 		for (const [source, destination] of Object.entries(LEGACY_PAGE_REDIRECTS)) {
 			expect(resolve(source)).toEqual({ permanent: true, destination });
 			expect(resolve(`/en${source}`)).toEqual({ permanent: true, destination });
-			expect(resolve(`/ja${source}`)).toEqual({
+			expect(resolve(`/he${source}`)).toEqual({
 				permanent: true,
-				destination: `/ja${destination}`,
+				destination: `/he${destination}`,
 			});
 		}
 		for (const [source, destination] of Object.entries(LEGACY_DOCS_REDIRECTS)) {
@@ -175,8 +175,8 @@ describe("legacy hosts after a root domain change", () => {
 			permanent: true,
 			url: "https://example.org/",
 		});
-		expect(follow("https://www.superset.sh/ja/pricing?ref=x&y=1")).toEqual([
-			"https://example.org/ja/pricing?ref=x&y=1",
+		expect(follow("https://www.superset.sh/he/pricing?ref=x&y=1")).toEqual([
+			"https://example.org/he/pricing?ref=x&y=1",
 		]);
 		expect(follow("https://docs.superset.sh/agents/claude?q=1")).toEqual([
 			"https://docs.example.org/agents/claude?q=1",
@@ -197,8 +197,8 @@ describe("legacy hosts after a root domain change", () => {
 			expect(follow(`https://superset.sh${source}`)).toEqual([
 				`https://example.org${destination}`,
 			]);
-			expect(follow(`https://www.superset.sh/ja${source}`)).toEqual([
-				`https://example.org/ja${destination}`,
+			expect(follow(`https://www.superset.sh/he${source}`)).toEqual([
+				`https://example.org/he${destination}`,
 			]);
 		}
 		for (const [source, destination] of Object.entries(LEGACY_DOCS_REDIRECTS)) {
