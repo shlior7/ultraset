@@ -43,8 +43,38 @@ const deferred = <T>() => {
 
 const settle = () => new Promise((r) => setTimeout(r, 0));
 
+/** Fake clock for the retry and status delays: `advance` runs due callbacks in time order. */
+function fakeTimers() {
+	let now = 0;
+	let nextId = 0;
+	const due = new Map<number, { at: number; fn: () => void }>();
+	return {
+		setTimeout: (fn: () => void, ms: number) => {
+			due.set(++nextId, { at: now + ms, fn });
+			return nextId;
+		},
+		clearTimeout: (handle: unknown) => {
+			due.delete(handle as number);
+		},
+		async advance(ms: number) {
+			const until = now + ms;
+			for (;;) {
+				const [id, next] =
+					[...due].sort(([, a], [, b]) => a.at - b.at)[0] ?? [];
+				if (id === undefined || !next || next.at > until) break;
+				due.delete(id);
+				now = next.at;
+				next.fn();
+				await settle();
+			}
+			now = until;
+		},
+	};
+}
+
 function setup(bootstraps: Promise<Bootstrap>[]) {
 	const socket = fakeSocket();
+	const clock = fakeTimers();
 	const snapshots: ChatState[] = [];
 	const events: RealtimeEvent[] = [];
 	const signals: SyncSignal["type"][] = [];
@@ -70,12 +100,14 @@ function setup(bootstraps: Promise<Bootstrap>[]) {
 		onStatus: (status) => statuses.push([status, snapshots.length]),
 		statusDelayMs: 5,
 		retryDelaysMs: [10],
+		timers: clock,
 		onUnauthorized: () => unauthorized++,
 		socket: socket.factory,
 	});
 	return {
 		session,
 		socket,
+		clock,
 		snapshots,
 		events,
 		signals,
@@ -158,10 +190,10 @@ describe("startSync", () => {
 
 	test("the status reads updating until the bootstrap's snapshot is applied, then live", async () => {
 		const first = deferred<Bootstrap>();
-		const { session, socket, statuses } = setup([first.promise]);
+		const { session, socket, statuses, clock } = setup([first.promise]);
 		await settle();
 		socket.fire({ type: "hello", channel: CHANNEL, seq: 1, resumed: true });
-		await Bun.sleep(20);
+		await clock.advance(20);
 		expect(statuses).toEqual([["updating", 0]]);
 		first.resolve(bootstrap());
 		await settle();
@@ -173,10 +205,12 @@ describe("startSync", () => {
 	});
 
 	test("a quick launch never leaves live", async () => {
-		const { session, socket, statuses } = setup([Promise.resolve(bootstrap())]);
+		const { session, socket, statuses, clock } = setup([
+			Promise.resolve(bootstrap()),
+		]);
 		await settle();
 		socket.fire({ type: "hello", channel: CHANNEL, seq: 1, resumed: true });
-		await Bun.sleep(20);
+		await clock.advance(20);
 		expect(statuses).toEqual([]);
 		session.stop();
 	});
@@ -191,14 +225,14 @@ describe("startSync", () => {
 		expect(b.counts()).toEqual({ unauthorized: 0, loadErrors: 1 });
 		b.session.stop();
 		// Stopped, it isn't tried again.
-		await Bun.sleep(30);
+		await b.clock.advance(30);
 		expect(b.counts()).toEqual({ unauthorized: 0, loadErrors: 1 });
 	});
 
 	test("a refresh asked for while a retry waits takes its place; one success ends the retries", async () => {
 		const failed = Promise.reject(new TypeError("offline"));
 		failed.catch(() => {});
-		const { session, snapshots, counts } = setup([
+		const { session, snapshots, counts, clock } = setup([
 			failed,
 			Promise.resolve(bootstrap()),
 		]);
@@ -207,7 +241,7 @@ describe("startSync", () => {
 		await session.refresh();
 		expect(snapshots.length).toBe(1);
 		// The retry that was waiting would have asked again, finding no bootstrap left and failing.
-		await Bun.sleep(30);
+		await clock.advance(30);
 		expect(counts().loadErrors).toBe(1);
 		expect(snapshots.length).toBe(1);
 		session.stop();
@@ -220,16 +254,16 @@ describe("startSync", () => {
 			failed.catch(() => {});
 			return failed;
 		};
-		const { session, socket, snapshots, statuses, counts } = setup([
+		const { session, socket, snapshots, statuses, counts, clock } = setup([
 			offline(),
 			offline(),
 			Promise.resolve(bootstrap()),
 		]);
 		await settle();
 		socket.fire({ type: "hello", channel: CHANNEL, seq: 1, resumed: true });
-		await Bun.sleep(15);
+		await clock.advance(9);
 		expect(statuses).toEqual([["updating", 0]]);
-		await Bun.sleep(40);
+		await clock.advance(11);
 		expect(counts().loadErrors).toBe(2);
 		expect(snapshots.length).toBe(1);
 		expect(statuses).toEqual([

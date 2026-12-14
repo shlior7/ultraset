@@ -31,7 +31,7 @@ export function syncStatusLabel(status: SyncStatus): string | null {
 /** A blip shorter than this (a ping answered at once, a quick reconnect) never shows. */
 export const SYNC_STATUS_DELAY_MS = 1_000;
 
-interface Timers {
+export interface Timers {
 	setTimeout: (fn: () => void, ms: number) => unknown;
 	clearTimeout: (handle: unknown) => void;
 }
