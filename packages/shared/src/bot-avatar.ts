@@ -10,7 +10,7 @@ export const BOT_AVATAR_PALETTES = [
 	{ color: "#35a3a4", backdrop: "#d2eeee" },
 	{ color: "#e07592", backdrop: "#f9dde5" },
 	{ color: "#8aab42", backdrop: "#e6f0cf" },
-	{ color: "#6f7a92", backdrop: "#e0e4ec" },
+	{ color: "#ef5b5b", backdrop: "#fde0de" },
 	{ color: "#f09460", backdrop: "#fde4d4" },
 	{ color: "#a262b0", backdrop: "#efdcf3" },
 	{ color: "#4eb0de", backdrop: "#d6eefa" },
@@ -141,8 +141,8 @@ const SILHOUETTES = [
 ] as const;
 type Silhouette = (typeof SILHOUETTES)[number];
 
+/** Every seed gets one; "none" is only the fallback when an accessory cannot fit. */
 const ACCESSORIES = [
-	"none",
 	"antenna",
 	"twin-antennae",
 	"horns",
@@ -153,7 +153,7 @@ const ACCESSORIES = [
 	"sprout",
 	"fins",
 ] as const;
-type Accessory = (typeof ACCESSORIES)[number];
+type Accessory = (typeof ACCESSORIES)[number] | "none";
 
 const MOUTHS = ["none", "smile", "round", "flat", "grin"] as const;
 type Mouth = (typeof MOUTHS)[number];
@@ -547,6 +547,29 @@ export function botDefinitionFromSeed(seed: string): AvatarDefinition {
 		}
 	}
 	return FALLBACK;
+}
+
+const PALETTE_COLORS = new Set<string>(
+	BOT_AVATAR_PALETTES.map((palette) => palette.color),
+);
+
+/**
+ * The avatar to show: a stored one keeps its shape and look, but an early one (the plain
+ * "blob" outline, or a color outside today's palettes) is upgraded from its seed.
+ */
+export function resolveBotAvatar(
+	stored: BotAvatar | null | undefined,
+	seed: string,
+): BotAvatar {
+	const fresh = botAvatarFromSeed(seed);
+	if (!stored) return fresh;
+	const plain = stored.definition.id === "blob";
+	const offPalette = !PALETTE_COLORS.has(stored.color.toLowerCase());
+	return {
+		...stored,
+		definition: plain ? fresh.definition : stored.definition,
+		...(offPalette ? { color: fresh.color, backdrop: fresh.backdrop } : {}),
+	};
 }
 
 /** The curated space every new or regenerated avatar is drawn from. */
