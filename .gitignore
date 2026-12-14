@@ -125,3 +125,4 @@ packages/i18n/locales/*/messages.ts
 .gstack/
 evidence/
 .ultraset/
+*.bun-build
