@@ -92,6 +92,11 @@ host. The VM has no public IP and no service account: SSH comes in through IAP
 - The released CLI defaults to Paradev's API. The startup script writes
   Ultraset's URLs to `/etc/environment` (SSH sessions) and
   `/etc/systemd/user.conf.d/ultraset.conf` (the `superset-host` user service).
+- `paradev auth login` needs the `superset-cli` row in `auth.oauth_clients`
+  (redirect URIs `http://127.0.0.1:51789-51793/callback` and
+  `https://ultraset.epox.ai/cli/auth/code`). Only the dev seed creates it;
+  without it the authorize step fails with `invalid_client` and the browser
+  lands on the home page.
 - Not spot: `paradev hosts wake` runs only from the CLI, so the web app cannot
   start a preempted VM.
 - Cost: about $18/month (e2-small $13.4, 20 GB pd-balanced $2.2, Cloud NAT $1.0
