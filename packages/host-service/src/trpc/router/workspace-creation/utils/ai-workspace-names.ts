@@ -205,7 +205,7 @@ export function canNameWithAgent(db: HostDb, agent: string): boolean {
 	return resolveNonInteractiveCommand(db, agent) !== null;
 }
 
-function resolveNonInteractiveCommand(
+export function resolveNonInteractiveCommand(
 	db: HostDb,
 	agent: string,
 ): string | null {
@@ -258,31 +258,25 @@ function extractNamesJson(
 	return null;
 }
 
-async function generateNamesViaAgentCli(
+/**
+ * Runs one prompt through an agent's headless CLI and returns its stdout, or
+ * null when it fails, times out or is aborted.
+ */
+export function runAgentCliPrompt(
 	command: string,
 	prompt: string,
-	namingInstructions?: string | null,
 	signal?: AbortSignal,
-	context?: NamingContext,
-): Promise<GeneratedWorkspaceNames | null> {
-	if (signal?.aborted) return null;
+	timeoutMs = AGENT_GENERATE_TIMEOUT_MS,
+): Promise<string | null> {
+	if (signal?.aborted) return Promise.resolve(null);
 	const shell =
 		process.env.SHELL ||
 		(process.platform === "darwin" ? "/bin/zsh" : "/bin/bash");
-	const contextBlocks = [
-		context?.links
-			? `\n\n<linked-issues>\n${context.links}\n</linked-issues>`
-			: "",
-		context?.agentReply
-			? `\n\n<agent-reply>\n${context.agentReply.slice(0, AGENT_REPLY_MAX)}\n</agent-reply>`
-			: "",
-	].join("");
-	const namingPrompt = `${buildAgentJsonInstructions(namingInstructions)}\n\n<user-prompt>\n${prompt}\n</user-prompt>${contextBlocks}`;
 	// Login shell so the agent binary resolves like it does in the user's
 	// terminal (nvm/bun-global paths a GUI-launched host-service lacks).
 	// cwd is a scratch dir: naming runs before the worktree exists and the
 	// agent must not pick up repo context or act on files.
-	const shellCommand = `${command} ${quoteSingleShell(namingPrompt)}`;
+	const shellCommand = `${command} ${quoteSingleShell(prompt)}`;
 
 	// The CLIs prefer provider keys in the environment over their own stored
 	// auth (claude disables its claude.ai login when ANTHROPIC_API_KEY is
@@ -292,7 +286,7 @@ async function generateNamesViaAgentCli(
 	delete env.ANTHROPIC_API_KEY;
 	delete env.OPENAI_API_KEY;
 
-	const output = await new Promise<string | null>((resolve) => {
+	return new Promise<string | null>((resolve) => {
 		const child = spawn(shell, ["-lc", shellCommand], {
 			cwd: tmpdir(),
 			env,
@@ -338,7 +332,7 @@ async function generateNamesViaAgentCli(
 				} catch (error) {
 					if ((error as NodeJS.ErrnoException).code !== "ESRCH") {
 						console.warn(
-							"[generateNamesViaAgentCli] process group cleanup failed:",
+							"[runAgentCliPrompt] process group cleanup failed:",
 							error,
 						);
 						child.kill("SIGKILL");
@@ -348,25 +342,45 @@ async function generateNamesViaAgentCli(
 		};
 		const timer = setTimeout(() => {
 			console.warn(
-				`[generateNamesViaAgentCli] timed out after ${AGENT_GENERATE_TIMEOUT_MS}ms`,
+				`[runAgentCliPrompt] timed out after ${timeoutMs}ms`,
 			);
 			stop();
-		}, AGENT_GENERATE_TIMEOUT_MS);
+		}, timeoutMs);
 		signal?.addEventListener("abort", stop, { once: true });
 		child.stdout.on("data", (chunk: Buffer) => {
 			stdout += chunk.toString();
 		});
 		child.on("error", (error) => {
-			console.warn("[generateNamesViaAgentCli] spawn failed:", error);
+			console.warn("[runAgentCliPrompt] spawn failed:", error);
 			settle(null);
 		});
 		child.on("close", (code) => {
 			if (code !== 0 && !stopping) {
-				console.debug("[generateNamesViaAgentCli] exited (code):", code);
+				console.debug("[runAgentCliPrompt] exited (code):", code);
 			}
 			settle(code === 0 && !stopping ? stdout : null);
 		});
 	});
+}
+
+async function generateNamesViaAgentCli(
+	command: string,
+	prompt: string,
+	namingInstructions?: string | null,
+	signal?: AbortSignal,
+	context?: NamingContext,
+): Promise<GeneratedWorkspaceNames | null> {
+	if (signal?.aborted) return null;
+	const contextBlocks = [
+		context?.links
+			? `\n\n<linked-issues>\n${context.links}\n</linked-issues>`
+			: "",
+		context?.agentReply
+			? `\n\n<agent-reply>\n${context.agentReply.slice(0, AGENT_REPLY_MAX)}\n</agent-reply>`
+			: "",
+	].join("");
+	const namingPrompt = `${buildAgentJsonInstructions(namingInstructions)}\n\n<user-prompt>\n${prompt}\n</user-prompt>${contextBlocks}`;
+	const output = await runAgentCliPrompt(command, namingPrompt, signal);
 	if (output === null) return null;
 
 	const names = extractNamesJson(output);
