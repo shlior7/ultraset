@@ -79,8 +79,11 @@ e2-small, `europe-west1-b`) next to the Macs of the org, so a workspace or a
 moved chat keeps running while the Mac sleeps.
 
 ```bash
-SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_API_URL=https://api.ultraset.epox.ai \
-  SUPERSET_WEB_URL=https://ultraset.epox.ai paradev auth login   # once
+# once; a Paradev terminal's own org and CLI home would override these
+env -u PARADEV_ORGANIZATION_ID -u SUPERSET_ORGANIZATION_ID \
+  SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_HOME_DIR=~/.paradev-ultraset-cli \
+  PARADEV_API_URL=https://api.ultraset.epox.ai SUPERSET_WEB_URL=https://ultraset.epox.ai \
+  paradev auth login
 deploy/gcp/host-vm.sh create   # or update; delete removes the host and the VM
 ```
 

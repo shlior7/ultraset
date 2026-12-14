@@ -12,8 +12,9 @@
 #
 # The Mac's `paradev` must be signed in to Ultraset, not Paradev. Its config
 # lives apart from the Paradev one (CLI_HOME); sign in once with:
-#   SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_API_URL=https://api.ultraset.epox.ai \
-#     SUPERSET_WEB_URL=https://ultraset.epox.ai paradev auth login
+#   env -u PARADEV_ORGANIZATION_ID -u SUPERSET_ORGANIZATION_ID \
+#     SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_HOME_DIR=~/.paradev-ultraset-cli \
+#     PARADEV_API_URL=https://api.ultraset.epox.ai SUPERSET_WEB_URL=https://ultraset.epox.ai paradev auth login
 set -euo pipefail
 
 ACTION="${1:-}"
@@ -29,8 +30,10 @@ WEB_URL=https://ultraset.epox.ai
 RELAY_URL=https://relay.ultraset.epox.ai
 IAP_RANGE=35.235.240.0/20
 
-export SUPERSET_HOME_DIR="${CLI_HOME:-$HOME/.paradev-ultraset-cli}"
-export PARADEV_API_URL="$API_URL" SUPERSET_WEB_URL="$WEB_URL"
+# A Paradev terminal exports its own org and CLI home, which beat the config.
+unset PARADEV_ORGANIZATION_ID SUPERSET_ORGANIZATION_ID
+export SUPERSET_HOME_DIR="${CLI_HOME:-$HOME/.paradev-ultraset-cli}" PARADEV_HOME_DIR="${CLI_HOME:-$HOME/.paradev-ultraset-cli}"
+export PARADEV_API_URL="$API_URL" SUPERSET_API_URL="$API_URL" SUPERSET_WEB_URL="$WEB_URL"
 G=(--project "$PROJECT" --quiet)
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
