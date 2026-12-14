@@ -205,7 +205,7 @@ interface WatcherState {
 	lastGrowthReattachAt: number;
 	growthReattachTimer: ReturnType<typeof setTimeout> | null;
 	/** Pending coalesced overflow rescan; trails the last overflow of a storm. */
-	overflowRescanTimer: ReturnType<typeof setTimeout> | null;
+	overflowRescanTimer: unknown;
 	/** Hard fire-by time for the pending batch — rearms clamp to this so
 	 * sustained overflow can't postpone rescans past the cap. */
 	overflowRescanDeadline: number;
@@ -336,7 +336,20 @@ export interface FsWatcherManagerOptions {
 	/** Limit on native subscribe and unsubscribe during teardown. Test-only override. */
 	teardownTimeoutMs?: number;
 	now?: () => number;
+	/** Timers for the overflow rescan. Test-only override, paired with `now`. */
+	overflowTimers?: OverflowTimers;
 }
+
+export interface OverflowTimers {
+	setTimeout(callback: () => void, delayMs: number): unknown;
+	clearTimeout(handle: unknown): void;
+}
+
+const realOverflowTimers: OverflowTimers = {
+	setTimeout: (callback, delayMs) => setTimeout(callback, delayMs).unref(),
+	clearTimeout: (handle) =>
+		clearTimeout(handle as ReturnType<typeof setTimeout>),
+};
 
 export class FsWatcherManager {
 	private readonly debounceMs: number;
@@ -363,6 +376,7 @@ export class FsWatcherManager {
 	private readonly growthReattachMinMs: number;
 	private readonly teardownTimeoutMs: number;
 	private readonly now: () => number;
+	private readonly overflowTimers: OverflowTimers;
 	private readonly watchers = new Map<string, WatcherState>();
 	/**
 	 * One-shot dedup so a single ENOSPC report doesn't spam logs across every
@@ -409,6 +423,7 @@ export class FsWatcherManager {
 			options.growthReattachMinMs ?? IGNORE_GROWTH_REATTACH_MIN_MS;
 		this.teardownTimeoutMs = options.teardownTimeoutMs ?? TEARDOWN_TIMEOUT_MS;
 		this.now = options.now ?? Date.now;
+		this.overflowTimers = options.overflowTimers ?? realOverflowTimers;
 	}
 
 	async subscribe(
@@ -1266,7 +1281,7 @@ export class FsWatcherManager {
 	 * the cap and resets after a quiet OVERFLOW_BACKOFF_RESET_MS.
 	 */
 	private scheduleOverflowRescan(state: WatcherState): void {
-		const now = Date.now();
+		const now = this.now();
 		if (now - state.lastOverflowAt >= this.overflowBackoffResetMs) {
 			state.overflowRescanDelayMs = this.overflowRescanInitialMs;
 		}
@@ -1289,21 +1304,19 @@ export class FsWatcherManager {
 	private armOverflowRescan(state: WatcherState, fireAt: number): void {
 		const delayMs = Math.max(
 			0,
-			Math.min(fireAt, state.overflowRescanDeadline) - Date.now(),
+			Math.min(fireAt, state.overflowRescanDeadline) - this.now(),
 		);
-		const timer = setTimeout(() => {
+		state.overflowRescanTimer = this.overflowTimers.setTimeout(() => {
 			state.overflowRescanTimer = null;
 			this.performOverflowRescan(state);
 		}, delayMs);
-		timer.unref?.();
-		state.overflowRescanTimer = timer;
 	}
 
 	private performOverflowRescan(state: WatcherState): void {
 		if (this.watchers.get(state.absolutePath) !== state) {
 			return;
 		}
-		const now = Date.now();
+		const now = this.now();
 		const windowMs = state.overflowRescanDelayMs;
 		const trailingFireAt = state.lastOverflowAt + windowMs;
 		if (now < trailingFireAt && now < state.overflowRescanDeadline) {
@@ -1368,7 +1381,7 @@ export class FsWatcherManager {
 
 	private clearOverflowRescan(state: WatcherState): void {
 		if (state.overflowRescanTimer) {
-			clearTimeout(state.overflowRescanTimer);
+			this.overflowTimers.clearTimeout(state.overflowRescanTimer);
 			state.overflowRescanTimer = null;
 		}
 		state.overflowsCoalesced = 0;
