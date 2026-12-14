@@ -8,8 +8,6 @@ import { useAgentModelCatalog } from "renderer/hooks/useAgentModelCatalog";
 import { ModelPicker } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker";
 import type { AgentChoice } from "renderer/routes/_authenticated/components/AgentComposer/components/ModelPicker/types";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { useBotUpdate } from "../../../../hooks/useBotUpdate";
-import type { Bot } from "../../../../types";
 import {
 	botModelProviders,
 	providerOfModel,
@@ -20,17 +18,30 @@ const EFFORTS = ["low", "medium", "high", "max"] as const;
 const ROUTER_TAB = "router:";
 const AGENT_TAB = "agent:";
 
+export interface BotModelSettings {
+	presetId: string | null;
+	model: string | null;
+	effort: string | null;
+}
+
 /**
- * The chat's model picker, set to the bot's agent, model and effort. Its rail has the model
+ * The chat's model picker, set to a bot's agent, model and effort. Its rail has the model
  * router's providers (the bot runs pdev) and, for a bot on this machine, every registry agent
  * this host can run as a chat (the bot runs that agent).
  */
-export function BotModelPicker({ bot }: { bot: Bot }) {
+export function BotModelPicker({
+	settings,
+	runsLocally,
+	onChange,
+}: {
+	settings: BotModelSettings;
+	runsLocally: boolean;
+	onChange: (changes: Partial<BotModelSettings>) => void;
+}) {
 	const { t } = useLingui();
 	const [open, setOpen] = useState(false);
-	const save = useBotUpdate(bot.id);
 	const { activeHostUrl } = useLocalHostService();
-	const hostUrl = bot.localHostId ? activeHostUrl : null;
+	const hostUrl = runsLocally ? activeHostUrl : null;
 	const { agents: hostAgents } = useAgentChoices(hostUrl);
 	const registryAgents = useMemo(
 		() =>
@@ -79,9 +90,9 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 			).map((model) => ({ ...model })),
 		};
 	});
-	const currentTab = bot.presetId
-		? `${AGENT_TAB}${bot.presetId}`
-		: `${ROUTER_TAB}${(providerOfModel(bot.model) ?? providers[0])?.name ?? ""}`;
+	const currentTab = settings.presetId
+		? `${AGENT_TAB}${settings.presetId}`
+		: `${ROUTER_TAB}${(providerOfModel(settings.model) ?? providers[0])?.name ?? ""}`;
 	const tabs = [...routerTabs, ...agentTabs];
 	const current = tabs.find((tab) => tab.presetId === currentTab);
 	const routerDefault = currentTab === routerTabs[0]?.presetId;
@@ -91,9 +102,9 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 			id: "model",
 			label: t({ message: "Model" }),
 			category: "model",
-			currentValue: bot.model ?? DEFAULT_OPTION,
+			currentValue: settings.model ?? DEFAULT_OPTION,
 			options: [
-				...(routerDefault || bot.presetId
+				...(routerDefault || settings.presetId
 					? [{ id: DEFAULT_OPTION, label: t({ message: "Default model" }) }]
 					: []),
 				...(current?.models ?? []).map((model) => ({
@@ -106,7 +117,7 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 			id: "effort",
 			label: t({ message: "Effort" }),
 			category: "thought_level",
-			currentValue: bot.effort ?? DEFAULT_OPTION,
+			currentValue: settings.effort ?? DEFAULT_OPTION,
 			options: [
 				{ id: DEFAULT_OPTION, label: t({ message: "Default" }) },
 				...EFFORTS.map((effort) => ({
@@ -126,7 +137,7 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 				agents: tabs,
 				onSwitch: (tab, model) => {
 					if (tab.startsWith(AGENT_TAB)) {
-						void save({
+						onChange({
 							presetId: tab.slice(AGENT_TAB.length),
 							model: model?.id ?? null,
 						});
@@ -135,12 +146,12 @@ export function BotModelPicker({ bot }: { bot: Bot }) {
 					const fallback = tabs.find((entry) => entry.presetId === tab)
 						?.models[0]?.id;
 					const next = model?.id ?? fallback;
-					if (next) void save({ presetId: null, model: next });
+					if (next) onChange({ presetId: null, model: next });
 				},
 			}}
 			onSelect={(configId, value) => {
 				const next = value === DEFAULT_OPTION ? null : value;
-				void save(configId === "model" ? { model: next } : { effort: next });
+				onChange(configId === "model" ? { model: next } : { effort: next });
 			}}
 		/>
 	);
