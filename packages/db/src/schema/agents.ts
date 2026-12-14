@@ -54,6 +54,18 @@ export const agents = pgTable(
 			() => environments.id,
 			{ onDelete: "set null" },
 		),
+		title: text(),
+		/** `provider/model`; null uses the worker's default. */
+		model: text(),
+		effort: text(),
+		chatColor: text("chat_color"),
+		/** The one action the Dev wants from its people next, set by the Dev. */
+		nextMove: text("next_move"),
+		nextMoveReason: text("next_move_reason"),
+		nextMoveAt: timestamp("next_move_at", { withTimezone: true }),
+		/** Set with `localProjectId`: task sessions run in a workspace on this host instead of a cloud box. */
+		localHostId: text("local_host_id"),
+		localProjectId: uuid("local_project_id"),
 		pausedAt: timestamp("paused_at", { withTimezone: true }),
 		createdByUserId: uuid("created_by_user_id").references(() => users.id, {
 			onDelete: "set null",
@@ -115,6 +127,10 @@ export const agentSessions = pgTable(
 		}),
 		/** The person a DM is with. */
 		userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+		/** The host machine a local task session's workspace is on. */
+		hostId: text("host_id"),
+		/** The workspace on `hostId` the session's tools run in. */
+		hostWorkspaceId: uuid("host_workspace_id"),
 		/** The box the session's tools run on. */
 		cloudWorkspaceId: uuid("cloud_workspace_id").references(
 			() => cloudWorkspaces.id,
