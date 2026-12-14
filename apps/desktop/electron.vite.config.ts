@@ -263,6 +263,8 @@ export default defineConfig({
 		publicDir: resolve(resources, "public"),
 
 		build: {
+			// electron-vite leaves the renderer unminified by default.
+			minify: true,
 			sourcemap: true,
 			outDir: resolve(devPath, "renderer"),
 
