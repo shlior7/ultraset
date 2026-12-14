@@ -47,9 +47,13 @@ export function TaskTrackerSelect({
 	);
 
 	const { data: session } = authClient.useSession();
-	const { data: members } = cloudTrpc.organization.listMembers.useQuery({
-		includeDeactivated: false,
-	});
+	const { data: members } = cloudTrpc.organization.listMembers.useQuery(
+		{
+			includeDeactivated: false,
+			organizationId: activeOrganizationId ?? undefined,
+		},
+		{ enabled: Boolean(activeOrganizationId) },
+	);
 	const isOwner =
 		members?.find((m) => m.userId === session?.user?.id)?.role === "owner";
 
