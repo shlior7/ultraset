@@ -21,6 +21,8 @@ import { electronTrpc } from "renderer/lib/electron-trpc";
 
 type CheckState = "checking" | "ok" | "invalid" | "unreadable";
 
+const checkKey = (secret: BotSecret) => `${secret.provider}\u0000${secret.ref}`;
+
 const READER: Record<BotSecretProvider, string> = {
 	"1password": "op",
 	gcp: "gcloud",
@@ -48,13 +50,13 @@ export function SecretsEditor({
 	const [checks, setChecks] = useState<Record<string, CheckState>>({});
 	const checkSecret = electronTrpc.browser.checkSecret.useMutation();
 	const check = async (secret: BotSecret) => {
-		setChecks((prev) => ({ ...prev, [secret.name]: "checking" }));
+		setChecks((prev) => ({ ...prev, [checkKey(secret)]: "checking" }));
 		const result = await checkSecret
 			.mutateAsync({ secret })
 			.catch(() => ({ ok: false as const, reason: "unreadable" as const }));
 		setChecks((prev) => ({
 			...prev,
-			[secret.name]: result.ok ? "ok" : result.reason,
+			[checkKey(secret)]: result.ok ? "ok" : result.reason,
 		}));
 	};
 	const providerLabel: Record<BotSecretProvider, string> = {
@@ -111,12 +113,12 @@ export function SecretsEditor({
 						<span className="truncate text-xs text-muted-foreground">
 							{secret.origins.join(", ")}
 						</span>
-						{checks[secret.name] === "ok" && (
+						{checks[checkKey(secret)] === "ok" && (
 							<span className="text-xs text-muted-foreground">
 								<Trans>Readable on this computer.</Trans>
 							</span>
 						)}
-						{checks[secret.name] === "unreadable" && (
+						{checks[checkKey(secret)] === "unreadable" && (
 							<span className="text-xs text-destructive">
 								<Trans>
 									Could not read it. Check that {READER[secret.provider]} is
@@ -124,7 +126,7 @@ export function SecretsEditor({
 								</Trans>
 							</span>
 						)}
-						{checks[secret.name] === "invalid" && (
+						{checks[checkKey(secret)] === "invalid" && (
 							<span className="text-xs text-destructive">
 								<Trans>This reference is not valid.</Trans>
 							</span>
@@ -135,7 +137,7 @@ export function SecretsEditor({
 						size="sm"
 						className="h-6 shrink-0 px-2 text-xs"
 						aria-label={t({ message: `Check ${secret.name}` })}
-						disabled={checks[secret.name] === "checking"}
+						disabled={checks[checkKey(secret)] === "checking"}
 						onClick={() => void check(secret)}
 					>
 						<Trans>Check</Trans>
