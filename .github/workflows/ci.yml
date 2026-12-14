@@ -372,5 +372,5 @@ jobs:
     uses: ./.github/workflows/build-cli.yml
     with:
       targets: '[{"os":"ubuntu-latest","target":"linux-x64"}]'
-      upload: false
+      upload: true
     secrets: inherit
