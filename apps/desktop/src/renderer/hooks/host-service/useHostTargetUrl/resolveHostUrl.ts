@@ -10,7 +10,7 @@ import {
  * cloud is a target, not a host: its boxes are reached through the gate
  * with a ticket, never the relay, so it resolves to nothing here.
  *
- * Callers fetch `relayUrl` from `useRelayUrl()` so the PostHog override is
+ * Callers fetch `relayUrl` from `useRelayUrl()` so the API-provided relay is
  * applied consistently between the renderer's hook-based and store-based
  * call sites.
  *

@@ -519,12 +519,12 @@ export function TerminalPane({
 
 	useHotkey(
 		"TOGGLE_TERMINAL_RICH_INPUT",
-		() => terminalRichInputOpenStore.toggle("hotkey"),
+		() => terminalRichInputOpenStore.toggle(),
 		{ enabled: ctx.isActive, preventDefault: true },
 	);
 
 	const closeRichInput = useCallback(() => {
-		terminalRichInputOpenStore.close("escape");
+		terminalRichInputOpenStore.close();
 		terminalRuntimeRegistry
 			.getTerminal(terminalId, terminalInstanceId)
 			?.focus();

@@ -1454,9 +1454,6 @@ msgstr "あなた専用の Dev と 1:1 チャット"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "{where}には「{firstName}」という名前のファイルがすでに存在します。置き換えますか?"
 
-msgid "A friend or colleague"
-msgstr "友人・同僚"
-
 msgid "A gateway is signed in with an API key."
 msgstr "ゲートウェイは API キーでサインインします。"
 
@@ -1474,9 +1471,6 @@ msgstr "続行するには新しいバージョンのUltrasetが必要です。�
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "このブランチから新しいワークスペースを作り、会話を新しいエージェントに引き継ぎます"
-
-msgid "A newsletter or blog"
-msgstr "ニュースレター・ブログ"
 
 msgid "A process is still running in this terminal"
 msgstr "このターミナルではプロセスがまだ実行中です"
@@ -2005,9 +1999,6 @@ msgstr "AI · 会話"
 msgid "AI · Status"
 msgstr "AI · ステータス"
 
-msgid "AI assistants"
-msgstr "AI アシスタント"
-
 msgid "Alert"
 msgstr "Alert"
 
@@ -2285,9 +2276,6 @@ msgstr "毎年{date} {time}"
 
 msgid "Anonymous Assembler"
 msgstr "匿名の組立工"
-
-msgid "Another AI assistant"
-msgstr "その他の AI アシスタント"
 
 msgid "another Dev"
 msgstr "別の Dev"
@@ -3700,9 +3688,6 @@ msgstr "トップバーから変更ビューをどのように開くかを選択
 msgid "Choose MCP servers for this message"
 msgstr "このメッセージで使うMCPサーバーを選択"
 
-msgid "Choose one"
-msgstr "選択してください"
-
 msgid "Choose the model"
 msgstr "モデルを選択"
 
@@ -3751,9 +3736,6 @@ msgstr "クリア"
 
 msgid "Clear all"
 msgstr "すべてクリア"
-
-msgid "Clear answer"
-msgstr "回答をクリア"
 
 msgid "Clear browsing data"
 msgstr "閲覧データを消去"
@@ -8248,9 +8230,6 @@ msgstr "ワークスペースへ移動"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Googleが継続的なアクセスを許可しませんでした。GoogleアカウントのサードパーティアクセスからUltrasetを削除して、もう一度お試しください。"
 
-msgid "Google or another search engine"
-msgstr "Google などの検索エンジン"
-
 msgid "Got it"
 msgstr "了解"
 
@@ -8534,9 +8513,6 @@ msgstr "Hover Card"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "このプロジェクトのブランチ名とワークスペース名の作成方法。"
-
-msgid "How did you hear about Ultraset?"
-msgstr "Ultraset をどこで知りましたか？"
 
 msgid "How do you want to work?"
 msgstr "どのように作業しますか？"
@@ -12267,9 +12243,6 @@ msgstr "任意"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "ターミナルスクリプト一覧に表示される任意の説明。"
-
-msgid "Optional. Helps us learn what works."
-msgstr "任意。効果的な施策を知るのに役立ちます。"
 
 msgid "Options"
 msgstr "オプション"
@@ -19383,9 +19356,6 @@ msgstr "残高全体が次を下回ったとき"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "サイドバーの検出ポートバッジをクリックしたときの開き方。"
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Ultraset をどこで知りましたか？（詳細）"
-
 msgid "Where do you rank?"
 msgstr "あなたの順位は?"
 
@@ -19397,9 +19367,6 @@ msgstr "このホスト上でリポジトリと新規ワークツリーを置く
 
 msgid "Where this terminal script is available."
 msgstr "このターミナルスクリプトを利用できる範囲。"
-
-msgid "Where? (optional)"
-msgstr "どこで？（任意）"
 
 msgid "Which agents are supported?"
 msgstr "どのエージェントに対応していますか?"

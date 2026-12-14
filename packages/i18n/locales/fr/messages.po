@@ -1454,9 +1454,6 @@ msgstr "Un Dev à vous, avec sa conversation 1:1"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "Un fichier nommé « {firstName} » existe déjà dans {where}. Voulez-vous le remplacer ?"
 
-msgid "A friend or colleague"
-msgstr "Un ami ou un collègue"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Une passerelle est connectée avec une clé API."
 
@@ -1474,9 +1471,6 @@ msgstr "Une nouvelle version de Ultraset est requise pour continuer. Veuillez me
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Un nouvel espace de travail issu de cette branche, la conversation étant transmise à un nouvel agent"
-
-msgid "A newsletter or blog"
-msgstr "Une newsletter ou un blog"
 
 msgid "A process is still running in this terminal"
 msgstr "Un processus est toujours en cours dans ce terminal"
@@ -2005,9 +1999,6 @@ msgstr "IA · Conversation"
 msgid "AI · Status"
 msgstr "IA · État"
 
-msgid "AI assistants"
-msgstr "Assistants IA"
-
 msgid "Alert"
 msgstr "Alerte"
 
@@ -2285,9 +2276,6 @@ msgstr "Annuelle le {date} à {time}"
 
 msgid "Anonymous Assembler"
 msgstr "Assembleur anonyme"
-
-msgid "Another AI assistant"
-msgstr "Un autre assistant IA"
 
 msgid "another Dev"
 msgstr "un autre Dev"
@@ -3700,9 +3688,6 @@ msgstr "Choisissez comment la vue des changements s'ouvre depuis la barre supér
 msgid "Choose MCP servers for this message"
 msgstr "Choisir des serveurs MCP pour ce message"
 
-msgid "Choose one"
-msgstr "Choisir"
-
 msgid "Choose the model"
 msgstr "Choisir le modèle"
 
@@ -3751,9 +3736,6 @@ msgstr "Transparent"
 
 msgid "Clear all"
 msgstr "Tout effacer"
-
-msgid "Clear answer"
-msgstr "Effacer la réponse"
 
 msgid "Clear browsing data"
 msgstr "Effacer les données de navigation"
@@ -8248,9 +8230,6 @@ msgstr "Aller à l’espace de travail"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google n'a pas accordé d'accès durable. Retirez Ultraset des accès tiers de votre compte Google et réessayez."
 
-msgid "Google or another search engine"
-msgstr "Google ou un autre moteur de recherche"
-
 msgid "Got it"
 msgstr "Compris"
 
@@ -8534,9 +8513,6 @@ msgstr "Hover Card"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "Comment les branches et les noms d'espaces de travail sont créés pour ce projet."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Comment avez-vous découvert Ultraset ?"
 
 msgid "How do you want to work?"
 msgstr "Comment voulez-vous travailler ?"
@@ -12267,9 +12243,6 @@ msgstr "Facultatif"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "Contexte facultatif affiché dans la liste des scripts de terminal."
-
-msgid "Optional. Helps us learn what works."
-msgstr "Facultatif. Nous aide à savoir ce qui fonctionne."
 
 msgid "Options"
 msgstr "Options"
@@ -19383,9 +19356,6 @@ msgstr "Quand le solde total passe sous"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Ce qu'ouvrent les badges de ports détectés de la barre latérale lorsqu'on clique dessus."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Où avez-vous découvert Ultraset ?"
-
 msgid "Where do you rank?"
 msgstr "Quel est votre rang ?"
 
@@ -19397,9 +19367,6 @@ msgstr "Où se trouvent le dépôt et les nouveaux worktrees sur cet hôte."
 
 msgid "Where this terminal script is available."
 msgstr "Où ce script de terminal est disponible."
-
-msgid "Where? (optional)"
-msgstr "Où ? (facultatif)"
 
 msgid "Which agents are supported?"
 msgstr "Quels agents sont pris en charge ?"

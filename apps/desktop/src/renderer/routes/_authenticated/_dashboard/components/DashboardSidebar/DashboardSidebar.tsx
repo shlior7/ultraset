@@ -4,7 +4,6 @@ import { OverflowFadeContainer } from "@superset/ui/overflow-fade-container";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HiOutlineCog6Tooth } from "react-icons/hi2";
 import {
@@ -19,6 +18,7 @@ import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
 import { useHotkeyDisplay } from "renderer/hotkeys";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { ChatsSidebar } from "renderer/routes/_authenticated/_dashboard/chats/components/ChatsSidebar";
 import { ParadevAnywhereButton } from "renderer/routes/_authenticated/_dashboard/components/ParadevAnywhereButton";
 import { OrganizationDropdown } from "renderer/routes/_authenticated/_dashboard/components/TopBar/components/OrganizationDropdown";
@@ -344,7 +344,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 
 	// Ordered by priority for the single card slot below — blocking first,
 	// then actionable, then nags.
-	const paymentFailedCard = usePaymentFailedCard({ surface: "v2" });
+	const paymentFailedCard = usePaymentFailedCard();
 	const setupScriptCard = useSetupScriptCard({
 		hostUrl: activeHostUrl,
 		projectId: activeProject?.id ?? null,
@@ -355,7 +355,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	const isPreviewingReleaseNotes = useReleaseNotesCardStore(
 		(s) => s.isPreviewing,
 	);
-	const hiringCard = useHiringCard({ surface: "v2" });
+	const hiringCard = useHiringCard();
 
 	const handleReorderProjects = useCallback(
 		(

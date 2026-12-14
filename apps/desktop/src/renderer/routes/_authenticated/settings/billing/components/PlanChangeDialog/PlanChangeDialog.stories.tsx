@@ -11,7 +11,6 @@ const UPGRADE: PendingPlanChange = {
 		planName: "Ultra",
 		annual: false,
 		seats: 4,
-		source: "billing_plans",
 	},
 	preview: {
 		total: 517.33,
@@ -42,7 +41,6 @@ const SCHEDULED: PendingPlanChange = {
 		planName: "Team",
 		annual: false,
 		seats: 4,
-		source: "billing_plans",
 	},
 	preview: {
 		total: 0,

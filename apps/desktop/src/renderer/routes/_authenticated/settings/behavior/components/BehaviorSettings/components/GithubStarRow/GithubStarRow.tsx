@@ -7,7 +7,6 @@ import {
 	canActivateStarAction,
 	useGithubStarAction,
 } from "renderer/hooks/useGithubStarAction";
-import { track } from "renderer/lib/analytics";
 import { HighlightText } from "renderer/routes/_authenticated/settings/components/HighlightText";
 
 interface GithubStarRowProps {
@@ -22,11 +21,6 @@ export function GithubStarRow({ searchQuery }: GithubStarRowProps) {
 	const { state, activate, isBusy } = useGithubStarAction({
 		alwaysFreshOnMount: true,
 	});
-
-	function handleClick() {
-		track("star_nag_starred", { surface: "settings" });
-		activate();
-	}
 
 	return (
 		<div className="flex items-center justify-between">
@@ -73,7 +67,7 @@ export function GithubStarRow({ searchQuery }: GithubStarRowProps) {
 				<Button
 					variant="outline"
 					size="sm"
-					onClick={handleClick}
+					onClick={activate}
 					disabled={!canActivateStarAction(state) || isBusy}
 				>
 					<Star className="size-3.5" />

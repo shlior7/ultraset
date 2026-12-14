@@ -1448,9 +1448,6 @@ msgstr "Ваш власний Dev з особистим чатом"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "У {where} уже є файл з назвою «{firstName}». Замінити його?"
 
-msgid "A friend or colleague"
-msgstr "Друг або колега"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Вхід у шлюз виконано за допомогою ключа API."
 
@@ -1468,9 +1465,6 @@ msgstr "Щоб продовжити, потрібна нова версія Ultr
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Новий робочий простір від цієї гілки, розмову буде передано новому агенту"
-
-msgid "A newsletter or blog"
-msgstr "Розсилка або блог"
 
 msgid "A process is still running in this terminal"
 msgstr "У цьому терміналі ще працює процес"
@@ -1999,9 +1993,6 @@ msgstr "ШІ · Розмова"
 msgid "AI · Status"
 msgstr "ШІ · Статус"
 
-msgid "AI assistants"
-msgstr "ШІ-асистенти"
-
 msgid "Alert"
 msgstr "Попередження"
 
@@ -2279,9 +2270,6 @@ msgstr "Щороку {date} о {time}"
 
 msgid "Anonymous Assembler"
 msgstr "Анонімний асемблер"
-
-msgid "Another AI assistant"
-msgstr "Інший ШІ-асистент"
 
 msgid "another Dev"
 msgstr "інший Dev"
@@ -3694,9 +3682,6 @@ msgstr "Виберіть, як відкривати «Зміни» з верхн
 msgid "Choose MCP servers for this message"
 msgstr "Виберіть MCP-сервери для цього повідомлення"
 
-msgid "Choose one"
-msgstr "Виберіть варіант"
-
 msgid "Choose the model"
 msgstr "Виберіть модель"
 
@@ -3745,9 +3730,6 @@ msgstr "Прозорий"
 
 msgid "Clear all"
 msgstr "Очистити все"
-
-msgid "Clear answer"
-msgstr "Очистити відповідь"
 
 msgid "Clear browsing data"
 msgstr "Очистити дані перегляду"
@@ -8242,9 +8224,6 @@ msgstr "Перейти до робочого простору"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google не надав постійного доступу. Видаліть Ultraset зі списку сторонніх застосунків із доступом у своєму обліковому записі Google і спробуйте ще раз."
 
-msgid "Google or another search engine"
-msgstr "Google або інша пошукова система"
-
 msgid "Got it"
 msgstr "Зрозуміло"
 
@@ -8528,9 +8507,6 @@ msgstr "Картка під час наведення"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "Як створюються гілки та назви робочих просторів для цього проєкту."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Як ви дізналися про Ultraset?"
 
 msgid "How do you want to work?"
 msgstr "Як ви хочете працювати?"
@@ -12261,9 +12237,6 @@ msgstr "Необов'язково"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "Необов'язковий контекст, який показано в списку скриптів термінала."
-
-msgid "Optional. Helps us learn what works."
-msgstr "Необов'язково. Допомагає нам зрозуміти, що працює."
 
 msgid "Options"
 msgstr "Параметри"
@@ -19377,9 +19350,6 @@ msgstr "Коли загальний баланс опуститься нижче
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Де відкриваються бейджі виявлених портів на бічній панелі, коли їх натиснути."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Де ви дізналися про Ultraset?"
-
 msgid "Where do you rank?"
 msgstr "Яке ваше місце в рейтингу?"
 
@@ -19391,9 +19361,6 @@ msgstr "Де на цьому хості зберігаються репозит�
 
 msgid "Where this terminal script is available."
 msgstr "Де доступний цей скрипт термінала."
-
-msgid "Where? (optional)"
-msgstr "Де саме? (необов'язково)"
 
 msgid "Which agents are supported?"
 msgstr "Які агенти підтримуються?"

@@ -1,8 +1,8 @@
 import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { createFileRoute } from "@tanstack/react-router";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { Redirect } from "renderer/components/Redirect";
 import { env } from "renderer/env.renderer";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { PluginsView } from "./components/PluginsView";
 
 export const Route = createFileRoute("/_authenticated/_dashboard/plugins/")({

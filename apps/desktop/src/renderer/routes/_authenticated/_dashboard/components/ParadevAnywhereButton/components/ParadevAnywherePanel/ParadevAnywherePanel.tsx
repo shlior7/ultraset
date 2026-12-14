@@ -3,7 +3,6 @@ import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { CLOUD_HOST_ID } from "@superset/shared/host-routing";
 import { useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ReactNode } from "react";
 import {
 	GATED_FEATURES,
@@ -11,7 +10,7 @@ import {
 	usePaywall,
 } from "renderer/components/Paywall";
 import { useOpenNewWorkspaceForHost } from "renderer/hooks/useOpenNewWorkspace";
-import { track } from "renderer/lib/analytics";
+import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { CliScene } from "./components/CliScene";
 import { CloudScene } from "./components/CloudScene";
 import { MobileScene } from "./components/MobileScene";
@@ -106,9 +105,6 @@ export function ParadevAnywherePanel({
 						title={surface.title}
 						caption={surface.caption}
 						onClick={() => {
-							track("paradev_anywhere_surface_clicked", {
-								surface: surface.id,
-							});
 							onClose();
 							surface.open();
 						}}

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { electronTrpc } from "renderer/lib/electron-trpc";
-import { applyTelemetrySetting } from "renderer/lib/posthog-identity";
+import { setTelemetryEnabled } from "renderer/lib/telemetry";
 
 export function TelemetrySync() {
 	const utils = electronTrpc.useUtils();
@@ -12,7 +12,7 @@ export function TelemetrySync() {
 	const enabled = data ? data.enabled && !data.doNotTrack : undefined;
 
 	useEffect(() => {
-		if (enabled !== undefined) applyTelemetrySetting(enabled);
+		if (enabled !== undefined) setTelemetryEnabled(enabled);
 	}, [enabled]);
 
 	return null;

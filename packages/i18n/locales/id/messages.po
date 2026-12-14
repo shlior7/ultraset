@@ -1454,9 +1454,6 @@ msgstr "Dev milik Anda sendiri, dengan obrolan 1:1"
 msgid "A file named '{firstName}' already exists in {where}. Do you want to replace it?"
 msgstr "File bernama '{firstName}' sudah ada di {where}. Ingin menggantinya?"
 
-msgid "A friend or colleague"
-msgstr "Teman atau rekan kerja"
-
 msgid "A gateway is signed in with an API key."
 msgstr "Gateway masuk menggunakan kunci API."
 
@@ -1474,9 +1471,6 @@ msgstr "Versi baru Ultraset diperlukan untuk melanjutkan. Silakan perbarui ke ve
 
 msgid "A new workspace off this branch, with the conversation handed to a fresh agent"
 msgstr "Ruang kerja baru dari cabang ini, dengan percakapan diserahkan ke agen baru"
-
-msgid "A newsletter or blog"
-msgstr "Newsletter atau blog"
 
 msgid "A process is still running in this terminal"
 msgstr "Masih ada proses yang berjalan di terminal ini"
@@ -2005,9 +1999,6 @@ msgstr "AI · Percakapan"
 msgid "AI · Status"
 msgstr "AI · Status"
 
-msgid "AI assistants"
-msgstr "Asisten AI"
-
 msgid "Alert"
 msgstr "Alert"
 
@@ -2285,9 +2276,6 @@ msgstr "Tahunan pada {date} pukul {time}"
 
 msgid "Anonymous Assembler"
 msgstr "Perakit Anonim"
-
-msgid "Another AI assistant"
-msgstr "Asisten AI lain"
 
 msgid "another Dev"
 msgstr "Dev lain"
@@ -3700,9 +3688,6 @@ msgstr "Pilih cara membuka tampilan perubahan dari bilah atas"
 msgid "Choose MCP servers for this message"
 msgstr "Pilih server MCP untuk pesan ini"
 
-msgid "Choose one"
-msgstr "Pilih salah satu"
-
 msgid "Choose the model"
 msgstr "Pilih model"
 
@@ -3751,9 +3736,6 @@ msgstr "Bening"
 
 msgid "Clear all"
 msgstr "Hapus semua"
-
-msgid "Clear answer"
-msgstr "Hapus jawaban"
 
 msgid "Clear browsing data"
 msgstr "Bersihkan data penjelajahan"
@@ -8248,9 +8230,6 @@ msgstr "Ke workspace"
 msgid "Google did not grant lasting access. Remove Ultraset from your Google account's third-party access and try again."
 msgstr "Google tidak memberikan akses jangka panjang. Hapus Ultraset dari akses pihak ketiga di akun Google Anda lalu coba lagi."
 
-msgid "Google or another search engine"
-msgstr "Google atau mesin pencari lain"
-
 msgid "Got it"
 msgstr "Mengerti"
 
@@ -8534,9 +8513,6 @@ msgstr "Hover Card"
 
 msgid "How branches and workspace names are created for this project."
 msgstr "Bagaimana branch dan nama workspace dibuat untuk proyek ini."
-
-msgid "How did you hear about Ultraset?"
-msgstr "Dari mana Anda tahu tentang Ultraset?"
 
 msgid "How do you want to work?"
 msgstr "Bagaimana Anda ingin bekerja?"
@@ -12267,9 +12243,6 @@ msgstr "Opsional"
 
 msgid "Optional context shown in the terminal scripts list."
 msgstr "Konteks opsional yang ditampilkan di daftar skrip terminal."
-
-msgid "Optional. Helps us learn what works."
-msgstr "Opsional. Membantu kami mengetahui apa yang berhasil."
 
 msgid "Options"
 msgstr "Opsi"
@@ -19383,9 +19356,6 @@ msgstr "Saat saldo keseluruhan turun di bawah"
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Ke mana badge port yang terdeteksi di sidebar terbuka saat diklik."
 
-msgid "Where did you hear about Ultraset?"
-msgstr "Di mana Anda tahu tentang Ultraset?"
-
 msgid "Where do you rank?"
 msgstr "Di peringkat berapa Anda?"
 
@@ -19397,9 +19367,6 @@ msgstr "Di mana repositori dan worktree baru berada di host ini."
 
 msgid "Where this terminal script is available."
 msgstr "Di mana skrip terminal ini tersedia."
-
-msgid "Where? (optional)"
-msgstr "Di mana? (opsional)"
 
 msgid "Which agents are supported?"
 msgstr "Agen mana saja yang didukung?"

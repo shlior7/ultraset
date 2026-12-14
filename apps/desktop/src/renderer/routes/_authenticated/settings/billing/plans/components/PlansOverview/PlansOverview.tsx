@@ -16,7 +16,6 @@ import { env } from "renderer/env.renderer";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useCurrentPlan } from "renderer/hooks/useCurrentPlan";
 import { usePlanCatalog } from "renderer/hooks/usePlanCatalog";
-import { track } from "renderer/lib/analytics";
 import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -102,7 +101,6 @@ export function PlansOverview() {
 		family: PlanFamily | undefined,
 	) => {
 		if (action === "contact") {
-			track("enterprise_trial_requested", { source: "billing_plans" });
 			openUrl.mutate(COMPANY.MAIL_TO);
 			return;
 		}
@@ -114,7 +112,6 @@ export function PlansOverview() {
 			planName: family.name,
 			annual: target.interval === "year",
 			seats: memberCount,
-			source: "billing_plans",
 			returnUrl: env.NEXT_PUBLIC_WEB_URL,
 		});
 	};
