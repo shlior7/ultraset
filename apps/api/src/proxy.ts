@@ -34,9 +34,9 @@ function getAllowedOrigins(deploymentOrigin: string) {
 
 const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-function getCorsHeaders(isAllowed: boolean, origin: string | null) {
+function getCorsHeaders(allowedOrigin: string) {
 	return {
-		"Access-Control-Allow-Origin": isAllowed ? origin : "",
+		"Access-Control-Allow-Origin": allowedOrigin,
 		"Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
 		// The desktop sends ORGANIZATION_HEADER per window; without it in the
 		// preflight allow list every scoped request dies before reaching tRPC.
@@ -50,7 +50,7 @@ export default function proxy(req: NextRequest) {
 	const origin = req.headers.get("origin");
 	const isAllowed =
 		!!origin && getAllowedOrigins(req.nextUrl.origin).includes(origin);
-	const corsHeaders = getCorsHeaders(isAllowed, origin);
+	const corsHeaders = getCorsHeaders(isAllowed && origin ? origin : "");
 
 	// CORS only hides the response; the write itself still runs. Session cookies
 	// are shared across subdomains, so a page on any of them could post with
