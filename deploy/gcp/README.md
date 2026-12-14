@@ -26,6 +26,39 @@ The build uses a clean `git archive` of the tag, so uncommitted work never ships
 `NEXT_PUBLIC_*` URLs are baked in at build time (see `cloudbuild.yaml`
 substitutions); changing a domain means rebuilding both images.
 
+## Domains
+
+Both apps use Cloud Run domain mappings in `europe-west1`. Each name is a CNAME
+to `ghs.googlehosted.com` in the EPOX Cloudflare zone `epox.ai`, with the proxy
+off (DNS only):
+
+| Name | Service |
+|---|---|
+| `ultraset.epox.ai` | `ultraset-web` |
+| `api.ultraset.epox.ai` | `ultraset-api` |
+
+Keep the Cloudflare proxy off on both. Google issues the certificate only after
+the name resolves to Google, so a proxied record leaves it pending.
+
+To map a new name:
+
+```bash
+gcloud beta run domain-mappings create --service ultraset-web \
+  --domain NAME --region europe-west1 --project epox-ultraset
+# add the CNAME NAME -> ghs.googlehosted.com, proxy off, then wait for both to be True:
+gcloud beta run domain-mappings describe --domain NAME \
+  --region europe-west1 --project epox-ultraset \
+  --format='value(status.conditions[].type,status.conditions[].status)'
+```
+
+The site fails TLS from the DNS change until the certificate is issued:
+usually 15–60 minutes, at most 24 hours.
+
+A new web name also needs the API to accept it. Add it to `MOBILE_WEB_ORIGINS` in
+`deploy.sh` (or change `WEB_URL`), or the API answers its tRPC writes with 403.
+Sign-in cookies are set for `NEXT_PUBLIC_COOKIE_DOMAIN` (`ultraset.epox.ai`), so
+only `ultraset.epox.ai` and names under it keep the session.
+
 ## Migrate the database
 
 ```bash
