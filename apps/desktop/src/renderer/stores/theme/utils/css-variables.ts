@@ -1,5 +1,4 @@
 import type { UIColors } from "shared/themes/types";
-import { sanitizeThemeCss } from "./sanitizeThemeCss";
 
 /**
  * Maps UI color keys to CSS variable names
@@ -84,8 +83,15 @@ export function updateThemeClass(type: "dark" | "light"): void {
 
 const THEME_CSS_ID = "theme-css";
 
-export function applyThemeCss(css: string | undefined): void {
+let latestThemeCss = 0;
+
+export async function applyThemeCss(css: string | undefined): Promise<void> {
+	const call = ++latestThemeCss;
 	document.getElementById(THEME_CSS_ID)?.remove();
+	if (!css) return;
+	// css-tree is large and only custom themes carry CSS.
+	const { sanitizeThemeCss } = await import("./sanitizeThemeCss");
+	if (call !== latestThemeCss) return;
 	const sanitizedCss = sanitizeThemeCss(css);
 	if (!sanitizedCss) return;
 
