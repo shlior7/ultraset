@@ -8,8 +8,9 @@ The API and web apps run on Cloud Run in project `epox-ultraset`, region
 |---|---|
 | web | Cloud Run `ultraset-web` → `https://ultraset.epox.ai` |
 | api | Cloud Run `ultraset-api` → `https://api.ultraset.epox.ai` |
+| agents | Cloud Run `ultraset-agents`: the web export of `apps/mobile`, which web proxies at `https://ultraset.epox.ai/agents` |
 | Postgres | Cloud SQL `ultraset-db` (`epox-ultraset:europe-west1:ultraset-db`), db `main`, user `ultraset` |
-| Images | Artifact Registry `europe-west1-docker.pkg.dev/epox-ultraset/ultraset/{api,web}` |
+| Images | Artifact Registry `europe-west1-docker.pkg.dev/epox-ultraset/ultraset/{api,web,agents}` |
 | Secrets | Secret Manager in `epox-ultraset` (never in the repo or images) |
 | Page files | R2 `ultraset-private`, `ultraset-public` (EPOX Cloudflare account) |
 | Shared pages | content domain `ultraset.page` (Cloudflare) |
@@ -18,13 +19,20 @@ The API and web apps run on Cloud Run in project `epox-ultraset`, region
 ## Build and deploy
 
 ```bash
-deploy/gcp/deploy.sh api   # or web; builds HEAD's image first if the registry lacks it
+deploy/gcp/deploy.sh api   # or web, agents; builds HEAD's image first if the registry lacks it
 ```
 
 The build uses a clean `git archive` of the tag, so uncommitted work never ships.
 
-`NEXT_PUBLIC_*` URLs are baked in at build time (see `cloudbuild.yaml`
-substitutions); changing a domain means rebuilding both images.
+`NEXT_PUBLIC_*` and `EXPO_PUBLIC_*` URLs are baked in at build time (see
+`cloudbuild.yaml` substitutions); changing a domain means rebuilding every image.
+
+`/agents` is the Expo web export, built by `agents.Dockerfile` and served by
+`apps/mobile/scripts/serve-web.ts`. Web gets `AGENTS_URL` (the `ultraset-agents`
+run.app URL in `deploy.sh`) both as a build arg, which builds in the
+`next.config.ts` rewrite and the sidebar link, and at runtime, where its proxy
+rewrites `/agents` with the agents CSP. The template's localhost value never
+reaches an image. `ultraset-agents` has no database or secrets and scales to zero.
 
 ## Domains
 
@@ -82,11 +90,12 @@ behave as on Vercel.
 `.github/workflows/deploy-gcp.yml` runs `deploy.sh <app> <short sha>` on every
 push to `main`. A change under `apps/api`, `packages`, `deploy/gcp`, `bun.lock`
 or `package.json` deploys api; the same paths with `apps/web` in place of
-`apps/api` deploy web. Each app has one deploy at a time; a new push waits for
-the running one and never cancels it. After the deploy the job checks that
-`https://api.ultraset.epox.ai/api/health` or `https://ultraset.epox.ai` (after
-redirects) returns 200. Run it by hand from the Actions tab (`app`: api, web or
-both).
+`apps/api` deploy web, and with `apps/mobile` (plus `patches`) deploy agents.
+Each app has one deploy at a time; a new push waits for the running one and
+never cancels it. After the deploy the job checks that
+`https://api.ultraset.epox.ai/api/health`, `https://ultraset.epox.ai` (after
+redirects) or the agents service's `/agents` returns 200. Run it by hand from
+the Actions tab (`app`: api, web, agents or all).
 
 The job signs in to Google Cloud with Workload Identity Federation, with no
 JSON key. `deploy/gcp/github-oidc.sh` sets it up and can run again:

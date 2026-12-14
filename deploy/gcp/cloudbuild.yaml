@@ -1,8 +1,9 @@
-# Builds one app image (api or web) and pushes it to Artifact Registry.
+# Builds one app image (api, web or agents) and pushes it to Artifact Registry.
 #   gcloud builds submit --project epox-ultraset --config deploy/gcp/cloudbuild.yaml \
 #     --substitutions=_APP=api,_TAG=$(git rev-parse --short HEAD) .
 substitutions:
   _APP: api
+  _DOCKERFILE: Dockerfile
   _TAG: latest
   _REGION: europe-west1
   _REPO: ultraset
@@ -12,6 +13,7 @@ substitutions:
   _REALTIME_URL: https://realtime.ultraset.epox.ai
   _POSTHOG_KEY: phc_disabled
   _POSTHOG_HOST: https://us.i.posthog.com
+  _AGENTS_URL: ''
 options:
   machineType: E2_HIGHCPU_32
   logging: CLOUD_LOGGING_ONLY
@@ -21,7 +23,7 @@ steps:
     args:
       - build
       - -f
-      - deploy/gcp/Dockerfile
+      - deploy/gcp/${_DOCKERFILE}
       - --build-arg=APP=${_APP}
       - --build-arg=NEXT_PUBLIC_API_URL=${_API_URL}
       - --build-arg=NEXT_PUBLIC_WEB_URL=${_WEB_URL}
@@ -32,6 +34,13 @@ steps:
       - --build-arg=NEXT_PUBLIC_ADMIN_URL=${_WEB_URL}
       - --build-arg=NEXT_PUBLIC_POSTHOG_KEY=${_POSTHOG_KEY}
       - --build-arg=NEXT_PUBLIC_POSTHOG_HOST=${_POSTHOG_HOST}
+      - --build-arg=AGENTS_URL=${_AGENTS_URL}
+      - --build-arg=EXPO_PUBLIC_API_URL=${_API_URL}
+      - --build-arg=EXPO_PUBLIC_WEB_URL=${_WEB_URL}
+      - --build-arg=EXPO_PUBLIC_RELAY_URL=${_RELAY_URL}
+      - --build-arg=EXPO_PUBLIC_REALTIME_URL=${_REALTIME_URL}
+      - --build-arg=EXPO_PUBLIC_POSTHOG_KEY=${_POSTHOG_KEY}
+      - --build-arg=EXPO_PUBLIC_POSTHOG_HOST=${_POSTHOG_HOST}
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_APP}:${_TAG}
       - .

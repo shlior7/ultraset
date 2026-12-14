@@ -8,8 +8,19 @@ import { join, resolve } from "node:path";
 // or the error object for those paths.
 const REPO_ROOT = resolve(import.meta.dir, "../../..");
 // Source roots, never an app root: the scan globs everything under the
-// directory.
-const SCAN_DIRS = ["apps/desktop/src", "apps/web/src", "packages/ui/src"];
+// directory, and apps/mobile has its own node_modules.
+const SCAN_DIRS = [
+	"apps/desktop/src",
+	"apps/web/src",
+	"apps/mobile/app",
+	"apps/mobile/components",
+	"apps/mobile/hooks",
+	"apps/mobile/lib",
+	"apps/mobile/modules",
+	"apps/mobile/screens",
+	"apps/mobile/scripts",
+	"packages/ui/src",
+];
 
 const FORBIDDEN: { name: string; pattern: RegExp }[] = [
 	{

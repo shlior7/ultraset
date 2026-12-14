@@ -8,8 +8,8 @@ on:
       app:
         description: App to deploy
         type: choice
-        options: [api, web, both]
-        default: both
+        options: [api, web, agents, all]
+        default: all
 
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
     outputs:
       api: ${{ steps.pick.outputs.api }}
       web: ${{ steps.pick.outputs.web }}
+      agents: ${{ steps.pick.outputs.agents }}
     steps:
       - name: Checkout
         if: github.event_name == 'push'
@@ -44,6 +45,13 @@ jobs:
               - 'deploy/gcp/**'
               - 'bun.lock'
               - 'package.json'
+            agents:
+              - 'apps/mobile/**'
+              - 'packages/**'
+              - 'patches/**'
+              - 'deploy/gcp/**'
+              - 'bun.lock'
+              - 'package.json'
 
       - name: Pick apps
         id: pick
@@ -52,18 +60,21 @@ jobs:
           APP: ${{ inputs.app }}
           API: ${{ steps.filter.outputs.api }}
           WEB: ${{ steps.filter.outputs.web }}
+          AGENTS: ${{ steps.filter.outputs.agents }}
         run: |
           if [ "$EVENT" = workflow_dispatch ]; then
-            API=$([ "$APP" != web ] && echo true || echo false)
-            WEB=$([ "$APP" != api ] && echo true || echo false)
+            API=$([ "$APP" = all ] || [ "$APP" = api ] && echo true || echo false)
+            WEB=$([ "$APP" = all ] || [ "$APP" = web ] && echo true || echo false)
+            AGENTS=$([ "$APP" = all ] || [ "$APP" = agents ] && echo true || echo false)
           fi
           echo "api=$API" >> "$GITHUB_OUTPUT"
           echo "web=$WEB" >> "$GITHUB_OUTPUT"
+          echo "agents=$AGENTS" >> "$GITHUB_OUTPUT"
 
   deploy:
     name: Deploy ${{ matrix.app }}
     needs: changes
-    if: needs.changes.outputs.api == 'true' || needs.changes.outputs.web == 'true'
+    if: needs.changes.outputs.api == 'true' || needs.changes.outputs.web == 'true' || needs.changes.outputs.agents == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:
@@ -72,10 +83,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [api, web]
+        app: [api, web, agents]
         exclude:
           - app: ${{ needs.changes.outputs.api != 'true' && 'api' || 'none' }}
           - app: ${{ needs.changes.outputs.web != 'true' && 'web' || 'none' }}
+          - app: ${{ needs.changes.outputs.agents != 'true' && 'agents' || 'none' }}
     concurrency:
       group: deploy-gcp-${{ matrix.app }}
       cancel-in-progress: false
@@ -96,7 +108,7 @@ jobs:
       - name: Check health
         shell: bash
         env:
-          URL: ${{ matrix.app == 'api' && 'https://api.ultraset.epox.ai/api/health' || 'https://ultraset.epox.ai' }}
+          URL: ${{ matrix.app == 'api' && 'https://api.ultraset.epox.ai/api/health' || matrix.app == 'agents' && 'https://ultraset-agents-595596680614.europe-west1.run.app/agents' || 'https://ultraset.epox.ai' }}
         run: |
           for i in 1 2 3 4 5 6; do
             code=$(curl -sL -o /dev/null -w '%{http_code}' --max-time 30 "$URL" || true)
