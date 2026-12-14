@@ -32,9 +32,7 @@ type Story = StoryObj<typeof meta>;
 export const Generating: Story = {
 	args: { draft: null },
 	play: async ({ canvas }) => {
-		await expect(canvas.getByRole("status")).toHaveTextContent(
-			"Writing your bot…",
-		);
+		await expect(canvas.getByText("Writing your bot…")).toBeVisible();
 	},
 };
 
