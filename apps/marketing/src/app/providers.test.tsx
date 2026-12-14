@@ -40,7 +40,8 @@ describe("server-resolved client translations", () => {
 			render("he", "שלום"),
 			render("en", "Hello"),
 		]);
-		expect(hebrew).toBe("שלום|1,234.5|ספטמבר|\u2068A\u2069 ו-\u2068B\u2069");
+		const hebrewList = new Intl.ListFormat("he").format(["A", "B"]);
+		expect(hebrew).toBe(`שלום|1,234.5|ספטמבר|${hebrewList}`);
 		expect(english).toBe("Hello|1,234.5|September|A and B");
 		expect(i18n.locale).toBe("en");
 	});

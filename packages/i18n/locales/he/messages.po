@@ -23037,9 +23037,6 @@ msgstr "הפעלת {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "יש להפעיל את Design וללחוץ על החלק בדף שרוצים לשנות."
 
-msgid "Turn on Sentry"
-msgstr "הפעלת Sentry"
-
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "הפיכת שיחות Slack למשימות, הפעלת סוכנים מסביבת העבודה, ועדכון חברי הצוות במקום שבו העבודה מתחילה."
 
