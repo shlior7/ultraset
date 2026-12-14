@@ -19,6 +19,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
 	play: async ({ canvasElement }) => {
-		await expect(within(canvasElement).getByTitle("Paradev")).toBeVisible();
+		await expect(within(canvasElement).getByTitle("Ultraset")).toBeVisible();
 	},
 };

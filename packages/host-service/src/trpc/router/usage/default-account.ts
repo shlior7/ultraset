@@ -92,6 +92,20 @@ function defaultAccountPointerPath(agent: SwitchableAccountAgent): string {
 	return join(resolveAppHomeDir(), "state", POINTER_NAMES[agent]);
 }
 
+// Written once a pointer has been published. After that, a missing pointer
+// means system default: the legacy DB value must not come back.
+function publishedMarkerPath(agent: SwitchableAccountAgent): string {
+	return `${defaultAccountPointerPath(agent)}.published`;
+}
+
+function markPointerPublished(agent: SwitchableAccountAgent): void {
+	try {
+		writeFileSync(publishedMarkerPath(agent), "", { flag: "wx" });
+	} catch {
+		// EEXIST is the common case; any other failure only skips the guard.
+	}
+}
+
 function temporaryPointerPath(pointerPath: string): string {
 	return `${pointerPath}.${process.pid}.${randomUUID()}.tmp`;
 }
@@ -117,6 +131,7 @@ export function syncDefaultAccountPointer(
 		writeFileSync(temporaryPath, selection ?? "");
 		renameSync(temporaryPath, pointerPath);
 		temporaryPath = null;
+		markPointerPublished(agent);
 	} finally {
 		if (temporaryPath) {
 			try {
@@ -148,6 +163,7 @@ function migrateDefaultAccountPointer(
 		} catch (error) {
 			if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
 		}
+		markPointerPublished(agent);
 	} finally {
 		try {
 			unlinkSync(temporaryPath);
@@ -190,47 +206,40 @@ export function getDefaultAccountSelections(
 	db: HostDb,
 ): DefaultAccountSelections {
 	const row = db.select().from(hostSettings).get();
-	const claudePointer = readDefaultAccountPointer("claude");
-	const codexPointer = readDefaultAccountPointer("codex");
-	const legacyClaudeConfigDir = row?.defaultClaudeConfigDir ?? null;
-	const legacyCodexHome = row?.defaultCodexHome ?? null;
-
-	// Before pointer files existed, these values lived only in each org DB.
-	// Migrate a concrete legacy selection only when no host-wide pointer exists.
-	// A missing/null row must not publish an empty pointer: doing so lets an
-	// unrelated org reset the selected account merely by starting up.
-	if (!claudePointer.exists && legacyClaudeConfigDir) {
-		try {
-			migrateDefaultAccountPointer("claude", legacyClaudeConfigDir);
-		} catch {
-			// Migration is best-effort; the legacy DB value remains usable.
-		}
-	}
-	if (!codexPointer.exists && legacyCodexHome) {
-		try {
-			migrateDefaultAccountPointer("codex", legacyCodexHome);
-		} catch {
-			// Migration is best-effort; the legacy DB value remains usable.
-		}
-	}
-	// Re-read after migration: if another org won the atomic claim, this call
-	// must immediately use the winning host-wide value rather than its own
-	// losing legacy DB value.
-	const resolvedClaudePointer = claudePointer.exists
-		? claudePointer
-		: readDefaultAccountPointer("claude");
-	const resolvedCodexPointer = codexPointer.exists
-		? codexPointer
-		: readDefaultAccountPointer("codex");
-
 	return {
-		claudeConfigDir: resolvedClaudePointer.exists
-			? resolvedClaudePointer.selection
-			: legacyClaudeConfigDir,
-		codexHome: resolvedCodexPointer.exists
-			? resolvedCodexPointer.selection
-			: legacyCodexHome,
+		claudeConfigDir: resolveSelection(
+			"claude",
+			row?.defaultClaudeConfigDir ?? null,
+		),
+		codexHome: resolveSelection("codex", row?.defaultCodexHome ?? null),
 	};
+}
+
+/**
+ * Before pointer files existed, selections lived only in each org DB. A
+ * legacy value is migrated only while no pointer was ever published. A
+ * missing/null row must not publish an empty pointer: doing so lets an
+ * unrelated org reset the selected account merely by starting up.
+ */
+function resolveSelection(
+	agent: SwitchableAccountAgent,
+	legacy: string | null,
+): string | null {
+	const pointer = readDefaultAccountPointer(agent);
+	if (pointer.exists) {
+		markPointerPublished(agent);
+		return pointer.selection;
+	}
+	if (existsSync(publishedMarkerPath(agent)) || !legacy) return null;
+	try {
+		migrateDefaultAccountPointer(agent, legacy);
+	} catch {
+		// Migration is best-effort; the legacy DB value remains usable.
+		return legacy;
+	}
+	// Re-read: if another org won the atomic claim, use the winning value.
+	const migrated = readDefaultAccountPointer(agent);
+	return migrated.exists ? migrated.selection : legacy;
 }
 
 export function setDefaultAccountSelection(

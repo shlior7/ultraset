@@ -5,11 +5,11 @@ import { PaymentFailedEmail } from "@superset/email/emails/billing/payment-faile
 import { RenewalUpcomingEmail } from "@superset/email/emails/billing/renewal-upcoming";
 import { NOREPLY_FROM } from "@superset/email/sender";
 import { planCatalogFromAutumn } from "@superset/shared/billing";
-import { createQueueClient } from "../../lib/queue";
 import { eq } from "drizzle-orm";
 import type Stripe from "stripe";
 import { billingUsesAutumn } from "../../autumn";
 import { env } from "../../env";
+import { createQueueClient } from "../../lib/queue";
 import { stripeClient } from "../../stripe";
 import {
 	formatPrice,

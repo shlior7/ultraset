@@ -1,15 +1,18 @@
 import * as Sentry from "@sentry/nextjs";
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import { automations } from "@superset/db/schema";
 import { dispatchAutomation } from "@superset/trpc/automation-dispatch";
-import { createQueueClient } from "@superset/auth/queue";
 import { eq } from "drizzle-orm";
 import { env } from "@/env";
 import { retryCloudNotReady } from "@/lib/automations/retryCloudNotReady";
 import { verifyQstashRequest } from "@/lib/verifyQstash";
 import { runPayloadSchema } from "../../runPayloadSchema";
 
-const qstash = createQueueClient({ token: env.QSTASH_TOKEN, baseUrl: env.QSTASH_URL });
+const qstash = createQueueClient({
+	token: env.QSTASH_TOKEN,
+	baseUrl: env.QSTASH_URL,
+});
 
 export const maxDuration = 120;
 export const dynamic = "force-dynamic";

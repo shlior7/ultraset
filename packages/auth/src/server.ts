@@ -22,7 +22,6 @@ import { parseOriginList } from "@superset/shared/origin-list";
 import { withOwnDomainTwins } from "@superset/shared/own-domains";
 import { getTrustedVercelPreviewOrigins } from "@superset/shared/vercel-preview-origins";
 import { acceptedAudiences, tokenIssuer } from "@superset/shared/verify-jwt";
-import { createQueueClient } from "./lib/queue";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
@@ -68,6 +67,7 @@ import {
 	removeInvitationShares,
 	removeMemberShares,
 } from "./lib/pending-shares";
+import { createQueueClient } from "./lib/queue";
 import { invitationRateLimit } from "./lib/rate-limit";
 import { nullOnRejectedApiKey } from "./lib/rejected-api-key";
 import { resend } from "./lib/resend";

@@ -59,7 +59,7 @@ import { matchesAgentBinding } from "../terminal-agents/matches-agent-binding.ts
 import { markTerminalAgentBindingEnded } from "../terminal-agents/persistence.ts";
 import type { TerminalAgentStore } from "../terminal-agents/store.ts";
 import type { TerminalAgentBinding } from "../terminal-agents/types.ts";
-import { resolveDefaultAccountTerminalEnv } from "../trpc/router/usage/default-account.ts";
+import { resolveDefaultAccountEnv } from "../trpc/router/usage/default-account.ts";
 import {
 	DaemonClient,
 	type Signal as DaemonSignal,
@@ -3221,10 +3221,9 @@ async function createTerminalSessionUnlocked({
 			rootPath,
 			hostAgentHookUrl: getHostAgentHookUrl(),
 		}),
-		// Usage-tab default account: provider CLIs typed or preset-launched in
-		// this terminal run on the selected login. Baked at spawn as the fast
-		// path; the agent wrappers re-resolve later switches at launch time.
-		...resolveDefaultAccountTerminalEnv(db),
+		// Claude is left out: its wrapper reads the pointer at launch and keeps
+		// any CLAUDE_CONFIG_DIR already set, so a baked value would pin this shell.
+		...resolveDefaultAccountEnv(db, "codex"),
 		SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN: issueAttributionToken(terminalId),
 	};
 

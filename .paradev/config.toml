@@ -3,7 +3,7 @@
 # config.json stays until every sandbox runs a host-service that reads this file.
 
 [setup]
-run = ["./.paradev/setup.sh"]
+run = ["./.paradev/setup.local.sh"]
 
 [setup.cloud]
 run = ["./.paradev/setup.cloud.sh"]
@@ -16,7 +16,7 @@ default = true
 run = "./.paradev/dev-stack.cloud.sh"
 
 [archive]
-run = ["./.paradev/teardown.sh"]
+run = ["./.paradev/teardown.local.sh"]
 
 [archive.cloud]
 run = ["./.paradev/archive.cloud.sh"]

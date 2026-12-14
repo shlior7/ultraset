@@ -48,7 +48,9 @@
 		// Ultraset (fork) on the EPOX Cloudflare account; see deploy/gcp/README.md.
 		"ultraset": {
 			"name": "ultraset-relay",
-			"routes": [{ "pattern": "relay.ultraset.epox.ai", "custom_domain": true }],
+			"routes": [
+				{ "pattern": "relay.ultraset.epox.ai", "custom_domain": true }
+			],
 			"vars": { "NEXT_PUBLIC_API_URL": "https://api.ultraset.epox.ai" },
 			"durable_objects": {
 				"bindings": [{ "name": "HostTunnel", "class_name": "HostTunnel" }]

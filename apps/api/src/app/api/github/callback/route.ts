@@ -1,8 +1,8 @@
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import { githubInstallations } from "@superset/db/schema";
 import { getBrowserApiUrl } from "@superset/shared/browser-api-url";
 import { organizationSyncsNow } from "@superset/trpc/sync-policy";
-import { createQueueClient } from "@superset/auth/queue";
 import { and, eq, ne } from "drizzle-orm";
 import { env } from "@/env";
 import { exitOAuthFlow, STATE_COOKIES } from "@/lib/integrations/oauthFlow";

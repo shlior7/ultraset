@@ -107,8 +107,8 @@ export function AddPluginSourceDialog({
 						/>
 						<p className="text-xs text-muted-foreground">
 							<Trans>
-								Ultraset reads it with your connected GitHub account. Connect one
-								in{" "}
+								Ultraset reads it with your connected GitHub account. Connect
+								one in{" "}
 								<Link
 									to="/settings/integrations"
 									className="text-primary hover:underline"
