@@ -165,3 +165,39 @@ describe("refreshMarketplaces", () => {
 		expect(listAvailable().map((a) => a.entry.name)).toContain("autumn");
 	});
 });
+
+describe("a Claude Code marketplace", () => {
+	const previousHome = process.env.SUPERSET_HOME_DIR;
+	let home: string;
+
+	afterEach(() => {
+		if (previousHome === undefined) delete process.env.SUPERSET_HOME_DIR;
+		else process.env.SUPERSET_HOME_DIR = previousHome;
+		fs.rmSync(home, { recursive: true, force: true });
+	});
+
+	test("lists the plugins of a repository with only .claude-plugin/marketplace.json", () => {
+		home = fs.mkdtempSync(path.join(os.tmpdir(), "claude-marketplace-"));
+		process.env.SUPERSET_HOME_DIR = home;
+		const clone = path.join(home, "cursor");
+		fs.mkdirSync(path.join(clone, ".claude-plugin"), { recursive: true });
+		fs.writeFileSync(
+			path.join(clone, ".claude-plugin", "marketplace.json"),
+			JSON.stringify({
+				name: "cursor-plugins",
+				plugins: [{ name: "pstack", source: "./harness/pstack/claude-code" }],
+			}),
+		);
+		writeKnownMarketplaces({
+			cursor: {
+				source: { kind: "github", repo: "cursor/plugins" },
+				installLocation: clone,
+				lastUpdated: "then",
+			},
+		});
+
+		expect(listAvailable().map((a) => [a.marketplace, a.entry.name])).toEqual([
+			["cursor", "pstack"],
+		]);
+	});
+});
