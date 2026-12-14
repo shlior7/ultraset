@@ -1,3 +1,4 @@
+import { formatNumber } from "@superset/i18n/format";
 import {
 	type BotAvatar as BotAvatarSpec,
 	resolveBotAvatar,
@@ -6,9 +7,9 @@ import { cn } from "@superset/ui/utils";
 import { type AvatarState, renderAvatarSvg } from "open-bot-avatar";
 import { useMemo } from "react";
 import { LiveBotAvatar } from "./components/LiveBotAvatar";
+import { glossySvg } from "./utils/glossySvg";
 
 export const DEFAULT_BOT_COLOR = "#e07850";
-const BACKDROP = "#e0e4ec";
 
 const SIZES = {
 	xs: 16,
@@ -27,18 +28,23 @@ export interface BotAvatarBot {
 	botAvatar?: BotAvatarSpec | null;
 }
 
-/** A still SVG by default; `live` animates it, for one large avatar at a time. */
+/**
+ * The bot's body is the icon: a still, lit SVG by default; `live` animates it, for one large
+ * avatar at a time. `badge` shows a count on the bottom-left corner.
+ */
 export function BotAvatar({
 	bot,
 	size = "sm",
 	live = false,
 	state = "idle",
+	badge = 0,
 	className,
 }: {
 	bot: BotAvatarBot;
 	size?: keyof typeof SIZES;
 	live?: boolean;
 	state?: AvatarState;
+	badge?: number;
 	className?: string;
 }) {
 	const avatar = resolveBotAvatar(bot.botAvatar, bot.id);
@@ -47,13 +53,15 @@ export function BotAvatar({
 		() =>
 			live
 				? ""
-				: renderAvatarSvg(avatar.definition, {
-						color: avatar.color,
-						eyeColor: "#1c1d21",
-						depth: px < 32 ? 3 : 6,
-						state,
-						reducedMotion: true,
-					}),
+				: glossySvg(
+						renderAvatarSvg(avatar.definition, {
+							color: avatar.color,
+							eyeColor: "#1c1d21",
+							depth: px < 32 ? 3 : 6,
+							state,
+							reducedMotion: true,
+						}),
+					),
 		[avatar, live, px, state],
 	);
 	return (
@@ -68,28 +76,25 @@ export function BotAvatar({
 				delete event.currentTarget.dataset.blinking;
 			}}
 			className={cn(
-				"relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.12)] ring-1 ring-black/5 dark:ring-white/10",
+				"relative inline-grid shrink-0 place-items-center",
 				className,
 			)}
-			style={{
-				width: px,
-				height: px,
-				background: `radial-gradient(circle at 30% 25%, color-mix(in oklab, ${avatar.backdrop ?? BACKDROP} 80%, white), ${avatar.backdrop ?? BACKDROP})`,
-			}}
+			style={{ width: px, height: px }}
 		>
 			{live ? (
-				<LiveBotAvatar
-					avatar={avatar}
-					state={state}
-					size={Math.round(px * 0.9)}
-				/>
+				<LiveBotAvatar avatar={avatar} state={state} size={px} />
 			) : (
 				<span
 					aria-hidden
-					className="block size-[90%] [&>svg]:size-full"
+					className="block size-full [&>svg]:size-full"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: renderAvatarSvg serializes a validated definition
 					dangerouslySetInnerHTML={{ __html: svg }}
 				/>
+			)}
+			{badge > 0 && (
+				<span className="absolute -bottom-0.5 -left-0.5 grid min-w-4 place-items-center rounded-full bg-foreground px-1 text-[10px] font-semibold leading-4 text-background tabular-nums ring-2 ring-sidebar">
+					{formatNumber(badge)}
+				</span>
 			)}
 		</span>
 	);
