@@ -19,12 +19,6 @@ export default defineConfig({
 			include: [
 				"<rootDir>/../../apps/desktop/src",
 				"<rootDir>/../../apps/web/src",
-				"<rootDir>/../../apps/mobile/app",
-				"<rootDir>/../../apps/mobile/screens",
-				"<rootDir>/../../apps/mobile/components",
-				"<rootDir>/../../apps/mobile/hooks",
-				"<rootDir>/../../apps/mobile/lib",
-				"<rootDir>/../../apps/mobile/modules",
 				"<rootDir>/../../packages/ui/src",
 				"<rootDir>/../../packages/panes/src",
 				"<rootDir>/../../packages/chat-ui/src",

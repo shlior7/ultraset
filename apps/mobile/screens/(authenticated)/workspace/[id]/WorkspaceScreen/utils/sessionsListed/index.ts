@@ -1,1 +1,0 @@
-export { sessionsListed } from "./sessionsListed";

@@ -1,8 +1,0 @@
-{
-	"ios": {
-		"NSSpeechRecognitionUsageDescription": "Paradev משתמשת בזיהוי דיבור כדי להפוך את הקול שלך לטקסט.",
-		"NSPhotoLibraryUsageDescription": "Paradev צריכה גישה לספריית התמונות כדי שאפשר יהיה לצרף תמונות להודעות בצ׳אט.",
-		"NSCameraUsageDescription": "Paradev משתמשת במצלמה כדי שאפשר יהיה לצרף תמונות להודעות בצ׳אט.",
-		"NSMicrophoneUsageDescription": "Paradev משתמשת במיקרופון כדי שאפשר יהיה להכתיב הודעות בצ׳אט."
-	}
-}
