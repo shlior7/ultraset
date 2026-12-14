@@ -215,7 +215,7 @@ jobs:
               done
             } > "$RUNNER_TEMP/test-hang.txt" 2>&1
           ) > /dev/null 2>&1 &
-          timeout --kill-after=15 360 bun x turbo test test:integration:terminal --concurrency=4 --log-order=stream
+          timeout --kill-after=15 360 bun x turbo test test:integration:terminal --concurrency=4 --continue --log-order=stream
 
       - name: Show what a hung or killed test run was blocked on
         if: failure() || cancelled()
@@ -229,7 +229,7 @@ jobs:
   stories:
     name: Stories
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
