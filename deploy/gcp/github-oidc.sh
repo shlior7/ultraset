@@ -47,8 +47,10 @@ for role in roles/artifactregistry.reader roles/cloudbuild.builds.editor roles/l
 	gcloud projects add-iam-policy-binding "$PROJECT" --condition=None \
 		--member "serviceAccount:$SA" --role "$role" >/dev/null
 done
-gcloud storage buckets add-iam-policy-binding "gs://${PROJECT}_cloudbuild" \
-	--member "serviceAccount:$SA" --role roles/storage.objectAdmin >/dev/null
+for role in roles/storage.objectAdmin roles/storage.legacyBucketReader; do
+	gcloud storage buckets add-iam-policy-binding "gs://${PROJECT}_cloudbuild" \
+		--member "serviceAccount:$SA" --role "$role" >/dev/null
+done
 # actAs: the build runs as ultraset-build, the services run as ultraset-run.
 for target in ultraset-build ultraset-run; do
 	gcloud iam service-accounts add-iam-policy-binding "$target@$PROJECT.iam.gserviceaccount.com" \

@@ -65,7 +65,7 @@ JSON key. `deploy/gcp/github-oidc.sh` sets it up and can run again:
   Its roles: `artifactregistry.reader`, `cloudbuild.builds.editor`,
   `logging.viewer` (streams the build log), `serviceusage.serviceUsageConsumer`,
   `secretmanager.viewer`, `run.developer` on the project;
-  `storage.objectAdmin` on bucket `epox-ultraset_cloudbuild` (build source
+  `storage.objectAdmin` and `storage.legacyBucketReader` on bucket `epox-ultraset_cloudbuild` (build source
   upload); `iam.serviceAccountUser` on `ultraset-build` and `ultraset-run`.
 
 It cannot create secrets, so a secret that `deploy.sh` adds to `SECRETS` must
