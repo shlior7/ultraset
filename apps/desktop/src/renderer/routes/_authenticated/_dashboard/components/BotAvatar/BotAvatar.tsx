@@ -51,6 +51,13 @@ export function BotAvatar({
 		<span
 			role="img"
 			aria-label={bot.name}
+			data-bot-avatar=""
+			onPointerEnter={(event) => {
+				event.currentTarget.dataset.blinking = "";
+			}}
+			onAnimationEnd={(event) => {
+				delete event.currentTarget.dataset.blinking;
+			}}
 			className={cn(
 				"relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.12)] ring-1 ring-black/5 dark:ring-white/10",
 				className,
