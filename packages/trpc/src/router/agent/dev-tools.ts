@@ -22,6 +22,7 @@ import { fillSlots, startTask } from "./tasks";
 import { parseReplyTarget, REPLY_TARGET, submitPrompt } from "./turns";
 
 const MAX_MEMORIES = 50;
+const MIN_NEXT_MOVE_WORDS = 8;
 
 const taskNotFound = () =>
 	new TRPCError({ code: "NOT_FOUND", message: "No such task." });
@@ -255,6 +256,32 @@ export const devToolsRouter = {
 			}
 			await fillSlots(ctx.principal.agentId);
 			return { stopped: active.length };
+		}),
+
+	setNextMove: devProcedure
+		.input(
+			z.object({
+				move: z
+					.string()
+					.trim()
+					.min(1)
+					.max(400)
+					.refine((move) => move.split(/\s+/).length >= MIN_NEXT_MOVE_WORDS, {
+						message: `Write the move as a full action of at least ${MIN_NEXT_MOVE_WORDS} words that stands alone, not shorthand`,
+					}),
+				reason: z.string().trim().max(1_000).optional(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			await db
+				.update(agents)
+				.set({
+					nextMove: input.move,
+					nextMoveReason: input.reason ?? null,
+					nextMoveAt: new Date(),
+				})
+				.where(eq(agents.id, ctx.principal.agentId));
+			return { ok: true };
 		}),
 
 	remember: devProcedure
