@@ -20,10 +20,10 @@ export const Opening: Story = {
 			canvas.getByRole("heading", { name: "You're signed in" }),
 		).toBeVisible();
 		await waitFor(() =>
-			expect(canvas.getByText("Opening Paradev…")).toBeVisible(),
+			expect(canvas.getByText("Opening Ultraset…")).toBeVisible(),
 		);
 		await expect(
-			canvas.getByRole("link", { name: "Open Paradev" }),
+			canvas.getByRole("link", { name: "Open Ultraset" }),
 		).toBeVisible();
 	},
 };

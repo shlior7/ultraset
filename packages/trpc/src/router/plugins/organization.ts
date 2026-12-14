@@ -1,3 +1,4 @@
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import {
 	githubUserConnections,
@@ -13,7 +14,6 @@ import {
 	organizationPluginAccess,
 } from "@superset/shared/plugins";
 import type { TRPCRouterRecord } from "@trpc/server";
-import { createQueueClient } from "@superset/auth/queue";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../env";

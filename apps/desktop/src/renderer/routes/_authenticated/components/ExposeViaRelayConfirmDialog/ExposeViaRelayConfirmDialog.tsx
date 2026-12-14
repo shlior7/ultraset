@@ -56,8 +56,8 @@ export function ExposeViaRelayConfirmDialog({
 								</p>
 							) : (
 								<p>
-									Nothing else will be able to reach this device through Ultraset
-									Relay.
+									Nothing else will be able to reach this device through
+									Ultraset Relay.
 								</p>
 							)}
 						</div>

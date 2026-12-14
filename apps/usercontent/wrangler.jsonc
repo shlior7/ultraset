@@ -79,7 +79,9 @@
 				"REALTIME_URL": "https://realtime.ultraset.epox.ai",
 				"FRAME_ANCESTORS": "https://ultraset.epox.ai file:"
 			},
-			"r2_buckets": [{ "binding": "PRIVATE", "bucket_name": "ultraset-private" }],
+			"r2_buckets": [
+				{ "binding": "PRIVATE", "bucket_name": "ultraset-private" }
+			],
 			"observability": {
 				"enabled": true,
 				"redact_query_string": true,
