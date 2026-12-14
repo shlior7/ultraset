@@ -43,6 +43,7 @@ function getCorsHeaders(origin: string | null, deploymentOrigin: string) {
 		"Access-Control-Allow-Headers": `Content-Type, Authorization, x-trpc-source, trpc-accept, x-superset-client, ${ORGANIZATION_HEADER}, ${TELEMETRY_HEADER}`,
 		"Access-Control-Expose-Headers": "ETag",
 		"Access-Control-Allow-Credentials": "true",
+		"Access-Control-Max-Age": "7200",
 	};
 }
 
