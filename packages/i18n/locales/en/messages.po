@@ -3944,6 +3944,9 @@ msgstr "Boss rules only"
 msgid "Bot memory"
 msgstr "Bot memory"
 
+msgid "Bot settings"
+msgstr "Bot settings"
+
 msgid "Bots"
 msgstr "Bots"
 

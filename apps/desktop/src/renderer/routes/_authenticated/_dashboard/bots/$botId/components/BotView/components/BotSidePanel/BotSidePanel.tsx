@@ -1,14 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { LuListChecks, LuSettings2 } from "react-icons/lu";
+import { LuListChecks } from "react-icons/lu";
 import {
 	SidebarHeader,
 	type SidebarTabDefinition,
 } from "renderer/routes/_authenticated/_dashboard/components/SidebarHeader";
 import type { Bot, BotSession } from "../../types";
-import { BotSettingsPanel } from "../BotSettingsPanel";
 import { WorkerList } from "../WorkerList";
 
-export type BotPanelTab = "ledger" | "settings";
+export type BotPanelTab = "ledger";
 
 export function BotSidePanel({
 	bot,
@@ -42,12 +41,6 @@ export function BotSidePanel({
 					/>
 				</div>
 			),
-		},
-		{
-			id: "settings",
-			label: t({ message: "Settings" }),
-			icon: LuSettings2,
-			content: <BotSettingsPanel bot={bot} />,
 		},
 	];
 	const active = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];

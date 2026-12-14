@@ -3944,6 +3944,9 @@ msgstr "Alleen baasregels"
 msgid "Bot memory"
 msgstr "Botgeheugen"
 
+msgid "Bot settings"
+msgstr "Botinstellingen"
+
 msgid "Bots"
 msgstr "Bots"
 

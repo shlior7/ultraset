@@ -3944,6 +3944,9 @@ msgstr "보스 규칙만"
 msgid "Bot memory"
 msgstr "봇 메모리"
 
+msgid "Bot settings"
+msgstr "봇 설정"
+
 msgid "Bots"
 msgstr "봇"
 

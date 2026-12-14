@@ -3944,6 +3944,9 @@ msgstr "仅老板规则"
 msgid "Bot memory"
 msgstr "机器人记忆"
 
+msgid "Bot settings"
+msgstr "机器人设置"
+
 msgid "Bots"
 msgstr "机器人"
 

@@ -3944,6 +3944,9 @@ msgstr "Só regras de chefe"
 msgid "Bot memory"
 msgstr "Memória do bot"
 
+msgid "Bot settings"
+msgstr "Configurações do bot"
+
 msgid "Bots"
 msgstr "Bots"
 

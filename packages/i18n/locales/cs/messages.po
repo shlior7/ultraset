@@ -3944,6 +3944,9 @@ msgstr "Jen pravidla šéfa"
 msgid "Bot memory"
 msgstr "Paměť bota"
 
+msgid "Bot settings"
+msgstr "Nastavení bota"
+
 msgid "Bots"
 msgstr "Boti"
 

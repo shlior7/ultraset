@@ -30,13 +30,13 @@ import {
 	BOT_DESCRIPTION_MAX,
 	BOT_TITLE_MAX,
 } from "../../../../../../utils/botLimits";
+import { useBotUpdate } from "../../hooks/useBotUpdate";
 import type { Bot } from "../../types";
 import { AvatarEditor } from "./components/AvatarEditor";
 import { InstructionsEditor } from "./components/InstructionsEditor";
 import { SecretsEditor } from "./components/SecretsEditor";
 import { SettingsGroup } from "./components/SettingsGroup";
 import { SettingsRow } from "./components/SettingsRow";
-import { useBotUpdate } from "./hooks/useBotUpdate";
 
 const CHAT_COLORS = [
 	DEFAULT_BOT_COLOR,

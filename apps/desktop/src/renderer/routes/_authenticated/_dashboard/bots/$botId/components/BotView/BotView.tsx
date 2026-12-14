@@ -1,4 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import {
+	Sheet,
+	SheetContent,
+	SheetHeader,
+	SheetTitle,
+} from "@superset/ui/sheet";
 import { useEffect, useRef, useState } from "react";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
@@ -9,6 +15,7 @@ import {
 } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceSplitLayout";
 import { BotChat } from "./components/BotChat";
 import { BotHeader } from "./components/BotHeader";
+import { BotSettingsPanel } from "./components/BotSettingsPanel";
 import { type BotPanelTab, BotSidePanel } from "./components/BotSidePanel";
 import { NextMoveStrip } from "./components/NextMoveStrip";
 import { WorkersInline } from "./components/WorkersInline";
@@ -26,6 +33,7 @@ export function BotView({
 	const { t } = useLingui();
 	const organizationId = useActiveOrganizationId();
 	const [panelTab, setPanelTab] = useState<BotPanelTab>("ledger");
+	const [settingsOpen, setSettingsOpen] = useState(false);
 	const [openWorkerId, setOpenWorkerId] = useState(requestedWorkerId);
 	useEffect(() => {
 		if (!requestedWorkerId) return;
@@ -93,7 +101,7 @@ export function BotView({
 					workers={workers}
 					state={botAvatarState(workers)}
 					onOpenLedger={() => setPanelTab("ledger")}
-					onOpenSettings={() => setPanelTab("settings")}
+					onOpenSettings={() => setSettingsOpen(true)}
 				/>
 				<NextMoveStrip
 					move={bot.data.nextMove}
@@ -110,6 +118,19 @@ export function BotView({
 				/>
 				<BotChat bot={bot.data} />
 			</div>
+			<Sheet open={settingsOpen} onOpenChange={setSettingsOpen}>
+				<SheetContent
+					side="right"
+					className="w-[380px] gap-0 p-0 sm:max-w-[380px]"
+				>
+					<SheetHeader className="px-4 py-3 shadow-[inset_0_-1px_0_var(--border)]">
+						<SheetTitle className="text-sm">
+							<Trans>Bot settings</Trans>
+						</SheetTitle>
+					</SheetHeader>
+					<BotSettingsPanel bot={bot.data} />
+				</SheetContent>
+			</Sheet>
 		</WorkspaceSplitLayout>
 	);
 }

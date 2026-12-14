@@ -3938,6 +3938,9 @@ msgstr "Лише правила боса"
 msgid "Bot memory"
 msgstr "Пам'ять бота"
 
+msgid "Bot settings"
+msgstr "Налаштування бота"
+
 msgid "Bots"
 msgstr "Боти"
 

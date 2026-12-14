@@ -3944,6 +3944,9 @@ msgstr "Hanya aturan bos"
 msgid "Bot memory"
 msgstr "Memori bot"
 
+msgid "Bot settings"
+msgstr "Pengaturan bot"
+
 msgid "Bots"
 msgstr "Bot"
 

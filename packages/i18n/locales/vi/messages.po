@@ -3944,6 +3944,9 @@ msgstr "Chỉ quy tắc sếp"
 msgid "Bot memory"
 msgstr "Bộ nhớ bot"
 
+msgid "Bot settings"
+msgstr "Cài đặt bot"
+
 msgid "Bots"
 msgstr "Bot"
 

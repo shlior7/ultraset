@@ -3944,6 +3944,9 @@ msgstr "ボスのルールのみ"
 msgid "Bot memory"
 msgstr "ボットのメモリ"
 
+msgid "Bot settings"
+msgstr "ボットの設定"
+
 msgid "Bots"
 msgstr "ボット"
 
