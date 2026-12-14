@@ -64,7 +64,14 @@ EOF
 	export PATH="$dir:$PATH"
 }
 
-exists() { "$@" >/dev/null 2>&1; }
+# True if found, false if not found, and exits on any other error.
+exists() {
+	local err
+	if err=$("$@" 2>&1 >/dev/null); then return 0; fi
+	grep -qiE 'not found|NOT_FOUND|was not found|does not exist' <<<"$err" && return 1
+	echo "$err" >&2
+	exit 1
+}
 instance_exists() { exists gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE"; }
 status() { gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" --format='value(status)'; }
 role_active() {
@@ -130,7 +137,7 @@ fi
 
 gcloud services enable compute.googleapis.com iap.googleapis.com iamcredentials.googleapis.com "${G[@]}"
 
-gcloud compute firewall-rules describe "$NAME-iap-ssh" "${G[@]}" >/dev/null 2>&1 ||
+exists gcloud compute firewall-rules describe "$NAME-iap-ssh" "${G[@]}" ||
 	gcloud compute firewall-rules create "$NAME-iap-ssh" "${G[@]}" --network default \
 		--direction INGRESS --allow tcp:22 --source-ranges "$IAP_RANGE" --target-tags "$NAME"
 
@@ -151,10 +158,10 @@ cat >/etc/environment <<'ENV'
 SUPERSET_API_URL=$API_URL
 SUPERSET_WEB_URL=$WEB_URL
 RELAY_URL=$RELAY_URL
-SUPERSET_HOST_BUSY_STAMP=/var/lib/ultraset-host/busy
+SUPERSET_HOST_BUSY_STAMP=/var/lib/ultraset-host/stamp/busy
 ENV
 mkdir -p /etc/systemd/user.conf.d
-printf '[Manager]\nDefaultEnvironment=SUPERSET_API_URL=$API_URL SUPERSET_WEB_URL=$WEB_URL RELAY_URL=$RELAY_URL SUPERSET_HOST_BUSY_STAMP=/var/lib/ultraset-host/busy\n' \
+printf '[Manager]\nDefaultEnvironment=SUPERSET_API_URL=$API_URL SUPERSET_WEB_URL=$WEB_URL RELAY_URL=$RELAY_URL SUPERSET_HOST_BUSY_STAMP=/var/lib/ultraset-host/stamp/busy\n' \
 	>/etc/systemd/user.conf.d/ultraset.conf
 curl -sf -H 'Metadata-Flavor: Google' \
 	http://metadata.google.internal/computeMetadata/v1/instance/attributes/ultraset-watch \
@@ -171,7 +178,7 @@ swapon /swapfile 2>/dev/null || true
 command -v gh >/dev/null || { apt-get update -q; apt-get install -yq git curl gh; }
 EOF
 
-if gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" >/dev/null 2>&1; then
+if instance_exists; then
 	# The API owns the size after create; only a size outside its ladder moves.
 	machine="$(gcloud compute instances describe "$NAME" "${G[@]}" --zone "$ZONE" --format='value(machineType.basename())')"
 	if [[ ! "$machine" =~ ^e2-standard-[248]$ ]]; then
@@ -207,26 +214,38 @@ fi
 # The API starts and resizes the VM as this account and nothing else: its role
 # is bound on the instance, not the project, and only the API's runtime
 # account may mint its tokens. No setMetadata: a startup script is root on the VM.
-gcloud iam roles describe "$WAKER_ROLE" --project "$PROJECT" >/dev/null 2>&1 ||
-	gcloud iam roles create "$WAKER_ROLE" "${G[@]}" --title "Ultraset host waker" \
-		--permissions compute.instances.get,compute.instances.start,compute.instances.setMachineType,compute.instances.setLabels,compute.instances.getGuestAttributes
-gcloud iam service-accounts describe "$WAKER_SA" "${G[@]}" >/dev/null 2>&1 ||
+WAKER_PERMISSIONS=compute.instances.get,compute.instances.start,compute.instances.setMachineType,compute.instances.setLabels,compute.instances.getGuestAttributes
+if ! exists gcloud iam roles describe "$WAKER_ROLE" --project "$PROJECT"; then
+	gcloud iam roles create "$WAKER_ROLE" "${G[@]}" --title "Ultraset host waker" --permissions "$WAKER_PERMISSIONS"
+else
+	role_active || gcloud iam roles undelete "$WAKER_ROLE" "${G[@]}" >/dev/null
+	gcloud iam roles update "$WAKER_ROLE" "${G[@]}" --permissions "$WAKER_PERMISSIONS" --quiet >/dev/null
+fi
+exists gcloud iam service-accounts describe "$WAKER_SA" "${G[@]}" ||
 	gcloud iam service-accounts create "$WAKER" "${G[@]}" --display-name "Starts and resizes $NAME"
 gcloud compute instances add-iam-policy-binding "$NAME" "${G[@]}" --zone "$ZONE" \
 	--member "serviceAccount:$WAKER_SA" --role "projects/$PROJECT/roles/$WAKER_ROLE" >/dev/null
 gcloud iam service-accounts add-iam-policy-binding "$WAKER_SA" "${G[@]}" \
 	--member "serviceAccount:$API_SA" --role roles/iam.serviceAccountTokenCreator >/dev/null
 
-# The released CLI lacks fork-only host-service changes, such as the busy
-# stamp; CLI_TARBALL (superset-linux-x64.tar.gz from the "Build CLI" CI job)
-# installs a fork build in its place.
-if [[ -n "${CLI_TARBALL:-}" ]]; then
-	gcloud compute scp "$CLI_TARBALL" "$NAME:/tmp/superset-cli.tar.gz" "${G[@]}" --zone "$ZONE" --tunnel-through-iap
-	gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap --command \
-		'mkdir -p ~/superset && tar -xzf /tmp/superset-cli.tar.gz -C ~/superset && rm /tmp/superset-cli.tar.gz &&
-		ln -sfn superset ~/superset/bin/paradev && { systemctl --user restart superset-host 2>/dev/null || true; }'
-fi
-
 paradev auth whoami >/dev/null || { echo "Sign the CLI in to Ultraset first; see the top of $0"; exit 1; }
 ssh_via_iap
 paradev hosts add "$NAME" --org "$ORG" --name "$NAME" --yes
+
+# The released CLI that hosts add installs does not write the busy stamp, so
+# the VM never stops itself. CLI_TARBALL (superset-linux-x64.tar.gz from the
+# "Build CLI" CI job) replaces it with a fork build that does.
+if [[ -n "${CLI_TARBALL:-}" ]]; then
+	gcloud compute scp "$CLI_TARBALL" "$NAME:/tmp/superset-cli.tar.gz" "${G[@]}" --zone "$ZONE" --tunnel-through-iap
+	gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap --command \
+		'set -e; tar -xzf /tmp/superset-cli.tar.gz -C ~/superset; rm /tmp/superset-cli.tar.gz
+		ln -sfn superset ~/superset/bin/paradev'
+fi
+# The user manager reads its environment only when it starts.
+gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap --command \
+	'systemctl --user daemon-reexec && systemctl --user restart superset-host'
+if ! gcloud compute ssh "$NAME" "${G[@]}" --zone "$ZONE" --tunnel-through-iap --command \
+	'grep -q SUPERSET_HOST_BUSY_STAMP ~/superset/lib/host-service.js'; then
+	echo "Note: this host-service does not write the busy stamp, so $NAME stays on until stopped."
+	echo "Run again with CLI_TARBALL set to enable idle stop."
+fi

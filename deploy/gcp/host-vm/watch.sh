@@ -5,16 +5,26 @@
 # stop, so the VM needs no credentials of its own.
 set -u
 DIR=/var/lib/ultraset-host
+# The host-service writes only here; everything else in $DIR is root's.
+STAMP="$DIR/stamp/busy"
 IDLE_SECONDS="${IDLE_SECONDS:-1800}"
 PRESSURE_MINUTES=10
 SAMPLES=1440
 MD=http://metadata.google.internal/computeMetadata/v1/instance
 
-mkdir -p "$DIR"
-chmod 1777 "$DIR"
+mkdir -p "$DIR/stamp"
+chmod 755 "$DIR"
+chmod 1777 "$DIR/stamp"
 now=$(date +%s)
 boot=$((now - $(cut -d. -f1 /proc/uptime)))
 
+# Prints the file's number, or 0 if it holds anything else. Never pass file
+# content to $(( )) unchecked: bash evaluates subscripts there.
+number() {
+	local value
+	value=$(head -c 32 "$1" 2>/dev/null | tr -d '[:space:]')
+	[[ "$value" =~ ^[0-9]{1,16}$ ]] && echo "$value" || echo 0
+}
 put() {
 	curl -sf -X PUT -H 'Metadata-Flavor: Google' --data "$2" \
 		"$MD/guest-attributes/ultraset/$1" >/dev/null || true
@@ -35,12 +45,16 @@ if [ -n "$machine" ] && [ "$machine" != "$(cat "$DIR/machine" 2>/dev/null)" ]; t
 	event "machine type is $machine"
 fi
 
-# The host-service writes the busy stamp (epoch ms) while it is in use; an
-# open SSH session counts as use too.
-stamp=$(cat "$DIR/busy" 2>/dev/null || echo 0)
-last=$((${stamp:-0} / 1000))
-[ "$last" -lt "$boot" ] && last=$boot
-[ -n "$(who)" ] && last=$now
+# The host-service writes the stamp (epoch ms) when it starts and while it is
+# in use. With no stamp since boot it cannot report use, so the VM stays up.
+stamp_seconds=$(($(number "$STAMP") / 1000))
+reporting=0
+[ "$stamp_seconds" -ge "$boot" ] && reporting=1
+[ -n "$(who)" ] && echo "$now" >"$DIR/ssh-last"
+last=$boot
+for at in "$stamp_seconds" "$(number "$DIR/ssh-last")"; do
+	[ "$at" -gt "$last" ] && last=$at
+done
 
 total_kb=$(awk '/^MemTotal:/{print $2}' /proc/meminfo)
 avail_kb=$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)
@@ -53,7 +67,7 @@ peak_mb=$(awk '$2 > max { max = $2 } END { print max + 0 }' "$DIR/samples")
 
 some60=$(awk '/^some/ { sub("avg60=", "", $3); print $3 }' /proc/pressure/memory)
 swap_pct=$(awk '/^SwapTotal:/{t=$2} /^SwapFree:/{f=$2} END { print (t ? int((t - f) * 100 / t) : 0) }' /proc/meminfo)
-minutes=$(cat "$DIR/pressure-minutes" 2>/dev/null || echo 0)
+minutes=$(number "$DIR/pressure-minutes")
 if awk -v p="$some60" -v s="$swap_pct" 'BEGIN { exit !(p >= 20 || s >= 50) }'; then
 	minutes=$((minutes + 1))
 else
@@ -75,9 +89,10 @@ put peak-mb "$peak_mb"
 put total-mb "$((total_kb / 1024))"
 put busy-at "$last"
 put needs-bigger "$(cat "$DIR/needs-bigger" 2>/dev/null)"
+put idle-stop "$([ "$reporting" = 1 ] && echo on || echo "off: no busy stamp since boot")"
 
 idle=$((now - last))
-if [ "$idle" -ge "$IDLE_SECONDS" ]; then
+if [ "$reporting" = 1 ] && [ "$idle" -ge "$IDLE_SECONDS" ]; then
 	event "stopping: idle for $((idle / 60)) minutes"
 	systemctl poweroff
 fi

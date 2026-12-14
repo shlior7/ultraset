@@ -233,8 +233,16 @@ async function main(): Promise<void> {
 		];
 		const busyStamp = env.SUPERSET_HOST_BUSY_STAMP;
 		if (env.SUPERSET_HOST_RUN_MODE === "local" && busyStamp) {
+			const touchStamp = () => writeFile(busyStamp, `${Date.now()}\n`);
+			// Written at start too: a VM that never sees the stamp stays up.
+			touchStamp().catch((error) =>
+				console.warn(
+					"[busy-stamp] failed:",
+					error instanceof Error ? error.message : error,
+				),
+			);
 			keepalive = startSandboxKeepalive({
-				keepalive: () => writeFile(busyStamp, `${Date.now()}\n`),
+				keepalive: touchStamp,
 				busy: [
 					...busyChecks,
 					(now) => now - lastWatchedTerminalOutputAt() < BUSY_STAMP_WINDOW_MS,
