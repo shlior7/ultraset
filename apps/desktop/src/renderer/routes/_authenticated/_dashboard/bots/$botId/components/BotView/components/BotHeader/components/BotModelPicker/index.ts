@@ -1,1 +1,1 @@
-export { BotModelPicker } from "./BotModelPicker";
+export { BotModelPicker, type BotModelSettings } from "./BotModelPicker";

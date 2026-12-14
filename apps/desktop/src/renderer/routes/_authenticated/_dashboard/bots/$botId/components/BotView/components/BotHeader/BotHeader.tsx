@@ -9,6 +9,7 @@ import {
 import type { AvatarState } from "open-bot-avatar";
 import { LuCloud, LuLaptop, LuSettings2 } from "react-icons/lu";
 import { BotAvatar } from "renderer/routes/_authenticated/_dashboard/components/BotAvatar";
+import { useBotUpdate } from "../../hooks/useBotUpdate";
 import type { Bot, BotSession } from "../../types";
 import { WorkerList } from "../WorkerList";
 import { BotModelPicker } from "./components/BotModelPicker";
@@ -28,6 +29,7 @@ export function BotHeader({
 }) {
 	const { t } = useLingui();
 	const count = workers.length;
+	const save = useBotUpdate(bot.id);
 	return (
 		<header className="@container flex h-10 shrink-0 items-center gap-2 px-3 shadow-[inset_0_-1px_0_var(--border)]">
 			<BotAvatar bot={bot} size="md" live state={state} />
@@ -53,7 +55,11 @@ export function BotHeader({
 						<WorkerList bot={bot} workers={workers} />
 					</HoverCardContent>
 				</HoverCard>
-				<BotModelPicker bot={bot} />
+				<BotModelPicker
+					settings={bot}
+					runsLocally={!!bot.localHostId}
+					onChange={(changes) => void save(changes)}
+				/>
 				<Badge variant="secondary">
 					{bot.localHostId ? <LuLaptop /> : <LuCloud />}
 					{bot.localHostId
