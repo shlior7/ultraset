@@ -201,9 +201,13 @@ jobs:
           if [ -f "$RUNNER_TEMP/test-hang.txt" ]; then cat "$RUNNER_TEMP/test-hang.txt"; fi
 
   stories:
-    name: Stories
+    name: Stories (${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - name: Check out code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -240,10 +244,11 @@ jobs:
         run: bun x playwright install --with-deps chromium
 
       - name: Run every story as a test
-        run: bun run test:stories
+        run: bun run test:stories --shard=${{ matrix.shard }}/2
 
       # A trial: this step reports and does not fail the job yet.
       - name: Compare story screenshots
+        if: matrix.shard == 1
         id: screenshots
         continue-on-error: true
         working-directory: apps/storybook
@@ -367,5 +372,5 @@ jobs:
     uses: ./.github/workflows/build-cli.yml
     with:
       targets: '[{"os":"ubuntu-latest","target":"linux-x64"}]'
-      upload: false
+      upload: true
     secrets: inherit

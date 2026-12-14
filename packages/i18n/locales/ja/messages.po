@@ -17775,6 +17775,9 @@ msgstr "この組織はすでにカードで支払っています。そのプラ
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "この組織には請求期間がありません。代わりに期間を選んでください。"
 
+msgid "This organization has no cloud host"
+msgstr "この組織にはクラウドホストがありません"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "この組織はすでに別の AWS Marketplace サブスクリプションにリンクされています。"
 

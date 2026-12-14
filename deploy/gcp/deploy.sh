@@ -100,6 +100,9 @@ OVERRIDES=(
 	SLACK_BILLING_WEBHOOK_URL=https://hooks.slack.invalid/disabled
 	DURABLE_STREAMS_URL=https://streams.invalid
 	SANDBOX_GATE_ORIGIN=https://gate.invalid
+	CLOUD_HOST_INSTANCE=projects/$PROJECT/zones/$REGION-b/instances/ultraset-host
+	CLOUD_HOST_WAKER=ultraset-host-waker@$PROJECT.iam.gserviceaccount.com
+	CLOUD_HOST_ORGANIZATION_ID=cbb0c36d-588d-4b8f-b37f-ae37aa142cdd
 )
 # Unset in production: AGENTS_URL turns on web rewrites to an agents service we don't run.
 DROP=(AGENTS_URL PORT)

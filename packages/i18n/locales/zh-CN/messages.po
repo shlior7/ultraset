@@ -17775,6 +17775,9 @@ msgstr "此组织已在使用银行卡付款。请先取消该套餐，或选择
 msgid "This organization has no billing periods. Choose a time range instead."
 msgstr "此组织没有结算周期。请改为选择一个时间范围。"
 
+msgid "This organization has no cloud host"
+msgstr "此组织没有云主机"
+
 msgid "This organization is already linked to another AWS Marketplace subscription."
 msgstr "此组织已关联到另一个 AWS Marketplace 订阅。"
 

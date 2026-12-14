@@ -5,6 +5,7 @@ import { agentToolingRouter } from "./agent-tooling";
 import { agentsRouter } from "./agents";
 import { attachmentsRouter } from "./attachments";
 import { browserRouter } from "./browser/browser";
+import { claudeCloudRouter } from "./claude-cloud";
 import { configRouter } from "./config";
 import { filesystemRouter } from "./filesystem";
 import { gitRouter } from "./git";
@@ -42,6 +43,7 @@ export const appRouter = router({
 	agentTooling: agentToolingRouter,
 	attachments: attachmentsRouter,
 	browser: browserRouter,
+	claudeCloud: claudeCloudRouter,
 	health: healthRouter,
 	host: hostRouter,
 	config: configRouter,

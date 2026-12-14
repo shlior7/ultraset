@@ -428,6 +428,12 @@ export const serverErrorMessages: Record<
 				message: "Only owners and admins can see usage by person.",
 			}),
 		),
+	"serverError.cloudHost.notConfigured": () =>
+		i18n._(
+			msg({
+				message: "This organization has no cloud host",
+			}),
+		),
 	"serverError.cloudWorkspace.cloudSandboxesAreInternalOnly": (params) =>
 		i18n._({
 			id: "serverError.cloudWorkspace.cloudSandboxesAreInternalOnly",
