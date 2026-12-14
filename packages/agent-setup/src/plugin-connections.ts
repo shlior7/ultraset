@@ -1,4 +1,5 @@
 import path from "node:path";
+import type { PluginMcpServerConfig } from "@superset/shared/plugins";
 import { readPublicEnv } from "@superset/shared/public-env";
 import { getBinDir } from "./paths";
 
@@ -11,4 +12,19 @@ import { getBinDir } from "./paths";
 export function mcpHeadersHelperCommand(): string | undefined {
 	if (readPublicEnv("SANDBOX_WORKSPACE_ID")) return undefined;
 	return `${path.join(getBinDir(), "superset")} auth mcp-headers`;
+}
+
+/**
+ * Paradev's own MCP server (bots, workspaces, tasks...) for every agent, as the CLI's
+ * stdio bridge so it reaches whichever API the CLI is signed in to. None on a cloud box,
+ * for the same reason as the headers helper.
+ */
+export function paradevMcpServer(): Record<string, PluginMcpServerConfig> {
+	if (readPublicEnv("SANDBOX_WORKSPACE_ID")) return {};
+	return {
+		paradev: {
+			command: path.join(getBinDir(), "superset"),
+			args: ["mcp", "serve"],
+		},
+	};
 }

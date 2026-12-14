@@ -4,7 +4,22 @@ import {
 	type SyncManagedMcpServersOptions,
 	syncManagedMcpServers,
 } from "./managed-mcp-servers";
-import { mcpHeadersHelperCommand } from "./plugin-connections";
+import {
+	mcpHeadersHelperCommand,
+	paradevMcpServer,
+} from "./plugin-connections";
+
+/** Every MCP server provisioning materializes: Paradev's own, then the enabled plugins'. */
+export function desiredManagedMcpServers(
+	enabled: Parameters<typeof desiredPluginMcpServers>[0],
+) {
+	return {
+		...paradevMcpServer(),
+		...desiredPluginMcpServers(enabled, {
+			headersHelper: mcpHeadersHelperCommand(),
+		}),
+	};
+}
 
 export function syncPluginMcpServers(
 	options: SyncManagedMcpServersOptions = {},
@@ -19,9 +34,7 @@ export function syncPluginMcpServers(
 	// would reap every managed server.
 	if (!enabled)
 		return { servers: 0, error: "installed_plugins.json is unreadable" };
-	const desired = desiredPluginMcpServers(enabled, {
-		headersHelper: mcpHeadersHelperCommand(),
-	});
+	const desired = desiredManagedMcpServers(enabled);
 	try {
 		syncManagedMcpServers(desired, options);
 	} catch (error) {

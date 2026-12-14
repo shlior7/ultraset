@@ -179,7 +179,10 @@ export {
 	type MarketplaceEntry,
 	releaseTag,
 } from "./plugin-marketplace";
-export { syncPluginMcpServers } from "./plugin-mcp-servers";
+export {
+	desiredManagedMcpServers,
+	syncPluginMcpServers,
+} from "./plugin-mcp-servers";
 export {
 	forgetOrganizationPlugins,
 	installOrganizationPlugin,

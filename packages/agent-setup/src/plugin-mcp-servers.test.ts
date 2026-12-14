@@ -56,7 +56,7 @@ describe("syncPluginMcpServers", () => {
 		expect(syncPluginMcpServers({ homeDir, supersetHomeDir }).error).toBeNull();
 
 		const servers = claudeServers();
-		expect(Object.keys(servers)).toEqual(["linear"]);
+		expect(Object.keys(servers)).toEqual(["paradev", "linear"]);
 		expect(servers.linear?.url).toBe(
 			"https://api.superset.sh/mcp/plugins/superset/linear",
 		);
@@ -79,12 +79,47 @@ describe("syncPluginMcpServers", () => {
 	test("reaps the entries of an uninstalled plugin", () => {
 		install("linear");
 		syncPluginMcpServers({ homeDir, supersetHomeDir });
-		expect(Object.keys(claudeServers())).toEqual(["linear"]);
+		expect(Object.keys(claudeServers())).toEqual(["paradev", "linear"]);
 
 		writeInstalledPlugins([]);
 		syncPluginMcpServers({ homeDir, supersetHomeDir });
 
-		expect(Object.keys(claudeServers())).toEqual([]);
+		expect(Object.keys(claudeServers())).toEqual(["paradev"]);
+	});
+
+	test("gives every agent Paradev's own server through the CLI bridge", () => {
+		writeInstalledPlugins([]);
+		syncPluginMcpServers({ homeDir, supersetHomeDir });
+
+		const paradev = claudeServers().paradev as {
+			command?: string;
+			args?: string[];
+		};
+		expect(paradev.command).toEndWith(path.join("bin", "superset"));
+		expect(paradev.args).toEqual(["mcp", "serve"]);
+	});
+
+	test("bridges headers-helper servers for agy, and writes nothing for an absent Gemini", () => {
+		fs.mkdirSync(path.join(homeDir, ".gemini", "config"), { recursive: true });
+		const agyPath = path.join(homeDir, ".gemini", "config", "mcp_config.json");
+		fs.writeFileSync(
+			agyPath,
+			JSON.stringify({ mcpServers: { mine: { serverUrl: "https://x.test" } } }),
+		);
+		install("linear");
+		syncPluginMcpServers({ homeDir, supersetHomeDir });
+
+		const agy = JSON.parse(fs.readFileSync(agyPath, "utf-8")).mcpServers;
+		expect(agy.mine).toEqual({ serverUrl: "https://x.test" });
+		expect(agy.paradev.args).toEqual(["mcp", "serve"]);
+		expect(agy.linear.args).toEqual([
+			"mcp",
+			"serve",
+			"https://api.superset.sh/mcp/plugins/superset/linear",
+		]);
+		expect(fs.existsSync(path.join(homeDir, ".gemini", "settings.json"))).toBe(
+			false,
+		);
 	});
 
 	test("omits the headers helper on a cloud box, which needs none", () => {
@@ -93,5 +128,6 @@ describe("syncPluginMcpServers", () => {
 		syncPluginMcpServers({ homeDir, supersetHomeDir });
 
 		expect(claudeServers().linear?.headersHelper).toBeUndefined();
+		expect(claudeServers().paradev).toBeUndefined();
 	});
 });

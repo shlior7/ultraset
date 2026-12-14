@@ -207,12 +207,29 @@ keeps the old name, so the composers' fold still finds it when typed as
 `superset:superset-automation`.
 
 Plugin MCP servers are also synced to Claude's `~/.claude.json`, Codex's
-`~/.codex/config.toml`, and pdev's `~/.paradev/agent/mcp.json`. pdev honors
-`PDEV_CODING_AGENT_DIR` when set. Claude and pdev entries share the ownership ledger at
+`~/.codex/config.toml`, and pdev's `~/.paradev/agent/mcp.json`, and, when those agents are
+installed, Gemini CLI's `~/.gemini/settings.json` (only once it exists) and agy's
+`~/.gemini/config/mcp_config.json`. pdev honors `PDEV_CODING_AGENT_DIR` when set. Gemini CLI and
+agy run no headers helper, so an entry that needs one is written for them as a stdio
+`superset mcp serve <url>` bridge, which adds the CLI's current auth to each request.
+
+Paradev's own MCP server (`/mcp`: workspaces, agents, tasks, bots...) is in the desired set on every
+machine that is not a cloud box, as the `paradev` entry `superset mcp serve` with no URL, so every
+agent and every bot worker reaches the API the CLI is signed in to. It is not a plugin install;
+`desiredManagedMcpServers` in `@superset/agent-setup` adds it beside the enabled plugins' servers. Claude and pdev entries share the ownership ledger at
 `$SUPERSET_HOME_DIR/plugins/mcp-ledger.json`: user-defined or user-edited servers are
 left alone, while disabling or uninstalling a plugin removes unchanged managed entries.
 Paradev proxy entries use `headersHelper` to read current auth at connection time rather
 than store a token. pdev needs a build with `headersHelper` support; older builds ignore it.
+
+A marketplace repository may carry Claude Code's `.claude-plugin/marketplace.json` instead of
+`.agent-marketplace.json`; it is read when the latter is absent, so an upstream such as
+`cursor/plugins` installs as it is published:
+
+```text
+superset plugins marketplace add cursor/plugins --name cursor
+superset plugins install pstack@cursor
+```
 
 ## Organization plugins
 
