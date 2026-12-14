@@ -4,8 +4,8 @@ import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId"
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { BotChat } from "./components/BotChat";
 import { BotHeader } from "./components/BotHeader";
-import { BotLedger } from "./components/BotLedger";
 import { BotSettingsPanel } from "./components/BotSettingsPanel";
+import { BotSidePanel } from "./components/BotSidePanel";
 import { NextMoveStrip } from "./components/NextMoveStrip";
 
 const REFRESH_MS = 5_000;
@@ -44,16 +44,20 @@ export function BotView({ botId }: { botId: string }) {
 	);
 
 	return (
-		<div className="flex h-full min-h-0 flex-col">
-			<BotHeader bot={bot.data} onOpenSettings={() => setSettingsOpen(true)} />
+		<div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col">
+			<BotHeader
+				bot={bot.data}
+				workers={workers}
+				onOpenSettings={() => setSettingsOpen(true)}
+			/>
 			<NextMoveStrip
 				move={bot.data.nextMove}
 				reason={bot.data.nextMoveReason}
 				at={bot.data.nextMoveAt}
 			/>
-			<div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(320px,400px)]">
-				<BotLedger workers={workers} isLoading={sessions.isLoading} />
+			<div className="flex min-h-0 flex-1">
 				<BotChat bot={bot.data} />
+				<BotSidePanel workers={workers} />
 			</div>
 			<BotSettingsPanel
 				bot={bot.data}

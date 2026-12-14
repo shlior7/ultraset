@@ -36,9 +36,9 @@ export function BotChat({ bot }: { bot: Bot }) {
 	}, [bot.id, sessionId]);
 
 	return (
-		<aside
+		<section
 			aria-label={t({ message: "Chat" })}
-			className="flex min-h-0 flex-col border-l border-border bg-background"
+			className="flex min-h-0 min-w-0 flex-1 flex-col"
 		>
 			{failed ? (
 				<p className="p-4 text-sm text-muted-foreground">
@@ -65,6 +65,6 @@ export function BotChat({ bot }: { bot: Bot }) {
 			) : (
 				<div className="flex-1" aria-busy />
 			)}
-		</aside>
+		</section>
 	);
 }

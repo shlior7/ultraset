@@ -1,0 +1,1 @@
+export { BotSidePanel } from "./BotSidePanel";
