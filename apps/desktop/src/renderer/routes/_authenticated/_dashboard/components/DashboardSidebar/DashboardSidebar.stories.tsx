@@ -89,7 +89,7 @@ export const CollapsingTheSessionsLaneHidesItsRows: Story = {
 			).not.toBeInTheDocument(),
 		);
 		await expect(
-			canvas.getByRole("button", { name: "New session" }),
+			canvas.getByRole("button", { name: "Add" }),
 		).toBeVisible();
 	},
 };

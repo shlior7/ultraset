@@ -1,13 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
 import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
+import { SidebarAddMenu } from "../../../SidebarAddMenu";
 
 interface DashboardSidebarProjectRowProps
 	extends ComponentPropsWithoutRef<"div"> {
+	projectId: string;
 	projectName: string;
 	iconUrl: string | null;
 	projectColor: string | null;
@@ -30,6 +31,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 >(
 	(
 		{
+			projectId,
 			projectName,
 			iconUrl,
 			projectColor,
@@ -108,28 +110,13 @@ export const DashboardSidebarProjectRow = forwardRef<
 
 				{!isRenaming && (
 					<div className="ms-1 flex size-6 shrink-0 items-center justify-center">
-						<Tooltip delayDuration={500}>
-							<TooltipTrigger asChild>
-								<button
-									type="button"
-									onClick={(event) => {
-										event.stopPropagation();
-										onNewWorkspace();
-									}}
-									onKeyDown={(event) => event.stopPropagation()}
-									onContextMenu={(event) => event.stopPropagation()}
-									aria-label={t({
-										message: "New workspace",
-									})}
-									className="hidden size-full items-center justify-center rounded transition-colors hover:bg-fill-hover group-hover:flex group-has-[:focus]:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-								>
-									<HiMiniPlus className="size-4 text-muted-foreground" />
-								</button>
-							</TooltipTrigger>
-							<TooltipContent side="bottom">
-								<Trans>New workspace</Trans>
-							</TooltipContent>
-						</Tooltip>
+						<SidebarAddMenu
+							projectId={projectId}
+							primaryLabel={<Trans>New workspace</Trans>}
+							primaryIcon={<HiMiniPlus className="size-4" />}
+							onPrimary={onNewWorkspace}
+							className="hidden size-full group-hover:flex group-has-[:focus]:flex data-[state=open]:flex"
+						/>
 					</div>
 				)}
 			</div>

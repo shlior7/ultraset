@@ -28,7 +28,6 @@ import { useLocalHostService } from "renderer/routes/_authenticated/providers/Lo
 import { useNotificationStore } from "renderer/stores/notifications";
 import { useReleaseNotesCardStore } from "renderer/stores/release-notes-card";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
-import { DashboardSidebarBotsSection } from "./components/DashboardSidebarBotsSection";
 import { DashboardSidebarBulkDeleteMount } from "./components/DashboardSidebarBulkDeleteMount";
 import { DashboardSidebarGithubNotice } from "./components/DashboardSidebarGithubNotice";
 import { DashboardSidebarHeader } from "./components/DashboardSidebarHeader";
@@ -487,7 +486,6 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 												isCollapsed={isCollapsed}
 											/>
 											{isChannelsEnabled && !isCollapsed && <ChatsSidebar />}
-											{!isCollapsed && <DashboardSidebarBotsSection />}
 											{workspaceList}
 										</OverflowFadeContainer>
 										{cardSlot}

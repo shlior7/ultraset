@@ -361,7 +361,7 @@ async function launchTask(session: SelectAgentSession) {
 				organizationId: session.organizationId,
 				userId,
 				hostId: agent.localHostId,
-				projectId: agent.localProjectId,
+				projectId: agent.projectId,
 				name: `${agent.name}: ${task?.title ?? "task"}`,
 			});
 			await db

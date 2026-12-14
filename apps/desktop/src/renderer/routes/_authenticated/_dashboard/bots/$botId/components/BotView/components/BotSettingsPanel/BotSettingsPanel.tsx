@@ -312,7 +312,7 @@ export function BotSettingsPanel({
 								void save(
 									value === "local"
 										? { localHostId: machineId }
-										: { localHostId: null, localProjectId: null },
+										: { localHostId: null },
 								)
 							}
 						>

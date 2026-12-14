@@ -51,7 +51,7 @@ const botFieldsSchema = z.object({
 	effort: z.string().trim().max(40).nullish(),
 	chatColor: z.string().trim().max(32).nullish(),
 	localHostId: z.string().trim().min(1).max(200).nullish(),
-	localProjectId: z.string().uuid().nullish(),
+	projectId: z.string().trim().min(1).max(200).nullish(),
 });
 
 const listColumns = {
@@ -67,7 +67,7 @@ const listColumns = {
 	nextMoveReason: agents.nextMoveReason,
 	nextMoveAt: agents.nextMoveAt,
 	localHostId: agents.localHostId,
-	localProjectId: agents.localProjectId,
+	projectId: agents.projectId,
 	mainSessionId: agents.mainSessionId,
 	pausedAt: agents.pausedAt,
 	createdByUserId: agents.createdByUserId,
@@ -276,7 +276,7 @@ export const agentRouter = {
 					effort: input.effort ?? null,
 					chatColor: input.chatColor ?? null,
 					localHostId: input.localHostId ?? null,
-					localProjectId: input.localProjectId ?? null,
+					projectId: input.projectId ?? null,
 					createdByUserId: ctx.session.user.id,
 				})
 				.returning();

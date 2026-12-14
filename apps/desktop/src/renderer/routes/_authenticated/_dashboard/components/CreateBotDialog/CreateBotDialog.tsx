@@ -25,6 +25,7 @@ import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { LuCloud, LuLaptop } from "react-icons/lu";
+import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -35,13 +36,15 @@ type RunsOn = "local" | "cloud";
 export function CreateBotDialog({
 	open,
 	onOpenChange,
-	organizationId,
+	projectId,
 }: {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	organizationId: string | null;
+	/** Null files the bot as a general bot, under Sessions. */
+	projectId: string | null;
 }) {
 	const { t } = useLingui();
+	const organizationId = useActiveOrganizationId();
 	const navigate = useNavigate();
 	const utils = cloudTrpc.useUtils();
 	const { machineId } = useLocalHostService();
@@ -63,6 +66,7 @@ export function CreateBotDialog({
 				name: name.trim(),
 				description: description.trim() || null,
 				model,
+				projectId,
 				...(runsOn === "local" ? { localHostId: machineId } : {}),
 			});
 			await utils.agent.list.invalidate();
