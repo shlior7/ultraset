@@ -1,3 +1,4 @@
+import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import { pages, pageVersions } from "@superset/db/schema";
 import {
@@ -6,7 +7,6 @@ import {
 	pageThumbnailKey,
 	pageViewUrl,
 } from "@superset/shared/usercontent";
-import { createQueueClient } from "@superset/auth/queue";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../env";

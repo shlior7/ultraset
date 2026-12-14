@@ -6,10 +6,10 @@ import { SubscriptionCancelledEmail } from "@superset/email/emails/billing/subsc
 import { SubscriptionStartedEmail } from "@superset/email/emails/billing/subscription-started";
 import { NOREPLY_FROM } from "@superset/email/sender";
 import type { PlanFamily } from "@superset/shared/billing";
-import { createQueueClient } from "../../lib/queue";
 import { eq } from "drizzle-orm";
 import type Stripe from "stripe";
 import { env } from "../../env";
+import { createQueueClient } from "../../lib/queue";
 import { syncCustomerName } from "../../stripe";
 import {
 	formatPrice,
