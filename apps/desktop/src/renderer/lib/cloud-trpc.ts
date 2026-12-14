@@ -33,6 +33,7 @@ export const cloudTrpc = createTRPCReact<AppRouter>({
  */
 export const CLOUD_TRPC_ROUTER_ROOTS = [
 	"admin",
+	"agent",
 	"agentCredential",
 	"apiKey",
 	"automation",
