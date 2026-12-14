@@ -1,0 +1,7 @@
+{
+	"key": "transcript-healthcheck",
+	"title": "Agent Chat Healthcheck",
+	"prompt": "Run $bots-agent-chat-healthcheck. If there is nothing to propose, end the run without sending a message.",
+	"rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0",
+	"enabled": false
+}

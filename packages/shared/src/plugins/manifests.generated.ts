@@ -1237,6 +1237,57 @@ export const FIRST_PARTY_MANIFESTS = {
 		},
 		"skills": []
 	} as const,
+	"bots": {
+		"$schema": "https://superset.sh/schemas/plugin/1.0.0.json",
+		"name": "bots",
+		"version": "0.1.0",
+		"description": "Design single-job Bots, check how they and their routines are doing, and let Bots hand work to each other.",
+		"author": {
+			"name": "Paradev",
+			"url": "https://paradev.com"
+		},
+		"homepage": "https://docs.paradev.com",
+		"repository": "https://github.com/paradevai/paradev",
+		"license": "MIT",
+		"keywords": [
+			"bots",
+			"agents",
+			"routines",
+			"designer",
+			"handoff"
+		],
+		"extensions": {
+			"superset": {
+				"interface": {
+					"displayName": "Bots",
+					"category": "Productivity",
+					"icon": "bot"
+				}
+			}
+		},
+		"skills": [
+			{
+				"name": "agent-chat-healthcheck",
+				"description": "The Agent Chat Healthcheck routine. Asks each Bot that was active since the last run to report friction in its own chat, then proposes at most five fixes (a skill, a Bot or a routine) with evidence. Sends nothing when there is nothing to propose. Use when the agent-chat-healthcheck routine wakes you, or the user asks \"what is going wrong with my bots\"."
+			},
+			{
+				"name": "bot-designer",
+				"description": "Design, create and verify a single-job Ultraset Bot. Interviews the user for the goal and process, drafts the Bot's four fields (one job, anti-jobs, voice, wake), shows a review card, creates the Bot, reads it back, and sets up its routine. Use when the user asks for a new bot, agent or assistant, says \"make a bot that…\", \"I want something that every morning…\", or uses the Bot launch mode."
+			},
+			{
+				"name": "bot-onboarding",
+				"description": "First-run hello for Bot Designer. Asks, one at a time, for the user's timezone, what to call the designer and how it should sound, and which healthcheck routines to turn on, then remembers the answers. Runs once. Use when Bot Designer starts its first conversation with a user, or the user says \"set yourself up\" or \"start over\"."
+			},
+			{
+				"name": "routine-healthcheck",
+				"description": "The weekly Routine Healthcheck. Lists every Bot's routines, finds ones that failed, never ran, ran too often, or ran without producing anything useful, and proposes one fix each. Sends nothing when all routines are healthy. Use when the routine-healthcheck routine wakes you, or the user asks for a routines checkup."
+			},
+			{
+				"name": "teammate-bots",
+				"description": "How a Bot works with the other Bots in its organization. When to reach a teammate, how to write a handoff that stands alone, how to wait, answer, report, and stop teammates with a stop receipt. Use whenever you are about to message another Bot, a message from another Bot arrives, you are in a group chat with Bots, or the user says stop while teammates are working."
+			}
+		]
+	} as const,
 } as const;
 
 export type FirstPartyPluginName = keyof typeof FIRST_PARTY_MANIFESTS;

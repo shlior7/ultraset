@@ -1,0 +1,7 @@
+{
+	"key": "routine-healthcheck",
+	"title": "Routine Healthcheck",
+	"prompt": "Run $bots-routine-healthcheck. If every routine is healthy, end the run without sending a message.",
+	"rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0",
+	"enabled": false
+}
