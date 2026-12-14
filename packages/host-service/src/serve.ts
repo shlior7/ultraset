@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { serve } from "@hono/node-server";
 import { moveLegacyAppHome } from "@superset/agent-setup/legacy-home-move";
@@ -44,8 +45,11 @@ import { configureSelfUpdater } from "./self-update";
 import { captureFatalStartupError, initSentry } from "./sentry";
 import { startTerminalBaseEnvResolution } from "./terminal/env";
 import { startTerminalReaper } from "./terminal/reaper";
+import { lastWatchedTerminalOutputAt } from "./terminal/terminal";
 import { startRouterAccountSync } from "./trpc/router/agent-router";
 import { connectRelay, type TunnelClient } from "./tunnel";
+
+const BUSY_STAMP_WINDOW_MS = 5 * 60_000;
 
 async function main(): Promise<void> {
 	installConsoleTimestamps();
@@ -223,6 +227,21 @@ async function main(): Promise<void> {
 		// A stop keeps the disk and drops every process, so nothing else on the
 		// box will notice that its agents are gone.
 		if (env.SUPERSET_HOST_RUN_MODE === "sandbox") void resumeCrashedAgents();
+		const busyChecks = [
+			agentTurnInProgress(() => terminalAgentStore.list()),
+			() => agentJobs.hasRunning(),
+		];
+		const busyStamp = env.SUPERSET_HOST_BUSY_STAMP;
+		if (env.SUPERSET_HOST_RUN_MODE === "local" && busyStamp) {
+			keepalive = startSandboxKeepalive({
+				keepalive: () => writeFile(busyStamp, `${Date.now()}\n`),
+				busy: [
+					...busyChecks,
+					(now) => now - lastWatchedTerminalOutputAt() < BUSY_STAMP_WINDOW_MS,
+				],
+				pingEveryMs: BUSY_STAMP_WINDOW_MS,
+			});
+		}
 		const sandboxWorkspaceId = process.env.SUPERSET_SANDBOX_WORKSPACE_ID;
 		if (env.SUPERSET_HOST_RUN_MODE === "sandbox" && sandboxWorkspaceId) {
 			startSandboxAgentStatusReporter({
@@ -256,10 +275,7 @@ async function main(): Promise<void> {
 			keepalive = startSandboxKeepalive({
 				keepalive: (pingsEveryMs) =>
 					api.sandbox.keepalive.mutate({ pingsEveryMs }),
-				busy: [
-					agentTurnInProgress(() => terminalAgentStore.list()),
-					() => agentJobs.hasRunning(),
-				],
+				busy: busyChecks,
 			});
 			startSandboxPullRequestReporter({
 				read: readLinkedPullRequests,

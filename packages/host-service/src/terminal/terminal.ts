@@ -1726,9 +1726,18 @@ function deliverOutput(session: TerminalSession, bytes: Uint8Array) {
 	// The legacy FIFO stands in for a client that has nobody attached, not
 	// for one withheld from hidden clients: the sweep may also have detached
 	// closed sockets, so check what remains rather than what was sent.
-	if (broadcastBytes(session, bytes) === 0 && session.sockets.size === 0) {
+	const sent = broadcastBytes(session, bytes);
+	if (sent > 0) lastWatchedOutputAt = Date.now();
+	if (sent === 0 && session.sockets.size === 0) {
 		bufferOutput(session, bytes);
 	}
+}
+
+let lastWatchedOutputAt = Number.NEGATIVE_INFINITY;
+
+/** When a terminal last printed to someone who had it open. */
+export function lastWatchedTerminalOutputAt(): number {
+	return lastWatchedOutputAt;
 }
 
 /**
