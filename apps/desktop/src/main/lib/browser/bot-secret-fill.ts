@@ -51,7 +51,7 @@ const granted = new Set<string>();
 export async function loadBotSecret(
 	botId: string,
 	name: string,
-): Promise<BotSecret> {
+): Promise<{ secret: BotSecret; botName: string }> {
 	const { token } = await loadToken();
 	if (!token) throw new BotSecretError("Sign in to use bot secrets.", 401);
 	const agent = await createCloudApiClient(token).agent.get.query({
@@ -65,7 +65,7 @@ export async function loadBotSecret(
 			`This bot has no secret named "${name}" in its settings.`,
 			404,
 		);
-	return secret;
+	return { secret, botName: agent.name };
 }
 
 export function readSecretValue(secret: BotSecret): Promise<string> {
@@ -88,7 +88,10 @@ export function readSecretValue(secret: BotSecret): Promise<string> {
 							502,
 						),
 					);
-				resolve(stdout.replace(/\r?\n$/, ""));
+				const value = stdout.replace(/\r?\n$/, "");
+				if (!value)
+					return reject(new BotSecretError(`"${secret.name}" is empty.`, 502));
+				resolve(value);
 			},
 		);
 	});
@@ -96,6 +99,7 @@ export function readSecretValue(secret: BotSecret): Promise<string> {
 
 async function confirmSecretUse(
 	botId: string,
+	botName: string,
 	secret: BotSecret,
 	origin: string,
 ): Promise<boolean> {
@@ -110,7 +114,9 @@ async function confirmSecretUse(
 		defaultId: 1,
 		cancelId: 1,
 		message: i18n._(
-			msg({ message: `Let a bot sign in to ${origin} with "${secret.name}"?` }),
+			msg({
+				message: `Let ${botName} sign in to ${origin} with "${secret.name}"?`,
+			}),
 		),
 		detail: i18n._(
 			msg({
@@ -134,7 +140,7 @@ export async function fillBotSecret(
 	wc: Electron.WebContents,
 	{ botId, name, selector }: { botId: string; name: string; selector: string },
 ): Promise<{ filled: true; origin: string }> {
-	const secret = await loadBotSecret(botId, name);
+	const { secret, botName } = await loadBotSecret(botId, name);
 	const url = wc.getURL();
 	const origin = originOf(url);
 	if (!origin || !secretAllowedAt(secret, url))
@@ -142,7 +148,7 @@ export async function fillBotSecret(
 			`"${name}" may not be used on ${origin ?? "this page"}. Allowed: ${secret.origins.join(", ")}.`,
 			403,
 		);
-	if (!(await confirmSecretUse(botId, secret, origin)))
+	if (!(await confirmSecretUse(botId, botName, secret, origin)))
 		throw new BotSecretError("The user did not allow this secret.", 403);
 	const focused = await wc.executeJavaScript(
 		`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.focus(); if (typeof el.select === "function") el.select(); return document.activeElement === el; })()`,

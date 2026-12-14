@@ -3896,6 +3896,13 @@ msgstr "צ׳אטים"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "צ׳אטים ומשימות דורשים את {agents}. אפשר להתקין בהמשך בהגדרות ← סוכנים, או כשמתחילים את הצ׳אט הראשון."
 
+msgid "Check"
+msgstr "בדיקה"
+
+#. placeholder {0}: secret.name
+msgid "Check {0}"
+msgstr "בדיקת {0}"
+
 msgid "Check again"
 msgstr "בדיקה חוזרת"
 
@@ -5497,6 +5504,10 @@ msgstr "לא ניתן היה להגיע למחשב של סביבת העבודה 
 
 msgid "Could not reactivate"
 msgstr "לא ניתן היה להפעיל מחדש"
+
+#. placeholder {0}: READER[secret.provider]
+msgid "Could not read it. Check that {0} is installed and signed in."
+msgstr "לא ניתן היה לקרוא. יש לוודא ש-{0} מותקן ומחובר."
 
 msgid "Could not read MCP servers."
 msgstr "לא ניתן היה לקרוא את שרתי ה-MCP."
@@ -10266,12 +10277,12 @@ msgstr "עזבת את הצוות"
 msgid "less than a minute ago"
 msgstr "לפני פחות מדקה"
 
+#. placeholder {0}: secret.name
+msgid "Let {botName} sign in to {origin} with \"{0}\"?"
+msgstr "לאפשר ל-{botName} להתחבר ל-{origin} עם ״{0}״?"
+
 msgid "Let a bot {action}?"
 msgstr "לאפשר לבוט {action}?"
-
-#. placeholder {0}: secret.name
-msgid "Let a bot sign in to {origin} with \"{0}\"?"
-msgstr "לאפשר לבוט להתחבר ל-{origin} עם ״{0}״?"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "לאפשר לסוכן להשתמש בהתחברויות שלך ב-{browserName}?"
@@ -14663,6 +14674,9 @@ msgstr "הפעילות בסביבת העבודה נקראה"
 
 msgid "Read your browsing history"
 msgstr "קריאת היסטוריית הגלישה שלך"
+
+msgid "Readable on this computer."
+msgstr "ניתן לקריאה במחשב הזה."
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -19347,6 +19361,9 @@ msgstr "הקישור לבקשת המשיכה הזו לא תקין."
 
 msgid "This recording is too long to transcribe"
 msgstr "ההקלטה הזו ארוכה מדי לתמלול"
+
+msgid "This reference is not valid."
+msgstr "ההפניה הזו לא תקינה."
 
 msgid "This removes every selected worktree from disk and deletes its workspace record."
 msgstr "הפעולה מסירה מהדיסק כל worktree שנבחר ומוחקת את רשומת סביבת העבודה שלו."

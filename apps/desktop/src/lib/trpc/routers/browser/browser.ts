@@ -1,5 +1,7 @@
+import { parseBotSecret } from "@superset/shared/bot-secrets";
 import { observable } from "@trpc/server/observable";
 import { session } from "electron";
+import { readSecretValue } from "main/lib/browser/bot-secret-fill";
 import {
 	type BrowserOpenRequest,
 	browserManager,
@@ -17,6 +19,20 @@ import { createBrowserExtensionsRouter } from "./extensions";
 export const createBrowserRouter = () => {
 	return router({
 		extensions: createBrowserExtensionsRouter(),
+
+		/** Reads a secret reference on this machine to prove it resolves. The value is dropped here. */
+		checkSecret: publicProcedure
+			.input(z.object({ secret: z.unknown() }))
+			.mutation(async ({ input }) => {
+				const secret = parseBotSecret(input.secret);
+				if (!secret) return { ok: false as const, reason: "invalid" as const };
+				try {
+					await readSecretValue(secret);
+					return { ok: true as const };
+				} catch {
+					return { ok: false as const, reason: "unreadable" as const };
+				}
+			}),
 
 		register: publicProcedure
 			.input(
