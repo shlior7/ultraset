@@ -3,6 +3,7 @@ import {
 	interruptTurn,
 	MAX_PROMPT_CHARS,
 } from "@superset/agent-harness/session";
+import { acpHarnessForPreset } from "@superset/chat/core";
 import { db, dbWs } from "@superset/db/client";
 import {
 	agentSessions,
@@ -63,6 +64,12 @@ const nameSchema = z.string().trim().min(1).max(80);
 const descriptionSchema = z.string().trim().max(2000).nullish();
 const botFieldsSchema = z.object({
 	title: z.string().trim().max(120).nullish(),
+	presetId: z
+		.string()
+		.trim()
+		.max(40)
+		.refine((id) => acpHarnessForPreset(id) !== undefined, "Unknown agent")
+		.nullish(),
 	model: z.string().trim().max(200).nullish(),
 	effort: z.string().trim().max(40).nullish(),
 	chatColor: z.string().trim().max(32).nullish(),
@@ -78,6 +85,7 @@ const listColumns = {
 	description: agents.description,
 	avatar: agents.avatar,
 	title: agents.title,
+	presetId: agents.presetId,
 	model: agents.model,
 	effort: agents.effort,
 	chatColor: agents.chatColor,
@@ -292,6 +300,7 @@ export const agentRouter = {
 					avatar: input.avatar ?? randomDevAvatar(),
 					instructions: input.instructions ?? null,
 					title: input.title ?? null,
+					presetId: input.presetId ?? null,
 					model: input.model ?? null,
 					effort: input.effort ?? null,
 					chatColor: input.chatColor ?? null,

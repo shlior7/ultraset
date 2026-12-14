@@ -15,6 +15,9 @@ export interface TurnCredentials {
 		instructions: string | null;
 		/** `provider/model` the Dev was set to; overrides the worker's default. */
 		model?: string | null;
+		effort?: string | null;
+		/** A registry agent (`codex`, `agy`...) to run on the host instead of pdev. */
+		presetId?: string | null;
 	};
 	session?: { kind: string; role: string | null; title: string | null };
 	/** The Dev-tools MCP server a main session works through. */

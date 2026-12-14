@@ -57,7 +57,9 @@ export const agents = pgTable(
 			{ onDelete: "set null" },
 		),
 		title: text(),
-		/** `provider/model`; null uses the worker's default. */
+		/** The registry agent the bot runs on (`codex`, `agy`...); null runs pdev through the model router. */
+		presetId: text("preset_id"),
+		/** `provider/model` for pdev, or the agent's own model id; null uses the default. */
 		model: text(),
 		effort: text(),
 		chatColor: text("chat_color"),

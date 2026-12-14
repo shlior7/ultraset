@@ -1,6 +1,8 @@
 import {
 	AcpRpcClient,
 	type AcpServerRequest,
+	type AcpTransport,
+	type AcpTransportHandlers,
 	spawnAcpTransport,
 } from "@superset/chat-runtime/acp-client";
 
@@ -18,6 +20,17 @@ export interface PdevSessionOptions {
 	env: NodeJS.ProcessEnv;
 	/** `provider/model` for this run; a resumed session otherwise keeps the model it was made with. */
 	model?: string;
+	/** Reasoning effort, set as the session's `thought_level` when the agent offers one. */
+	effort?: string;
+	/** MCP servers the session gets, in ACP's `session/new` shape. */
+	mcpServers?: unknown[];
+	/** Runs the agent somewhere else; defaults to a local `pdev acp`. */
+	transport?: (handlers: AcpTransportHandlers) => AcpTransport;
+	/**
+	 * A standard ACP agent ends a run by answering `session/prompt`; pdev instead reports idle
+	 * with a `state_update` and answers the prompt early.
+	 */
+	endsOnPromptReply?: boolean;
 	onUpdate(update: AcpSessionUpdate): void;
 	onStderr?(chunk: string): void;
 }
@@ -40,6 +53,7 @@ export class PdevSession {
 	constructor(private readonly options: PdevSessionOptions) {
 		this.client = new AcpRpcClient({
 			createTransport: (handlers) =>
+				options.transport?.(handlers) ??
 				spawnAcpTransport(
 					{
 						command: options.command,
@@ -96,14 +110,18 @@ export class PdevSession {
 		if (resumeSessionId) {
 			await this.client.request(
 				"session/resume",
-				{ sessionId: resumeSessionId, cwd: this.options.cwd, mcpServers: [] },
+				{
+					sessionId: resumeSessionId,
+					cwd: this.options.cwd,
+					mcpServers: this.options.mcpServers ?? [],
+				},
 				STARTUP_TIMEOUT_MS,
 			);
 			this.sessionId = resumeSessionId;
 		} else {
 			const created = (await this.client.request(
 				"session/new",
-				{ cwd: this.options.cwd, mcpServers: [] },
+				{ cwd: this.options.cwd, mcpServers: this.options.mcpServers ?? [] },
 				STARTUP_TIMEOUT_MS,
 			)) as { sessionId: string };
 			this.sessionId = created.sessionId;
@@ -128,6 +146,20 @@ export class PdevSession {
 					),
 				);
 		}
+		if (this.options.effort) {
+			await this.client
+				.request(
+					"session/set_config_option",
+					{
+						sessionId: this.sessionId,
+						configId: "thought_level",
+						type: "id",
+						value: this.options.effort,
+					},
+					STARTUP_TIMEOUT_MS,
+				)
+				.catch(() => {});
+		}
 		return this.sessionId;
 	}
 
@@ -136,10 +168,18 @@ export class PdevSession {
 		if (!this.sessionId) throw new Error("pdev session is not open");
 		this.running = true;
 		this.stopReason = null;
-		await this.client.request("session/prompt", {
+		const reply = this.client.request("session/prompt", {
 			sessionId: this.sessionId,
 			prompt: [{ type: "text", text }],
-		});
+		}) as Promise<{ stopReason?: string } | undefined>;
+		if (!this.options.endsOnPromptReply) {
+			await reply;
+			return;
+		}
+		void reply.then(
+			(result) => this.settle(result?.stopReason ?? "end_turn"),
+			() => this.settle("error"),
+		);
 	}
 
 	/** Resolves when pdev is idle, the process exits, or `wakeEveryMs` passes. */
@@ -230,6 +270,12 @@ export class PdevSession {
 			-32601,
 			`${request.method} is not supported by the agent worker`,
 		);
+	}
+
+	private settle(stopReason: string): void {
+		this.running = false;
+		this.stopReason = stopReason;
+		this.wake();
 	}
 
 	private wake(): void {
