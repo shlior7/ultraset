@@ -3,7 +3,7 @@ import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/react";
 import { CommandEmpty, CommandGroup, CommandList } from "@superset/ui/command";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useSwitcherGroups } from "../../hooks/useSwitcherGroups";
 import { useSwitchToWorkspace } from "../../hooks/useSwitchToWorkspace";
@@ -70,17 +70,9 @@ export function WorkspaceSwitcherList({
 	);
 	const hiddenLabel = formatNumber(hiddenCount);
 
-	const switchTo = useSwitchToWorkspace("switcher");
-	const select = useCallback(
-		(
-			row: SwitcherRow<AccessibleV2Workspace>,
-			index: number,
-			viaHold: boolean,
-		) => switchTo(row, index, { searched: trimmed.length > 0, hold: viaHold }),
-		[switchTo, trimmed],
-	);
+	const switchTo = useSwitchToWorkspace();
 
-	useSwitcherCycle(cycle, ordered, trimmed, select);
+	useSwitcherCycle(cycle, ordered, trimmed, switchTo);
 
 	const listRef = useRef<HTMLDivElement>(null);
 	const listKey = `${parsed.scope}|${parsed.creator ?? ""}|${trimmed}`;
@@ -99,38 +91,32 @@ export function WorkspaceSwitcherList({
 		return () => cancelAnimationFrame(frame);
 	}, [listKey]);
 
-	const renderRows = (
-		rows: SwitcherRow<AccessibleV2Workspace>[],
-		offset: number,
-	) =>
-		rows.map((row, index) => (
+	const renderRows = (rows: SwitcherRow<AccessibleV2Workspace>[]) =>
+		rows.map((row) => (
 			<WorkspaceSwitcherRow
 				key={row.workspace.id}
 				workspace={row.workspace}
 				isCurrent={row.isCurrent}
 				query={trimmed}
-				onSelect={() => select(row, offset + index, false)}
+				onSelect={() => switchTo(row)}
 			/>
 		));
 
-	let offset = 0;
 	return (
 		<CommandList ref={listRef}>
 			<CommandEmpty>
 				<Trans>No workspaces found.</Trans>
 			</CommandEmpty>
 			{results ? (
-				<CommandGroup>{renderRows(results, 0)}</CommandGroup>
+				<CommandGroup>{renderRows(results)}</CommandGroup>
 			) : (
 				groups.map((group) => {
-					const start = offset;
-					offset += group.rows.length;
 					return (
 						<CommandGroup
 							key={group.bucket}
 							heading={i18n._(BUCKET_LABELS[group.bucket])}
 						>
-							{renderRows(group.rows, start)}
+							{renderRows(group.rows)}
 						</CommandGroup>
 					);
 				})

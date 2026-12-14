@@ -44,7 +44,6 @@ import {
 } from "shared/constants";
 import { getWorkspaceName } from "shared/worktree-id";
 import { sweepDevAppProfiles } from "./dev-app-profile-sweep";
-import { registerTelemetryIpc } from "./lib/analytics";
 import { getAppDisplayName } from "./lib/app-display-name";
 import { initAppState } from "./lib/app-state";
 import {
@@ -94,6 +93,7 @@ import { runQuitCleanup } from "./lib/quit-sequence";
 import { startResourceJournal } from "./lib/resource-metrics/resource-journal";
 import { initSentry } from "./lib/sentry";
 import { stopPtyDaemons } from "./lib/stop-pty-daemons";
+import { registerTelemetryIpc } from "./lib/telemetry-ipc";
 import { stopMigratedV1SessionsOnBoot } from "./lib/terminal";
 import { readMigratedV1WorkspaceIds } from "./lib/terminal/stop-v1-sessions/migrated-v1-workspaces";
 import {

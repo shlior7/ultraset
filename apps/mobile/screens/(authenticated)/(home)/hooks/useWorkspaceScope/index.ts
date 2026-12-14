@@ -1,1 +1,0 @@
-export { useWorkspaceScope } from "./useWorkspaceScope";

@@ -287,6 +287,7 @@ async function acquireLock<C extends OAuthConfig>(
 			return false;
 		}
 	};
+	let staleToken: string | undefined;
 	for (;;) {
 		try {
 			const fd = fs.openSync(lockPath, "wx");
@@ -325,7 +326,11 @@ async function acquireLock<C extends OAuthConfig>(
 		try {
 			const observed = fs.readFileSync(lockPath, "utf-8");
 			const age = Date.now() - fs.statSync(lockPath).mtimeMs;
-			if (age > deps.lockStaleMs) {
+			// A stall in this process also stalls the holder's heartbeat, so a
+			// lock counts as stale only when the poll after this one agrees.
+			const stale = age > deps.lockStaleMs && staleToken === observed;
+			staleToken = age > deps.lockStaleMs ? observed : undefined;
+			if (stale) {
 				const corpse = `${lockPath}.${randomUUID()}.stale`;
 				fs.renameSync(lockPath, corpse);
 				if (fs.readFileSync(corpse, "utf-8") === observed) {

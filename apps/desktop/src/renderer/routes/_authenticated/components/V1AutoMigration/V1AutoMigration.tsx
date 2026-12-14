@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useAgentConfigs } from "renderer/hooks/useAgentConfigs";
 import { authClient } from "renderer/lib/auth-client";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
-import { posthog } from "renderer/lib/posthog";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import { runV1Migration } from "renderer/lib/v1-migration";
 import { listV1AttentionItems } from "renderer/lib/v1-migration/attention";
@@ -32,7 +31,6 @@ import {
 	electronV1MigrationRunLock,
 	waitForV1MigrationRunLock,
 } from "renderer/lib/v1-migration/run-lock";
-import { v1MigrationEventProps } from "renderer/lib/v1-migration/telemetry";
 import { useFinalizeProjectSetup } from "renderer/react-query/projects";
 import { useDashboardSidebarState } from "renderer/routes/_authenticated/hooks/useDashboardSidebarState";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
@@ -130,7 +128,6 @@ export function V1AutoMigration() {
 		startedOrgsRef.current.add(organizationId);
 
 		const hostUrl = activeHostUrl;
-		const trigger = "v2-followup";
 		const isActiveOrg = () => activeOrgRef.current === organizationId;
 		const setStatus: typeof setMigrationStatus = (...args) => {
 			if (isActiveOrg()) setMigrationStatus(...args);
@@ -157,7 +154,7 @@ export function V1AutoMigration() {
 			});
 			setStatus(organizationId, items.length > 0 ? "attention" : "idle", items);
 		};
-		const scheduleRetry = (reasons: string[]): boolean => {
+		const scheduleRetry = (): boolean => {
 			if (retryTimerRef.current || !isActiveOrg()) {
 				return true;
 			}
@@ -165,12 +162,6 @@ export function V1AutoMigration() {
 			const delayMs = nextV1MigrationRetryDelayMs(attempt);
 			if (delayMs === null) return false;
 			retryAttemptsRef.current.set(organizationId, attempt);
-			posthog.capture("v1_auto_migration_retry_scheduled", {
-				trigger,
-				attempt,
-				delay_ms: delayMs,
-				reasons: reasons.slice(0, 5),
-			});
 			retryTimerRef.current = setTimeout(() => {
 				retryTimerRef.current = null;
 				startedOrgsRef.current.delete(organizationId);
@@ -202,9 +193,7 @@ export function V1AutoMigration() {
 		};
 		void (async () => {
 			let lockToken: string | null = null;
-			let hostReset: "ok" | "failed" | undefined;
 			let showsProgress = false;
-			const startedAt = Date.now();
 			try {
 				lockToken = await waitForV1MigrationRunLock({
 					shouldStop: () => !isActiveOrg(),
@@ -293,20 +282,18 @@ export function V1AutoMigration() {
 					} catch {}
 					// A per-item import that hit an outdated host-service is ledgered
 					// rather than thrown; reset it and retry like the thrown case.
-					hostReset = await resetOutdatedHostOnce(gatingReasons);
+					const hostReset = await resetOutdatedHostOnce(gatingReasons);
 					const retrying =
 						gatingReasons.length > 0 &&
 						(hostReset === "ok" ||
 							gatingReasons.every(isTransientV1MigrationFailure)) &&
-						scheduleRetry(gatingReasons);
+						scheduleRetry();
 					if (!retrying) await settleStatus(true);
 				} else {
 					await settleStatus(false);
 				}
 
-				let firstCompletion = false;
 				if (summary.gateComplete) {
-					firstCompletion = !isV1MigrationComplete(organizationId);
 					// Already on v2: no flip happens, so no welcome card or
 					// continuity restore to hand off to the next launch.
 					markV1MigrationComplete(organizationId, {
@@ -326,57 +313,12 @@ export function V1AutoMigration() {
 					// flag can clear.
 					setV1FollowUpPending(organizationId, !bestEffortClean);
 				}
-
-				// Failure and skip reasons come from the ledger (the summary only
-				// counts) so the stuck cohort is identifiable, not just sized.
-				let failureReasons: string[] = [];
-				let skipReasons: string[] = [];
-				const gating = (r: { kind: string }) =>
-					r.kind === "project" || r.kind === "workspace";
-				if (
-					summary.projects.failed +
-						summary.workspaces.failed +
-						summary.projects.skipped +
-						summary.workspaces.skipped >
-					0
-				) {
-					try {
-						const rows = await ipc.ledgerList(organizationId);
-						const reasons = (status: "error" | "skipped") =>
-							[
-								...new Set(
-									rows
-										.filter((r) => r.status === status && gating(r))
-										.map((r) => r.reason)
-										.filter((r): r is string => !!r),
-								),
-							].slice(0, 5);
-						failureReasons = reasons("error");
-						skipReasons = reasons("skipped");
-					} catch {}
-				}
-				posthog.capture("v1_auto_migration_completed", {
-					...v1MigrationEventProps(summary),
-					trigger,
-					first_completion: firstCompletion,
-					duration_ms: Date.now() - startedAt,
-					failure_reasons: failureReasons,
-					skip_reasons: skipReasons,
-					host_reset: hostReset,
-				});
 			} catch (err) {
 				// Retries next boot; the ledger holds whatever progress landed.
 				console.error("[v1-migration] auto pass failed", err);
 				const message = err instanceof Error ? err.message : String(err);
-				const durationMs = Date.now() - startedAt;
-				hostReset = await resetOutdatedHostOnce([message]);
-				posthog.capture("v1_auto_migration_failed", {
-					trigger,
-					duration_ms: durationMs,
-					error: message,
-					host_reset: hostReset,
-				});
-				const retrying = scheduleRetry([message]);
+				await resetOutdatedHostOnce([message]);
+				const retrying = scheduleRetry();
 				if (showsProgress && !retrying) {
 					setStatus(organizationId, "blocked");
 				}

@@ -1,1 +1,0 @@
-export { strongestAttention } from "./strongestAttention";

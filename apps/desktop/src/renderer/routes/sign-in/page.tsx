@@ -17,7 +17,6 @@ import { SupersetLogo } from "renderer/components/SupersetLogo";
 import { env } from "renderer/env.renderer";
 import { useDelayElapsed } from "renderer/hooks/useDelayElapsed";
 import { useSessionRecovery } from "renderer/hooks/useSessionRecovery";
-import { track } from "renderer/lib/analytics";
 import { setAuthToken } from "renderer/lib/auth-client";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 
@@ -85,7 +84,6 @@ function SignInPage() {
 	};
 
 	const signIn = (provider: AuthProvider) => {
-		track("auth_started", { provider });
 		rememberLastUsedMethod(provider);
 		setBrowserProvider(provider);
 		signInMutation.mutate({ provider });

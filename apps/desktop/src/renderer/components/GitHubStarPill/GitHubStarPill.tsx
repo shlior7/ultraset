@@ -5,14 +5,10 @@ import {
 	canActivateStarAction,
 	useGithubStarAction,
 	useJustStarredWindow,
-	useTrackShownOnce,
 } from "renderer/hooks/useGithubStarAction";
-import { track } from "renderer/lib/analytics";
 
 interface GitHubStarPillProps {
 	className?: string;
-	/** Analytics surface tag; defaults to "empty_state" for the original callers. */
-	surface?: "empty_state" | "new_workspace";
 	/**
 	 * Keep the pill's layout box mounted (just faded to invisible) instead of
 	 * unmounting it once starred. The empty-state screens sit at the bottom of
@@ -40,33 +36,14 @@ interface GitHubStarPillProps {
  */
 export function GitHubStarPill({
 	className,
-	surface = "empty_state",
 	reserveSpace = false,
 }: GitHubStarPillProps) {
 	const { state, activate, isBusy } = useGithubStarAction();
 	const celebrating = useJustStarredWindow(state);
 
-	// Fire at most once per showing per surface — reset once hidden (unknown,
-	// loading, or the post-celebration hide) so a later re-show, or a
-	// re-purposed instance with a different `surface`, gets its own fresh
-	// impression instead of inheriting a stale guard.
-	useTrackShownOnce(
-		canActivateStarAction(state),
-		() => track("star_nag_shown", { surface }),
-		surface,
-	);
-
 	if (state === "loading" && !reserveSpace) return null;
 
 	const isVisible = canActivateStarAction(state) || celebrating;
-
-	const handleClick = () => {
-		// A click during the post-star celebration window (state === "starred")
-		// reaches this handler but activate() no-ops for it — don't record a
-		// "starred" event for a click that didn't actually do anything.
-		if (canActivateStarAction(state)) track("star_nag_starred", { surface });
-		activate();
-	};
 
 	if (reserveSpace) {
 		// Always mounted so the button's box keeps occupying its slot — only
@@ -81,11 +58,7 @@ export function GitHubStarPill({
 				inert={!isVisible}
 				className={cn("flex items-center justify-center", className)}
 			>
-				<AnimatedStarButton
-					state={state}
-					busy={isBusy}
-					onActivate={handleClick}
-				/>
+				<AnimatedStarButton state={state} busy={isBusy} onActivate={activate} />
 			</motion.div>
 		);
 	}
@@ -104,7 +77,7 @@ export function GitHubStarPill({
 					<AnimatedStarButton
 						state={state}
 						busy={isBusy}
-						onActivate={handleClick}
+						onActivate={activate}
 					/>
 				</motion.div>
 			)}

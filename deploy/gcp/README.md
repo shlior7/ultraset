@@ -71,3 +71,38 @@ JSON key. `deploy/gcp/github-oidc.sh` sets it up and can run again:
 It cannot create secrets, so a secret that `deploy.sh` adds to `SECRETS` must
 exist before the push: create it by hand first. Database migrations are not
 part of the deploy.
+
+## Always-on host VM
+
+`deploy/gcp/host-vm.sh` runs a host on a Compute Engine VM (`ultraset-host`,
+e2-small, `europe-west1-b`) next to the Macs of the org, so a workspace or a
+moved chat keeps running while the Mac sleeps.
+
+```bash
+# once; a Paradev terminal's own org and CLI home would override these
+env -u PARADEV_ORGANIZATION_ID -u SUPERSET_ORGANIZATION_ID \
+  SUPERSET_HOME_DIR=~/.paradev-ultraset-cli PARADEV_HOME_DIR=~/.paradev-ultraset-cli \
+  PARADEV_API_URL=https://api.ultraset.epox.ai SUPERSET_WEB_URL=https://ultraset.epox.ai \
+  paradev auth login
+deploy/gcp/host-vm.sh create   # or update; delete removes the host and the VM
+```
+
+It registers the VM with `paradev hosts add` over an IAP tunnel, as for any SSH
+host. The VM has no public IP and no service account: SSH comes in through IAP
+(firewall rule `ultraset-host-iap-ssh`), traffic goes out through Cloud NAT
+(`ultraset-host-router`).
+
+- The released CLI defaults to Paradev's API. The startup script writes
+  Ultraset's URLs to `/etc/environment` (SSH sessions) and
+  `/etc/systemd/user.conf.d/ultraset.conf` (the `superset-host` user service).
+- `paradev auth login` needs the `superset-cli` row in `auth.oauth_clients`
+  (redirect URIs `http://127.0.0.1:51789-51793/callback` and
+  `https://ultraset.epox.ai/cli/auth/code`). Only the dev seed creates it;
+  without it the authorize step fails with `invalid_client` and the browser
+  lands on the home page.
+- Not spot: `paradev hosts wake` runs only from the CLI, so the web app cannot
+  start a preempted VM.
+- Cost: about $18/month (e2-small $13.4, 20 GB pd-balanced $2.2, Cloud NAT $1.0
+  plus $0.045/GB).
+- A host needs its own credentials for what runs on it: `ssh -t` to it and run
+  `gh auth login` for private repos, and sign in the agent CLI (`claude`) there.

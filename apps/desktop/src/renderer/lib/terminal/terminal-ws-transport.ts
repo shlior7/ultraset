@@ -6,7 +6,6 @@ import {
 } from "@superset/workspace-client/relay-socket";
 import type { ITheme, Terminal as XTerm } from "@xterm/xterm";
 import { ensureFreshJwt } from "renderer/lib/auth-client";
-import { posthog } from "renderer/lib/posthog";
 import {
 	type AttachRetryState,
 	clearAttachRetryableMessage,
@@ -266,7 +265,7 @@ function isWindowHidden(): boolean {
 // only decides when (and whether) the header explains it.
 function maybeSurfaceDiagnosis(
 	transport: TerminalTransport,
-	closeEvent: { code?: unknown; reason?: unknown } | null,
+	_closeEvent: { code?: unknown; reason?: unknown } | null,
 ) {
 	if (transport._terminated) return;
 	// A hidden/minimized window shouldn't accrue an "offline" state nobody is
@@ -302,23 +301,6 @@ function maybeSurfaceDiagnosis(
 		"warn",
 		`Terminal disconnected from ${formatWsEndpoint(transport.currentUrl)}. ${diagnosis.message} Still retrying.`,
 	);
-	posthog.capture("terminal_connect_failed", {
-		endpoint: formatWsEndpoint(transport.currentUrl),
-		close_code:
-			closeEvent && typeof closeEvent.code === "number"
-				? closeEvent.code
-				: null,
-		close_reason:
-			closeEvent && typeof closeEvent.reason === "string"
-				? closeEvent.reason || undefined
-				: undefined,
-		preflight_status: transport._lastProbe?.status ?? null,
-		reconnect_attempts: effectiveFailureCount(
-			transport._attachRetry,
-			transport._socket?.retryCount ?? 0,
-		),
-		category: diagnosis.category,
-	});
 }
 
 function setNarrowedByOtherClient(
@@ -796,12 +778,6 @@ export function connect(
 				"error",
 				`Connection refused for ${formatWsEndpoint(transport.currentUrl)}: ${diagnosis.message} Not retrying.`,
 			);
-			posthog.capture("terminal_connect_failed", {
-				endpoint: formatWsEndpoint(transport.currentUrl),
-				preflight_status: transport._lastProbe?.status ?? null,
-				reconnect_attempts: transport._socket?.retryCount ?? 0,
-				category: diagnosis.category,
-			});
 		},
 		onProbe: (probe) => {
 			transport._lastProbe = probe;
