@@ -12,6 +12,7 @@ import type { SyncApi } from "../sync-api/sync-api.ts";
 import {
 	createSyncStatus,
 	type SyncStatus,
+	type Timers,
 } from "../sync-status/sync-status.ts";
 
 /** A failed bootstrap's retries: quick at first (a blip), then every half minute. */
@@ -36,6 +37,8 @@ interface Deps {
 	statusDelayMs?: number;
 	/** How long to wait before trying a failed bootstrap again, one per attempt in a row, the last repeating. */
 	retryDelaysMs?: number[];
+	/** Clock for the retry and status delays; tests pass a fake one. */
+	timers?: Timers;
 	onUnauthorized: () => void;
 	socket?: SocketFactory;
 }
@@ -51,7 +54,12 @@ interface Deps {
 export function startSync(deps: Deps) {
 	const retryDelays = deps.retryDelaysMs ?? RETRY_DELAYS_MS;
 	let failures = 0;
-	let retry: ReturnType<typeof setTimeout> | null = null;
+	const timers = deps.timers ?? {
+		setTimeout: (fn: () => void, ms: number) => setTimeout(fn, ms),
+		clearTimeout: (h: unknown) =>
+			clearTimeout(h as ReturnType<typeof setTimeout>),
+	};
+	let retry: unknown = null;
 	let stopped = false;
 	// Bootstraps can overlap (start + realtime connect); only the most recently started one may land.
 	let refreshSeq = 0;
@@ -62,10 +70,11 @@ export function startSync(deps: Deps) {
 		onChange: (s) => deps.onStatus?.(s),
 		initial: { connection: "connecting", catchingUp: true },
 		delayMs: deps.statusDelayMs,
+		timers,
 	});
 
 	async function refresh() {
-		if (retry) clearTimeout(retry);
+		if (retry) timers.clearTimeout(retry);
 		retry = null;
 		const seq = ++refreshSeq;
 		const requestedAt = Date.now();
@@ -99,7 +108,7 @@ export function startSync(deps: Deps) {
 			if (stopped) return;
 			const delay = retryDelays[Math.min(failures, retryDelays.length - 1)]!;
 			failures++;
-			retry = setTimeout(() => void refresh(), delay);
+			retry = timers.setTimeout(() => void refresh(), delay);
 		}
 	}
 
@@ -138,7 +147,7 @@ export function startSync(deps: Deps) {
 		resume: realtime.check,
 		stop: () => {
 			stopped = true;
-			if (retry) clearTimeout(retry);
+			if (retry) timers.clearTimeout(retry);
 			status.stop();
 			realtime.disconnect();
 		},
