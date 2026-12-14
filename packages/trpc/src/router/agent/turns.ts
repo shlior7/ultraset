@@ -1,4 +1,3 @@
-import { startTurn, steerTurn } from "@superset/agent-harness/session";
 import { db, dbWs } from "@superset/db/client";
 import {
 	actors,
@@ -30,7 +29,7 @@ import {
 	or,
 	sql,
 } from "drizzle-orm";
-import { agentTemporal } from "../../lib/agent-runtime";
+import { agentSession, agentTemporal } from "../../lib/agent-runtime";
 import { isUniqueViolation } from "../channel/members";
 import { agentNotFound } from "./access";
 import { announceAgentChanged } from "./agents-changed";
@@ -168,6 +167,7 @@ async function deliver(sessionId: string, turn: TurnOutcome, prompt: Prompt) {
 	if (turn.outcome === "queued") return;
 	if (turn.outcome === "duplicate" && !turn.running) return;
 	const temporal = await agentTemporal();
+	const { startTurn, steerTurn } = await agentSession();
 	const { promptId, text, actingUserId } = prompt;
 	if (turn.outcome === "started") {
 		await startTurn(temporal, sessionId, {
@@ -228,6 +228,7 @@ export async function startNextQueued(sessionId: string): Promise<boolean> {
 		});
 	if (!turn?.promptId || !turn.actingUserId) return false;
 	try {
+		const { startTurn } = await agentSession();
 		await startTurn(await agentTemporal(), sessionId, {
 			turnId: turn.id,
 			promptId: turn.promptId,

@@ -286,7 +286,7 @@ Server components, pages that fetch data on the server, and code that imports `n
 ## Tests and CI
 
 - Every story is a test. A story with no `play` function passes when it renders without an error.
-- CI job **Stories** runs `bun run test:stories` on every pull request commit and on every push to `main`.
+- CI job **Stories** runs `bun run test:stories` in two shards (`--shard=1/2`, `--shard=2/2`) on every pull request commit and on every push to `main`.
 - A flaky story test is a broken test. Find the cause: a missing wait, a clock, an animation.
   Do not add a retry or a delay.
 - Accessibility checks run in the Accessibility panel and report only
