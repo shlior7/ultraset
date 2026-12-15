@@ -102,8 +102,8 @@ export default function AuthenticatedLayout() {
 - **Pending and failed are not answers.** A query with no data yet has not said "offline" or
   "empty". Keep loading while it is pending and say you could not check when it failed; Home once
   painted "is offline" on every cold start because presence defaulted to `false`.
-- **Ultraset ships only the web export.** `bun run build:web` writes it, `deploy/gcp` serves it as
-  the `ultraset-agents` Cloud Run service, and `apps/web` rewrites `/agents` to it. Nothing here
+- **Ultraset ships only the web export.** `bun run build:web` writes it, and the `deploy/gcp` web
+  image copies it into `apps/web/public/agents`, so `ultraset-web` serves `/agents` itself. Nothing here
   builds or releases the iOS or Android app.
 - **Iterating on a native module?** Build its own pod scheme (`-scheme Composer`), not the app —
   the difference between ~6s and minutes.

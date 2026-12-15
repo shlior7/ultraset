@@ -1,7 +1,7 @@
 /**
  * Serves the output of scripts/build-web.ts on AGENTS_PORT with the same
- * routes as the Vercel deployment, as the target of apps/web's /agents
- * rewrite: locally, and in the ultraset-agents image (deploy/gcp).
+ * routes as the Vercel deployment, as the local target of apps/web's /agents
+ * rewrite.
  *
  * Run from apps/mobile: bun --env-file=../../.env scripts/serve-web.ts
  */
@@ -43,9 +43,6 @@ createServer(async (request, response) => {
 	const file = await resolveFile(pathname);
 	response.writeHead(200, {
 		"content-type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream",
-		...(pathname.startsWith("/agents/_expo/static/") && {
-			"cache-control": "public, max-age=31536000, immutable",
-		}),
 	});
 	response.end(await readFile(file));
 }).listen(port, () => {

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Deploys ultraset-api, ultraset-web and ultraset-agents to Cloud Run from
-# images built by cloudbuild.yaml.
+# Deploys ultraset-api and ultraset-web to Cloud Run from images built by
+# cloudbuild.yaml.
 #
-#   deploy/gcp/deploy.sh api|web|agents [TAG]        (TAG defaults to git HEAD)
+#   deploy/gcp/deploy.sh api|web [TAG]        (TAG defaults to git HEAD)
 #
 # Builds the image first, from a clean `git archive` of TAG, when the
 # registry does not have it yet.
@@ -14,7 +14,7 @@
 # `gcloud secrets versions add NAME --data-file=-` and redeploy.
 set -euo pipefail
 
-APP="${1:-}"; [[ "$APP" =~ ^(api|web|agents)$ ]] || { echo "usage: $0 api|web|agents [TAG]"; exit 2; }
+APP="${1:-}"; [[ "$APP" == "api" || "$APP" == "web" ]] || { echo "usage: $0 api|web [TAG]"; exit 2; }
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TAG="${2:-$(git -C "$ROOT" rev-parse --short HEAD)}"
 PROJECT=epox-ultraset
@@ -23,16 +23,8 @@ SQL_INSTANCE="$PROJECT:$REGION:ultraset-db"
 IMAGE="$REGION-docker.pkg.dev/$PROJECT/ultraset/$APP:$TAG"
 WEB_URL=https://ultraset.epox.ai
 API_URL=https://api.ultraset.epox.ai
-# The Cloud Run URL of ultraset-agents; web proxies /agents to it.
-AGENTS_URL=https://ultraset-agents-595596680614.$REGION.run.app
 CONTENT_DOMAIN=ultraset.page
 CF_ACCOUNT=547d6457f67d94abe7af9e22c200d523
-
-case "$APP" in
-	web) BUILD_ARGS="_AGENTS_URL=$AGENTS_URL" ;;
-	agents) BUILD_ARGS="_DOCKERFILE=agents.Dockerfile" ;;
-	*) BUILD_ARGS="" ;;
-esac
 
 if ! gcloud artifacts docker images describe "$IMAGE" --project "$PROJECT" >/dev/null 2>&1; then
 	SRC="$(mktemp -d)"
@@ -41,21 +33,8 @@ if ! gcloud artifacts docker images describe "$IMAGE" --project "$PROJECT" >/dev
 		--config "$SRC/deploy/gcp/cloudbuild.yaml" \
 		--gcs-source-staging-dir "gs://${PROJECT}_cloudbuild/source" \
 		--service-account="projects/$PROJECT/serviceAccounts/ultraset-build@$PROJECT.iam.gserviceaccount.com" \
-		--substitutions="_APP=$APP,_TAG=$TAG${BUILD_ARGS:+,$BUILD_ARGS}" || { rm -rf "$SRC"; exit 1; }
+		--substitutions="_APP=$APP,_TAG=$TAG" || { rm -rf "$SRC"; exit 1; }
 	rm -rf "$SRC"
-fi
-
-# Static files only: no database, secrets or settings.
-if [[ "$APP" == agents ]]; then
-	gcloud run deploy ultraset-agents \
-		--project "$PROJECT" --region "$REGION" \
-		--image "$IMAGE" \
-		--service-account "ultraset-run@$PROJECT.iam.gserviceaccount.com" \
-		--port 8080 --cpu 1 --memory 256Mi \
-		--min-instances 0 --max-instances 2 \
-		--cpu-throttling \
-		--no-invoker-iam-check
-	exit 0
 fi
 
 # env name -> Secret Manager secret
@@ -125,9 +104,8 @@ OVERRIDES=(
 	CLOUD_HOST_WAKER=ultraset-host-waker@$PROJECT.iam.gserviceaccount.com
 	CLOUD_HOST_ORGANIZATION_ID=cbb0c36d-588d-4b8f-b37f-ae37aa142cdd
 )
-# web's proxy rewrites /agents at runtime too; api has no agents route.
-DROP=(PORT)
-if [[ "$APP" == web ]]; then OVERRIDES+=(AGENTS_URL="$AGENTS_URL"); else DROP+=(AGENTS_URL); fi
+# Unset in production: AGENTS_URL turns on web rewrites to an agents service we don't run.
+DROP=(AGENTS_URL PORT)
 
 secret_names() { printf '%s\n' "${SECRETS[@]}" | cut -d= -f2 | sort -u; }
 
