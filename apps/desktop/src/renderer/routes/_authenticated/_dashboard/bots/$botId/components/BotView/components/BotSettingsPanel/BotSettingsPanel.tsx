@@ -37,6 +37,7 @@ import {
 import { useBotUpdate } from "../../hooks/useBotUpdate";
 import type { Bot } from "../../types";
 import { botModelProviders } from "../../utils/botModelProviders";
+import { ArchiveBotButton } from "./components/ArchiveBotButton";
 import { AvatarEditor } from "./components/AvatarEditor";
 import { InstructionsEditor } from "./components/InstructionsEditor";
 import { SecretsEditor } from "./components/SecretsEditor";
@@ -360,6 +361,10 @@ export function BotSettingsPanel({ bot }: { bot: Bot }) {
 					value={later}
 					inert
 				/>
+			</SettingsGroup>
+
+			<SettingsGroup>
+				<ArchiveBotButton botId={bot.id} botName={bot.name} />
 			</SettingsGroup>
 		</div>
 	);
