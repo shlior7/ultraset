@@ -1,6 +1,7 @@
 import { autumnClient, billingUsesAutumn } from "@superset/auth/autumn";
 import {
 	allAutumnPlans,
+	billingDisabled,
 	type CloudUsage,
 	type CreditsUsd,
 	creditQuoteOf,
@@ -254,8 +255,25 @@ export const billingRouter = {
 		const billingProvider = billingUsesAutumn
 			? ("autumn" as const)
 			: ("stripe" as const);
+		const billingEnabled = !billingDisabled();
 		if (!activeOrgId) {
-			return { ...EMPTY_ACTIVE_PLAN, organizationId: null, billingProvider };
+			return {
+				...EMPTY_ACTIVE_PLAN,
+				organizationId: null,
+				billingProvider,
+				billingEnabled,
+			};
+		}
+
+		if (!billingEnabled) {
+			return {
+				...EMPTY_ACTIVE_PLAN,
+				organizationId: activeOrgId,
+				plan: "pro" as const,
+				planTier: "pro",
+				billingProvider,
+				billingEnabled,
+			};
 		}
 
 		if (billingUsesAutumn) {
@@ -278,6 +296,7 @@ export const billingRouter = {
 				seatLimit: billing.seatLimit ?? null,
 				scheduledSeatLimit: billing.scheduledSeatLimit ?? null,
 				billingProvider,
+				billingEnabled,
 			};
 		}
 
@@ -306,6 +325,7 @@ export const billingRouter = {
 				lapsed:
 					previous?.status === "canceled" || previous?.status === "unpaid",
 				billingProvider,
+				billingEnabled,
 			};
 		}
 
@@ -325,6 +345,7 @@ export const billingRouter = {
 			seatLimit: null,
 			scheduledSeatLimit: null,
 			billingProvider,
+			billingEnabled,
 		};
 	}),
 

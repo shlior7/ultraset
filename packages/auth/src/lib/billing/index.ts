@@ -36,6 +36,7 @@ export {
 	type AutumnBillingEvent,
 	handleAutumnBillingEvent,
 } from "./autumn-billing-events";
+export { billingDisabled } from "./billing-disabled";
 export { withAutumnBilling } from "./legacy/stripe-routes-shim";
 export { autumnBillingDeps } from "./legacy/stripe-routes-shim-deps";
 export { handleStripeBillingEvent } from "./stripe-billing-events";

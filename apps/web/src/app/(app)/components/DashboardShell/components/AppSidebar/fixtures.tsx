@@ -8,8 +8,8 @@ import { STORY_ORGANIZATION_ID } from "@/lib/storybook/fixtures";
 type Outputs = inferRouterOutputs<AppRouter>;
 
 const FLAGS = {
-	on: Promise.resolve({ cloudUsage: true }),
-	off: Promise.resolve({ cloudUsage: false }),
+	on: Promise.resolve({ cloudUsage: true, billing: true }),
+	off: Promise.resolve({ cloudUsage: false, billing: true }),
 };
 
 export const withCloudUsageFlag =

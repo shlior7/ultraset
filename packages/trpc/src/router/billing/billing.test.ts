@@ -14,6 +14,9 @@ stub(db.query.members, {
 stub(db.query.organizations, {
 	findFirst: async () => ({ stripeCustomerId: "cus_test" }),
 });
+stub(db.query.subscriptions, {
+	findFirst: async () => undefined,
+});
 stub(autumnBilling, {
 	organizationBilling: async () => {
 		billingReads += 1;
@@ -52,6 +55,37 @@ describe("billing.cloudUsage", () => {
 		await expect(caller.billing.cloudUsage()).rejects.toMatchObject({
 			code: "FORBIDDEN",
 		});
+	});
+});
+
+describe("billing.activePlan", () => {
+	test("with STRIPE_DISABLED, an organization with no subscription row is on Pro", async () => {
+		const previous = process.env.STRIPE_DISABLED;
+		process.env.STRIPE_DISABLED = "1";
+		try {
+			expect(await caller.billing.activePlan()).toMatchObject({
+				organizationId: ORGANIZATION_ID,
+				plan: "pro",
+				planTier: "pro",
+				billingEnabled: false,
+			});
+		} finally {
+			if (previous === undefined) delete process.env.STRIPE_DISABLED;
+			else process.env.STRIPE_DISABLED = previous;
+		}
+	});
+
+	test("without STRIPE_DISABLED, the same organization is on Free", async () => {
+		const previous = process.env.STRIPE_DISABLED;
+		delete process.env.STRIPE_DISABLED;
+		try {
+			expect(await caller.billing.activePlan()).toMatchObject({
+				plan: "free",
+				billingEnabled: true,
+			});
+		} finally {
+			if (previous !== undefined) process.env.STRIPE_DISABLED = previous;
+		}
 	});
 });
 
