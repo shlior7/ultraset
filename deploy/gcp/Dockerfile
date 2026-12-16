@@ -68,6 +68,8 @@ WORKDIR /app
 COPY --from=build /repo/apps/${APP}/.next/standalone ./
 COPY --from=build /repo/apps/${APP}/.next/static ./apps/${APP}/.next/static
 COPY --from=build /repo/apps/${APP}/public ./apps/${APP}/public
+# Next writes its image and ISR cache here at runtime, as the node user.
+RUN mkdir -p apps/${APP}/.next/cache && chown node:node apps/${APP}/.next/cache
 USER node
 EXPOSE 8080
 CMD ["sh", "-c", "exec node apps/${APP}/server.js"]
