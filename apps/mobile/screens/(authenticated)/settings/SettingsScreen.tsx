@@ -54,6 +54,7 @@ function formatJoined(createdAt?: Date | string | null) {
 
 export function SettingsScreen() {
 	const { t } = useLingui();
+	const discordUrl = COMPANY.DISCORD_URL;
 	const appName = BRAND.NAME;
 	const router = useRouter();
 	const theme = useTheme();
@@ -427,20 +428,22 @@ export function SettingsScreen() {
 						trailing={<ExternalIcon color={theme.mutedForeground} />}
 						onPress={() => openUrl(COMPANY.DOCS_URL)}
 					/>
-					<ListRow
-						icon={
-							<Ionicons
-								name="logo-discord"
-								size={20}
-								color={theme.mutedForeground}
-							/>
-						}
-						label={t({
-							message: "Community",
-						})}
-						trailing={<ExternalIcon color={theme.mutedForeground} />}
-						onPress={() => openUrl(COMPANY.DISCORD_URL)}
-					/>
+					{discordUrl && (
+						<ListRow
+							icon={
+								<Ionicons
+									name="logo-discord"
+									size={20}
+									color={theme.mutedForeground}
+								/>
+							}
+							label={t({
+								message: "Community",
+							})}
+							trailing={<ExternalIcon color={theme.mutedForeground} />}
+							onPress={() => openUrl(discordUrl)}
+						/>
+					)}
 					<ListRow
 						icon={
 							<Ionicons

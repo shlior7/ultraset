@@ -16,6 +16,7 @@ import { menuEmitter } from "./menu-events";
 import { confirmAndQuitCompletely } from "./quit-completely";
 
 export function createApplicationMenu() {
+	const discordUrl = COMPANY.DISCORD_URL;
 	const displayName = getAppDisplayName();
 	const reloadAccelerator = "CmdOrCtrl+R";
 	const closeAccelerator = "CmdOrCtrl+Shift+Q";
@@ -225,16 +226,20 @@ export function createApplicationMenu() {
 						void safeOpenExternal(COMPANY.REPORT_ISSUE_URL);
 					},
 				},
-				{
-					label: i18n._(
-						msg({
-							message: "Join Discord",
-						}),
-					),
-					click: () => {
-						void safeOpenExternal(COMPANY.DISCORD_URL);
-					},
-				},
+				...(discordUrl
+					? [
+							{
+								label: i18n._(
+									msg({
+										message: "Join Discord",
+									}),
+								),
+								click: () => {
+									void safeOpenExternal(discordUrl);
+								},
+							},
+						]
+					: []),
 				{ type: "separator" },
 				{
 					label: i18n._(

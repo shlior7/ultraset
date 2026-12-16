@@ -120,18 +120,20 @@ export function EmailLayout({
 								/>
 							</Link>
 						</Section>
-						<Text style={footerText}>
-							<Link
-								href={CANONICAL_URLS.MARKETING}
-								style={{
-									color: emailTheme.colors.faint,
-									textDecoration: "none",
-								}}
-							>
-								{COMPANY.LEGAL_NAME}
-							</Link>
-							, San Francisco, CA
-						</Text>
+						{COMPANY.LEGAL_NAME && (
+							<Text style={footerText}>
+								<Link
+									href={CANONICAL_URLS.MARKETING}
+									style={{
+										color: emailTheme.colors.faint,
+										textDecoration: "none",
+									}}
+								>
+									{COMPANY.LEGAL_NAME}
+								</Link>
+								, San Francisco, CA
+							</Text>
+						)}
 						{recipientEmail || unsubscribeUrl ? (
 							<Text style={footerText}>
 								{recipientEmail ? (
