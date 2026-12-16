@@ -18,13 +18,15 @@ import {
 	type ManagedTomlBlockSpec,
 	removeManagedTomlBlock,
 } from "./managed-toml-block";
-import { resolveAppHomeDir } from "./paths";
+import { getBinDir, resolveAppHomeDir } from "./paths";
 
 /**
  * Materializes the MCP servers of installed Superset plugins into agent
  * configs, and reaps them on uninstall. Targets: Claude Code (`~/.claude.json`,
  * or `$CLAUDE_CONFIG_DIR/.claude.json`), Codex (`$CODEX_HOME/config.toml`,
- * default `~/.codex`), and pdev (`~/.paradev/agent/mcp.json`).
+ * default `~/.codex`), pdev (`~/.paradev/agent/mcp.json`), and, when they are
+ * installed, Gemini CLI (`~/.gemini/settings.json`) and agy
+ * (`~/.gemini/config/mcp_config.json`).
  *
  * Ownership models differ per dialect because an MCP entry has no natural
  * fingerprint (unlike hooks, recognized by their notify-script path):
@@ -88,6 +90,23 @@ export function getPdevMcpConfigPath(
 				? path.join(homeDir, agentDir.slice(2))
 				: agentDir;
 	return path.resolve(expanded, "mcp.json");
+}
+
+export function getGeminiMcpConfigPath(
+	options: SyncManagedMcpServersOptions = {},
+): string {
+	return path.join(options.homeDir ?? os.homedir(), ".gemini", "settings.json");
+}
+
+export function getAgyMcpConfigPath(
+	options: SyncManagedMcpServersOptions = {},
+): string {
+	return path.join(
+		options.homeDir ?? os.homedir(),
+		".gemini",
+		"config",
+		"mcp_config.json",
+	);
 }
 
 interface McpLedger {
@@ -169,6 +188,32 @@ export function toJsonMcpServerValue(
 }
 
 /**
+ * Gemini CLI and agy run no headers helper, so an entry that needs one becomes
+ * a stdio `superset mcp serve` bridge that adds the CLI's current auth.
+ */
+function geminiDialectValue(urlKey: "httpUrl" | "serverUrl") {
+	return (config: PluginMcpServerConfig): Record<string, unknown> => {
+		if (!("url" in config)) {
+			return {
+				command: config.command,
+				...(config.args ? { args: [...config.args] } : {}),
+				...(config.env ? { env: config.env } : {}),
+			};
+		}
+		if (config.headersHelper) {
+			return {
+				command: path.join(getBinDir(), "superset"),
+				args: ["mcp", "serve", config.url],
+			};
+		}
+		return {
+			[urlKey]: config.url,
+			...(config.headers ? { headers: config.headers } : {}),
+		};
+	};
+}
+
+/**
  * Merges desired entries under ledger ownership without reformatting a
  * converged config.
  */
@@ -177,6 +222,9 @@ function syncJsonMcpServers(
 	filePath: string,
 	agent: string,
 	ledger: McpLedger,
+	toValue: (
+		config: PluginMcpServerConfig,
+	) => Record<string, unknown> = toJsonMcpServerValue,
 ): void {
 	const tracked = ledger.files[filePath] ?? {};
 
@@ -234,7 +282,7 @@ function syncJsonMcpServers(
 	}
 
 	for (const [name, config] of Object.entries(desired)) {
-		const value = toJsonMcpServerValue(config);
+		const value = toValue(config);
 		const valueHash = hashMcpServerValue(value);
 		const current = container[name];
 
@@ -593,6 +641,24 @@ export function syncManagedMcpServers(
 			ledger,
 		),
 	);
+	// Only for an agent that is installed. agy shares ~/.gemini, so Gemini CLI counts only once it wrote its settings.
+	const geminiPath = getGeminiMcpConfigPath(options);
+	const agyPath = getAgyMcpConfigPath(options);
+	for (const [agent, filePath, urlKey, installed] of [
+		["Gemini", geminiPath, "httpUrl", fs.existsSync(geminiPath)],
+		["agy", agyPath, "serverUrl", fs.existsSync(path.dirname(agyPath))],
+	] as const) {
+		if (!installed) continue;
+		attempt(() =>
+			syncJsonMcpServers(
+				desired,
+				filePath,
+				agent,
+				ledger,
+				geminiDialectValue(urlKey),
+			),
+		);
+	}
 	attempt(() => writeLedger(supersetHomeDir, ledger));
 	attempt(() => {
 		const spec = codexMcpSpec(scoped.codex, getCodexMcpConfigPath(options));

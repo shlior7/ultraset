@@ -24,6 +24,7 @@ import {
 	assertSafeSegment,
 	MARKETPLACE_FILE,
 	type MarketplaceEntry,
+	marketplaceFilePath,
 	releaseTag,
 } from "./plugin-marketplace";
 import { syncPluginMcpServers } from "./plugin-mcp-servers";
@@ -56,7 +57,7 @@ const git: typeof execFileAsync = ((
 
 // Cone mode always keeps top-level files, so the marketplace manifest comes
 // along without being named here.
-const SPARSE_PATHS = ["plugins"];
+const SPARSE_PATHS = ["plugins", ".claude-plugin"];
 
 // Git before 2.37 defaults to non-cone mode, where `set` drops top-level files.
 function setSparsePaths(location: string, paths: string[]) {
@@ -78,8 +79,8 @@ function setSparsePaths(location: string, paths: string[]) {
  * would otherwise clone to a tree with no plugin.json in it.
  */
 function sparsePaths(location: string): string[] {
-	const file = path.join(location, MARKETPLACE_FILE);
-	if (!fs.existsSync(file)) return SPARSE_PATHS;
+	const file = marketplaceFilePath(location);
+	if (!file) return SPARSE_PATHS;
 	let entries: MarketplaceEntry[];
 	try {
 		entries =
@@ -141,7 +142,7 @@ export async function installMarketplace(
 
 	if (source.kind === "path") {
 		location = source.path as string;
-		if (!fs.existsSync(path.join(location, MARKETPLACE_FILE))) {
+		if (!marketplaceFilePath(location)) {
 			throw new PluginError(`No ${MARKETPLACE_FILE} in ${location}.`);
 		}
 	} else {
@@ -165,7 +166,7 @@ export async function installMarketplace(
 				ref ?? "HEAD",
 			]);
 			await git("git", ["-C", location, "reset", "--hard", "FETCH_HEAD"]);
-			if (!fs.existsSync(path.join(location, MARKETPLACE_FILE))) {
+			if (!marketplaceFilePath(location)) {
 				await setSparsePaths(location, SPARSE_PATHS);
 			}
 			updated = true;
@@ -196,7 +197,7 @@ export async function installMarketplace(
 			}
 		}
 
-		if (!fs.existsSync(path.join(location, MARKETPLACE_FILE))) {
+		if (!marketplaceFilePath(location)) {
 			throw new PluginError(
 				`${repo} has no ${MARKETPLACE_FILE} at its root; it is not a marketplace.`,
 			);
@@ -209,9 +210,14 @@ export async function installMarketplace(
 		}
 	}
 
-	const manifest = JSON.parse(
-		fs.readFileSync(path.join(location, MARKETPLACE_FILE), "utf8"),
-	) as { name?: string; plugins?: MarketplaceEntry[] };
+	const marketplaceFile = marketplaceFilePath(location);
+	if (!marketplaceFile) {
+		throw new PluginError(`No ${MARKETPLACE_FILE} in ${location}.`);
+	}
+	const manifest = JSON.parse(fs.readFileSync(marketplaceFile, "utf8")) as {
+		name?: string;
+		plugins?: MarketplaceEntry[];
+	};
 
 	const name = options.name ?? manifest.name;
 	if (!name) throw new PluginError(`${MARKETPLACE_FILE} has no name.`);

@@ -1,7 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
 import { isSafePluginSegment } from "./plugin-cache";
 import { PluginError } from "./plugin-error";
 
 export const MARKETPLACE_FILE = ".agent-marketplace.json";
+/** Claude Code's marketplace file, read when a repository has no MARKETPLACE_FILE (cursor/plugins). */
+export const CLAUDE_MARKETPLACE_FILE = ".claude-plugin/marketplace.json";
+
+/** The marketplace file a checkout carries, ours first; null when it has neither. */
+export function marketplaceFilePath(location: string): string | null {
+	for (const file of [MARKETPLACE_FILE, CLAUDE_MARKETPLACE_FILE]) {
+		const candidate = path.join(location, file);
+		if (fs.existsSync(candidate)) return candidate;
+	}
+	return null;
+}
 
 export function assertSafeSegment(value: string, label: string): string {
 	if (!isSafePluginSegment(value)) {

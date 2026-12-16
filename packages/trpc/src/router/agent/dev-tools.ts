@@ -18,6 +18,7 @@ import { channelNotFound } from "../channel/access";
 import { sendChannelMessage } from "../channel/channel-message";
 import { devChannelTools } from "./dev-channel-tools";
 import { devRoutineTools } from "./dev-routine-tools";
+import { devTeammateTools } from "./dev-teammate-tools";
 import { fillSlots, startTask } from "./tasks";
 import { parseReplyTarget, REPLY_TARGET, submitPrompt } from "./turns";
 
@@ -338,4 +339,5 @@ export const devToolsRouter = {
 
 	...devRoutineTools,
 	...devChannelTools,
+	...devTeammateTools,
 } satisfies TRPCRouterRecord;

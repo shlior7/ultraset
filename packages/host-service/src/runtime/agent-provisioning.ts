@@ -2,14 +2,13 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+	desiredManagedMcpServers,
 	getAgentSetupTemplatesDir,
-	mcpHeadersHelperCommand,
 	readEnabledPlugins,
 	reconcileMcpServers,
 	setAgentSetupTemplatesDir,
 	setupAgentIntegrations,
 } from "@superset/agent-setup";
-import { desiredPluginMcpServers } from "@superset/shared/plugins";
 import { createApiClient } from "../api/createApiClient";
 import { env } from "../env";
 import { SandboxApiAuthProvider } from "../providers/auth";
@@ -103,11 +102,7 @@ async function provisionAgentIntegrations({
 				? null
 				: readEnabledPlugins();
 		const reports = enabled
-			? reconcileMcpServers(
-					desiredPluginMcpServers(enabled, {
-						headersHelper: mcpHeadersHelperCommand(),
-					}),
-				)
+			? reconcileMcpServers(desiredManagedMcpServers(enabled))
 			: [];
 		for (const report of reports) {
 			if (report.wrote) {

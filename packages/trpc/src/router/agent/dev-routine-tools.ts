@@ -10,14 +10,13 @@ import {
 	assertRoutineValid,
 	devRoutineChangesSchema,
 	insertRoutine,
+	ROUTINES_PER_DEV,
 	routineChanged,
 	routineView,
 	scheduleFromDev,
 	triggersFromDev,
 } from "./routines";
 import { parseReplyTarget, REPLY_TARGET } from "./turns";
-
-const ROUTINES_PER_DEV = 25;
 
 const personCanRead = (userId: string) => (channelId: string) =>
 	loadChannelAccess(userId, channelId).then(

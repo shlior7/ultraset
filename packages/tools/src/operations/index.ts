@@ -1,6 +1,7 @@
 import type { AnyOperation } from "../operation";
 import { AGENTS_OPERATIONS } from "./agents";
 import { AUTOMATIONS_OPERATIONS } from "./automations";
+import { BOTS_OPERATIONS } from "./bots";
 import { ENVIRONMENTS_OPERATIONS } from "./environments";
 import { FEEDBACK_OPERATIONS } from "./feedback";
 import { HOSTS_OPERATIONS } from "./hosts";
@@ -22,6 +23,7 @@ export const OPERATIONS: readonly AnyOperation[] = [
 	...PAGES_OPERATIONS,
 	...PLUGINS_OPERATIONS,
 	...AUTOMATIONS_OPERATIONS,
+	...BOTS_OPERATIONS,
 	...TASKS_OPERATIONS,
 	...PROJECTS_OPERATIONS,
 	...HOSTS_OPERATIONS,

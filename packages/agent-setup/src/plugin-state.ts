@@ -7,7 +7,11 @@ import {
 } from "./installed-plugins";
 import { resolveAppHomeDir } from "./paths";
 import { PluginError } from "./plugin-error";
-import { MARKETPLACE_FILE, type Marketplace } from "./plugin-marketplace";
+import {
+	MARKETPLACE_FILE,
+	type Marketplace,
+	marketplaceFilePath,
+} from "./plugin-marketplace";
 import { writeFileIfChanged } from "./write-file-if-changed";
 
 export interface MarketplaceSource {
@@ -94,8 +98,8 @@ export function marketplaceManifest(name: string): Marketplace {
 			code: "marketplace-not-installed",
 		});
 	}
-	const file = path.join(known.installLocation, MARKETPLACE_FILE);
-	if (!fs.existsSync(file)) {
+	const file = marketplaceFilePath(known.installLocation);
+	if (!file) {
 		throw new PluginError(
 			`Marketplace "${name}" has no ${MARKETPLACE_FILE} at ${known.installLocation}.`,
 		);

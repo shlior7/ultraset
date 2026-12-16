@@ -10,19 +10,22 @@ import {
 	routineFieldsSchema,
 	routineScheduleSchema,
 } from "@superset/shared/agent-routines";
-import type { TRPCRouterRecord } from "@trpc/server";
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { TRPCError, type TRPCRouterRecord } from "@trpc/server";
+import { and, count, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { userError } from "../../i18n-error";
 import { personProcedure } from "../../trpc";
 import { loadChannelAccess } from "../channel/access";
-import { loadAgentAccess } from "./access";
+import { loadAgentAccess, loadManagedAgent } from "./access";
 import { ensureDirectMessage } from "./direct-message";
 import {
 	assertRoutineValid,
 	fireRoutine,
+	insertRoutine,
+	ROUTINES_PER_DEV,
 	routineChanged,
 	routineNotFound,
+	routineView,
 } from "./routines";
 
 const routineIdSchema = z.object({ routineId: z.string().uuid() });
@@ -197,6 +200,53 @@ export const agentRoutineRouter = {
 							},
 				),
 			}));
+		}),
+
+	/** A scheduled routine whose runs answer in the creator's DM with the Dev; made paused when `enabled` is false. */
+	create: personProcedure
+		.input(
+			z.object({
+				agentId: z.string().uuid(),
+				title: routineFieldsSchema.shape.title,
+				prompt: routineFieldsSchema.shape.prompt,
+				schedule: routineScheduleSchema,
+				enabled: z.boolean().default(true),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const userId = ctx.session.user.id;
+			const agent = await loadManagedAgent(userId, input.agentId);
+			const [existing] = await db
+				.select({ n: count() })
+				.from(agentRoutines)
+				.where(eq(agentRoutines.agentId, agent.id));
+			if ((existing?.n ?? 0) >= ROUTINES_PER_DEV) {
+				throw new TRPCError({
+					code: "BAD_REQUEST",
+					message: `This Dev already has ${ROUTINES_PER_DEV} routines. Update or pause one instead.`,
+				});
+			}
+			const fields = {
+				title: input.title,
+				prompt: input.prompt,
+				schedule: input.schedule,
+				triggers: [],
+			};
+			assertRoutineValid(fields);
+			const routine = await insertRoutine({
+				organizationId: agent.organizationId,
+				agentId: agent.id,
+				createdByUserId: userId,
+				channelId: (await ensureDirectMessage(agent, userId)).channelId,
+				threadRootId: null,
+				fields,
+			});
+			if (input.enabled) return routineView(routine);
+			await db
+				.update(agentRoutines)
+				.set({ enabled: false })
+				.where(eq(agentRoutines.id, routine.id));
+			return routineView((await routineChanged(routine.id)) ?? routine);
 		}),
 
 	update: personProcedure

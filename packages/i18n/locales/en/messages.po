@@ -6262,6 +6262,14 @@ msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "Created automation"
 
+msgctxt "Paradev tool"
+msgid "Created bot"
+msgstr "Created bot"
+
+msgctxt "Paradev tool"
+msgid "Created bot routine"
+msgstr "Created bot routine"
+
 msgid "Created by"
 msgstr "Created by"
 
@@ -6309,6 +6317,14 @@ msgstr "Creating a workspace"
 msgctxt "Paradev tool"
 msgid "Creating automation"
 msgstr "Creating automation"
+
+msgctxt "Paradev tool"
+msgid "Creating bot"
+msgstr "Creating bot"
+
+msgctxt "Paradev tool"
+msgid "Creating bot routine"
+msgstr "Creating bot routine"
 
 msgctxt "Paradev tool"
 msgid "Creating environment"
@@ -9780,6 +9796,14 @@ msgstr "Internet Disconnected"
 msgid "Interrupt"
 msgstr "Interrupt"
 
+msgctxt "Paradev tool"
+msgid "Interrupted bot"
+msgstr "Interrupted bot"
+
+msgctxt "Paradev tool"
+msgid "Interrupting bot"
+msgstr "Interrupting bot"
+
 msgid "Invalid"
 msgstr "Invalid"
 
@@ -10435,6 +10459,14 @@ msgid "Listed automations"
 msgstr "Listed automations"
 
 msgctxt "Paradev tool"
+msgid "Listed bot routines"
+msgstr "Listed bot routines"
+
+msgctxt "Paradev tool"
+msgid "Listed bots"
+msgstr "Listed bots"
+
+msgctxt "Paradev tool"
 msgid "Listed chat sessions"
 msgstr "Listed chat sessions"
 
@@ -10537,6 +10569,14 @@ msgstr "Listing automation runs"
 msgctxt "Paradev tool"
 msgid "Listing automations"
 msgstr "Listing automations"
+
+msgctxt "Paradev tool"
+msgid "Listing bot routines"
+msgstr "Listing bot routines"
+
+msgctxt "Paradev tool"
+msgid "Listing bots"
+msgstr "Listing bots"
 
 msgctxt "Paradev tool"
 msgid "Listing chat sessions"
@@ -11167,11 +11207,19 @@ msgstr "Message not found"
 msgid "Message..."
 msgstr "Message..."
 
+msgctxt "Paradev tool"
+msgid "Messaged bot"
+msgstr "Messaged bot"
+
 msgid "Messages"
 msgstr "Messages"
 
 msgid "Messages you send go to {name}."
 msgstr "Messages you send go to {name}."
+
+msgctxt "Paradev tool"
+msgid "Messaging bot"
+msgstr "Messaging bot"
 
 msgid "Microphone"
 msgstr "Microphone"
@@ -14635,6 +14683,14 @@ msgid "Read automation prompt"
 msgstr "Read automation prompt"
 
 msgctxt "Paradev tool"
+msgid "Read bot"
+msgstr "Read bot"
+
+msgctxt "Paradev tool"
+msgid "Read bot reply"
+msgstr "Read bot reply"
+
+msgctxt "Paradev tool"
 msgid "Read chat session"
 msgstr "Read chat session"
 
@@ -14708,6 +14764,14 @@ msgstr "Reading automation"
 msgctxt "Paradev tool"
 msgid "Reading automation prompt"
 msgstr "Reading automation prompt"
+
+msgctxt "Paradev tool"
+msgid "Reading bot"
+msgstr "Reading bot"
+
+msgctxt "Paradev tool"
+msgid "Reading bot reply"
+msgstr "Reading bot reply"
 
 msgctxt "Paradev tool"
 msgid "Reading chat session"
@@ -16157,6 +16221,10 @@ msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "Saved {name}, but its setup workspace could not start: {reason}"
 
 msgctxt "Paradev tool"
+msgid "Saved bot memory"
+msgstr "Saved bot memory"
+
+msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Saved environment"
 
@@ -16181,6 +16249,10 @@ msgstr "Saving a checkpoint to {name}..."
 
 msgid "Saving as an environment..."
 msgstr "Saving as an environment..."
+
+msgctxt "Paradev tool"
+msgid "Saving bot memory"
+msgstr "Saving bot memory"
 
 msgctxt "Paradev tool"
 msgid "Saving environment"
@@ -16427,6 +16499,10 @@ msgid "Searched"
 msgstr "Searched"
 
 msgctxt "Paradev tool"
+msgid "Searched bot memories"
+msgstr "Searched bot memories"
+
+msgctxt "Paradev tool"
 msgid "Searched chat sessions"
 msgstr "Searched chat sessions"
 
@@ -16440,6 +16516,10 @@ msgstr "Searched plugins"
 msgctxt "shell intent"
 msgid "Searching"
 msgstr "Searching"
+
+msgctxt "Paradev tool"
+msgid "Searching bot memories"
+msgstr "Searching bot memories"
 
 msgctxt "Paradev tool"
 msgid "Searching chat sessions"
@@ -20341,6 +20421,14 @@ msgid "Updated automation"
 msgstr "Updated automation"
 
 msgctxt "Paradev tool"
+msgid "Updated bot"
+msgstr "Updated bot"
+
+msgctxt "Paradev tool"
+msgid "Updated bot routine"
+msgstr "Updated bot routine"
+
+msgctxt "Paradev tool"
 msgid "Updated environment"
 msgstr "Updated environment"
 
@@ -20362,6 +20450,14 @@ msgstr "Updates"
 msgctxt "Paradev tool"
 msgid "Updating automation"
 msgstr "Updating automation"
+
+msgctxt "Paradev tool"
+msgid "Updating bot"
+msgstr "Updating bot"
+
+msgctxt "Paradev tool"
+msgid "Updating bot routine"
+msgstr "Updating bot routine"
 
 msgctxt "Paradev tool"
 msgid "Updating environment"
