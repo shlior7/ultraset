@@ -9,6 +9,7 @@ import { db } from "@superset/db/client";
 import { githubUserConnections } from "@superset/db/schema";
 import { withConnectionLock } from "@superset/db/utils";
 import { getBrowserApiUrl } from "@superset/shared/browser-api-url";
+import { isGithubAppConfigured } from "@superset/shared/integrations";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { env } from "../../env";
@@ -35,7 +36,10 @@ export class GithubUserConnectionError extends Error {
 }
 
 export function githubUserConnectionConfigured(): boolean {
-	return Boolean(env.GH_APP_CLIENT_ID && env.GH_APP_CLIENT_SECRET);
+	return (
+		isGithubAppConfigured(env.GH_APP_ID) &&
+		Boolean(env.GH_APP_CLIENT_ID && env.GH_APP_CLIENT_SECRET)
+	);
 }
 
 function clientCredentials(): { clientId: string; clientSecret: string } {
