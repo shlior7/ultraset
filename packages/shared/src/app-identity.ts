@@ -17,13 +17,11 @@ export const ANDROID_APP = {
 // Mobile bundles inline only EXPO_PUBLIC_*. The desktop renderer has no
 // process global; its build defines NEXT_PUBLIC_ROOT_DOMAIN non-empty, so the
 // second read never runs there.
-export const DEFAULT_ROOT_DOMAIN = "superset.sh";
-
 export function readRootDomain(): string {
 	return (
 		process.env.NEXT_PUBLIC_ROOT_DOMAIN ||
 		process.env.EXPO_PUBLIC_ROOT_DOMAIN ||
-		DEFAULT_ROOT_DOMAIN
+		"superset.sh"
 	);
 }
 
