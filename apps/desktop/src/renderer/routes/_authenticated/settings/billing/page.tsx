@@ -1,5 +1,7 @@
+import { Trans } from "@lingui/react/macro";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { useBillingEnabled } from "renderer/hooks/useBillingEnabled";
 import { useSettingsSearchQuery } from "renderer/stores/settings-state";
 import { z } from "zod";
 import { getMatchingItemsForSection } from "../utils/settings-search";
@@ -18,6 +20,7 @@ export const Route = createFileRoute("/_authenticated/settings/billing/")({
 function BillingPage() {
 	const searchQuery = useSettingsSearchQuery();
 	useCheckoutReturn(Route.useSearch());
+	const billingEnabled = useBillingEnabled();
 
 	const visibleItems = useMemo(() => {
 		if (!searchQuery) return null;
@@ -25,6 +28,16 @@ function BillingPage() {
 			(item) => item.id,
 		);
 	}, [searchQuery]);
+
+	if (!billingEnabled) {
+		return (
+			<p className="p-6 text-sm text-muted-foreground">
+				<Trans>
+					Billing is off on this server. Every organization has Pro.
+				</Trans>
+			</p>
+		);
+	}
 
 	return <BillingOverview visibleItems={visibleItems} />;
 }

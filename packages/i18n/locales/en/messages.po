@@ -3275,6 +3275,9 @@ msgstr "Billing"
 msgid "Billing details"
 msgstr "Billing details"
 
+msgid "Billing is off on this server. Every organization has Pro."
+msgstr "Billing is off on this server. Every organization has Pro."
+
 msgid "Billing questions?"
 msgstr "Billing questions?"
 

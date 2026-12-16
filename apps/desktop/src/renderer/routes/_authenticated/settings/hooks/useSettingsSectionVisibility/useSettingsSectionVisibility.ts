@@ -1,6 +1,7 @@
 import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useMemo } from "react";
 import { env } from "renderer/env.renderer";
+import { useBillingEnabled } from "renderer/hooks/useBillingEnabled";
 import { useCloudUsageEnabled } from "renderer/hooks/useCloudUsageEnabled";
 import { useIsOrganizationAdmin } from "renderer/hooks/useIsOrganizationAdmin";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -15,6 +16,7 @@ export function useSettingsSectionVisibility(): SettingsSectionVisibility {
 	const { data: platform } = electronTrpc.window.getPlatform.useQuery();
 	const isMac = platform === "darwin";
 	const cloudUsageEnabled = useCloudUsageEnabled();
+	const billingEnabled = useBillingEnabled();
 	const cloudWorkspacesEnabled =
 		useFeatureFlagEnabled(FEATURE_FLAGS.CLOUD_WORKSPACES) === true;
 	const allowedSections = useMemo(
@@ -27,8 +29,16 @@ export function useSettingsSectionVisibility(): SettingsSectionVisibility {
 			isAdmin,
 			pluginsEnabled,
 			cloudUsageEnabled,
+			billingEnabled,
 			allowedSections,
 		}),
-		[isMac, isAdmin, pluginsEnabled, cloudUsageEnabled, allowedSections],
+		[
+			isMac,
+			isAdmin,
+			pluginsEnabled,
+			cloudUsageEnabled,
+			billingEnabled,
+			allowedSections,
+		],
 	);
 }
