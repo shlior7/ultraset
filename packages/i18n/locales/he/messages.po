@@ -3275,6 +3275,9 @@ msgstr "חיוב"
 msgid "Billing details"
 msgstr "פרטי חיוב"
 
+msgid "Billing is off on this server. Every organization has Pro."
+msgstr "החיוב כבוי בשרת הזה. לכל ארגון יש Pro."
+
 msgid "Billing questions?"
 msgstr "שאלות על חיוב?"
 

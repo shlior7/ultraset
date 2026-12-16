@@ -6,7 +6,7 @@ import {
 import { toast } from "@superset/ui/sonner";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { useBillingEnabled } from "renderer/hooks/useBillingEnabled";
 import type { GatedFeature } from "./constants";
 import { FEATURE_ID_MAP } from "./constants";
 
@@ -24,9 +24,8 @@ export const Paywall = () => {
 	);
 	const [isOpen, setIsOpen] = useState(false);
 	const { t } = useLingui();
-	const { data: activePlan } = cloudTrpc.billing.activePlan.useQuery(undefined);
 	// No plan can be bought here, so an upgrade dialog would lead nowhere.
-	const billingDisabled = activePlan?.billingEnabled === false;
+	const billingDisabled = !useBillingEnabled();
 
 	showPaywallFn = (options: PaywallOptions) => {
 		if (billingDisabled) {
