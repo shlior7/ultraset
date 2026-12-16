@@ -96,6 +96,7 @@ import {
 	type WorkspaceCreateAgent,
 } from "../DashboardNewWorkspaceForm/PromptGroup/types";
 import { BotLaunchReviewCard } from "./components/BotLaunchReviewCard";
+import { CloudHostWake } from "./components/CloudHostWake";
 import { CloudOnboardingModal } from "./components/CloudOnboardingModal";
 import { CloudSetupHint } from "./components/CloudSetupHint";
 import { SamplePrompts } from "./components/SamplePrompts";
@@ -1377,6 +1378,7 @@ export function NewWorkspaceScreen({
 						<CompareBaseBranchPicker
 							{...pickerProps}
 							onChangeProjectLocation={handleGoToSetup}
+							hostOffline={hostId && <CloudHostWake hostId={hostId} />}
 						/>
 					)}
 				</>
