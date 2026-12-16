@@ -117,9 +117,10 @@ export const OPEN_ROLES = [
 export const THEME_STORAGE_KEY = "superset-theme";
 
 // Download URLs
-export const DOWNLOAD_URL_MAC_ARM64 = `${COMPANY.GITHUB_URL}/releases/latest/download/Paradev-arm64.dmg`;
-export const DOWNLOAD_URL_MAC_X64 = `${COMPANY.GITHUB_URL}/releases/latest/download/Paradev-x64.dmg`;
-export const DOWNLOAD_URL_LINUX_X64 = `${COMPANY.GITHUB_URL}/releases/latest/download/Paradev-x86_64.AppImage`;
+const DESKTOP_RELEASES_URL = "https://github.com/paradevai/paradev/releases";
+export const DOWNLOAD_URL_MAC_ARM64 = `${DESKTOP_RELEASES_URL}/latest/download/Paradev-arm64.dmg`;
+export const DOWNLOAD_URL_MAC_X64 = `${DESKTOP_RELEASES_URL}/latest/download/Paradev-x64.dmg`;
+export const DOWNLOAD_URL_LINUX_X64 = `${DESKTOP_RELEASES_URL}/latest/download/Paradev-x86_64.AppImage`;
 
 // Auth token configuration
 export const TOKEN_CONFIG = {
