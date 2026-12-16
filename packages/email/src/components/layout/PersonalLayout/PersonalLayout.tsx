@@ -76,11 +76,10 @@ export function PersonalLayout({
 								color: "#8E8E8E",
 							}}
 						>
-							{COMPANY.LEGAL_NAME}, San Francisco, CA
+							{COMPANY.LEGAL_NAME && `${COMPANY.LEGAL_NAME}, San Francisco, CA`}
 							{unsubscribeUrl ? (
 								<>
-									{" "}
-									&middot;{" "}
+									{COMPANY.LEGAL_NAME && <> &middot; </>}
 									<Link
 										href={unsubscribeUrl}
 										style={{ color: "#8E8E8E", textDecoration: "underline" }}

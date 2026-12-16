@@ -6,7 +6,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { SUPPORTED_LOCALES } from "@superset/i18n/locales";
-import { ACCEPTED_PROTOCOL_SCHEMES } from "@superset/shared/constants";
+import { ACCEPTED_PROTOCOL_SCHEMES, COMPANY } from "@superset/shared/constants";
 import type { Configuration } from "electron-builder";
 import pkg from "./package.json";
 import {
@@ -62,7 +62,7 @@ const config: Configuration = {
 		await localizeMacDisplayName(displayName, legacyAppName)(context);
 		await normalizeLinuxFileModes(context);
 	},
-	copyright: `Copyright © ${currentYear} Superset Inc.`,
+	copyright: `Copyright © ${currentYear} ${COMPANY.LEGAL_NAME ?? COMPANY.NAME}`,
 	electronVersion: pkg.devDependencies.electron.replace(/^\^/, ""),
 
 	// Generate update manifests for all channels (latest.yml, canary.yml, etc.)

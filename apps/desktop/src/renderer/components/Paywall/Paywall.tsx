@@ -1,9 +1,12 @@
+import { useLingui } from "@lingui/react/macro";
 import {
 	PRO_FEATURES,
 	ProFeaturesDialog,
 } from "@superset/ui/pro-features-dialog";
+import { toast } from "@superset/ui/sonner";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import type { GatedFeature } from "./constants";
 import { FEATURE_ID_MAP } from "./constants";
 
@@ -20,8 +23,16 @@ export const Paywall = () => {
 		null,
 	);
 	const [isOpen, setIsOpen] = useState(false);
+	const { t } = useLingui();
+	const { data: activePlan } = cloudTrpc.billing.activePlan.useQuery(undefined);
+	// No plan can be bought here, so an upgrade dialog would lead nowhere.
+	const billingDisabled = activePlan?.billingEnabled === false;
 
 	showPaywallFn = (options: PaywallOptions) => {
+		if (billingDisabled) {
+			toast(t({ message: "This feature isn't available on this server." }));
+			return;
+		}
 		setPaywallOptions(options);
 		setIsOpen(true);
 	};

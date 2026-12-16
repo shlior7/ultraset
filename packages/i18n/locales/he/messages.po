@@ -19277,6 +19277,9 @@ msgstr "הסביבה הזו פותחת את {environmentRepository}, לא את {
 msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
 msgstr "לבנייה הנוכחית של הסביבה הזו אין תבנית לסביבות עבודה חדשות. יש לשחזר בנייה קודמת מההיסטוריה של הסביבה ואז להפעיל שוב את סביבת העבודה"
 
+msgid "This feature isn't available on this server."
+msgstr "התכונה הזו לא זמינה בשרת הזה."
+
 msgid "this file"
 msgstr "הקובץ הזה"
 

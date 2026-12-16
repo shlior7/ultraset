@@ -49,25 +49,16 @@ const APP_STORE_ID = "6788926383";
 
 export const SOCIAL = {
 	GITHUB: {
-		handle: "github.com/paradevai/paradev",
-		url: "https://github.com/paradevai/paradev",
-	},
-	X: { handle: "@paradevai", url: "https://x.com/paradevai" },
-	X_FORMER: { handle: "@superset_sh", url: "https://x.com/superset_sh" },
-	LINKEDIN: {
-		handle: "linkedin.com/company/paradevai",
-		url: "https://www.linkedin.com/company/paradevai",
-	},
-	YOUTUBE: { handle: "@paradevai", url: "https://www.youtube.com/@paradevai" },
-	DISCORD: {
-		handle: "discord.gg/cZeD9WYcV7",
-		url: "https://discord.gg/cZeD9WYcV7",
+		handle: "github.com/shlior7/ultraset",
+		url: "https://github.com/shlior7/ultraset",
 	},
 } as const;
 
 export const COMPANY = {
 	NAME: BRAND.NAME,
-	LEGAL_NAME: "Superset Inc.",
+	// Ultraset has no legal entity, community or social accounts of its own
+	// yet, so the apps hide what these would show. Set them to show it again.
+	LEGAL_NAME: null as string | null,
 	DOMAIN: ROOT_DOMAIN,
 	EMAIL_DOMAIN: `@${ROOT_DOMAIN}`,
 	GITHUB_URL: SOCIAL.GITHUB.url,
@@ -78,19 +69,19 @@ export const COMPANY = {
 	TERMS_URL: null as string | null,
 	PRIVACY_URL: null as string | null,
 	CHANGELOG_URL: `${MARKETING_URL}/changelog`,
-	X_URL: SOCIAL.X.url,
-	LINKEDIN_URL: SOCIAL.LINKEDIN.url,
-	YOUTUBE_URL: SOCIAL.YOUTUBE.url,
+	X_URL: null as string | null,
+	LINKEDIN_URL: null as string | null,
+	YOUTUBE_URL: null as string | null,
 	SUPPORT_EMAIL,
 	MAIL_TO: `mailto:${SUPPORT_EMAIL}`,
 	TEAM_EMAIL: `team@${ROOT_DOMAIN}`,
 	TEAM_MAIL_TO: `mailto:team@${ROOT_DOMAIN}`,
 	SALES_EMAIL: `sales@${ROOT_DOMAIN}`,
 	/** The founders' inbox, used as the press contact. Fixed rather than built from ROOT_DOMAIN. */
-	FOUNDERS_EMAIL: "founders@paradev.com",
-	FOUNDERS_MAIL_TO: "mailto:founders@paradev.com",
+	FOUNDERS_EMAIL: null as string | null,
+	FOUNDERS_MAIL_TO: null as string | null,
 	REPORT_ISSUE_URL: `${SOCIAL.GITHUB.url}/issues/new`,
-	DISCORD_URL: SOCIAL.DISCORD.url,
+	DISCORD_URL: null as string | null,
 	APP_STORE_ID,
 	APP_STORE_URL: `https://apps.apple.com/app/id${APP_STORE_ID}`,
 	PLAY_STORE_URL: `https://play.google.com/store/apps/details?id=${ANDROID_APP.PACKAGE}`,
@@ -98,8 +89,8 @@ export const COMPANY = {
 	STATUS_URL: `https://status.${ROOT_DOMAIN}`,
 	TRUST_URL: `https://trust.${ROOT_DOMAIN}`,
 	JOIN_US_URL: `${MARKETING_URL}/careers`,
-	/** The formal YC listing; product surfaces link here. `JOIN_US_URL` is our own marketing page. */
-	CAREERS_URL: "https://www.ycombinator.com/companies/paradev/jobs",
+	/** The formal jobs listing; product surfaces link here. `JOIN_US_URL` is our own marketing page. */
+	CAREERS_URL: null as string | null,
 } as const;
 
 // Staff keep their @superset.sh accounts after the root domain changes.
@@ -126,9 +117,10 @@ export const OPEN_ROLES = [
 export const THEME_STORAGE_KEY = "superset-theme";
 
 // Download URLs
-export const DOWNLOAD_URL_MAC_ARM64 = `${COMPANY.GITHUB_URL}/releases/latest/download/Paradev-arm64.dmg`;
-export const DOWNLOAD_URL_MAC_X64 = `${COMPANY.GITHUB_URL}/releases/latest/download/Paradev-x64.dmg`;
-export const DOWNLOAD_URL_LINUX_X64 = `${COMPANY.GITHUB_URL}/releases/latest/download/Paradev-x86_64.AppImage`;
+const DESKTOP_RELEASES_URL = "https://github.com/paradevai/paradev/releases";
+export const DOWNLOAD_URL_MAC_ARM64 = `${DESKTOP_RELEASES_URL}/latest/download/Paradev-arm64.dmg`;
+export const DOWNLOAD_URL_MAC_X64 = `${DESKTOP_RELEASES_URL}/latest/download/Paradev-x64.dmg`;
+export const DOWNLOAD_URL_LINUX_X64 = `${DESKTOP_RELEASES_URL}/latest/download/Paradev-x86_64.AppImage`;
 
 // Auth token configuration
 export const TOKEN_CONFIG = {
