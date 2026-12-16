@@ -15,6 +15,7 @@ import {
 	isCloudAgentId,
 } from "@superset/shared/cloud-agent-launch";
 import { CLOUD_WORKSPACE_NOT_STARTED_KEY } from "@superset/shared/sandbox/access";
+import { sandboxGateConfigured } from "@superset/shared/sandbox/gate";
 import {
 	normalizeWorkspaceTags,
 	workspaceTagsInputSchema,
@@ -257,11 +258,12 @@ export const cloudWorkspaceRouter = {
 	 * for an account that can use it, so nobody else's commands change.
 	 */
 	available: personProcedure.query(async ({ ctx }) => {
+		const sandboxConfigured = sandboxGateConfigured(env.SANDBOX_GATE_ORIGIN);
 		try {
 			await assertCloudAccess(ctx, organizationOrFirst(ctx));
-			return { available: true };
+			return { available: true, sandboxConfigured };
 		} catch {
-			return { available: false };
+			return { available: false, sandboxConfigured };
 		}
 	}),
 
