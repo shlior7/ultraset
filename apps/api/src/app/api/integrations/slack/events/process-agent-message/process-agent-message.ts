@@ -1,5 +1,8 @@
 import { billingUsesAutumn } from "@superset/auth/autumn";
-import { organizationPlanFromAutumn } from "@superset/auth/billing";
+import {
+	billingDisabled,
+	organizationPlanFromAutumn,
+} from "@superset/auth/billing";
 import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import { subscriptions } from "@superset/db/schema";
@@ -136,17 +139,19 @@ export async function processAgentMessage({
 					teamId,
 				})
 			: undefined,
-		billingUsesAutumn
-			? organizationPlanFromAutumn(connection.organizationId).then((plan) =>
-					plan === "free" ? undefined : { id: connection.organizationId },
-				)
-			: db.query.subscriptions.findFirst({
-					where: and(
-						eq(subscriptions.referenceId, connection.organizationId),
-						eq(subscriptions.status, "active"),
-					),
-					columns: { id: true },
-				}),
+		billingDisabled()
+			? { id: connection.organizationId }
+			: billingUsesAutumn
+				? organizationPlanFromAutumn(connection.organizationId).then((plan) =>
+						plan === "free" ? undefined : { id: connection.organizationId },
+					)
+				: db.query.subscriptions.findFirst({
+						where: and(
+							eq(subscriptions.referenceId, connection.organizationId),
+							eq(subscriptions.status, "active"),
+						),
+						columns: { id: true },
+					}),
 	]);
 
 	if (!activeSubscription) {

@@ -1,5 +1,6 @@
 import { billingUsesAutumn } from "@superset/auth/autumn";
 import {
+	billingDisabled,
 	organizationEnvironmentLimitFromAutumn,
 	organizationGatedMachineSizesFromAutumn,
 	organizationPlanFromAutumn,
@@ -27,6 +28,7 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 export async function organizationPlan(
 	organizationId: string,
 ): Promise<PlanTier> {
+	if (billingDisabled()) return "pro";
 	if (billingUsesAutumn) return organizationPlanFromAutumn(organizationId);
 	const [subscription] = await db
 		.select({ plan: subscriptions.plan, status: subscriptions.status })
