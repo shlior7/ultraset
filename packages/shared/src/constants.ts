@@ -44,7 +44,7 @@ export const ACCEPTED_PROTOCOL_SCHEMES = [
 // are external identities and are updated by hand on rebrand.
 // Builds without NEXT_PUBLIC_ROOT_DOMAIN fall back to an upstream domain, whose
 // inbox is not Ultraset's, so support goes to GitHub issues there.
-const SUPPORT_EMAIL = OWN_ROOT_DOMAINS.includes(ROOT_DOMAIN)
+const SUPPORT_EMAIL = OWN_ROOT_DOMAINS.includes(ROOT_DOMAIN.toLowerCase())
 	? null
 	: `support@${ROOT_DOMAIN}`;
 const MARKETING_URL =

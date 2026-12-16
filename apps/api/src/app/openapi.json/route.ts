@@ -129,7 +129,9 @@ const SPEC = {
 		contact: {
 			name: "Paradev support",
 			...(COMPANY.SUPPORT_EMAIL ? { email: COMPANY.SUPPORT_EMAIL } : {}),
-			url: `${MARKETING_URL}/contact`,
+			url: COMPANY.SUPPORT_EMAIL
+				? `${MARKETING_URL}/contact`
+				: COMPANY.REPORT_ISSUE_URL,
 		},
 		termsOfService: `${MARKETING_URL}/terms`,
 		"x-versioning": {
