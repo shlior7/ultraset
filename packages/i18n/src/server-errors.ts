@@ -94,6 +94,13 @@ export const serverErrorMessages: Record<
 		),
 	"serverError.agent.notFound": () =>
 		i18n._(msg({ message: "Agent not found" })),
+	"serverError.agent.runtimeNotConfigured": () =>
+		i18n._(
+			msg({
+				message:
+					"Bots cannot run on this server yet: its agent runtime (Temporal) is not set up.",
+			}),
+		),
 	"serverError.agent.adminRequired": () =>
 		i18n._(
 			msg({

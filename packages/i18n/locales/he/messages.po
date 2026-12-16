@@ -3367,6 +3367,9 @@ msgstr "הגדרות הבוט"
 msgid "Bots"
 msgstr "בוטים"
 
+msgid "Bots cannot run on this server yet: its agent runtime (Temporal) is not set up."
+msgstr "בוטים עדיין לא יכולים לרוץ בשרת הזה: סביבת הריצה של הסוכנים (Temporal) לא מוגדרת."
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "מגירה תחתונה, נוחה להחלקה במכשירי מגע."
 
