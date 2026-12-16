@@ -12,8 +12,9 @@ SECRET="$(gcloud secrets versions access latest --secret jobs-secret --project "
 python3 -I - "$ROOT/apps/api/vercel.json" <<'PY' | while IFS=$'\t' read -r name cron fn; do
 import json, sys
 for name, s in json.load(open(sys.argv[1]))["schedules"].items():
-    # Cloud workspaces run on Vercel Sandbox, which this deploy doesn't use.
-    if s["function"].startswith("api/cloud-workspaces/"):
+    # Cloud workspaces and cloud drives run on Vercel Sandbox, and Gmail watches
+    # need a Pub/Sub topic. This deploy has neither.
+    if s["function"].startswith("api/cloud-workspaces/") or name in ("cloud-drive-check", "google-renew-watches"):
         continue
     print(f"{name}\t{s['schedule']}\t{s['function']}")
 PY
