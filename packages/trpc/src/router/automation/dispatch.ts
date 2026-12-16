@@ -21,6 +21,7 @@ import { and, eq, like, sql } from "drizzle-orm";
 import { nudge } from "../../lib/realtime";
 import { fetchRelayPresence } from "../../lib/relay-presence";
 import { acpChatEnabled } from "../../lib/user-settings";
+import { wakeCloudHostFor } from "../cloud-host/wake";
 import { runInCloud } from "./cloudDispatch";
 import { type HostCaller, launchAgentSession } from "./hostSession";
 import {
@@ -205,7 +206,18 @@ export async function dispatchAutomation(
 		};
 	}
 
-	const host = await pickOnlineHost(automation, relayUrl, candidates);
+	let host = await pickOnlineHost(automation, relayUrl, candidates);
+	if (
+		!host &&
+		(await wakeCloudHostFor({
+			organizationId: automation.organizationId,
+			userId: automation.ownerUserId,
+			hostIds: candidates.map((candidate) => candidate.machineId),
+			reason: "automation",
+		}))
+	) {
+		host = await pickOnlineHost(automation, relayUrl, candidates);
+	}
 	if (!host) {
 		const error = "target host offline";
 		const inserted = await recordUndispatched(

@@ -59,12 +59,8 @@ export const Asleep: Story = {
 	],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(
-			await canvas.findByRole("button", { name: "Start host" }),
-		);
-		await waitFor(() =>
-			expect(canvas.getByText("Starting host…")).toBeVisible(),
-		);
+		await waitFor(() => expect(canvas.getByText("Waking host…")).toBeVisible());
+		await expect(canvas.queryByRole("button")).toBeNull();
 	},
 };
 
@@ -85,15 +81,13 @@ export const StartFails: Story = {
 	],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(
-			await canvas.findByRole("button", { name: "Start host" }),
-		);
 		await waitFor(() =>
 			expect(canvas.getByText("Quota exceeded in europe-west1")).toBeVisible(),
 		);
-		await expect(
-			canvas.getByRole("button", { name: "Start host" }),
-		).toBeVisible();
+		await userEvent.click(canvas.getByRole("button", { name: "Start host" }));
+		await waitFor(() =>
+			expect(canvas.getByText("Quota exceeded in europe-west1")).toBeVisible(),
+		);
 	},
 };
 
