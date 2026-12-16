@@ -27,6 +27,10 @@ ARG EXPO_PUBLIC_RELAY_URL
 ARG EXPO_PUBLIC_REALTIME_URL
 ARG EXPO_PUBLIC_POSTHOG_KEY
 ARG EXPO_PUBLIC_POSTHOG_HOST
+# Read by next.config.ts at build time for the Content-Security-Policy.
+ARG RELAY_URL
+ARG USERCONTENT_URL
+ARG R2_ENDPOINT
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
     NEXT_PUBLIC_WEB_URL=$NEXT_PUBLIC_WEB_URL \
     NEXT_PUBLIC_RELAY_URL=$NEXT_PUBLIC_RELAY_URL \
@@ -53,7 +57,7 @@ RUN if [ "$APP" = web ]; then \
     fi
 # Modules build their clients on import, so next build needs every key set.
 # The template's fake values serve; real secrets come from Cloud Run at runtime.
-RUN grep -E '^[A-Z][A-Z0-9_]*=' .env.local.example | grep -vE '^(NEXT_PUBLIC_|NODE_ENV=|AGENTS_URL=)' > /tmp/build.env \
+RUN grep -E '^[A-Z][A-Z0-9_]*=' .env.local.example | grep -vE '^(NEXT_PUBLIC_|NODE_ENV=|AGENTS_URL=|RELAY_URL=|USERCONTENT_URL=|R2_ENDPOINT=)' > /tmp/build.env \
  && set -a && . /tmp/build.env && set +a \
  && cd apps/${APP} && NODE_OPTIONS=--max-old-space-size=12288 bun run build && mkdir -p public
 

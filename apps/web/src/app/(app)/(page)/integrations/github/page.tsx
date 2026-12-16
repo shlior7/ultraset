@@ -1,4 +1,5 @@
 import { msg } from "@lingui/core/macro";
+import { isGithubAppConfigured } from "@superset/shared/integrations";
 import { Badge } from "@superset/ui/badge";
 import {
 	Card,
@@ -9,7 +10,7 @@ import {
 } from "@superset/ui/card";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { FaGithub } from "react-icons/fa";
 import { initServerI18n } from "@/lib/i18n-server";
 import { IntegrationErrorHandler } from "../components/IntegrationErrorHandler";
@@ -18,6 +19,7 @@ import { ConnectionControls } from "./components/ConnectionControls";
 import { RepositoryList } from "./components/RepositoryList";
 
 export default async function GitHubIntegrationPage() {
+	if (!isGithubAppConfigured(process.env.GH_APP_ID)) notFound();
 	const i18n = await initServerI18n();
 	const CALLBACK_MESSAGES = {
 		installation_cancelled: i18n._(
