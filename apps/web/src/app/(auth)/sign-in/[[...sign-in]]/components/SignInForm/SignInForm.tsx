@@ -2,6 +2,7 @@
 
 import { Trans, useLingui } from "@lingui/react/macro";
 import { authClient } from "@superset/auth/client";
+import type { SocialProvider } from "@superset/auth/social-providers";
 import {
 	DEV_EMAIL,
 	DEV_NAME,
@@ -47,11 +48,13 @@ export function SignInForm({
 	callbackErrorParam,
 	connectorName,
 	sessionExpired,
+	socialProviders,
 }: {
 	redirect: string | null;
 	callbackErrorParam: string | null;
 	connectorName: string | null;
 	sessionExpired: boolean;
+	socialProviders: readonly SocialProvider[];
 }) {
 	const { t } = useLingui();
 	const callbackURL = resolveCallbackUrl({
@@ -233,52 +236,56 @@ export function SignInForm({
 						{lastUsedMethod === "dev" && lastUsedBadge}
 					</Button>
 				)}
-				<Button
-					variant="outline"
-					disabled={isLoading}
-					onClick={signInWithGithub}
-					aria-busy={isLoadingGithub}
-					className="relative w-full"
-				>
-					{isLoadingGithub ? (
-						<SpinningIcon
-							icon={Loader2Icon}
-							aria-hidden
-							className="mr-2 size-4 animate-spin"
-						/>
-					) : (
-						<FaGithub className="mr-2 size-4" />
-					)}
-					{isLoadingGithub ? (
-						<Trans>Opening GitHub…</Trans>
-					) : (
-						<Trans>Sign in with GitHub</Trans>
-					)}
-					{lastUsedMethod === "github" && lastUsedBadge}
-				</Button>
-				<Button
-					variant="outline"
-					disabled={isLoading}
-					onClick={signInWithGoogle}
-					aria-busy={isLoadingGoogle}
-					className="relative w-full"
-				>
-					{isLoadingGoogle ? (
-						<SpinningIcon
-							icon={Loader2Icon}
-							aria-hidden
-							className="mr-2 size-4 animate-spin"
-						/>
-					) : (
-						<FcGoogle className="mr-2 size-4" />
-					)}
-					{isLoadingGoogle ? (
-						<Trans>Opening Google…</Trans>
-					) : (
-						<Trans>Sign in with Google</Trans>
-					)}
-					{lastUsedMethod === "google" && lastUsedBadge}
-				</Button>
+				{socialProviders.includes("github") && (
+					<Button
+						variant="outline"
+						disabled={isLoading}
+						onClick={signInWithGithub}
+						aria-busy={isLoadingGithub}
+						className="relative w-full"
+					>
+						{isLoadingGithub ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<FaGithub className="mr-2 size-4" />
+						)}
+						{isLoadingGithub ? (
+							<Trans>Opening GitHub…</Trans>
+						) : (
+							<Trans>Sign in with GitHub</Trans>
+						)}
+						{lastUsedMethod === "github" && lastUsedBadge}
+					</Button>
+				)}
+				{socialProviders.includes("google") && (
+					<Button
+						variant="outline"
+						disabled={isLoading}
+						onClick={signInWithGoogle}
+						aria-busy={isLoadingGoogle}
+						className="relative w-full"
+					>
+						{isLoadingGoogle ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<FcGoogle className="mr-2 size-4" />
+						)}
+						{isLoadingGoogle ? (
+							<Trans>Opening Google…</Trans>
+						) : (
+							<Trans>Sign in with Google</Trans>
+						)}
+						{lastUsedMethod === "google" && lastUsedBadge}
+					</Button>
+				)}
 				<p className="text-muted-foreground px-8 text-center text-sm">
 					<Trans>
 						By clicking continue, you agree to our{" "}

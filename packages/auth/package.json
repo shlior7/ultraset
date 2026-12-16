@@ -47,6 +47,10 @@
 		"./stripe": {
 			"types": "./src/stripe.ts",
 			"default": "./src/stripe.ts"
+		},
+		"./social-providers": {
+			"types": "./src/lib/social-providers/index.ts",
+			"default": "./src/lib/social-providers/index.ts"
 		}
 	},
 	"scripts": {

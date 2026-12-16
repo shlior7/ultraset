@@ -1,3 +1,4 @@
+import { configuredSocialProviders } from "@superset/auth/social-providers";
 import { connectorNameFromRedirect } from "@/app/utils/connectorNameFromRedirect";
 import { env } from "@/env";
 import { SignInForm } from "./components/SignInForm";
@@ -23,6 +24,7 @@ export default async function SignInPage({
 				apiUrl: env.NEXT_PUBLIC_API_URL,
 			})}
 			sessionExpired={param("reason") === "session_expired"}
+			socialProviders={configuredSocialProviders()}
 		/>
 	);
 }
