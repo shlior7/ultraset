@@ -11,6 +11,7 @@ import { agentCredentialRouter } from "./router/agent-credential";
 import { analyticsRouter } from "./router/analytics";
 import { apiKeyRouter } from "./router/api-key";
 import { attachmentRouter } from "./router/attachment";
+import { authRouter } from "./router/auth";
 import { automationRouter } from "./router/automation";
 import { awsMarketplaceRouter } from "./router/aws-marketplace";
 import { billingRouter } from "./router/billing";
@@ -65,6 +66,7 @@ export const appRouter = createTRPCRouter({
 	apiKey: apiKeyRouter,
 	analytics: analyticsRouter,
 	attachment: attachmentRouter,
+	auth: authRouter,
 	automation: automationRouter,
 	awsMarketplace: awsMarketplaceRouter,
 	billing: billingRouter,
