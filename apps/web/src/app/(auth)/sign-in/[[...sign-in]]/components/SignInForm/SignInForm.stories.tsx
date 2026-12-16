@@ -11,6 +11,7 @@ const meta = {
 		callbackErrorParam: null,
 		connectorName: null,
 		sessionExpired: false,
+		socialProviders: ["github", "google"],
 	},
 	decorators: [
 		(Story) => (
@@ -156,5 +157,18 @@ export const SignInFailed: Story = {
 				.getByRole("button", { name: /Sign in with GitHub/ })
 				.getBoundingClientRect().top,
 		).toBe(top);
+	},
+};
+
+export const GoogleOnly: Story = {
+	args: { socialProviders: ["google"] },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByRole("button", { name: "Sign in with Google" }),
+		).toBeEnabled();
+		await expect(
+			canvas.queryByRole("button", { name: "Sign in with GitHub" }),
+		).toBeNull();
 	},
 };

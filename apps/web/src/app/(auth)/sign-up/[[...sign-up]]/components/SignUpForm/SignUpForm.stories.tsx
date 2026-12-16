@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { authClient } from "@superset/auth/client";
 import { expect, mocked, userEvent, waitFor, within } from "storybook/test";
-import SignUpPage from "./page";
+import { SignUpForm } from "./SignUpForm";
 
 const meta = {
 	title: "Auth/Sign-up page",
-	component: SignUpPage,
+	component: SignUpForm,
+	args: { socialProviders: ["github", "google"] },
 	decorators: [
 		(Story) => (
 			<div className="flex min-h-screen items-center justify-center p-6">
@@ -13,7 +14,7 @@ const meta = {
 			</div>
 		),
 	],
-} satisfies Meta<typeof SignUpPage>;
+} satisfies Meta<typeof SignUpForm>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -72,5 +73,18 @@ export const SignUpFailed: Story = {
 				.getByRole("button", { name: "Sign up with GitHub" })
 				.getBoundingClientRect().top,
 		).toBe(top);
+	},
+};
+
+export const GoogleOnly: Story = {
+	args: { socialProviders: ["google"] },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByRole("button", { name: "Sign up with Google" }),
+		).toBeEnabled();
+		await expect(
+			canvas.queryByRole("button", { name: "Sign up with GitHub" }),
+		).toBeNull();
 	},
 };

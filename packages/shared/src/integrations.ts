@@ -191,3 +191,11 @@ export function isIntegrationOffered(
 		(integration) => integration.provider === provider,
 	);
 }
+
+/**
+ * Whether GH_APP_ID names a real GitHub App. Self-hosted deploys start from
+ * .env.local.example, whose 000000 and fake- values name none.
+ */
+export function isGithubAppConfigured(appId: string | undefined): boolean {
+	return Boolean(appId) && appId !== "000000" && !appId?.startsWith("fake-");
+}
