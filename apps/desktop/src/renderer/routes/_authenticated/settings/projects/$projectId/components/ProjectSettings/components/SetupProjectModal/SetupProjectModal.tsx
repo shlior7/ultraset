@@ -14,6 +14,7 @@ import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import { toast } from "@superset/ui/sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { LuFolderOpen, LuLoaderCircle } from "react-icons/lu";
 import { RemotePathPicker } from "renderer/components/RemotePathPicker";
@@ -64,6 +65,24 @@ export function SetupProjectModal({
 		if (!open) return;
 		setMode(repoCloneUrl ? "clone" : "import");
 	}, [open, repoCloneUrl]);
+
+	const hostHome = useQuery({
+		enabled: open && isRemoteTarget && !!hostUrl,
+		queryKey: ["setup-project-host-home", hostUrl],
+		queryFn: async () => {
+			if (!hostUrl) throw new Error("Host unavailable");
+			const listing = await getHostServiceClientByUrl(
+				hostUrl,
+			).filesystem.browseHost.query({});
+			return listing.homePath;
+		},
+		staleTime: Number.POSITIVE_INFINITY,
+	});
+
+	useEffect(() => {
+		const home = hostHome.data;
+		if (open && home) setParentDir((current) => current || home);
+	}, [open, hostHome.data]);
 
 	const reset = () => {
 		setParentDir("");
