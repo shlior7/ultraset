@@ -135,6 +135,7 @@ function visible(
 		isAdmin: true,
 		pluginsEnabled: false,
 		cloudUsageEnabled: false,
+		billingEnabled: true,
 		allowedSections: getOfferedSections(false),
 		...overrides,
 	};

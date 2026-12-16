@@ -15,6 +15,7 @@ function visibleSections(overrides: Partial<SettingsSectionVisibility>) {
 		isAdmin: true,
 		pluginsEnabled: true,
 		cloudUsageEnabled: true,
+		billingEnabled: true,
 		allowedSections: allSections,
 		...overrides,
 	};
@@ -32,6 +33,7 @@ describe("isSettingsSectionVisible", () => {
 		expect(visibleSections({ cloudUsageEnabled: false })).not.toContain(
 			"cloudUsage",
 		);
+		expect(visibleSections({ billingEnabled: false })).not.toContain("billing");
 		expect(
 			visibleSections({
 				allowedSections: new Set<SettingsSection>(["account", "billing"]),

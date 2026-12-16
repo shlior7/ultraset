@@ -363,6 +363,7 @@ export interface SettingsSectionVisibility {
 	isAdmin: boolean;
 	pluginsEnabled: boolean;
 	cloudUsageEnabled: boolean;
+	billingEnabled: boolean;
 	allowedSections: ReadonlySet<SettingsSection>;
 }
 
@@ -374,6 +375,7 @@ export function isSettingsSectionVisible(
 		(!item.macOnly || visibility.isMac) &&
 		(item.section !== "plugins" || visibility.pluginsEnabled) &&
 		(item.section !== "cloudUsage" || visibility.cloudUsageEnabled) &&
+		(item.section !== "billing" || visibility.billingEnabled) &&
 		(!item.adminOnly || visibility.isAdmin) &&
 		visibility.allowedSections.has(item.section)
 	);
