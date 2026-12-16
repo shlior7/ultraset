@@ -3,6 +3,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { authClient } from "@superset/auth/client";
 import { isPaidPlan } from "@superset/shared/billing";
+import { COMPANY } from "@superset/shared/constants";
 import { Avatar, AvatarFallback, AvatarImage } from "@superset/ui/avatar";
 import { Badge } from "@superset/ui/badge";
 import {
@@ -23,7 +24,6 @@ import { Check, ChevronsUpDown, ExternalLink, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { env } from "@/env";
 import { useTRPC } from "@/trpc/react";
 
 export function OrganizationMenu() {
@@ -177,26 +177,30 @@ export function OrganizationMenu() {
 						<DropdownMenuSeparator />
 					</>
 				)}
-				<DropdownMenuItem asChild className="cursor-pointer gap-2">
-					<a
-						href={`${env.NEXT_PUBLIC_MARKETING_URL}/terms`}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<ExternalLink className="size-4" />
-						<Trans>Terms of Service</Trans>
-					</a>
-				</DropdownMenuItem>
-				<DropdownMenuItem asChild className="cursor-pointer gap-2">
-					<a
-						href={`${env.NEXT_PUBLIC_MARKETING_URL}/privacy`}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<ExternalLink className="size-4" />
-						<Trans>Privacy Policy</Trans>
-					</a>
-				</DropdownMenuItem>
+				{COMPANY.TERMS_URL && (
+					<DropdownMenuItem asChild className="cursor-pointer gap-2">
+						<a
+							href={COMPANY.TERMS_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<ExternalLink className="size-4" />
+							<Trans>Terms of Service</Trans>
+						</a>
+					</DropdownMenuItem>
+				)}
+				{COMPANY.PRIVACY_URL && (
+					<DropdownMenuItem asChild className="cursor-pointer gap-2">
+						<a
+							href={COMPANY.PRIVACY_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<ExternalLink className="size-4" />
+							<Trans>Privacy Policy</Trans>
+						</a>
+					</DropdownMenuItem>
+				)}
 				<DropdownMenuSeparator />
 				<DropdownMenuItem
 					className="cursor-pointer gap-2"
