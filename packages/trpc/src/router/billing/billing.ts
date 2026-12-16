@@ -1,6 +1,7 @@
 import { autumnClient, billingUsesAutumn } from "@superset/auth/autumn";
 import {
 	allAutumnPlans,
+	billingDisabled,
 	type CloudUsage,
 	type CreditsUsd,
 	creditQuoteOf,
@@ -254,11 +255,22 @@ export const billingRouter = {
 		const billingProvider = billingUsesAutumn
 			? ("autumn" as const)
 			: ("stripe" as const);
-		const billingEnabled = !process.env.STRIPE_DISABLED;
+		const billingEnabled = !billingDisabled();
 		if (!activeOrgId) {
 			return {
 				...EMPTY_ACTIVE_PLAN,
 				organizationId: null,
+				billingProvider,
+				billingEnabled,
+			};
+		}
+
+		if (!billingEnabled) {
+			return {
+				...EMPTY_ACTIVE_PLAN,
+				organizationId: activeOrgId,
+				plan: "pro" as const,
+				planTier: "pro",
 				billingProvider,
 				billingEnabled,
 			};

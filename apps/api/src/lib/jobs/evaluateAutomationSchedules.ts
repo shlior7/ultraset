@@ -1,5 +1,8 @@
 import { billingUsesAutumn } from "@superset/auth/autumn";
-import { organizationPlanFromAutumn } from "@superset/auth/billing";
+import {
+	billingDisabled,
+	organizationPlanFromAutumn,
+} from "@superset/auth/billing";
 import { createQueueClient } from "@superset/auth/queue";
 import { db } from "@superset/db/client";
 import {
@@ -58,6 +61,10 @@ async function organizationPlans(
 ): Promise<Map<string, PlanTier>> {
 	const plans = new Map<string, PlanTier>();
 	if (organizationIds.length === 0) return plans;
+	if (billingDisabled()) {
+		for (const id of organizationIds) plans.set(id, "pro");
+		return plans;
+	}
 	if (billingUsesAutumn) {
 		for (let i = 0; i < organizationIds.length; i += AUTUMN_PLAN_CONCURRENCY) {
 			const batch = organizationIds.slice(i, i + AUTUMN_PLAN_CONCURRENCY);
