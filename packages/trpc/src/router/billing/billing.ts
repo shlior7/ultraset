@@ -254,8 +254,14 @@ export const billingRouter = {
 		const billingProvider = billingUsesAutumn
 			? ("autumn" as const)
 			: ("stripe" as const);
+		const billingEnabled = !process.env.STRIPE_DISABLED;
 		if (!activeOrgId) {
-			return { ...EMPTY_ACTIVE_PLAN, organizationId: null, billingProvider };
+			return {
+				...EMPTY_ACTIVE_PLAN,
+				organizationId: null,
+				billingProvider,
+				billingEnabled,
+			};
 		}
 
 		if (billingUsesAutumn) {
@@ -278,6 +284,7 @@ export const billingRouter = {
 				seatLimit: billing.seatLimit ?? null,
 				scheduledSeatLimit: billing.scheduledSeatLimit ?? null,
 				billingProvider,
+				billingEnabled,
 			};
 		}
 
@@ -306,6 +313,7 @@ export const billingRouter = {
 				lapsed:
 					previous?.status === "canceled" || previous?.status === "unpaid",
 				billingProvider,
+				billingEnabled,
 			};
 		}
 
@@ -325,6 +333,7 @@ export const billingRouter = {
 			seatLimit: null,
 			scheduledSeatLimit: null,
 			billingProvider,
+			billingEnabled,
 		};
 	}),
 

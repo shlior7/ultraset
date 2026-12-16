@@ -632,7 +632,16 @@ export const auth = betterAuth({
 				},
 
 				afterCreateOrganization: async ({ organization, user }) => {
-					// STRIPE_DISABLED: a self-hosted deploy with no Stripe account.
+					// STRIPE_DISABLED: a self-hosted deploy with no billing, where every
+					// organization gets the Pro plan.
+					if (process.env.STRIPE_DISABLED) {
+						await db.insert(subscriptions).values({
+							plan: "pro",
+							referenceId: organization.id,
+							status: "active",
+							billingInterval: "monthly",
+						});
+					}
 					if (
 						process.env.NODE_ENV !== "development" &&
 						!process.env.STRIPE_DISABLED
