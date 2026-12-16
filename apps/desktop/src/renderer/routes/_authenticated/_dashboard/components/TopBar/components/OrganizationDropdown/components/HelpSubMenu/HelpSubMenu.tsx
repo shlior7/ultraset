@@ -29,6 +29,8 @@ interface HelpSubMenuProps {
 }
 
 export function HelpSubMenu({ onSubmitPrompt }: HelpSubMenuProps) {
+	const discordUrl = COMPANY.DISCORD_URL;
+	const xUrl = COMPANY.X_URL;
 	const navigate = useNavigate();
 	const { plan, isReady } = useCurrentPlan();
 	const shortcutsHotkey = useHotkeyDisplay("SHOW_HOTKEYS").text;
@@ -88,17 +90,19 @@ export function HelpSubMenu({ onSubmitPrompt }: HelpSubMenuProps) {
 							<FaGithub className="h-4 w-4" />
 							<Trans>GitHub</Trans>
 						</DropdownMenuItem>
-						<DropdownMenuItem
-							onSelect={() => openExternal(COMPANY.DISCORD_URL)}
-						>
-							<FaDiscord className="h-4 w-4" />
-							<Trans>Discord</Trans>
-						</DropdownMenuItem>
-						<DropdownMenuItem onSelect={() => openExternal(COMPANY.X_URL)}>
-							<FaXTwitter className="h-4 w-4" />
-							{/* Brand name — never translated (glossary). */}
-							{"X"}
-						</DropdownMenuItem>
+						{discordUrl && (
+							<DropdownMenuItem onSelect={() => openExternal(discordUrl)}>
+								<FaDiscord className="h-4 w-4" />
+								<Trans>Discord</Trans>
+							</DropdownMenuItem>
+						)}
+						{xUrl && (
+							<DropdownMenuItem onSelect={() => openExternal(xUrl)}>
+								<FaXTwitter className="h-4 w-4" />
+								{/* Brand name — never translated (glossary). */}
+								{"X"}
+							</DropdownMenuItem>
+						)}
 						<DropdownMenuItem onSelect={() => openExternal(COMPANY.MAIL_TO)}>
 							<HiOutlineEnvelope className="h-4 w-4" />
 							<Trans>Email Support</Trans>

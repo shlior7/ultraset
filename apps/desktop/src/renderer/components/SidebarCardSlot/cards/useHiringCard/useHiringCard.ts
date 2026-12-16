@@ -12,7 +12,8 @@ export function useHiringCard(): SidebarCardEntry | null {
 	const dismiss = useHiringBannerStore((s) => s.dismiss);
 	const openUrlMutation = electronTrpc.external.openUrl.useMutation();
 
-	if (!isEnabled || dismissed) return null;
+	const careersUrl = COMPANY.CAREERS_URL;
+	if (!isEnabled || dismissed || !careersUrl) return null;
 
 	return {
 		id: "hiring",
@@ -29,7 +30,7 @@ export function useHiringCard(): SidebarCardEntry | null {
 			message: "View open roles",
 		}),
 		onAction: () => {
-			openUrlMutation.mutate(COMPANY.CAREERS_URL);
+			openUrlMutation.mutate(careersUrl);
 		},
 		onDismiss: () => {
 			dismiss();
