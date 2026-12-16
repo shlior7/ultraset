@@ -512,6 +512,57 @@ export const PARADEV_TOOL_LABELS: Record<string, ToolLabel> = {
 		running: msg({ message: "Waiting for agent", context: "Paradev tool" }),
 		settled: msg({ message: "Waited for agent", context: "Paradev tool" }),
 	},
+	bots_list: {
+		running: msg({ message: "Listing bots", context: "Paradev tool" }),
+		settled: msg({ message: "Listed bots", context: "Paradev tool" }),
+	},
+	bots_get: {
+		running: msg({ message: "Reading bot", context: "Paradev tool" }),
+		settled: msg({ message: "Read bot", context: "Paradev tool" }),
+	},
+	bots_create: {
+		running: msg({ message: "Creating bot", context: "Paradev tool" }),
+		settled: msg({ message: "Created bot", context: "Paradev tool" }),
+	},
+	bots_update: {
+		running: msg({ message: "Updating bot", context: "Paradev tool" }),
+		settled: msg({ message: "Updated bot", context: "Paradev tool" }),
+	},
+	bots_send_message: {
+		running: msg({ message: "Messaging bot", context: "Paradev tool" }),
+		settled: msg({ message: "Messaged bot", context: "Paradev tool" }),
+	},
+	bots_read_reply: {
+		running: msg({ message: "Reading bot reply", context: "Paradev tool" }),
+		settled: msg({ message: "Read bot reply", context: "Paradev tool" }),
+	},
+	bots_interrupt: {
+		running: msg({ message: "Interrupting bot", context: "Paradev tool" }),
+		settled: msg({ message: "Interrupted bot", context: "Paradev tool" }),
+	},
+	bots_memories_add: {
+		running: msg({ message: "Saving bot memory", context: "Paradev tool" }),
+		settled: msg({ message: "Saved bot memory", context: "Paradev tool" }),
+	},
+	bots_memories_search: {
+		running: msg({
+			message: "Searching bot memories",
+			context: "Paradev tool",
+		}),
+		settled: msg({ message: "Searched bot memories", context: "Paradev tool" }),
+	},
+	bots_routines_list: {
+		running: msg({ message: "Listing bot routines", context: "Paradev tool" }),
+		settled: msg({ message: "Listed bot routines", context: "Paradev tool" }),
+	},
+	bots_routines_create: {
+		running: msg({ message: "Creating bot routine", context: "Paradev tool" }),
+		settled: msg({ message: "Created bot routine", context: "Paradev tool" }),
+	},
+	bots_routines_update: {
+		running: msg({ message: "Updating bot routine", context: "Paradev tool" }),
+		settled: msg({ message: "Updated bot routine", context: "Paradev tool" }),
+	},
 };
 
 export type ParadevToolChip = {

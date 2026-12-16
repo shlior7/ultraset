@@ -6262,6 +6262,14 @@ msgctxt "Paradev tool"
 msgid "Created automation"
 msgstr "אוטומציה נוצרה"
 
+msgctxt "Paradev tool"
+msgid "Created bot"
+msgstr "בוט נוצר"
+
+msgctxt "Paradev tool"
+msgid "Created bot routine"
+msgstr "שגרה לבוט נוצרה"
+
 msgid "Created by"
 msgstr "נוצר על ידי"
 
@@ -6309,6 +6317,14 @@ msgstr "יוצר סביבת עבודה"
 msgctxt "Paradev tool"
 msgid "Creating automation"
 msgstr "יוצר אוטומציה"
+
+msgctxt "Paradev tool"
+msgid "Creating bot"
+msgstr "יוצר בוט"
+
+msgctxt "Paradev tool"
+msgid "Creating bot routine"
+msgstr "יוצר שגרה לבוט"
 
 msgctxt "Paradev tool"
 msgid "Creating environment"
@@ -9780,6 +9796,14 @@ msgstr "אין חיבור לאינטרנט"
 msgid "Interrupt"
 msgstr "עצירה"
 
+msgctxt "Paradev tool"
+msgid "Interrupted bot"
+msgstr "הבוט נעצר"
+
+msgctxt "Paradev tool"
+msgid "Interrupting bot"
+msgstr "עוצר את הבוט"
+
 msgid "Invalid"
 msgstr "לא תקין"
 
@@ -10435,6 +10459,14 @@ msgid "Listed automations"
 msgstr "רשימת האוטומציות הוצגה"
 
 msgctxt "Paradev tool"
+msgid "Listed bot routines"
+msgstr "רשימת שגרות הבוט הוצגה"
+
+msgctxt "Paradev tool"
+msgid "Listed bots"
+msgstr "רשימת הבוטים הוצגה"
+
+msgctxt "Paradev tool"
 msgid "Listed chat sessions"
 msgstr "רשימת סשני הצ׳אט הוצגה"
 
@@ -10537,6 +10569,14 @@ msgstr "מציג רשימת הרצות אוטומציה"
 msgctxt "Paradev tool"
 msgid "Listing automations"
 msgstr "מציג רשימת אוטומציות"
+
+msgctxt "Paradev tool"
+msgid "Listing bot routines"
+msgstr "מציג רשימת שגרות של הבוט"
+
+msgctxt "Paradev tool"
+msgid "Listing bots"
+msgstr "מציג רשימת בוטים"
 
 msgctxt "Paradev tool"
 msgid "Listing chat sessions"
@@ -11167,11 +11207,19 @@ msgstr "ההודעה לא נמצאה"
 msgid "Message..."
 msgstr "הודעה..."
 
+msgctxt "Paradev tool"
+msgid "Messaged bot"
+msgstr "הודעה נשלחה לבוט"
+
 msgid "Messages"
 msgstr "הודעות"
 
 msgid "Messages you send go to {name}."
 msgstr "הודעות שנשלחות יגיעו אל {name}."
+
+msgctxt "Paradev tool"
+msgid "Messaging bot"
+msgstr "שולח הודעה לבוט"
 
 msgid "Microphone"
 msgstr "מיקרופון"
@@ -14635,6 +14683,14 @@ msgid "Read automation prompt"
 msgstr "הפרומפט של האוטומציה נקרא"
 
 msgctxt "Paradev tool"
+msgid "Read bot"
+msgstr "הבוט נקרא"
+
+msgctxt "Paradev tool"
+msgid "Read bot reply"
+msgstr "תשובת הבוט נקראה"
+
+msgctxt "Paradev tool"
 msgid "Read chat session"
 msgstr "סשן הצ׳אט נקרא"
 
@@ -14708,6 +14764,14 @@ msgstr "קורא את האוטומציה"
 msgctxt "Paradev tool"
 msgid "Reading automation prompt"
 msgstr "קורא את הפרומפט של האוטומציה"
+
+msgctxt "Paradev tool"
+msgid "Reading bot"
+msgstr "קורא את הבוט"
+
+msgctxt "Paradev tool"
+msgid "Reading bot reply"
+msgstr "קורא את תשובת הבוט"
 
 msgctxt "Paradev tool"
 msgid "Reading chat session"
@@ -16157,6 +16221,10 @@ msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} נשמר, אבל לא ניתן היה להפעיל את סביבת העבודה להכנה שלו: {reason}"
 
 msgctxt "Paradev tool"
+msgid "Saved bot memory"
+msgstr "זיכרון הבוט נשמר"
+
+msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "הסביבה נשמרה"
 
@@ -16181,6 +16249,10 @@ msgstr "שומר נקודת ביקורת ב-{name}..."
 
 msgid "Saving as an environment..."
 msgstr "שומר כסביבה..."
+
+msgctxt "Paradev tool"
+msgid "Saving bot memory"
+msgstr "שומר זיכרון של הבוט"
 
 msgctxt "Paradev tool"
 msgid "Saving environment"
@@ -16427,6 +16499,10 @@ msgid "Searched"
 msgstr "חיפש"
 
 msgctxt "Paradev tool"
+msgid "Searched bot memories"
+msgstr "חיפש בזיכרונות הבוט"
+
+msgctxt "Paradev tool"
 msgid "Searched chat sessions"
 msgstr "חיפש בסשנים של צ׳אט"
 
@@ -16440,6 +16516,10 @@ msgstr "חיפש תוספים"
 msgctxt "shell intent"
 msgid "Searching"
 msgstr "מחפש"
+
+msgctxt "Paradev tool"
+msgid "Searching bot memories"
+msgstr "מחפש בזיכרונות הבוט"
 
 msgctxt "Paradev tool"
 msgid "Searching chat sessions"
@@ -20338,6 +20418,14 @@ msgid "Updated automation"
 msgstr "האוטומציה עודכנה"
 
 msgctxt "Paradev tool"
+msgid "Updated bot"
+msgstr "הבוט עודכן"
+
+msgctxt "Paradev tool"
+msgid "Updated bot routine"
+msgstr "שגרת הבוט עודכנה"
+
+msgctxt "Paradev tool"
 msgid "Updated environment"
 msgstr "הסביבה עודכנה"
 
@@ -20359,6 +20447,14 @@ msgstr "עדכונים"
 msgctxt "Paradev tool"
 msgid "Updating automation"
 msgstr "מעדכן אוטומציה"
+
+msgctxt "Paradev tool"
+msgid "Updating bot"
+msgstr "מעדכן בוט"
+
+msgctxt "Paradev tool"
+msgid "Updating bot routine"
+msgstr "מעדכן שגרה של הבוט"
 
 msgctxt "Paradev tool"
 msgid "Updating environment"
