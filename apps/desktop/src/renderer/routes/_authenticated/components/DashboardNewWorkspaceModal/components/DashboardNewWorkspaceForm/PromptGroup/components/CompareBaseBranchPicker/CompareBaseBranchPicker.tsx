@@ -8,7 +8,7 @@ import {
 } from "@superset/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@superset/ui/popover";
 import { Tabs, TabsList, TabsTrigger } from "@superset/ui/tabs";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { GoGitBranch, GoGlobe } from "react-icons/go";
 import { HiCheck } from "react-icons/hi2";
 import { LuFolderOpen } from "react-icons/lu";
@@ -39,6 +39,8 @@ interface CompareBaseBranchPickerProps {
 	onRetryBranches: () => void;
 	onChangeProjectLocation?: () => void;
 	isHostOffline: boolean;
+	/** Shown in place of "Host is offline", e.g. a way to start the host. */
+	hostOffline?: ReactNode;
 	branches: BranchRow[];
 	branchSearch: string;
 	onBranchSearchChange: (value: string) => void;
@@ -67,6 +69,7 @@ export function CompareBaseBranchPicker({
 	onRetryBranches,
 	onChangeProjectLocation,
 	isHostOffline,
+	hostOffline,
 	branches,
 	branchSearch,
 	onBranchSearchChange,
@@ -112,6 +115,7 @@ export function CompareBaseBranchPicker({
 	}, [open, hasNextPage, isFetchingNextPage, sentinel, onLoadMore]);
 
 	if (isHostOffline) {
+		if (hostOffline) return hostOffline;
 		return (
 			<span className="truncate text-[11px] text-muted-foreground">
 				<Trans>Host is offline</Trans>
