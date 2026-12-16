@@ -14,6 +14,7 @@
 	"exports": {
 		"./emails/marketing/DownloadLinkEmail": "./src/emails/marketing/DownloadLinkEmail/index.ts",
 		"./emails/*": "./src/emails/*.tsx",
+		"./configured": "./src/lib/isEmailConfigured.ts",
 		"./sender": "./src/lib/sender.ts"
 	},
 	"private": true,

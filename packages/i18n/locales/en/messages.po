@@ -7540,6 +7540,9 @@ msgstr "Email address"
 msgid "Email hidden"
 msgstr "Email hidden"
 
+msgid "Email is not set up on this server, so invitations cannot be sent."
+msgstr "Email is not set up on this server, so invitations cannot be sent."
+
 msgid "Email received in Gmail"
 msgstr "Email received in Gmail"
 
@@ -8358,6 +8361,9 @@ msgstr "Features"
 
 msgid "Feedback"
 msgstr "Feedback"
+
+msgid "Feedback cannot be sent from this server. Report it on GitHub instead."
+msgstr "Feedback cannot be sent from this server. Report it on GitHub instead."
 
 msgid "Feedback rate limiting is not configured"
 msgstr "Feedback rate limiting is not configured"
@@ -18866,6 +18872,9 @@ msgstr "The image upload expired — attach it again"
 
 msgid "The install stopped responding."
 msgstr "The install stopped responding."
+
+msgid "The invitation email could not be sent. Try again later."
+msgstr "The invitation email could not be sent. Try again later."
 
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "The link may be wrong, or whatever was here has moved."
