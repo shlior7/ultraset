@@ -9236,11 +9236,17 @@ msgstr "מזהה מארח"
 msgid "Host is {whereLabel}"
 msgstr "המארח {whereLabel}"
 
+msgid "Host is asleep"
+msgstr "המארח במצב שינה"
+
 msgid "Host is not online"
 msgstr "המארח לא מחובר"
 
 msgid "Host is offline"
 msgstr "המארח לא מקוון"
+
+msgid "Host is stopping…"
+msgstr "המארח נעצר…"
 
 msgid "Host name"
 msgstr "שם המארח"
@@ -17825,6 +17831,9 @@ msgstr "התחלה מאפס"
 msgid "Start from a template"
 msgstr "התחלה מתבנית"
 
+msgid "Start host"
+msgstr "הפעלת המארח"
+
 msgid "Start new session"
 msgstr "התחלת סשן חדש"
 
@@ -17877,6 +17886,9 @@ msgstr "מתחיל סשן צ׳אט"
 
 msgid "Starting cloud workspace"
 msgstr "מפעיל סביבת עבודה בענן"
+
+msgid "Starting host…"
+msgstr "המארח מופעל…"
 
 msgid "Starting the agent…"
 msgstr "מפעיל את הסוכן…"

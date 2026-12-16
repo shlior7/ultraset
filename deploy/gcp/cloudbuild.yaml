@@ -29,6 +29,7 @@ steps:
       - --build-arg=NEXT_PUBLIC_WEB_URL=${_WEB_URL}
       - --build-arg=NEXT_PUBLIC_RELAY_URL=${_RELAY_URL}
       - --build-arg=RELAY_URL=${_RELAY_URL}
+      - --build-arg=RELAY_BACKUP_URL=${_RELAY_URL}
       - --build-arg=USERCONTENT_URL=${_USERCONTENT_URL}
       - --build-arg=R2_ENDPOINT=${_R2_ENDPOINT}
       - --build-arg=NEXT_PUBLIC_REALTIME_URL=${_REALTIME_URL}

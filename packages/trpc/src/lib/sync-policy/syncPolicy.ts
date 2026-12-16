@@ -1,5 +1,8 @@
 import { billingUsesAutumn } from "@superset/auth/autumn";
-import { organizationPlanFromAutumn } from "@superset/auth/billing";
+import {
+	billingDisabled,
+	organizationPlanFromAutumn,
+} from "@superset/auth/billing";
 import { db } from "@superset/db/client";
 import { subscriptions } from "@superset/db/schema";
 import { organizations } from "@superset/db/schema/auth";
@@ -40,6 +43,7 @@ const LAPSE_GRACE = sql`now() - interval '7 days'`;
  * organization decides with `syncingOrganizationIds` or `organizationSyncsNow`.
  */
 export function organizationSyncs(organizationId: SQLWrapper): SQL {
+	if (billingDisabled()) return sql`true`;
 	return exists(
 		db
 			.select({ id: subscriptions.id })

@@ -12,7 +12,10 @@ export default async function AppLayout({
 
 	return (
 		<FeatureFlagsProvider
-			flags={cloudUsageEnabled().then((cloudUsage) => ({ cloudUsage }))}
+			flags={cloudUsageEnabled().then((cloudUsage) => ({
+				cloudUsage,
+				billing: !process.env.STRIPE_DISABLED,
+			}))}
 		>
 			<DashboardShell>{children}</DashboardShell>
 		</FeatureFlagsProvider>
