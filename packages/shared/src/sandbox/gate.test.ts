@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { SignJWT } from "jose";
 import {
 	parseSandboxGateHost,
+	sandboxGateConfigured,
 	sandboxGateUrl,
 	sandboxHostSecret,
 	signSandboxGateTicket,
@@ -98,5 +99,13 @@ describe("sandbox gate host", () => {
 				"other.example.com",
 			),
 		).toBeNull();
+	});
+});
+
+describe("sandboxGateConfigured", () => {
+	test("is false only for a gate on the .invalid placeholder TLD", () => {
+		expect(sandboxGateConfigured("https://gate.invalid")).toBe(false);
+		expect(sandboxGateConfigured("https://gate.superset.sh")).toBe(true);
+		expect(sandboxGateConfigured("http://127.0.0.1:8790")).toBe(true);
 	});
 });
