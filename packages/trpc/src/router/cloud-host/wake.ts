@@ -50,16 +50,33 @@ async function waitForMachineType(gce: Gce, machine: string) {
 	throw new Error(`machine type did not change to ${machine}`);
 }
 
-/** Starts the VM at the size its last runs call for. A running VM is left as it is. */
+const STOPPING = new Set(["STOPPING", "SUSPENDING"]);
+
+/**
+ * Starts the VM at the size its last runs call for. A running VM is left as it
+ * is. With `waitForStop`, a VM still stopping is waited for and then started.
+ */
 export async function startCloudHost(
 	gce: Gce,
 	{
 		userId,
 		workers,
 		reason,
-	}: { userId: string; workers?: number; reason: string },
+		waitForStop,
+	}: {
+		userId: string;
+		workers?: number;
+		reason: string;
+		waitForStop?: WaitOptions;
+	},
 ): Promise<{ state: string; machineType: string }> {
-	const instance = await gce.get();
+	let instance = await gce.get();
+	if (waitForStop && STOPPING.has(instance.status)) {
+		await waitUntil(async () => {
+			instance = await gce.get();
+			return !STOPPING.has(instance.status);
+		}, waitForStop);
+	}
 	if (instance.status !== "TERMINATED") {
 		return { state: instance.status, machineType: instance.machineType };
 	}
@@ -102,9 +119,9 @@ export interface WaitOptions {
 	sleep?: (ms: number) => Promise<void>;
 }
 
-/** True once `isOnline` answers true; false when `timeoutMs` passes first. */
-export async function waitForHostOnline(
-	isOnline: () => Promise<boolean>,
+/** True once `done` answers true; false when `timeoutMs` passes first. */
+export async function waitUntil(
+	done: () => Promise<boolean>,
 	{
 		timeoutMs = 90_000,
 		pollMs = 3_000,
@@ -114,7 +131,7 @@ export async function waitForHostOnline(
 ): Promise<boolean> {
 	const deadline = now() + timeoutMs;
 	while (true) {
-		if (await isOnline()) return true;
+		if (await done()) return true;
 		const left = deadline - now();
 		if (left <= 0) return false;
 		await sleep(Math.min(pollMs, left));
@@ -134,7 +151,7 @@ export async function wakeCloudHostFor(
 		hostIds: string[];
 		reason: string;
 	},
-	wait?: WaitOptions,
+	wait: WaitOptions = {},
 ): Promise<boolean> {
 	const config = cloudHostConfig();
 	if (!config || target.organizationId !== env.CLOUD_HOST_ORGANIZATION_ID) {
@@ -160,8 +177,9 @@ export async function wakeCloudHostFor(
 		await startCloudHost(createGce(config), {
 			userId: target.userId,
 			reason: target.reason,
+			waitForStop: wait,
 		});
-		const online = await waitForHostOnline(isOnline, wait);
+		const online = await waitUntil(isOnline, wait);
 		logEvent(online ? "online" : "wake-timeout", {
 			reason: target.reason,
 			waitedMs: Date.now() - startedAt,

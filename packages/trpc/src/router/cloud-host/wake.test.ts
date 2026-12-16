@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { waitForHostOnline } from "./wake";
+import type { Gce, Instance } from "./gce";
+import { startCloudHost, waitUntil } from "./wake";
 
 function fakeClock() {
 	let at = 0;
@@ -11,10 +12,10 @@ function fakeClock() {
 	};
 }
 
-describe("waitForHostOnline", () => {
+describe("waitUntil", () => {
 	test("returns once the host comes online", async () => {
 		const clock = fakeClock();
-		const online = await waitForHostOnline(async () => clock.now() >= 35_000, {
+		const online = await waitUntil(async () => clock.now() >= 35_000, {
 			...clock,
 			pollMs: 3_000,
 		});
@@ -25,7 +26,7 @@ describe("waitForHostOnline", () => {
 	test("gives up at the timeout", async () => {
 		const clock = fakeClock();
 		let checks = 0;
-		const online = await waitForHostOnline(
+		const online = await waitUntil(
 			async () => {
 				checks++;
 				return false;
@@ -35,5 +36,35 @@ describe("waitForHostOnline", () => {
 		expect(online).toBe(false);
 		expect(clock.now()).toBe(10_000);
 		expect(checks).toBe(5);
+	});
+});
+
+describe("startCloudHost", () => {
+	test("waits for a stopping VM to stop, then starts it", async () => {
+		const clock = fakeClock();
+		let starts = 0;
+		const instance = (): Instance => ({
+			status: clock.now() < 20_000 ? "STOPPING" : "TERMINATED",
+			machineType: "e2-standard-2",
+			labels: {},
+			labelFingerprint: "x",
+		});
+		const gce = {
+			get: async () => instance(),
+			guestAttributes: async () => ({}),
+			start: async () => {
+				starts++;
+			},
+		} as unknown as Gce;
+
+		const result = await startCloudHost(gce, {
+			userId: "u",
+			reason: "test",
+			waitForStop: { ...clock, pollMs: 3_000 },
+		});
+
+		expect(result.state).toBe("STAGING");
+		expect(starts).toBe(1);
+		expect(clock.now()).toBe(21_000);
 	});
 });
