@@ -4,6 +4,7 @@ import { createContext, type ReactNode, use } from "react";
 
 export interface FeatureFlags {
 	cloudUsage: boolean;
+	billing: boolean;
 }
 
 const FeatureFlagsContext = createContext<Promise<FeatureFlags> | null>(null);

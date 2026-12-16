@@ -73,8 +73,10 @@ export const COMPANY = {
 	GITHUB_URL: SOCIAL.GITHUB.url,
 	DOCS_URL: process.env.NEXT_PUBLIC_DOCS_URL || `https://docs.${ROOT_DOMAIN}`,
 	MARKETING_URL,
-	TERMS_URL: `${MARKETING_URL}/terms`,
-	PRIVACY_URL: `${MARKETING_URL}/privacy`,
+	// Ultraset has no Terms of Service or Privacy Policy pages yet, so the apps
+	// hide their legal links. Set both URLs to show them again.
+	TERMS_URL: null as string | null,
+	PRIVACY_URL: null as string | null,
 	CHANGELOG_URL: `${MARKETING_URL}/changelog`,
 	X_URL: SOCIAL.X.url,
 	LINKEDIN_URL: SOCIAL.LINKEDIN.url,

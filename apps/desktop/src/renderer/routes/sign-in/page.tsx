@@ -275,28 +275,30 @@ function SignInPage() {
 				</div>
 			</div>
 
-			<p className="mx-auto max-w-md shrink-0 text-balance px-4 pb-6 text-center text-xs text-muted-foreground">
-				<Trans>
-					By signing in, you agree to our{" "}
-					<a
-						href={COMPANY.TERMS_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="underline underline-offset-2 transition-colors hover:text-foreground"
-					>
-						Terms of Service
-					</a>{" "}
-					and{" "}
-					<a
-						href={COMPANY.PRIVACY_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="underline underline-offset-2 transition-colors hover:text-foreground"
-					>
-						Privacy Policy
-					</a>
-				</Trans>
-			</p>
+			{COMPANY.TERMS_URL && COMPANY.PRIVACY_URL && (
+				<p className="mx-auto max-w-md shrink-0 text-balance px-4 pb-6 text-center text-xs text-muted-foreground">
+					<Trans>
+						By signing in, you agree to our{" "}
+						<a
+							href={COMPANY.TERMS_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="underline underline-offset-2 transition-colors hover:text-foreground"
+						>
+							Terms of Service
+						</a>{" "}
+						and{" "}
+						<a
+							href={COMPANY.PRIVACY_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="underline underline-offset-2 transition-colors hover:text-foreground"
+						>
+							Privacy Policy
+						</a>
+					</Trans>
+				</p>
+			)}
 		</div>
 	);
 }

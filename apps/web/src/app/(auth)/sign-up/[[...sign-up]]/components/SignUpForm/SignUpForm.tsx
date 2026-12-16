@@ -3,6 +3,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { authClient } from "@superset/auth/client";
 import type { SocialProvider } from "@superset/auth/social-providers";
+import { COMPANY } from "@superset/shared/constants";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
@@ -146,29 +147,31 @@ export function SignUpForm({
 						)}
 					</Button>
 				)}
-				<p className="text-muted-foreground px-8 text-center text-sm">
-					<Trans>
-						By clicking continue, you agree to our{" "}
-						<a
-							href={`${env.NEXT_PUBLIC_MARKETING_URL}/terms`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="hover:text-primary underline underline-offset-4"
-						>
-							Terms of Service
-						</a>{" "}
-						and{" "}
-						<a
-							href={`${env.NEXT_PUBLIC_MARKETING_URL}/privacy`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="hover:text-primary underline underline-offset-4"
-						>
-							Privacy Policy
-						</a>
-						.
-					</Trans>
-				</p>
+				{COMPANY.TERMS_URL && COMPANY.PRIVACY_URL && (
+					<p className="text-muted-foreground px-8 text-center text-sm">
+						<Trans>
+							By clicking continue, you agree to our{" "}
+							<a
+								href={COMPANY.TERMS_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="hover:text-primary underline underline-offset-4"
+							>
+								Terms of Service
+							</a>{" "}
+							and{" "}
+							<a
+								href={COMPANY.PRIVACY_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="hover:text-primary underline underline-offset-4"
+							>
+								Privacy Policy
+							</a>
+							.
+						</Trans>
+					</p>
+				)}
 				<p className="text-center text-sm">
 					<Trans>
 						Already have an account?{" "}

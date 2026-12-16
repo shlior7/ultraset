@@ -9113,6 +9113,9 @@ msgstr "עזרה"
 msgid "Help & Docs"
 msgstr "עזרה ותיעוד"
 
+msgid "Help improve Ultraset by sending usage data and crash reports."
+msgstr "אפשר לעזור לשפר את Ultraset על ידי שליחת נתוני שימוש ודוחות קריסה."
+
 msgid "Help improve Ultraset by sending usage data and crash reports. <0>Learn more<1/></0>"
 msgstr "אפשר לעזור לשפר את Ultraset על ידי שליחת נתוני שימוש ודוחות קריסה. <0>מידע נוסף<1/></0>"
 
@@ -9233,11 +9236,17 @@ msgstr "מזהה מארח"
 msgid "Host is {whereLabel}"
 msgstr "המארח {whereLabel}"
 
+msgid "Host is asleep"
+msgstr "המארח במצב שינה"
+
 msgid "Host is not online"
 msgstr "המארח לא מחובר"
 
 msgid "Host is offline"
 msgstr "המארח לא מקוון"
+
+msgid "Host is stopping…"
+msgstr "המארח נעצר…"
 
 msgid "Host name"
 msgstr "שם המארח"
@@ -17822,6 +17831,9 @@ msgstr "התחלה מאפס"
 msgid "Start from a template"
 msgstr "התחלה מתבנית"
 
+msgid "Start host"
+msgstr "הפעלת המארח"
+
 msgid "Start new session"
 msgstr "התחלת סשן חדש"
 
@@ -17874,6 +17886,9 @@ msgstr "מתחיל סשן צ׳אט"
 
 msgid "Starting cloud workspace"
 msgstr "מפעיל סביבת עבודה בענן"
+
+msgid "Starting host…"
+msgstr "המארח מופעל…"
 
 msgid "Starting the agent…"
 msgstr "מפעיל את הסוכן…"
