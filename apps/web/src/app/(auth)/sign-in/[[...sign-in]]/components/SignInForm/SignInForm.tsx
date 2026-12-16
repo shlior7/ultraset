@@ -2,6 +2,8 @@
 
 import { Trans, useLingui } from "@lingui/react/macro";
 import { authClient } from "@superset/auth/client";
+import type { SocialProvider } from "@superset/auth/social-providers";
+import { COMPANY } from "@superset/shared/constants";
 import {
 	DEV_EMAIL,
 	DEV_NAME,
@@ -47,11 +49,13 @@ export function SignInForm({
 	callbackErrorParam,
 	connectorName,
 	sessionExpired,
+	socialProviders,
 }: {
 	redirect: string | null;
 	callbackErrorParam: string | null;
 	connectorName: string | null;
 	sessionExpired: boolean;
+	socialProviders: readonly SocialProvider[];
 }) {
 	const { t } = useLingui();
 	const callbackURL = resolveCallbackUrl({
@@ -233,75 +237,81 @@ export function SignInForm({
 						{lastUsedMethod === "dev" && lastUsedBadge}
 					</Button>
 				)}
-				<Button
-					variant="outline"
-					disabled={isLoading}
-					onClick={signInWithGithub}
-					aria-busy={isLoadingGithub}
-					className="relative w-full"
-				>
-					{isLoadingGithub ? (
-						<SpinningIcon
-							icon={Loader2Icon}
-							aria-hidden
-							className="mr-2 size-4 animate-spin"
-						/>
-					) : (
-						<FaGithub className="mr-2 size-4" />
-					)}
-					{isLoadingGithub ? (
-						<Trans>Opening GitHub…</Trans>
-					) : (
-						<Trans>Sign in with GitHub</Trans>
-					)}
-					{lastUsedMethod === "github" && lastUsedBadge}
-				</Button>
-				<Button
-					variant="outline"
-					disabled={isLoading}
-					onClick={signInWithGoogle}
-					aria-busy={isLoadingGoogle}
-					className="relative w-full"
-				>
-					{isLoadingGoogle ? (
-						<SpinningIcon
-							icon={Loader2Icon}
-							aria-hidden
-							className="mr-2 size-4 animate-spin"
-						/>
-					) : (
-						<FcGoogle className="mr-2 size-4" />
-					)}
-					{isLoadingGoogle ? (
-						<Trans>Opening Google…</Trans>
-					) : (
-						<Trans>Sign in with Google</Trans>
-					)}
-					{lastUsedMethod === "google" && lastUsedBadge}
-				</Button>
-				<p className="text-muted-foreground px-8 text-center text-sm">
-					<Trans>
-						By clicking continue, you agree to our{" "}
-						<a
-							href={`${env.NEXT_PUBLIC_MARKETING_URL}/terms`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="hover:text-primary underline underline-offset-4"
-						>
-							Terms of Service
-						</a>{" "}
-						and{" "}
-						<a
-							href={`${env.NEXT_PUBLIC_MARKETING_URL}/privacy`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="hover:text-primary underline underline-offset-4"
-						>
-							Privacy Policy
-						</a>
-						.
-					</Trans>
-				</p>
+				{socialProviders.includes("github") && (
+					<Button
+						variant="outline"
+						disabled={isLoading}
+						onClick={signInWithGithub}
+						aria-busy={isLoadingGithub}
+						className="relative w-full"
+					>
+						{isLoadingGithub ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<FaGithub className="mr-2 size-4" />
+						)}
+						{isLoadingGithub ? (
+							<Trans>Opening GitHub…</Trans>
+						) : (
+							<Trans>Sign in with GitHub</Trans>
+						)}
+						{lastUsedMethod === "github" && lastUsedBadge}
+					</Button>
+				)}
+				{socialProviders.includes("google") && (
+					<Button
+						variant="outline"
+						disabled={isLoading}
+						onClick={signInWithGoogle}
+						aria-busy={isLoadingGoogle}
+						className="relative w-full"
+					>
+						{isLoadingGoogle ? (
+							<SpinningIcon
+								icon={Loader2Icon}
+								aria-hidden
+								className="mr-2 size-4 animate-spin"
+							/>
+						) : (
+							<FcGoogle className="mr-2 size-4" />
+						)}
+						{isLoadingGoogle ? (
+							<Trans>Opening Google…</Trans>
+						) : (
+							<Trans>Sign in with Google</Trans>
+						)}
+						{lastUsedMethod === "google" && lastUsedBadge}
+					</Button>
+				)}
+				{COMPANY.TERMS_URL && COMPANY.PRIVACY_URL && (
+					<p className="text-muted-foreground px-8 text-center text-sm">
+						<Trans>
+							By clicking continue, you agree to our{" "}
+							<a
+								href={COMPANY.TERMS_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="hover:text-primary underline underline-offset-4"
+							>
+								Terms of Service
+							</a>{" "}
+							and{" "}
+							<a
+								href={COMPANY.PRIVACY_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="hover:text-primary underline underline-offset-4"
+							>
+								Privacy Policy
+							</a>
+							.
+						</Trans>
+					</p>
+				)}
 				<p className="text-center text-sm">
 					<Trans>
 						Don&apos;t have an account?{" "}

@@ -76,6 +76,10 @@ import {
 	resolveSessionOrganizationState,
 	type SessionOrganizationContext,
 } from "./lib/resolve-session-organization-state";
+import {
+	configuredSocialProviders,
+	pickSocialProviders,
+} from "./lib/social-providers";
 import { stripeClient, syncCustomerName } from "./stripe";
 import {
 	countBillableSeats,
@@ -302,23 +306,26 @@ export const auth = betterAuth({
 			process.env.VERCEL_ENV !== "preview",
 		autoSignIn: true,
 	},
-	socialProviders: {
-		github: {
-			clientId: env.GH_CLIENT_ID,
-			clientSecret: env.GH_CLIENT_SECRET,
-			prompt: "select_account",
+	socialProviders: pickSocialProviders(
+		{
+			github: {
+				clientId: env.GH_CLIENT_ID,
+				clientSecret: env.GH_CLIENT_SECRET,
+				prompt: "select_account",
+			},
+			google: {
+				clientId: env.GOOGLE_CLIENT_ID,
+				clientSecret: env.GOOGLE_CLIENT_SECRET,
+				prompt: "select_account",
+			},
+			apple: {
+				clientId: env.APPLE_CLIENT_ID,
+				clientSecret: env.APPLE_CLIENT_SECRET,
+				appBundleIdentifier: env.APPLE_APP_BUNDLE_IDENTIFIER,
+			},
 		},
-		google: {
-			clientId: env.GOOGLE_CLIENT_ID,
-			clientSecret: env.GOOGLE_CLIENT_SECRET,
-			prompt: "select_account",
-		},
-		apple: {
-			clientId: env.APPLE_CLIENT_ID,
-			clientSecret: env.APPLE_CLIENT_SECRET,
-			appBundleIdentifier: env.APPLE_APP_BUNDLE_IDENTIFIER,
-		},
-	},
+		configuredSocialProviders(),
+	),
 	databaseHooks: {
 		user: {
 			create: {

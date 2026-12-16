@@ -56,18 +56,24 @@ export function TelemetrySetting() {
 					/>
 				</Label>
 				<p className="text-xs text-muted-foreground">
-					<Trans>
-						Help improve Ultraset by sending usage data and crash reports.{" "}
-						<a
-							href={COMPANY.PRIVACY_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-1 text-primary hover:underline"
-						>
-							Learn more
-							<HiArrowTopRightOnSquare className="h-3 w-3" />
-						</a>
-					</Trans>
+					{COMPANY.PRIVACY_URL ? (
+						<Trans>
+							Help improve Ultraset by sending usage data and crash reports.{" "}
+							<a
+								href={COMPANY.PRIVACY_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex items-center gap-1 text-primary hover:underline"
+							>
+								Learn more
+								<HiArrowTopRightOnSquare className="h-3 w-3" />
+							</a>
+						</Trans>
+					) : (
+						<Trans>
+							Help improve Ultraset by sending usage data and crash reports.
+						</Trans>
+					)}
 				</p>
 				{needsRestart && (
 					<p className="text-xs text-muted-foreground">

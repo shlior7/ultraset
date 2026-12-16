@@ -9113,6 +9113,9 @@ msgstr "Help"
 msgid "Help & Docs"
 msgstr "Help & Docs"
 
+msgid "Help improve Ultraset by sending usage data and crash reports."
+msgstr "Help improve Ultraset by sending usage data and crash reports."
+
 msgid "Help improve Ultraset by sending usage data and crash reports. <0>Learn more<1/></0>"
 msgstr "Help improve Ultraset by sending usage data and crash reports. <0>Learn more<1/></0>"
 
