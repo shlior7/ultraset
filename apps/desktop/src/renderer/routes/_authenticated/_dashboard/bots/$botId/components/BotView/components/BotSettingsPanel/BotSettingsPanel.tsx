@@ -27,6 +27,7 @@ import {
 	getPresetIcon,
 	useIsDarkTheme,
 } from "renderer/assets/app-icons/preset-icons";
+import { useCloudSandboxConfigured } from "renderer/hooks/useCloudSandboxConfigured";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { DEFAULT_BOT_COLOR } from "../../../../../../components/BotAvatar";
 import {
@@ -59,6 +60,7 @@ export function BotSettingsPanel({ bot }: { bot: Bot }) {
 	const save = useBotUpdate(bot.id);
 	const isDark = useIsDarkTheme();
 	const { machineId } = useLocalHostService();
+	const sandboxConfigured = useCloudSandboxConfigured();
 	const [name, setName] = useState(bot.name);
 	const [title, setTitle] = useState(bot.title ?? "");
 	const [description, setDescription] = useState(bot.description ?? "");
@@ -313,9 +315,11 @@ export function BotSettingsPanel({ bot }: { bot: Bot }) {
 							<SelectItem value="local">
 								<Trans>This machine</Trans>
 							</SelectItem>
-							<SelectItem value="cloud">
-								<Trans>Cloud boxes</Trans>
-							</SelectItem>
+							{(sandboxConfigured || !bot.localHostId) && (
+								<SelectItem value="cloud">
+									<Trans>Cloud boxes</Trans>
+								</SelectItem>
+							)}
 						</SelectContent>
 					</Select>
 				</SettingsRow>

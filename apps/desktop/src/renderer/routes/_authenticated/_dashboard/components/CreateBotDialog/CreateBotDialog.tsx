@@ -26,6 +26,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { LuCloud, LuLaptop } from "react-icons/lu";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
+import { useCloudSandboxConfigured } from "renderer/hooks/useCloudSandboxConfigured";
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -58,10 +59,18 @@ export function CreateBotDialog({
 	);
 	const canRunLocally =
 		roster.data?.some((host) => host.machineId === machineId) ?? false;
-	const runsOn: RunsOn = canRunLocally ? preferredRunsOn : "cloud";
+	const sandboxConfigured = useCloudSandboxConfigured();
+	const runsOn: RunsOn =
+		canRunLocally && (preferredRunsOn === "local" || !sandboxConfigured)
+			? "local"
+			: "cloud";
 	const [creating, setCreating] = useState(false);
 	const tooLong = description.length > BOT_DESCRIPTION_MAX;
-	const canCreate = !!organizationId && name.trim() !== "" && !tooLong;
+	const canCreate =
+		!!organizationId &&
+		name.trim() !== "" &&
+		!tooLong &&
+		(runsOn === "local" || sandboxConfigured);
 
 	const submit = async (event: FormEvent) => {
 		event.preventDefault();
@@ -106,12 +115,16 @@ export function CreateBotDialog({
 				: t({ message: "This machine is not connected to your organization." }),
 			disabled: !canRunLocally,
 		},
-		{
-			value: "cloud",
-			icon: LuCloud,
-			label: t({ message: "Cloud boxes" }),
-			hint: t({ message: "Keeps working when this machine sleeps." }),
-		},
+		...(sandboxConfigured
+			? [
+					{
+						value: "cloud" as const,
+						icon: LuCloud,
+						label: t({ message: "Cloud boxes" }),
+						hint: t({ message: "Keeps working when this machine sleeps." }),
+					},
+				]
+			: []),
 	];
 	const count = formatNumber(description.length);
 	const max = formatNumber(BOT_DESCRIPTION_MAX);

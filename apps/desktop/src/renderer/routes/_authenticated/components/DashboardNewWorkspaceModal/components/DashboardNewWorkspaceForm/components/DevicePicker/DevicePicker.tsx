@@ -18,6 +18,7 @@ import {
 	HiOutlineServer,
 } from "react-icons/hi2";
 import { GATED_FEATURES, paywall } from "renderer/components/Paywall";
+import { useCloudSandboxConfigured } from "renderer/hooks/useCloudSandboxConfigured";
 import { useFeatureFlagEnabled } from "renderer/lib/feature-flags";
 import { CloudGlyph } from "renderer/routes/_authenticated/components/CloudGlyph";
 import {
@@ -75,6 +76,7 @@ export function DevicePicker({
 	const { t } = useLingui();
 	const { machineId } = useLocalHostService();
 	const cloudEnabled = useFeatureFlagEnabled(FEATURE_FLAGS.CLOUD_WORKSPACES);
+	const sandboxConfigured = useCloudSandboxConfigured();
 	const isNewPage = useNewWorkspacePageEnabled();
 	const { currentDeviceName, localHostIsOnline, otherHosts } =
 		useWorkspaceHostOptions();
@@ -136,7 +138,7 @@ export function DevicePicker({
 					{localOnline !== null && <OnlineDot online={localOnline} />}
 					{isLocal && <HiCheck className="size-4" />}
 				</DropdownMenuItem>
-				{offersCloud && (
+				{offersCloud && sandboxConfigured && (
 					<CloudDeviceOption
 						locked={cloudEnabled === false}
 						onSelect={() =>
