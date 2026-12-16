@@ -25,6 +25,7 @@ const SIGN_IN: Record<SocialProvider, () => Promise<void>> = {
 };
 
 export function SignInScreen() {
+	const { TERMS_URL: termsUrl, PRIVACY_URL: privacyUrl } = COMPANY;
 	const appName = BRAND.NAME;
 	const [error, setError] = useState<string | null>(null);
 
@@ -71,24 +72,26 @@ export function SignInScreen() {
 				<Text className="text-center text-sm text-destructive">{error}</Text>
 			)}
 
-			<Text className="text-center text-xs text-muted-foreground/70">
-				<Trans>
-					By signing in, you agree to our{"\n"}
-					<Text
-						className="text-xs text-muted-foreground underline"
-						onPress={() => openUrl(COMPANY.TERMS_URL)}
-					>
-						Terms of Service
-					</Text>{" "}
-					and{" "}
-					<Text
-						className="text-xs text-muted-foreground underline"
-						onPress={() => openUrl(COMPANY.PRIVACY_URL)}
-					>
-						Privacy Policy
-					</Text>
-				</Trans>
-			</Text>
+			{termsUrl && privacyUrl && (
+				<Text className="text-center text-xs text-muted-foreground/70">
+					<Trans>
+						By signing in, you agree to our{"\n"}
+						<Text
+							className="text-xs text-muted-foreground underline"
+							onPress={() => openUrl(termsUrl)}
+						>
+							Terms of Service
+						</Text>{" "}
+						and{" "}
+						<Text
+							className="text-xs text-muted-foreground underline"
+							onPress={() => openUrl(privacyUrl)}
+						>
+							Privacy Policy
+						</Text>
+					</Trans>
+				</Text>
+			)}
 		</View>
 	);
 }
