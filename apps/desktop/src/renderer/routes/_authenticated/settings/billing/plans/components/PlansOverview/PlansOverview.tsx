@@ -101,7 +101,7 @@ export function PlansOverview() {
 		family: PlanFamily | undefined,
 	) => {
 		if (action === "contact") {
-			openUrl.mutate(COMPANY.MAIL_TO);
+			openUrl.mutate(COMPANY.SUPPORT_URL);
 			return;
 		}
 		if (action !== "upgrade" || !family || memberCount === undefined) return;

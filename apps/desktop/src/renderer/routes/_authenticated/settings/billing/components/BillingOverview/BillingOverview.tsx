@@ -75,7 +75,7 @@ export function BillingOverview({ visibleItems }: BillingOverviewProps) {
 
 	const isPaymentFailing = isPaymentFailingStatus(activePlan?.status);
 	const openUrl = electronTrpc.external.openUrl.useMutation();
-	const contact = () => openUrl.mutate(COMPANY.MAIL_TO);
+	const contact = () => openUrl.mutate(COMPANY.SUPPORT_URL);
 	const { data: details } = cloudTrpc.billing.details.useQuery(undefined, {
 		enabled: isOwner,
 	});

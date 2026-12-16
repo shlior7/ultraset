@@ -213,7 +213,7 @@ export function createApplicationMenu() {
 						}),
 					),
 					click: () => {
-						void safeOpenExternal(COMPANY.MAIL_TO);
+						void safeOpenExternal(COMPANY.SUPPORT_URL);
 					},
 				},
 				{

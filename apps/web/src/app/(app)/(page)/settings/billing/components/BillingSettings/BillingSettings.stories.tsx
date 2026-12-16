@@ -428,7 +428,7 @@ export const Enterprise: Story = {
 		for (const contactUs of canvas.getAllByRole("link", {
 			name: "Contact us",
 		})) {
-			await expect(contactUs).toHaveAttribute("href", COMPANY.MAIL_TO);
+			await expect(contactUs).toHaveAttribute("href", COMPANY.SUPPORT_URL);
 		}
 		await expect(await canvas.findByText("Billing details")).toBeVisible();
 		await expect(await canvas.findByText("Recent invoices")).toBeVisible();

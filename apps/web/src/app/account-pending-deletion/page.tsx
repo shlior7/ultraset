@@ -83,7 +83,7 @@ export default function AccountPendingDeletionPage() {
 					)}
 				</Button>
 				<Button variant="outline" size="sm" asChild>
-					<a href={COMPANY.MAIL_TO}>
+					<a href={COMPANY.SUPPORT_URL}>
 						<Trans>Contact support</Trans>
 					</a>
 				</Button>

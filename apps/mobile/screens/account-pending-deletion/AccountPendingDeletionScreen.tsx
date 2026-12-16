@@ -90,7 +90,7 @@ export function AccountPendingDeletionScreen() {
 					variant="outline"
 					size="lg"
 					className="w-4/5 max-w-sm"
-					onPress={() => Linking.openURL(COMPANY.MAIL_TO)}
+					onPress={() => Linking.openURL(COMPANY.SUPPORT_URL)}
 				>
 					<Text>
 						<Trans>Contact support</Trans>

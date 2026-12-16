@@ -42,7 +42,11 @@ export const ACCEPTED_PROTOCOL_SCHEMES = [
 // nothing changes until NEXT_PUBLIC_ROOT_DOMAIN is set. All
 // domain-derived URLs below build off this; social handles / GitHub / Discord
 // are external identities and are updated by hand on rebrand.
-const SUPPORT_EMAIL = `support@${ROOT_DOMAIN}`;
+// Builds without NEXT_PUBLIC_ROOT_DOMAIN fall back to an upstream domain, whose
+// inbox is not Ultraset's, so support goes to GitHub issues there.
+const SUPPORT_EMAIL = OWN_ROOT_DOMAINS.includes(ROOT_DOMAIN.toLowerCase())
+	? null
+	: `support@${ROOT_DOMAIN}`;
 const MARKETING_URL =
 	process.env.NEXT_PUBLIC_MARKETING_URL || `https://${ROOT_DOMAIN}`;
 const APP_STORE_ID = "6788926383";
@@ -73,7 +77,10 @@ export const COMPANY = {
 	LINKEDIN_URL: null as string | null,
 	YOUTUBE_URL: null as string | null,
 	SUPPORT_EMAIL,
-	MAIL_TO: `mailto:${SUPPORT_EMAIL}`,
+	MAIL_TO: SUPPORT_EMAIL ? `mailto:${SUPPORT_EMAIL}` : null,
+	SUPPORT_URL: SUPPORT_EMAIL
+		? `mailto:${SUPPORT_EMAIL}`
+		: `${SOCIAL.GITHUB.url}/issues/new`,
 	TEAM_EMAIL: `team@${ROOT_DOMAIN}`,
 	TEAM_MAIL_TO: `mailto:team@${ROOT_DOMAIN}`,
 	SALES_EMAIL: `sales@${ROOT_DOMAIN}`,

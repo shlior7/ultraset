@@ -1278,7 +1278,7 @@ export const auth = betterAuth({
 					) => {
 						if (plan.name === "enterprise") {
 							throw new Error(
-								`Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL}.`,
+								`Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL ?? COMPANY.REPORT_ISSUE_URL}.`,
 							);
 						}
 

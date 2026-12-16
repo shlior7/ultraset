@@ -18977,8 +18977,8 @@ msgstr "ה-checkout של הפרויקט כמו שהוא: הקבצים והענף
 msgid "The provider answered {0}."
 msgstr "הספק השיב {0}."
 
-msgid "The recovery period has ended. Contact support@paradev.com."
-msgstr "תקופת השחזור הסתיימה. אפשר לפנות אל support@paradev.com."
+msgid "The recovery period has ended, so the account cannot be restored."
+msgstr "תקופת השחזור הסתיימה, ולכן אי אפשר לשחזר את החשבון."
 
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "הענף המרוחק התפצל. יש לבצע פול לפני שממשיכים."

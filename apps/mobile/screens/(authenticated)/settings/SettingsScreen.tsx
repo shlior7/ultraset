@@ -456,7 +456,7 @@ export function SettingsScreen() {
 							message: "Contact Support",
 						})}
 						trailing={<ExternalIcon color={theme.mutedForeground} />}
-						onPress={() => openUrl(COMPANY.MAIL_TO)}
+						onPress={() => openUrl(COMPANY.SUPPORT_URL)}
 					/>
 					<ListRow
 						icon={

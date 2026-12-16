@@ -23,7 +23,7 @@ import { posthog } from "../../lib/analytics";
 import { createTRPCRouter, personProcedure, userError } from "../../trpc";
 
 const resend = new Resend(env.RESEND_API_KEY);
-const SUPPORT_EMAIL = COMPANY.MAIL_TO.replace(/^mailto:/, "");
+const SUPPORT_EMAIL = COMPANY.SUPPORT_EMAIL;
 
 const submitFeedbackRateLimit =
 	env.KV_REST_API_URL && env.KV_REST_API_TOKEN
@@ -116,7 +116,7 @@ export const supportRouter = createTRPCRouter({
 				),
 		)
 		.mutation(async ({ ctx, input }) => {
-			if (!isEmailConfigured(env.RESEND_API_KEY)) {
+			if (!SUPPORT_EMAIL || !isEmailConfigured(env.RESEND_API_KEY)) {
 				throw userError({
 					code: "PRECONDITION_FAILED",
 					message:

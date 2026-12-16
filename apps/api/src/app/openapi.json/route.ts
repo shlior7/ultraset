@@ -128,8 +128,10 @@ const SPEC = {
 		].join("\n"),
 		contact: {
 			name: "Paradev support",
-			email: COMPANY.SUPPORT_EMAIL,
-			url: `${MARKETING_URL}/contact`,
+			...(COMPANY.SUPPORT_EMAIL ? { email: COMPANY.SUPPORT_EMAIL } : {}),
+			url: COMPANY.SUPPORT_EMAIL
+				? `${MARKETING_URL}/contact`
+				: COMPANY.REPORT_ISSUE_URL,
 		},
 		termsOfService: `${MARKETING_URL}/terms`,
 		"x-versioning": {

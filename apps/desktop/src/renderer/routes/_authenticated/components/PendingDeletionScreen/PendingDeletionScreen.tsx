@@ -59,7 +59,7 @@ export function PendingDeletionScreen({
 					{reactivate.isPending ? "Reactivating…" : "Reactivate my account"}
 				</Button>
 				<Button variant="outline" size="sm" asChild>
-					<a href={COMPANY.MAIL_TO}>Contact support</a>
+					<a href={COMPANY.SUPPORT_URL}>Contact support</a>
 				</Button>
 				<Button
 					variant="outline"

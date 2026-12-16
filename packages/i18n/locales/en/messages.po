@@ -18977,8 +18977,8 @@ msgstr "The project's checkout as it is: files and branch are shared"
 msgid "The provider answered {0}."
 msgstr "The provider answered {0}."
 
-msgid "The recovery period has ended. Contact support@paradev.com."
-msgstr "The recovery period has ended. Contact support@paradev.com."
+msgid "The recovery period has ended, so the account cannot be restored."
+msgstr "The recovery period has ended, so the account cannot be restored."
 
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "The remote branch has diverged. Pull before continuing."
