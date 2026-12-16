@@ -3367,6 +3367,9 @@ msgstr "Bot settings"
 msgid "Bots"
 msgstr "Bots"
 
+msgid "Bots cannot run on this server yet: its agent runtime (Temporal) is not set up."
+msgstr "Bots cannot run on this server yet: its agent runtime (Temporal) is not set up."
+
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Bottom drawer, swipe-friendly on touch devices."
 

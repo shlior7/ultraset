@@ -1,15 +1,17 @@
 import type { Client } from "@temporalio/client";
-import { TRPCError } from "@trpc/server";
 import { env } from "../../env";
+import { userError } from "../../i18n-error";
 
 let client: Promise<Client> | null = null;
 
 /** One connection per server process; agents are off where Temporal is not configured. */
 export function agentTemporal(): Promise<Client> {
 	if (!env.TEMPORAL_ADDRESS) {
-		throw new TRPCError({
+		throw userError({
 			code: "PRECONDITION_FAILED",
-			message: "Agents are not available here.",
+			message:
+				"Bots cannot run on this server yet: its agent runtime (Temporal) is not set up.",
+			i18nKey: "serverError.agent.runtimeNotConfigured",
 		});
 	}
 	const address = env.TEMPORAL_ADDRESS;
