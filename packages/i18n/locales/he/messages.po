@@ -2768,11 +2768,17 @@ msgstr "apps/web/src/app/design/components/LayoutSection/LayoutSection.tsx"
 msgid "Archive"
 msgstr "העברה לארכיון"
 
+msgid "Archive {botName}?"
+msgstr "להעביר את {botName} לארכיון?"
+
 msgid "Archive {environmentName}?"
 msgstr "להעביר את {environmentName} לארכיון?"
 
 msgid "Archive automation"
 msgstr "העברת האוטומציה לארכיון"
+
+msgid "Archive bot"
+msgstr "העברת הבוט לארכיון"
 
 msgid "Archive environment"
 msgstr "העברת הסביבה לארכיון"
@@ -2808,6 +2814,9 @@ msgstr "„{0}” הועבר לארכיון"
 #. placeholder {0}: formatCompactRelativeTime(workspace.deletedAt, now)
 msgid "Archived {0}"
 msgstr "הועבר לארכיון {0}"
+
+msgid "Archived {botName}"
+msgstr "{botName} הועבר לארכיון"
 
 msgctxt "Paradev tool"
 msgid "Archived automation"
@@ -5299,6 +5308,9 @@ msgstr "לא ניתן היה להוסיף את המאגר"
 
 msgid "Could not answer the agent"
 msgstr "לא ניתן היה לענות לסוכן"
+
+msgid "Could not archive the bot"
+msgstr "לא הצלחנו להעביר את הבוט לארכיון"
 
 msgid "Could not archive this page"
 msgstr "לא ניתן היה להעביר את הדף הזה לארכיון"
@@ -18730,6 +18742,9 @@ msgstr "האוטומציה והיסטוריית ההרצות שלה יוסרו. 
 
 msgid "The automation's owner can't use cloud workspaces in this organization anymore. Ask them to check their access, or run the automation on a device."
 msgstr "לבעלים של האוטומציה כבר אין גישה לסביבות עבודה בענן בארגון הזה. אפשר לבקש מהם לבדוק את הגישה שלהם, או להריץ את האוטומציה על מכשיר."
+
+msgid "The bot stops and leaves the sidebar. Its running turns are interrupted."
+msgstr "הבוט נעצר ויוצא מסרגל הצד. התורות שרצות שלו נקטעות."
 
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "המכונה עלתה עם {actual} vCPU במקום {wanted}. אפשר להפעיל אותה מחדש כדי לנסות שוב."
