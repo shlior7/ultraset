@@ -14,7 +14,7 @@ const qstash = createQueueClient({
 	baseUrl: env.QSTASH_URL,
 });
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
 export async function POST(

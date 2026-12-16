@@ -36,7 +36,11 @@ export function CloudHostWake({ hostId }: { hostId: string }) {
 	const woken = useRef(false);
 	const { mutate } = wake;
 	useEffect(() => {
-		if (!asleep || woken.current) return;
+		if (!asleep) {
+			woken.current = false;
+			return;
+		}
+		if (woken.current) return;
 		woken.current = true;
 		mutate(undefined);
 	}, [asleep, mutate]);

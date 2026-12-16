@@ -153,6 +153,12 @@ export async function wakeCloudHostFor(
 	},
 	wait: WaitOptions = {},
 ): Promise<boolean> {
+	const now = wait.now ?? Date.now;
+	const deadline = now() + (wait.timeoutMs ?? 90_000);
+	const untilDeadline = (): WaitOptions => ({
+		...wait,
+		timeoutMs: Math.max(0, deadline - now()),
+	});
 	const config = cloudHostConfig();
 	if (!config || target.organizationId !== env.CLOUD_HOST_ORGANIZATION_ID) {
 		return false;
@@ -174,12 +180,18 @@ export async function wakeCloudHostFor(
 		if (await isOnline()) return true;
 
 		const startedAt = Date.now();
-		await startCloudHost(createGce(config), {
-			userId: target.userId,
-			reason: target.reason,
-			waitForStop: wait,
-		});
-		const online = await waitUntil(isOnline, wait);
+		const gce = createGce(config);
+		try {
+			await startCloudHost(gce, {
+				userId: target.userId,
+				reason: target.reason,
+				waitForStop: untilDeadline(),
+			});
+		} catch (error) {
+			// A concurrent wake that started the VM first makes this one's writes fail.
+			if ((await gce.get()).status === "TERMINATED") throw error;
+		}
+		const online = await waitUntil(isOnline, untilDeadline());
 		logEvent(online ? "online" : "wake-timeout", {
 			reason: target.reason,
 			waitedMs: Date.now() - startedAt,
