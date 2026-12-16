@@ -5,6 +5,7 @@ import {
 	subscriptions,
 	users,
 } from "@superset/db/schema";
+import { isEmailConfigured } from "@superset/email/configured";
 import {
 	FeedbackReportEmail,
 	feedbackReportText,
@@ -115,6 +116,14 @@ export const supportRouter = createTRPCRouter({
 				),
 		)
 		.mutation(async ({ ctx, input }) => {
+			if (!isEmailConfigured(env.RESEND_API_KEY)) {
+				throw userError({
+					code: "PRECONDITION_FAILED",
+					message:
+						"Feedback cannot be sent from this server. Report it on GitHub instead.",
+					i18nKey: "serverError.support.feedbackEmailNotConfigured",
+				});
+			}
 			const organizationId = ctx.activeOrganizationId ?? null;
 			const user = ctx.session.user;
 

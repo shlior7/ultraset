@@ -7546,6 +7546,9 @@ msgstr "כתובת אימייל"
 msgid "Email hidden"
 msgstr "האימייל מוסתר"
 
+msgid "Email is not set up on this server, so invitations cannot be sent."
+msgstr "הדואר האלקטרוני לא מוגדר בשרת הזה, ולכן אי אפשר לשלוח הזמנות."
+
 msgid "Email received in Gmail"
 msgstr "התקבל אימייל ב-Gmail"
 
@@ -8364,6 +8367,9 @@ msgstr "פיצ׳רים"
 
 msgid "Feedback"
 msgstr "משוב"
+
+msgid "Feedback cannot be sent from this server. Report it on GitHub instead."
+msgstr "אי אפשר לשלוח משוב מהשרת הזה. אפשר לדווח עליו ב-GitHub."
 
 msgid "Feedback rate limiting is not configured"
 msgstr "הגבלת קצב למשוב לא מוגדרת"
@@ -18872,6 +18878,9 @@ msgstr "העלאת התמונה פגה — יש לצרף אותה שוב"
 
 msgid "The install stopped responding."
 msgstr "ההתקנה הפסיקה להגיב."
+
+msgid "The invitation email could not be sent. Try again later."
+msgstr "לא הצלחנו לשלוח את הודעת ההזמנה. נסו שוב מאוחר יותר."
 
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "ייתכן שהקישור שגוי, או שמה שהיה כאן הועבר."

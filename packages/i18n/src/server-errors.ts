@@ -887,6 +887,19 @@ export const serverErrorMessages: Record<
 				message: "Failed to upload logo",
 			}),
 		),
+	"serverError.organization.invitationEmailFailed": () =>
+		i18n._(
+			msg({
+				message: "The invitation email could not be sent. Try again later.",
+			}),
+		),
+	"serverError.organization.invitationEmailNotConfigured": () =>
+		i18n._(
+			msg({
+				message:
+					"Email is not set up on this server, so invitations cannot be sent.",
+			}),
+		),
 	"serverError.organization.invitationNotFound": () =>
 		i18n._(
 			msg({
@@ -1333,6 +1346,13 @@ export const serverErrorMessages: Record<
 		i18n._(
 			msg({
 				message: "Failed to send migration report",
+			}),
+		),
+	"serverError.support.feedbackEmailNotConfigured": () =>
+		i18n._(
+			msg({
+				message:
+					"Feedback cannot be sent from this server. Report it on GitHub instead.",
 			}),
 		),
 	"serverError.support.feedbackRateLimitingIsNotConfigured": () =>

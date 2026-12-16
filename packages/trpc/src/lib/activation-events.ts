@@ -1,3 +1,4 @@
+import { isEmailConfigured } from "@superset/email/configured";
 import { Resend } from "resend";
 import { env } from "../env";
 
@@ -13,6 +14,7 @@ export async function emitAppFirstOpened(
 	userId: string,
 	source: string,
 ) {
+	if (!isEmailConfigured(env.RESEND_API_KEY)) return;
 	try {
 		if (Date.now() - user.createdAt.getTime() >= EVENT_WINDOW_MS) return;
 		const { error } = await resend.events.send({
