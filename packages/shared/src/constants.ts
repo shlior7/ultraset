@@ -1,4 +1,4 @@
-import { ANDROID_APP, ROOT_DOMAIN } from "./app-identity";
+import { ANDROID_APP, DEFAULT_ROOT_DOMAIN, ROOT_DOMAIN } from "./app-identity";
 import type { TriggerConfigInput } from "./automation-triggers";
 import { BRAND } from "./brand";
 import { OWN_ROOT_DOMAINS } from "./own-domains";
@@ -42,7 +42,10 @@ export const ACCEPTED_PROTOCOL_SCHEMES = [
 // nothing changes until NEXT_PUBLIC_ROOT_DOMAIN is set. All
 // domain-derived URLs below build off this; social handles / GitHub / Discord
 // are external identities and are updated by hand on rebrand.
-const SUPPORT_EMAIL = `support@${ROOT_DOMAIN}`;
+// The default root domain's inbox is upstream Superset's, so support goes to
+// GitHub issues until NEXT_PUBLIC_ROOT_DOMAIN names Ultraset's own domain.
+const SUPPORT_EMAIL =
+	ROOT_DOMAIN === DEFAULT_ROOT_DOMAIN ? null : `support@${ROOT_DOMAIN}`;
 const MARKETING_URL =
 	process.env.NEXT_PUBLIC_MARKETING_URL || `https://${ROOT_DOMAIN}`;
 const APP_STORE_ID = "6788926383";
@@ -73,7 +76,10 @@ export const COMPANY = {
 	LINKEDIN_URL: null as string | null,
 	YOUTUBE_URL: null as string | null,
 	SUPPORT_EMAIL,
-	MAIL_TO: `mailto:${SUPPORT_EMAIL}`,
+	MAIL_TO: SUPPORT_EMAIL ? `mailto:${SUPPORT_EMAIL}` : null,
+	SUPPORT_URL: SUPPORT_EMAIL
+		? `mailto:${SUPPORT_EMAIL}`
+		: `${SOCIAL.GITHUB.url}/issues/new`,
 	TEAM_EMAIL: `team@${ROOT_DOMAIN}`,
 	TEAM_MAIL_TO: `mailto:team@${ROOT_DOMAIN}`,
 	SALES_EMAIL: `sales@${ROOT_DOMAIN}`,

@@ -120,7 +120,7 @@ export function PlansSettings({
 			posthog.capture("enterprise_trial_requested", {
 				source: "billing_plans",
 			});
-			window.location.assign(COMPANY.MAIL_TO);
+			window.location.assign(COMPANY.SUPPORT_URL);
 			return;
 		}
 		if (action === "upgrade" && family) await handleUpgrade(family);

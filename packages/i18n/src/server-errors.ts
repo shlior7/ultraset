@@ -1424,7 +1424,8 @@ export const serverErrorMessages: Record<
 	"serverError.user.theRecoveryPeriodHasEndedContact": () =>
 		i18n._(
 			msg({
-				message: "The recovery period has ended. Contact support@paradev.com.",
+				message:
+					"The recovery period has ended, so the account cannot be restored.",
 			}),
 		),
 	"serverError.user.userNotFound": () =>

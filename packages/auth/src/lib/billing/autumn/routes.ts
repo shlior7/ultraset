@@ -115,7 +115,7 @@ async function billingCaller(
 async function refuseEnterprise(planId: string): Promise<void> {
 	if (!(await isSelfServePlan(planId))) {
 		throw new APIError("FORBIDDEN", {
-			message: `Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL}.`,
+			message: `Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL ?? COMPANY.REPORT_ISSUE_URL}.`,
 		});
 	}
 }

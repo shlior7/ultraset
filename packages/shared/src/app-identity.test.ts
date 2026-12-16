@@ -45,8 +45,9 @@ describe("root-domain constants", () => {
 			DISCORD_URL: null,
 			X_URL: null,
 			CAREERS_URL: null,
-			SUPPORT_EMAIL: "support@superset.sh",
-			MAIL_TO: "mailto:support@superset.sh",
+			SUPPORT_EMAIL: null,
+			MAIL_TO: null,
+			SUPPORT_URL: "https://github.com/shlior7/ultraset/issues/new",
 			TEAM_EMAIL: "team@superset.sh",
 			STATUS_URL: "https://status.superset.sh",
 			TRUST_URL: "https://trust.superset.sh",
@@ -70,6 +71,7 @@ describe("root-domain constants", () => {
 			expect(CANONICAL_URLS.APP).toBe("https://app.example.org");
 			expect(CANONICAL_URLS.MARKETING).toBe("https://example.org");
 			expect(COMPANY.MAIL_TO).toBe("mailto:support@example.org");
+			expect(COMPANY.SUPPORT_URL).toBe("mailto:support@example.org");
 		}
 	});
 

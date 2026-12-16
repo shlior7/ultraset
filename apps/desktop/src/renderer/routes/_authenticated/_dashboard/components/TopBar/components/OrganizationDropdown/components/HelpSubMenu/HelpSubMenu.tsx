@@ -31,6 +31,7 @@ interface HelpSubMenuProps {
 export function HelpSubMenu({ onSubmitPrompt }: HelpSubMenuProps) {
 	const discordUrl = COMPANY.DISCORD_URL;
 	const xUrl = COMPANY.X_URL;
+	const supportMailTo = COMPANY.MAIL_TO;
 	const navigate = useNavigate();
 	const { plan, isReady } = useCurrentPlan();
 	const shortcutsHotkey = useHotkeyDisplay("SHOW_HOTKEYS").text;
@@ -103,10 +104,12 @@ export function HelpSubMenu({ onSubmitPrompt }: HelpSubMenuProps) {
 								{"X"}
 							</DropdownMenuItem>
 						)}
-						<DropdownMenuItem onSelect={() => openExternal(COMPANY.MAIL_TO)}>
-							<HiOutlineEnvelope className="h-4 w-4" />
-							<Trans>Email Support</Trans>
-						</DropdownMenuItem>
+						{supportMailTo && (
+							<DropdownMenuItem onSelect={() => openExternal(supportMailTo)}>
+								<HiOutlineEnvelope className="h-4 w-4" />
+								<Trans>Email Support</Trans>
+							</DropdownMenuItem>
+						)}
 					</DropdownMenuSubContent>
 				</DropdownMenuSub>
 			</DropdownMenuSubContent>

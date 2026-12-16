@@ -13,7 +13,7 @@ export const BILLING_ERROR_CODES = {
 		"Subscription has no pending cancellation or scheduled plan change",
 } as const;
 
-export const ENTERPRISE_CHECKOUT_MESSAGE = `Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL}.`;
+export const ENTERPRISE_CHECKOUT_MESSAGE = `Enterprise subscriptions are managed by admins. Contact ${COMPANY.SUPPORT_EMAIL ?? COMPANY.REPORT_ISSUE_URL}.`;
 
 function billingError(code: keyof typeof BILLING_ERROR_CODES): APIError {
 	return new APIError("BAD_REQUEST", {

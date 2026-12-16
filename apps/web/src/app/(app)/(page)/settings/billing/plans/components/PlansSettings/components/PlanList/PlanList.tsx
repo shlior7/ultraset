@@ -237,7 +237,7 @@ export function PlanList({
 						className="min-w-32 shrink-0"
 					>
 						<a
-							href={COMPANY.MAIL_TO}
+							href={COMPANY.SUPPORT_URL}
 							onClick={() =>
 								posthog.capture("enterprise_trial_requested", {
 									source: "billing_plans",

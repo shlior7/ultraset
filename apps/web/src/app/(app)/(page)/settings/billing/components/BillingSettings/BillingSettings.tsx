@@ -120,7 +120,7 @@ export function BillingSettings({
 		<div className="mx-auto max-w-4xl space-y-10">
 			<BillingHeader
 				contactLink={
-					<a href={COMPANY.MAIL_TO}>
+					<a href={COMPANY.SUPPORT_URL}>
 						<Trans>Contact us</Trans>
 					</a>
 				}
@@ -175,7 +175,7 @@ export function BillingSettings({
 					)
 				) : plan === "enterprise" ? (
 					<Button variant="outline" size="sm" asChild>
-						<a href={COMPANY.MAIL_TO}>
+						<a href={COMPANY.SUPPORT_URL}>
 							<Trans>Contact us</Trans>
 						</a>
 					</Button>

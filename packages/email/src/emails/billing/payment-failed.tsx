@@ -78,7 +78,7 @@ export function PaymentFailedEmail({
 
 			<Text className="text-[13px] leading-5 text-muted m-0">
 				Need help? Please{" "}
-				<Link href={COMPANY.MAIL_TO} className="text-muted underline">
+				<Link href={COMPANY.SUPPORT_URL} className="text-muted underline">
 					email support
 				</Link>
 				.

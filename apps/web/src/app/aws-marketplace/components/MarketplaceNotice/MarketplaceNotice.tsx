@@ -16,6 +16,7 @@ export function MarketplaceNotice({
 	children,
 }: MarketplaceNoticeProps) {
 	const supportEmail = COMPANY.SUPPORT_EMAIL;
+	const supportMailTo = COMPANY.MAIL_TO;
 
 	return (
 		<div className="flex min-h-screen items-center justify-center p-4">
@@ -25,18 +26,20 @@ export function MarketplaceNotice({
 					<p className="text-muted-foreground">{description}</p>
 				</div>
 				{children}
-				<p className="text-sm text-muted-foreground">
-					<Trans>
-						Need help? Email{" "}
-						<a
-							className="underline underline-offset-4 hover:text-foreground"
-							href={COMPANY.MAIL_TO}
-						>
-							{supportEmail}
-						</a>
-						.
-					</Trans>
-				</p>
+				{supportEmail && supportMailTo && (
+					<p className="text-sm text-muted-foreground">
+						<Trans>
+							Need help? Email{" "}
+							<a
+								className="underline underline-offset-4 hover:text-foreground"
+								href={supportMailTo}
+							>
+								{supportEmail}
+							</a>
+							.
+						</Trans>
+					</p>
+				)}
 			</div>
 		</div>
 	);
