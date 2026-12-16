@@ -4,7 +4,7 @@ import { BRAND } from "@superset/shared/brand";
 import { useRouter } from "expo-router";
 import { CloudOff, Moon, Power, ToggleLeft } from "lucide-react-native";
 import { useState } from "react";
-import { View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
@@ -19,9 +19,12 @@ import { HostSetupPendingView } from "./components/HostSetupPendingView";
 export function HostOfflineView({
 	hostName,
 	lastSeenAt,
+	waking = false,
 }: {
 	hostName: string;
 	lastSeenAt: number | null | undefined;
+	/** The cloud host is being started. */
+	waking?: boolean;
 }) {
 	const { t } = useLingui();
 	const appName = BRAND.NAME;
@@ -31,6 +34,16 @@ export function HostOfflineView({
 	const [checking, setChecking] = useState(false);
 	const now = useMinuteClock(typeof lastSeenAt === "number");
 
+	if (waking) {
+		return (
+			<View className="grow items-center justify-center gap-4 px-8">
+				<ActivityIndicator />
+				<Text className="text-center text-lg font-semibold">
+					<Trans>Waking host…</Trans>
+				</Text>
+			</View>
+		);
+	}
 	if (lastSeenAt === null) {
 		return <HostSetupPendingView hostName={hostName} />;
 	}

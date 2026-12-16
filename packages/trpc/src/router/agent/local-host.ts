@@ -3,6 +3,7 @@ import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import { env } from "../../env";
 import { TURN_TOKEN_TTL_SECONDS } from "../../lib/agent-turn/turn-token";
 import { relayMutation } from "../automation/relay-client";
+import { wakeCloudHostFor } from "../cloud-host/wake";
 import type { TurnHost } from "./turn-host";
 
 interface LocalHost {
@@ -12,6 +13,12 @@ interface LocalHost {
 }
 
 async function relayAccess(host: LocalHost, scope: string) {
+	await wakeCloudHostFor({
+		organizationId: host.organizationId,
+		userId: host.userId,
+		hostIds: [host.hostId],
+		reason: scope,
+	});
 	return {
 		relayUrl: env.RELAY_URL,
 		hostId: buildHostRoutingKey(host.organizationId, host.hostId),

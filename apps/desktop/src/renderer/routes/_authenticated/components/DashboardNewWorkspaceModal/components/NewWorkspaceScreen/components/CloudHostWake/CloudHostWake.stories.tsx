@@ -3,7 +3,7 @@ import {
 	type StoryCloudAnswers,
 	StoryCloudTrpcProvider,
 } from "renderer/lib/storybook/StoryCloudTrpcProvider";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { CloudHostWake } from "./CloudHostWake";
 
 const HOST_ID = "machine-ultraset-host";
@@ -59,14 +59,14 @@ export const Asleep: Story = {
 	],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(
-			await canvas.findByRole("button", { name: "Start host" }),
-		);
-		await waitFor(() =>
-			expect(canvas.getByText("Starting host…")).toBeVisible(),
-		);
+		await waitFor(() => expect(canvas.getByText("Waking host…")).toBeVisible());
+		await expect(canvas.queryByRole("button")).toBeNull();
 	},
 };
+
+const failingWake = fn(() => {
+	throw new Error("Quota exceeded in europe-west1");
+});
 
 export const StartFails: Story = {
 	decorators: [
@@ -74,23 +74,24 @@ export const StartFails: Story = {
 			<StoryCloudTrpcProvider
 				answers={{
 					"cloudHost.status": () => hostStatus("TERMINATED"),
-					"cloudHost.wake": () => {
-						throw new Error("Quota exceeded in europe-west1");
-					},
+					"cloudHost.wake": failingWake,
 				}}
 			>
 				<Story />
 			</StoryCloudTrpcProvider>
 		),
 	],
+	beforeEach: () => {
+		failingWake.mockClear();
+	},
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(
-			await canvas.findByRole("button", { name: "Start host" }),
-		);
 		await waitFor(() =>
 			expect(canvas.getByText("Quota exceeded in europe-west1")).toBeVisible(),
 		);
+		await expect(failingWake).toHaveBeenCalledTimes(1);
+		await userEvent.click(canvas.getByRole("button", { name: "Start host" }));
+		await waitFor(() => expect(failingWake).toHaveBeenCalledTimes(2));
 		await expect(
 			canvas.getByRole("button", { name: "Start host" }),
 		).toBeVisible();

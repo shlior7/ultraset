@@ -3,6 +3,7 @@ import {
 	createHostClient,
 	type ToolContext,
 } from "@superset/tools";
+import { wakeCloudHostFor } from "@superset/trpc/cloud-host-wake";
 import type { McpContext } from "./auth";
 import { createMcpCaller } from "./caller";
 import { hostServiceCall } from "./host-service-client";
@@ -26,12 +27,15 @@ export function createToolContext(
 				) as Procedure;
 			return procedure(input);
 		}),
-		workspaceHost: async (workspaceId, hostId) =>
-			createHostClient((path, type, input) =>
+		workspaceHost: async (workspaceId, hostId) => {
+			if (hostId) await wakeHost(ctx, hostId);
+			return createHostClient((path, type, input) =>
 				workspaceServiceCall({ hostId, workspaceId }, ctx, path, type, input),
-			),
-		host: async (hostId) =>
-			createHostClient((path, type, input) =>
+			);
+		},
+		host: async (hostId) => {
+			await wakeHost(ctx, hostId);
+			return createHostClient((path, type, input) =>
 				hostServiceCall(
 					{
 						relayUrl: ctx.relayUrl,
@@ -43,7 +47,16 @@ export function createToolContext(
 					type,
 					input,
 				),
-			),
+			);
+		},
 		realtime: async () => ({ url: ctx.realtimeUrl, jwt: ctx.bearerToken }),
 	};
 }
+
+const wakeHost = (ctx: McpContext, hostId: string) =>
+	wakeCloudHostFor({
+		organizationId: ctx.organizationId,
+		userId: ctx.userId,
+		hostIds: [hostId],
+		reason: "mcp",
+	});

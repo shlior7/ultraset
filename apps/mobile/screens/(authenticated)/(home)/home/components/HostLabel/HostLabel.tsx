@@ -22,6 +22,8 @@ interface HostLabelProps {
 	status: PlaceStatus;
 	/** Null = never reached the relay. */
 	lastSeenAt?: number | null;
+	/** The cloud host is being started. */
+	waking?: boolean;
 	onRetry?: () => Promise<void>;
 	first?: boolean;
 	onToggle?: () => void;
@@ -39,6 +41,7 @@ export function HostLabel({
 	name,
 	status,
 	lastSeenAt,
+	waking = false,
 	onRetry,
 	first = false,
 	onToggle,
@@ -55,8 +58,9 @@ export function HostLabel({
 	const now = useMinuteClock(
 		status === "offline" && typeof lastSeenAt === "number",
 	);
-	const statusText =
-		status === "unknown"
+	const statusText = waking
+		? t({ message: "waking…" })
+		: status === "unknown"
 			? t({ message: "can’t check" })
 			: status !== "offline"
 				? null

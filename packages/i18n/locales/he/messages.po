@@ -17991,9 +17991,6 @@ msgstr "מתחיל סשן צ׳אט"
 msgid "Starting cloud workspace"
 msgstr "מפעיל סביבת עבודה בענן"
 
-msgid "Starting host…"
-msgstr "המארח מופעל…"
-
 msgid "Starting the agent…"
 msgstr "מפעיל את הסוכן…"
 
@@ -20961,7 +20958,13 @@ msgstr "ממתין ל-CI"
 msgid "Waiting on your answer"
 msgstr "ממתין לתשובה שלך"
 
+msgid "Waking host…"
+msgstr "מעיר את המארח…"
+
 msgid "Waking up…"
+msgstr "מתעורר…"
+
+msgid "waking…"
 msgstr "מתעורר…"
 
 msgid "Warn before closing a running terminal"

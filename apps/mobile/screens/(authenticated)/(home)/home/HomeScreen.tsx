@@ -61,6 +61,7 @@ import { OrganizationHeaderButton } from "./components/OrganizationHeaderButton"
 import { ScopeBar } from "./components/ScopeBar";
 import { useAgentLiveActivity } from "./hooks/useAgentLiveActivity";
 import { useAppReviewPrompt } from "./hooks/useAppReviewPrompt";
+import { useCloudHostAutoWake } from "./hooks/useCloudHostAutoWake";
 import { useCloudRepos } from "./hooks/useCloudRepos";
 import { useFirstPaint } from "./hooks/useFirstPaint";
 import { GRID_GAP, useHomeGrid } from "./hooks/useHomeGrid";
@@ -214,6 +215,13 @@ export function HomeScreen() {
 		[presenceStatus],
 	);
 	const refreshPresence = useRefreshHostsPresence();
+	const wakingHostId = useCloudHostAutoWake(
+		selectedHost && statusOf(selectedHost) === "offline"
+			? selectedHost.machineId
+			: null,
+	)
+		? (selectedHost?.machineId ?? null)
+		: null;
 
 	// An answer, not rows: an offline host and a host with no workspaces both
 	// settle. Decoration is not waited on. With no active organization the
@@ -415,6 +423,7 @@ export function HomeScreen() {
 			folderActionsFor,
 			onCopied: handleCopied,
 			onRetryPresence: refreshPresence,
+			wakingHostId,
 			onTogglePlace: togglePlace,
 			onToggleSection: toggleProject,
 			onNewWorkspace: (projectId, machineId) => {
@@ -435,6 +444,7 @@ export function HomeScreen() {
 			folderActionsFor,
 			handleCopied,
 			refreshPresence,
+			wakingHostId,
 			togglePlace,
 			toggleProject,
 			setTargetKey,
@@ -606,6 +616,7 @@ export function HomeScreen() {
 						<HostOfflineView
 							hostName={selectedHost.name}
 							lastSeenAt={selectedHost.lastSeenAt}
+							waking={wakingHostId !== null}
 						/>
 					</ScrollView>
 				</View>

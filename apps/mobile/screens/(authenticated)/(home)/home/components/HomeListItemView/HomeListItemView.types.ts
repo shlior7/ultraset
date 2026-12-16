@@ -25,6 +25,8 @@ export interface HomeListContext {
 	folderActionsFor: (machineId: string) => TagFolderActions | null;
 	onCopied: () => void;
 	onRetryPresence: () => Promise<void>;
+	/** The cloud host being started, shown as waking instead of offline. */
+	wakingHostId: string | null;
 	onTogglePlace: (placeId: string) => void;
 	onToggleSection: (placeId: string, key: string) => void;
 	/** Opens the composer aimed at a project, or a machine's sessions when null. */

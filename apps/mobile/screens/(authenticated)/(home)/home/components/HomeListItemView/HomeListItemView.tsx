@@ -36,6 +36,7 @@ export function HomeListItemView({
 					name={item.name}
 					status={item.status}
 					lastSeenAt={item.lastSeenAt}
+					waking={item.placeId === context.wakingHostId}
 					onRetry={item.retry ? context.onRetryPresence : undefined}
 					first={item.first}
 					collapsed={item.collapsed}
@@ -71,6 +72,7 @@ export function HomeListItemView({
 					<HostOfflineView
 						hostName={item.hostName}
 						lastSeenAt={item.lastSeenAt}
+						waking={context.wakingHostId !== null}
 					/>
 				</View>
 			);

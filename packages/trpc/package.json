@@ -164,6 +164,10 @@
 			"types": "./src/router/automation/dispatch.ts",
 			"default": "./src/router/automation/dispatch.ts"
 		},
+		"./cloud-host-wake": {
+			"types": "./src/router/cloud-host/wake.ts",
+			"default": "./src/router/cloud-host/wake.ts"
+		},
 		"./automation-webhook-secret": {
 			"types": "./src/router/automation/webhookSecret.ts",
 			"default": "./src/router/automation/webhookSecret.ts"

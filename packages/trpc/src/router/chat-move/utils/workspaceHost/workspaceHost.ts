@@ -12,6 +12,7 @@ import {
 	hostServiceMutation,
 	relayMutation,
 } from "../../../automation/relay-client";
+import { wakeCloudHostFor } from "../../../cloud-host/wake";
 import { isLiveStatus } from "../../../cloud-workspace/live";
 import { wakeCloudWorkspace } from "../../../cloud-workspace/wake";
 
@@ -37,6 +38,12 @@ export async function workspaceHost(args: {
 	userId: string;
 }): Promise<WorkspaceHost> {
 	if (args.hostId) {
+		await wakeCloudHostFor({
+			organizationId: args.organizationId,
+			userId: args.userId,
+			hostIds: [args.hostId],
+			reason: "chat-move",
+		});
 		const jwt = await mintUserJwt({
 			userId: args.userId,
 			organizationIds: [args.organizationId],
