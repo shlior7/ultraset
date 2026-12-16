@@ -73,10 +73,29 @@ export async function expectNoPageScroll() {
 	await expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
 }
 
+/**
+ * Waits out transitions such as the chevron's rotation on open: mid-turn its
+ * box is wider than the icon. Endless animations (spinners) are skipped.
+ */
+async function settleAnimations(root: Element) {
+	await Promise.all(
+		root
+			.getAnimations({ subtree: true })
+			.filter(
+				(animation) =>
+					animation.effect?.getComputedTiming().iterations !==
+					Number.POSITIVE_INFINITY,
+			)
+			// A transition that another style change interrupts rejects; it is done too.
+			.map((animation) => animation.finished.catch(() => undefined)),
+	);
+}
+
 /** The layout checks every stress story runs on its pane. */
 export async function expectLaidOut(canvasElement: HTMLElement) {
 	const root =
 		canvasElement.querySelector("[data-story-pane]") ?? canvasElement;
+	await settleAnimations(root);
 	await expectInside(root);
 	await expectNoSqueezedText(root);
 	await expectNoPageScroll();
