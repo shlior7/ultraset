@@ -23,8 +23,11 @@ deploy/gcp/deploy.sh api   # or web; builds HEAD's image first if the registry l
 
 The build uses a clean `git archive` of the tag, so uncommitted work never ships.
 
-`NEXT_PUBLIC_*` URLs are baked in at build time (see `cloudbuild.yaml`
+`NEXT_PUBLIC_*` and `EXPO_PUBLIC_*` URLs are baked in at build time (see `cloudbuild.yaml`
 substitutions); changing a domain means rebuilding both images.
+
+The web image also serves `/agents`: it runs the Expo web export of `apps/mobile` and copies it
+into `apps/web/public/agents`, so there is no separate agents service.
 
 ## Domains
 
@@ -82,7 +85,7 @@ behave as on Vercel.
 `.github/workflows/deploy-gcp.yml` runs `deploy.sh <app> <short sha>` on every
 push to `main`. A change under `apps/api`, `packages`, `deploy/gcp`, `bun.lock`
 or `package.json` deploys api; the same paths with `apps/web` in place of
-`apps/api` deploy web. Each app has one deploy at a time; a new push waits for
+`apps/api` deploy web, and so do `apps/mobile` and `patches`. Each app has one deploy at a time; a new push waits for
 the running one and never cancels it. After the deploy the job checks that
 `https://api.ultraset.epox.ai/api/health` or `https://ultraset.epox.ai` (after
 redirects) returns 200. Run it by hand from the Actions tab (`app`: api, web or

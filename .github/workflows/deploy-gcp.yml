@@ -40,6 +40,8 @@ jobs:
               - 'package.json'
             web:
               - 'apps/web/**'
+              - 'apps/mobile/**'
+              - 'patches/**'
               - 'packages/**'
               - 'deploy/gcp/**'
               - 'bun.lock'

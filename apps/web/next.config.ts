@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { withSentryConfig } from "@sentry/nextjs";
 import { withOwnDomainTwins } from "@superset/shared/own-domains";
@@ -153,6 +154,11 @@ const securityHeaders: Array<{ key: string; value: string }> = [
 	},
 ];
 
+// The GCP web image copies the Expo web export of apps/mobile here (deploy/gcp/Dockerfile).
+const agentsBuiltIn = existsSync(
+	join(process.cwd(), "public/agents/index.html"),
+);
+
 const config: NextConfig = {
 	reactCompiler: true,
 	// Container builds (Cloud Run) set NEXT_OUTPUT=standalone; Vercel builds don't.
@@ -162,7 +168,9 @@ const config: NextConfig = {
 				outputFileTracingRoot: join(process.cwd(), "../.."),
 			}
 		: {}),
-	env: { AGENTS_ENABLED: process.env.AGENTS_URL ? "true" : "" },
+	env: {
+		AGENTS_ENABLED: process.env.AGENTS_URL || agentsBuiltIn ? "true" : "",
+	},
 	typescript: { ignoreBuildErrors: true },
 
 	// Compiles @lingui/react/macro at build time. Version must stay in
@@ -191,6 +199,13 @@ const config: NextConfig = {
 						destination: `${process.env.AGENTS_URL}${source}`,
 					}))
 				: []),
+			// Client-side routes get the app shell; a missing asset stays a 404.
+			...(agentsBuiltIn && !process.env.AGENTS_URL
+				? ["/agents", "/agents/:path((?!_expo/|assets/).*)"].map((source) => ({
+						source,
+						destination: "/agents/index.html",
+					}))
+				: []),
 		];
 	},
 
@@ -202,6 +217,15 @@ const config: NextConfig = {
 			},
 			{ source: "/agents", headers: agentsHeaders },
 			{ source: "/agents/:path*", headers: agentsHeaders },
+			{
+				source: "/agents/_expo/static/:path*",
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, max-age=31536000, immutable",
+					},
+				],
+			},
 		];
 	},
 

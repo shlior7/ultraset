@@ -32,6 +32,12 @@ steps:
       - --build-arg=NEXT_PUBLIC_ADMIN_URL=${_WEB_URL}
       - --build-arg=NEXT_PUBLIC_POSTHOG_KEY=${_POSTHOG_KEY}
       - --build-arg=NEXT_PUBLIC_POSTHOG_HOST=${_POSTHOG_HOST}
+      - --build-arg=EXPO_PUBLIC_API_URL=${_API_URL}
+      - --build-arg=EXPO_PUBLIC_WEB_URL=${_WEB_URL}
+      - --build-arg=EXPO_PUBLIC_RELAY_URL=${_RELAY_URL}
+      - --build-arg=EXPO_PUBLIC_REALTIME_URL=${_REALTIME_URL}
+      - --build-arg=EXPO_PUBLIC_POSTHOG_KEY=${_POSTHOG_KEY}
+      - --build-arg=EXPO_PUBLIC_POSTHOG_HOST=${_POSTHOG_HOST}
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_APP}:${_TAG}
       - .
