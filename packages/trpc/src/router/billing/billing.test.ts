@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as autumnBilling from "@superset/auth/billing";
 import { db } from "@superset/db/client";
+import { planTierFromSubscription } from "@superset/shared/billing";
 import type { ListInvoicesItem, ListInvoicesList } from "autumn-js";
 import { stub } from "../../../test/stub";
 
@@ -63,12 +64,14 @@ describe("billing.activePlan", () => {
 		const previous = process.env.STRIPE_DISABLED;
 		process.env.STRIPE_DISABLED = "1";
 		try {
-			expect(await caller.billing.activePlan()).toMatchObject({
+			const activePlan = await caller.billing.activePlan();
+			expect(activePlan).toMatchObject({
 				organizationId: ORGANIZATION_ID,
 				plan: "pro",
 				planTier: "pro",
 				billingEnabled: false,
 			});
+			expect(planTierFromSubscription(activePlan)).toBe("pro");
 		} finally {
 			if (previous === undefined) delete process.env.STRIPE_DISABLED;
 			else process.env.STRIPE_DISABLED = previous;
