@@ -44,6 +44,7 @@ import {
 	assertSeatAvailable,
 	autumnBillingDeps,
 	autumnBillingRoutes,
+	billingDisabled,
 	handleStripeBillingEvent,
 	memberLimitsFromAutumn,
 	organizationPlanFromAutumn,
@@ -135,6 +136,7 @@ async function refuseMemberOverLimit(
 	organizationId: string,
 	email: string,
 ): Promise<void> {
+	if (billingDisabled()) return;
 	if (billingUsesAutumn) {
 		const limits = await memberLimitsFromAutumn(organizationId);
 		if (!limits) return;
@@ -1157,7 +1159,9 @@ export const auth = betterAuth({
 				// reached, so an "active"-only read here would strand trialing
 				// and past_due organizations on a cold start.
 				let plan: string | null = null;
-				if (billingUsesAutumn) {
+				if (billingDisabled()) {
+					plan = "pro";
+				} else if (billingUsesAutumn) {
 					const tier = activeOrganizationId
 						? await organizationPlanFromAutumn(activeOrganizationId)
 						: "free";

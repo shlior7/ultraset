@@ -47,6 +47,7 @@ export const NAV_ITEMS: NavItem[] = [
 		href: "/settings/billing",
 		label: msg({ message: "Billing" }),
 		icon: CreditCard,
+		flag: "billing",
 	},
 	{
 		href: "/settings/cloud-usage",

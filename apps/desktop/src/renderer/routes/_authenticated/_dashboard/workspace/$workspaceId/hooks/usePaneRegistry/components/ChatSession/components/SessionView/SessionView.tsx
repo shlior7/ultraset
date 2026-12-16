@@ -278,6 +278,7 @@ export function SessionView({
 		if (restored.length === 0) return;
 		toast.error(
 			t({ message: "Couldn't send your message. It's back in the composer." }),
+			{ description: restored.find((entry) => entry.lastError)?.lastError },
 		);
 	}, [
 		outbox,
