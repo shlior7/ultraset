@@ -19197,6 +19197,9 @@ msgstr "This environment opens {environmentRepository}, not {repository}"
 msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
 msgstr "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
 
+msgid "This feature isn't available on this server."
+msgstr "This feature isn't available on this server."
+
 msgid "this file"
 msgstr "this file"
 
