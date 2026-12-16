@@ -271,6 +271,8 @@ export const billingRouter = {
 				organizationId: activeOrgId,
 				plan: "pro" as const,
 				planTier: "pro",
+				// Clients derive the tier from plan and status together.
+				status: "active",
 				billingProvider,
 				billingEnabled,
 			};
