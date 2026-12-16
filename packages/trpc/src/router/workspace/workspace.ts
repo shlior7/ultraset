@@ -3,6 +3,7 @@
 import { db } from "@superset/db/client";
 import { v2WorkspaceTypeValues } from "@superset/db/enums";
 import { users } from "@superset/db/schema";
+import { isEmailConfigured } from "@superset/email/configured";
 import type { TRPCRouterRecord } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { Resend } from "resend";
@@ -17,6 +18,7 @@ const ACTIVATION_EVENT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 // Emits `user.activated`, the exit condition of the Resend activation email
 // automation — a user who created a real workspace stops receiving nudges.
 async function exitActivationEmailCampaign(userId: string) {
+	if (!isEmailConfigured(env.RESEND_API_KEY)) return;
 	const user = await db.query.users.findFirst({
 		columns: { createdAt: true, email: true },
 		where: eq(users.id, userId),

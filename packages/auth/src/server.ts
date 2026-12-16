@@ -59,6 +59,7 @@ import {
 } from "./lib/billing/subscription-events";
 import { jwksAdapter } from "./lib/cached-jwks";
 import { generateMagicTokenForInvite } from "./lib/generate-magic-token";
+import { assertInvitationEmailConfigured } from "./lib/invitation-email";
 import { jwtHeaderOverHttp } from "./lib/jwt-header-over-http";
 import { loadCustomSessionData } from "./lib/load-custom-session-data";
 import { deleteOrganizationCloudOrRefuse } from "./lib/organization-cloud-teardown";
@@ -559,6 +560,7 @@ export const auth = betterAuth({
 				},
 			},
 			sendInvitationEmail: async (data) => {
+				assertInvitationEmailConfigured(env.RESEND_API_KEY);
 				const token = await generateMagicTokenForInvite({
 					invitationId: data.id,
 				});
@@ -569,7 +571,7 @@ export const auth = betterAuth({
 					where: eq(authSchema.users.email, data.email),
 				});
 
-				await resend.emails.send({
+				const { error } = await resend.emails.send({
 					from: NOREPLY_FROM,
 					to: data.email,
 					subject: `${data.inviter.user.name} invited you to join ${data.organization.name}`,
@@ -583,9 +585,17 @@ export const auth = betterAuth({
 						expiresAt: data.invitation.expiresAt,
 					}),
 				});
+				if (error) {
+					console.error("[org/invitation] email failed:", error);
+					throw new APIError("INTERNAL_SERVER_ERROR", {
+						message: "The invitation email could not be sent. Try again later.",
+						data: { i18nKey: "serverError.organization.invitationEmailFailed" },
+					});
+				}
 			},
 			organizationHooks: {
 				beforeCreateInvitation: async (data) => {
+					assertInvitationEmailConfigured(env.RESEND_API_KEY);
 					const { inviterId, organizationId, role, teamId } = data.invitation;
 
 					const { success } = await invitationRateLimit.limit(inviterId);
