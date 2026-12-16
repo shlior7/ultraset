@@ -1,10 +1,14 @@
 import { getBrowserApiUrl } from "@superset/shared/browser-api-url";
+import { isGithubAppConfigured } from "@superset/shared/integrations";
 import { organizationSyncsNow } from "@superset/trpc/sync-policy";
 import { env } from "@/env";
 import { beginOAuthFlow, STATE_COOKIES } from "@/lib/integrations/oauthFlow";
 import { requireOrgMember } from "@/lib/integrations/requireOrgMember";
 
 export async function GET(request: Request) {
+	if (!isGithubAppConfigured(env.GH_APP_ID)) {
+		return new Response(null, { status: 404 });
+	}
 	const url = new URL(request.url);
 	const callbackOrigin = new URL(getBrowserApiUrl(env)).origin;
 	// Host only: behind a TLS-terminating proxy the request URL can say http.
@@ -32,13 +36,6 @@ export async function GET(request: Request) {
 	if (!(await organizationSyncsNow(member.organizationId))) {
 		return Response.redirect(
 			`${env.NEXT_PUBLIC_WEB_URL}/integrations?pro=github`,
-		);
-	}
-
-	if (!env.GH_APP_ID) {
-		return Response.json(
-			{ error: "GitHub App not configured" },
-			{ status: 500 },
 		);
 	}
 

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { STORY_ORGANIZATION_ID } from "@/lib/storybook/fixtures";
 import { webParameters } from "@/lib/storybook/story-context";
-import IntegrationsPage from "./page";
+import { IntegrationsList } from "./IntegrationsList";
 
 const ORGANIZATION = {
 	id: STORY_ORGANIZATION_ID,
@@ -18,7 +18,8 @@ const ORGANIZATION = {
 
 const meta = {
 	title: "Integrations/Page",
-	component: IntegrationsPage,
+	component: IntegrationsList,
+	args: { githubAppConfigured: true },
 	decorators: [
 		(Story) => (
 			<div className="mx-auto max-w-6xl p-8">
@@ -33,7 +34,7 @@ const meta = {
 			"integration.syncAllowed": true,
 		},
 	}),
-} satisfies Meta<typeof IntegrationsPage>;
+} satisfies Meta<typeof IntegrationsList>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -69,5 +70,16 @@ export const FreePlanPaywall: Story = {
 		await expect(
 			body.getByText(/Track and manage tasks synced from Linear/),
 		).toBeVisible();
+	},
+};
+
+export const GitHubAppNotConfigured: Story = {
+	args: { githubAppConfigured: false },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await waitFor(() =>
+			expect(canvas.getByRole("link", { name: /Linear/ })).toBeVisible(),
+		);
+		await expect(canvas.queryByRole("link", { name: /GitHub/ })).toBeNull();
 	},
 };
