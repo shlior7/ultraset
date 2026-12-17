@@ -69,7 +69,7 @@ export const agents = pgTable(
 		nextMove: text("next_move"),
 		nextMoveReason: text("next_move_reason"),
 		nextMoveAt: timestamp("next_move_at", { withTimezone: true }),
-		/** Names a bot the app makes itself (`bot-designer`), one per organization; null for a bot a person made. */
+		/** Names a bot the app makes itself (`bot-designer`), one per person in an organization; null for a bot a person made. */
 		builtinKey: text("builtin_key"),
 		/** A host project id, which a local-first project has only on its host. Null for a general Dev. */
 		projectId: text("project_id"),
@@ -91,7 +91,7 @@ export const agents = pgTable(
 	(t) => [
 		index("agents_organization_idx").on(t.organizationId),
 		uniqueIndex("agents_builtin_key_unique")
-			.on(t.organizationId, t.builtinKey)
+			.on(t.organizationId, t.createdByUserId, t.builtinKey)
 			.where(sql`${t.builtinKey} is not null`),
 	],
 );

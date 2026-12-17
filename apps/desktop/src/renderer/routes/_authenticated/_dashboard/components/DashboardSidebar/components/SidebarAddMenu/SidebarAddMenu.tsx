@@ -8,7 +8,7 @@ import {
 import { toast } from "@superset/ui/sonner";
 import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { HiMiniPlus } from "react-icons/hi2";
 import { LuBot, LuSparkles } from "react-icons/lu";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
@@ -34,6 +34,8 @@ export function SidebarAddMenu({
 	const { t } = useLingui();
 	const [creatingBot, setCreatingBot] = useState(false);
 	const organizationId = useActiveOrganizationId();
+	const currentOrganizationId = useRef(organizationId);
+	currentOrganizationId.current = organizationId;
 	const navigate = useNavigate();
 	const utils = cloudTrpc.useUtils();
 
@@ -44,6 +46,7 @@ export function SidebarAddMenu({
 				organizationId,
 			});
 			await utils.agent.list.invalidate();
+			if (currentOrganizationId.current !== organizationId) return;
 			void navigate({ to: "/bots/$botId", params: { botId: designer.id } });
 		} catch (error) {
 			toast.error(t({ message: "Could not open the Bot Designer" }), {

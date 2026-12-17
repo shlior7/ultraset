@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
 import { PGlite } from "@electric-sql/pglite";
-import { db, dbWs } from "@superset/db/client";
+import { db } from "@superset/db/client";
 import * as schema from "@superset/db/schema";
 import { distinctBotAvatar } from "@superset/shared/bot-avatar-distinct";
 import { generateDrizzleJson, generateMigration } from "drizzle-kit/api";
+import { eq } from "drizzle-orm";
 import {
 	getTableConfig,
 	isPgEnum,
@@ -32,7 +33,6 @@ stub(db, {
 	insert: local.insert.bind(local),
 	update: local.update.bind(local),
 });
-stub(dbWs, { transaction: local.transaction.bind(local) });
 stub(agentsChanged, { announceAgentChanged: () => {} });
 stub(directMessage, {
 	ensureDirectMessage: async () => ({ sessionId: "s", channelId: DM }),
@@ -77,33 +77,32 @@ async function createTables() {
 	});
 }
 
-test("one designer per organization, each person gets the healthchecks once, paused", async () => {
+test("each person gets one designer, seeded with paused healthchecks only once", async () => {
 	await createTables();
 	const avatar = async () => distinctBotAvatar("seed", []);
+	const open = (userId: string) =>
+		ensureBotDesigner({ organizationId: ORG, userId, botAvatar: avatar });
 
-	const [first, again, forSam] = [
-		await ensureBotDesigner({
-			organizationId: ORG,
-			userId: MAYA,
-			botAvatar: avatar,
-		}),
-		await ensureBotDesigner({
-			organizationId: ORG,
-			userId: MAYA,
-			botAvatar: avatar,
-		}),
-		await ensureBotDesigner({
-			organizationId: ORG,
-			userId: SAM,
-			botAvatar: avatar,
-		}),
-	];
+	const mayas = await open(MAYA);
+	const seeded = await local.select().from(schema.agentRoutines);
+	expect(seeded).toHaveLength(BOT_DESIGNER_ROUTINES.length);
+	expect(seeded.every((routine) => !routine.enabled)).toBe(true);
+	expect(seeded.every((routine) => routine.nextRunAt === null)).toBe(true);
 
-	expect(again.id).toBe(first.id);
-	expect(forSam.id).toBe(first.id);
-	expect(first.builtinKey).toBe(BOT_DESIGNER_KEY);
+	await local
+		.update(schema.agentRoutines)
+		.set({ title: "Renamed" })
+		.where(eq(schema.agentRoutines.id, seeded[0]?.id ?? ""));
+	const mayasAgain = await open(MAYA);
+	const sams = await open(SAM);
+
+	expect(mayasAgain.id).toBe(mayas.id);
+	expect(sams.id).not.toBe(mayas.id);
+	expect(sams.builtinKey).toBe(BOT_DESIGNER_KEY);
+	expect(sams.createdByUserId).toBe(SAM);
 	const routines = await local.select().from(schema.agentRoutines);
 	expect(routines).toHaveLength(BOT_DESIGNER_ROUTINES.length * 2);
-	expect(routines.every((routine) => !routine.enabled)).toBe(true);
-	expect(routines.every((routine) => routine.nextRunAt === null)).toBe(true);
+	expect(
+		routines.filter((routine) => routine.agentId === mayas.id),
+	).toHaveLength(BOT_DESIGNER_ROUTINES.length);
 });

@@ -1,5 +1,5 @@
 {
-  "id": "c45bd85f-4cd2-4917-8f17-4d454c48ff9c",
+  "id": "2ff83a54-6ef2-40e7-98a9-bbc6e9a015ff",
   "prevId": "7e7bc012-e55c-44b6-b98b-245be8c7037c",
   "version": "7",
   "dialect": "postgresql",
@@ -1251,6 +1251,12 @@
           "columns": [
             {
               "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_by_user_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"

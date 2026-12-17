@@ -5,7 +5,7 @@ description: First-run hello for Bot Designer. Asks, one at a time, for the user
 
 # First run
 
-Run this once per user. Check first: if `bots_memories_search` finds `onboarding: done`, skip it.
+Run this once. Each person has their own Bot Designer, so everything you remember is that person's. Check first: if `bots_memories_search` finds `onboarding: done`, skip it.
 
 Stop at once and switch to $bots-bot-designer if the user asks for a Bot at any point. Do not finish the questions first. Keep what you already learned.
 

@@ -1240,7 +1240,7 @@ export const FIRST_PARTY_MANIFESTS = {
 	"bots": {
 		"$schema": "https://superset.sh/schemas/plugin/1.0.0.json",
 		"name": "bots",
-		"version": "0.1.1",
+		"version": "0.1.2",
 		"description": "Design single-job Bots, check how they and their routines are doing, and let Bots hand work to each other.",
 		"author": {
 			"name": "Paradev",

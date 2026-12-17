@@ -133,6 +133,10 @@ export const agentRouter = {
 					and(
 						eq(agents.organizationId, input.organizationId),
 						isNull(agents.archivedAt),
+						or(
+							isNull(agents.builtinKey),
+							eq(agents.createdByUserId, ctx.session.user.id),
+						),
 					),
 				)
 				.orderBy(asc(agents.createdAt));
@@ -324,7 +328,7 @@ export const agentRouter = {
 			return agent;
 		}),
 
-	/** Opens the organization's built-in Bot Designer, making it the first time. */
+	/** Opens the caller's own Bot Designer, making it the first time. */
 	ensureBotDesigner: personProcedure
 		.input(z.object({ organizationId: z.string().uuid() }))
 		.mutation(async ({ ctx, input }) => {

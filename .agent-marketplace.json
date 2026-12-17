@@ -295,7 +295,7 @@
 			},
 			"category": "productivity",
 			"source": "./plugins/bots",
-			"version": "0.1.1"
+			"version": "0.1.2"
 		}
 	],
 	"featured": ["github", "linear"],

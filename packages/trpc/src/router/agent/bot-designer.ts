@@ -1,8 +1,8 @@
-import { db, dbWs } from "@superset/db/client";
+import { db } from "@superset/db/client";
 import { agentRoutines, agents, type SelectAgent } from "@superset/db/schema";
 import type { BotAvatar } from "@superset/shared/bot-avatar";
 import { randomDevAvatar } from "@superset/shared/dev-avatar";
-import { and, eq, isNotNull, sql } from "drizzle-orm";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { announceAgentChanged } from "./agents-changed";
 import { ensureDirectMessage } from "./direct-message";
 
@@ -40,8 +40,9 @@ export const BOT_DESIGNER_ROUTINES = [
 ] as const;
 
 /**
- * The organization's one Bot Designer, made the first time someone opens it,
- * with its healthcheck routines paused in that person's DM.
+ * The person's own Bot Designer, made the first time they open it with its
+ * healthcheck routines paused in their DM. Each person gets their own, so its
+ * chat, memory and routines are theirs alone.
  */
 export async function ensureBotDesigner({
 	organizationId,
@@ -52,31 +53,29 @@ export async function ensureBotDesigner({
 	userId: string;
 	botAvatar: () => Promise<BotAvatar>;
 }): Promise<SelectAgent> {
-	let designer =
-		(await findBotDesigner(organizationId)) ??
-		(await insertBotDesigner(organizationId, userId, await botAvatar()));
-	if (designer.archivedAt) {
-		const [restored] = await db
-			.update(agents)
-			.set({ archivedAt: null })
-			.where(eq(agents.id, designer.id))
-			.returning();
-		if (restored) {
-			designer = restored;
-			announceAgentChanged(designer);
-		}
+	const existing = await findBotDesigner(organizationId, userId);
+	if (!existing) {
+		return insertBotDesigner(organizationId, userId, await botAvatar());
 	}
-	await ensureHealthcheckRoutines(designer, userId);
-	return designer;
+	if (!existing.archivedAt) return existing;
+	const [restored] = await db
+		.update(agents)
+		.set({ archivedAt: null })
+		.where(eq(agents.id, existing.id))
+		.returning();
+	if (!restored) return existing;
+	announceAgentChanged(restored);
+	return restored;
 }
 
-async function findBotDesigner(organizationId: string) {
+async function findBotDesigner(organizationId: string, userId: string) {
 	const [designer] = await db
 		.select()
 		.from(agents)
 		.where(
 			and(
 				eq(agents.organizationId, organizationId),
+				eq(agents.createdByUserId, userId),
 				eq(agents.builtinKey, BOT_DESIGNER_KEY),
 			),
 		)
@@ -102,59 +101,48 @@ async function insertBotDesigner(
 			createdByUserId: userId,
 		})
 		.onConflictDoNothing({
-			target: [agents.organizationId, agents.builtinKey],
+			target: [
+				agents.organizationId,
+				agents.createdByUserId,
+				agents.builtinKey,
+			],
 			where: isNotNull(agents.builtinKey),
 		})
 		.returning();
-	if (inserted) {
-		announceAgentChanged(inserted);
-		return inserted;
+	if (!inserted) {
+		const raced = await findBotDesigner(organizationId, userId);
+		if (!raced)
+			throw new Error("Bot Designer insert conflicted but none found");
+		return raced;
 	}
-	const raced = await findBotDesigner(organizationId);
-	if (!raced) throw new Error("Bot Designer insert conflicted but none found");
-	return raced;
+	await insertHealthcheckRoutines(inserted, userId);
+	announceAgentChanged(inserted);
+	return inserted;
 }
 
-async function ensureHealthcheckRoutines(
+// Only with a new designer: a routine the person later renames or deletes stays that way.
+async function insertHealthcheckRoutines(
 	designer: SelectAgent,
 	userId: string,
 ) {
 	const { channelId } = await ensureDirectMessage(designer, userId);
 	const today = new Date().toISOString().slice(0, 10);
-	await dbWs.transaction(async (tx) => {
-		await tx.execute(
-			sql`select pg_advisory_xact_lock(hashtext(${`bot-designer-routines-${designer.id}-${userId}`}))`,
-		);
-		const existing = await tx
-			.select({ title: agentRoutines.title })
-			.from(agentRoutines)
-			.where(
-				and(
-					eq(agentRoutines.agentId, designer.id),
-					eq(agentRoutines.createdByUserId, userId),
-				),
-			);
-		const missing = BOT_DESIGNER_ROUTINES.filter(
-			(routine) => !existing.some((row) => row.title === routine.title),
-		);
-		if (missing.length === 0) return;
-		await tx.insert(agentRoutines).values(
-			missing.map((routine) => ({
-				organizationId: designer.organizationId,
-				agentId: designer.id,
-				createdByUserId: userId,
-				channelId,
-				threadRootId: null,
-				title: routine.title,
-				prompt: routine.prompt,
-				schedule: {
-					dtstart: `${today}T09:00:00Z`,
-					rrule: routine.rrule,
-					timezone: "UTC",
-				},
-				triggers: [],
-				enabled: false,
-			})),
-		);
-	});
+	await db.insert(agentRoutines).values(
+		BOT_DESIGNER_ROUTINES.map((routine) => ({
+			organizationId: designer.organizationId,
+			agentId: designer.id,
+			createdByUserId: userId,
+			channelId,
+			threadRootId: null,
+			title: routine.title,
+			prompt: routine.prompt,
+			schedule: {
+				dtstart: `${today}T09:00:00Z`,
+				rrule: routine.rrule,
+				timezone: "UTC",
+			},
+			triggers: [],
+			enabled: false,
+		})),
+	);
 }
