@@ -5469,6 +5469,9 @@ msgstr "לא ניתן היה לפתוח את הקישור"
 msgid "Could not open Photos"
 msgstr "לא ניתן היה לפתוח את Photos"
 
+msgid "Could not open the Bot Designer"
+msgstr "לא ניתן לפתוח את מעצב הבוטים"
+
 msgid "Could not open this file"
 msgstr "לא ניתן היה לפתוח את הקובץ הזה"
 
@@ -6871,6 +6874,9 @@ msgstr "תיאור (אופציונלי)"
 
 msgid "Design"
 msgstr "עיצוב"
+
+msgid "Design a bot with the Bot Designer"
+msgstr "עיצוב בוט עם מעצב הבוטים"
 
 msgid "Design mode failed"
 msgstr "מצב עיצוב נכשל"
