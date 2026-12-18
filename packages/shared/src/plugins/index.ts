@@ -630,6 +630,21 @@ export const PLUGIN_CATALOG: readonly PluginCatalogEntry[] = [
 		auth: [{ type: "api_key", label: "Personal Access Token" }],
 		mcpServers: {},
 	},
+	{
+		name: "bots",
+		version: "0.1.2",
+		description:
+			"Design single-job Bots, check how they and their routines are doing, and let Bots hand work to each other.",
+		interface: { displayName: "Bots", category: "Productivity" },
+		mcpServers: {},
+		skills: [
+			"agent-chat-healthcheck",
+			"bot-designer",
+			"bot-onboarding",
+			"routine-healthcheck",
+			"teammate-bots",
+		],
+	},
 ];
 
 export const SUPERSET_API_URL = "https://api.superset.sh";

@@ -1,0 +1,2 @@
+ALTER TABLE "agents" ADD COLUMN "builtin_key" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "agents_builtin_key_unique" ON "agents" USING btree ("organization_id","created_by_user_id","builtin_key") WHERE "agents"."builtin_key" is not null;

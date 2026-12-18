@@ -47,6 +47,7 @@ import { agentSession, agentTemporal } from "../../lib/agent-runtime";
 import { personProcedure } from "../../trpc";
 import { agentNotFound, loadAgentAccess, loadManagedAgent } from "./access";
 import { announceAgentChanged } from "./agents-changed";
+import { ensureBotDesigner } from "./bot-designer";
 import { ensureDirectMessage } from "./direct-message";
 import { ensureMainSession, eventText, submitPrompt } from "./turns";
 
@@ -135,6 +136,10 @@ export const agentRouter = {
 					and(
 						eq(agents.organizationId, input.organizationId),
 						isNull(agents.archivedAt),
+						or(
+							isNull(agents.builtinKey),
+							eq(agents.createdByUserId, ctx.session.user.id),
+						),
 					),
 				)
 				.orderBy(asc(agents.createdAt));
@@ -324,6 +329,26 @@ export const agentRouter = {
 			if (!agent) throw agentNotFound();
 			announceAgentChanged(agent);
 			return agent;
+		}),
+
+	/** Opens the caller's own Bot Designer, making it the first time. */
+	ensureBotDesigner: personProcedure
+		.input(z.object({ organizationId: z.string().uuid() }))
+		.mutation(async ({ ctx, input }) => {
+			const membership = await findOrgMembership({
+				userId: ctx.session.user.id,
+				organizationId: input.organizationId,
+			});
+			if (!membership) throw agentNotFound();
+			return ensureBotDesigner({
+				organizationId: input.organizationId,
+				userId: ctx.session.user.id,
+				botAvatar: async () =>
+					distinctBotAvatar(
+						randomUUID(),
+						await orgBotAvatars(input.organizationId),
+					),
+			});
 		}),
 
 	update: personProcedure

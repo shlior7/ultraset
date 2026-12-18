@@ -286,6 +286,16 @@
 			"category": "development",
 			"source": "./plugins/axiom",
 			"version": "1.0.0"
+		},
+		{
+			"name": "bots",
+			"description": "Design single-job Bots, check how they and their routines are doing, and let Bots hand work to each other.",
+			"author": {
+				"name": "Paradev"
+			},
+			"category": "productivity",
+			"source": "./plugins/bots",
+			"version": "0.1.2"
 		}
 	],
 	"featured": ["github", "linear"],

@@ -5487,6 +5487,9 @@ msgstr "Could not open link"
 msgid "Could not open Photos"
 msgstr "Could not open Photos"
 
+msgid "Could not open the Bot Designer"
+msgstr "Could not open the Bot Designer"
+
 msgid "Could not open this file"
 msgstr "Could not open this file"
 
@@ -6905,6 +6908,9 @@ msgstr "Description (optional)"
 
 msgid "Design"
 msgstr "Design"
+
+msgid "Design a bot with the Bot Designer"
+msgstr "Design a bot with the Bot Designer"
 
 msgid "Design mode failed"
 msgstr "Design mode failed"
