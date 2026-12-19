@@ -51,6 +51,11 @@ for role in roles/storage.objectAdmin roles/storage.legacyBucketReader; do
 	gcloud storage buckets add-iam-policy-binding "gs://${PROJECT}_cloudbuild" \
 		--member "serviceAccount:$SA" --role "$role" >/dev/null
 done
+# The deploy's migrate job reads the database URL and connects through the Cloud SQL proxy.
+gcloud projects add-iam-policy-binding "$PROJECT" --condition=None \
+	--member "serviceAccount:$SA" --role roles/cloudsql.client >/dev/null
+gcloud secrets add-iam-policy-binding database-url --project "$PROJECT" --condition=None \
+	--member "serviceAccount:$SA" --role roles/secretmanager.secretAccessor >/dev/null
 # actAs: the build runs as ultraset-build, the services run as ultraset-run.
 for target in ultraset-build ultraset-run; do
 	gcloud iam service-accounts add-iam-policy-binding "$target@$PROJECT.iam.gserviceaccount.com" \

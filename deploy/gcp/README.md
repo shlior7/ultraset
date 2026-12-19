@@ -100,13 +100,19 @@ JSON key. `deploy/gcp/github-oidc.sh` sets it up and can run again:
 - Service account `ultraset-deploy`, which only that provider can impersonate.
   Its roles: `artifactregistry.reader`, `cloudbuild.builds.editor`,
   `logging.viewer` (streams the build log), `serviceusage.serviceUsageConsumer`,
-  `secretmanager.viewer`, `run.developer` on the project;
+  `secretmanager.viewer`, `run.developer`, `cloudsql.client` on the project;
+  `secretmanager.secretAccessor` on secret `database-url` only (the migrate job);
   `storage.objectAdmin` and `storage.legacyBucketReader` on bucket `epox-ultraset_cloudbuild` (build source
   upload); `iam.serviceAccountUser` on `ultraset-build` and `ultraset-run`.
 
 It cannot create secrets, so a secret that `deploy.sh` adds to `SECRETS` must
-exist before the push: create it by hand first. Database migrations are not
-part of the deploy.
+exist before the push: create it by hand first.
+
+Database migrations run in the deploy. The `Migrate database` job runs before
+both app deploys: it connects through the Cloud SQL proxy, runs
+`drizzle-kit migrate`, and fails unless the newest applied migration is the
+last one in `packages/db/drizzle/meta/_journal.json`. If it fails, neither app
+deploys.
 
 ## Always-on host VM
 

@@ -113,8 +113,8 @@ jobs:
           import sys, urllib.parse as u
           p = u.urlsplit(sys.argv[1])
           q = [(k, v) for k, v in u.parse_qsl(p.query) if k not in ("host", "sslmode")] + [("sslmode", "disable")]
-          auth = p.netloc.rsplit("@", 1)[0]
-          print(u.urlunsplit((p.scheme, auth + "@127.0.0.1:5432", p.path, u.urlencode(q), "")))' "$url")
+          userinfo, sep, _ = p.netloc.rpartition("@")
+          print(u.urlunsplit((p.scheme, userinfo + sep + "127.0.0.1:5432", p.path, u.urlencode(q), "")))' "$url")
           echo "::add-mask::$url"
           echo "::add-mask::$local_url"
           cd packages/db
