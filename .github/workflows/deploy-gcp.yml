@@ -62,9 +62,74 @@ jobs:
           echo "api=$API" >> "$GITHUB_OUTPUT"
           echo "web=$WEB" >> "$GITHUB_OUTPUT"
 
+  migrate:
+    name: Migrate database
+    needs: changes
+    if: needs.changes.outputs.api == 'true' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy-gcp-migrate
+      cancel-in-progress: false
+    env:
+      PROXY_VERSION: v2.28.2
+      PROXY_SHA256: e7270ee200aa080fe75f435bc2ccea45b018b5a68c9540f4e8c4b312e767cf48
+      INSTANCE: epox-ultraset:europe-west1:ultraset-db
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/595596680614/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: ultraset-deploy@epox-ultraset.iam.gserviceaccount.com
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+
+      - name: Install dependencies
+        run: bun install --frozen --ignore-scripts
+
+      - name: Start Cloud SQL proxy
+        shell: bash
+        run: |
+          curl -sfL -o cloud-sql-proxy "https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/${PROXY_VERSION}/cloud-sql-proxy.linux.amd64"
+          echo "${PROXY_SHA256}  cloud-sql-proxy" | sha256sum -c -
+          chmod +x cloud-sql-proxy
+          ./cloud-sql-proxy --port 5432 "$INSTANCE" > proxy.log 2>&1 &
+          for i in $(seq 1 30); do nc -z 127.0.0.1 5432 && exit 0; sleep 1; done
+          cat proxy.log
+          exit 1
+
+      - name: Apply migrations
+        shell: bash
+        run: |
+          url=$(gcloud secrets versions access latest --secret database-url --project epox-ultraset)
+          local_url=$(python3 -I -c '
+          import sys, urllib.parse as u
+          p = u.urlsplit(sys.argv[1])
+          q = [(k, v) for k, v in u.parse_qsl(p.query) if k not in ("host", "sslmode")] + [("sslmode", "disable")]
+          userinfo, sep, _ = p.netloc.rpartition("@")
+          print(u.urlunsplit((p.scheme, userinfo + sep + "127.0.0.1:5432", p.path, u.urlencode(q), "")))' "$url")
+          echo "::add-mask::$url"
+          echo "::add-mask::$local_url"
+          cd packages/db
+          DATABASE_URL="$local_url" DATABASE_URL_UNPOOLED="$local_url" bunx drizzle-kit migrate
+          expected=$(jq -r '.entries[-1].when' drizzle/meta/_journal.json)
+          latest=$(psql "$local_url" -At -c 'select max(created_at) from drizzle.__drizzle_migrations')
+          if [ "$latest" != "$expected" ]; then
+            echo "Database is not at the newest migration: applied $latest, expected $expected"
+            exit 1
+          fi
+          echo "Database is at $(jq -r '.entries[-1].tag' drizzle/meta/_journal.json)"
+
   deploy:
     name: Deploy ${{ matrix.app }}
-    needs: changes
+    needs: [changes, migrate]
     if: needs.changes.outputs.api == 'true' || needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 75
